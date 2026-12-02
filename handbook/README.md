@@ -8,7 +8,7 @@
 
 > 💡 注意：本手册由《合约安全学习手册》升级而来，全书已重新编号。原 01–13 章现在是 01、03–12、31、32 章。旧链接会自动跳转到新章节。主线 01–33 章与链专题 C00–C08 均已完成。
 
-> 🆕 **「Web3 安全架构与运营」**（X00–X39，4 大组 40 章）：教你把防御建成体系并持续运营，覆盖通用底座（含研发环境与 AI 编程、TEE/HSM 密钥仪式、漏洞披露）、交易所（CEX 闭环与 DEX 现货/永续）、公链与项目方、生态服务与垂直赛道；配套 5 份模板（T08–T12）、3 个交互实验和训练营 L3 赛道（靶场 MiniEx）。见第 2 节「安全架构与运营」，或直接从 [X01 安全体系怎么搭](architecture/X01-security-program-controls.md) 开始。
+> 🆕 **「Web3 架构与运营安全」**（X00–X39，4 大组 40 章）：教你把防御建成体系并持续运营，覆盖通用底座（含研发环境与 AI 编程、TEE/HSM 密钥仪式、漏洞披露）、交易所（CEX 闭环与 DEX 现货/永续）、公链与项目方、生态服务与垂直赛道；配套 5 份模板（T08–T12）、3 个交互实验和训练营 L3 赛道（靶场 MiniEx）。见第 2 节「架构与运营安全」，或直接从 [X01 安全治理与控制矩阵](architecture/X01-security-program-controls.md) 开始。
 
 > 🧭 不知道从哪里开始？打开[学习路径导航](interactive/learning-paths.html)，回答 4 个问题，得到适合你的路径。
 
@@ -183,7 +183,7 @@ flowchart TD
 | 32 | [事故案例库](chapters/32-incident-casebook.md) | 60+ 起事故分链分类总表（含链下、NFT 与 GameFi）、8 种反复出现的模式、复盘模板 | [事故浏览器](interactive/incident-explorer.html) |
 | 33 | [2026 专题：控制签名路径与签名服务架构](chapters/33-signing-path-2026.md) | 用 Binance、Bitget、Drift、KelpDAO 串起同一种攻击形态；请求来源、账本绑定签名、策略引擎、分链熔断、MPC 紧急撤销；SIG 检查项 | [多签复核](interactive/multisig-review-lab.html)、[应急沙盘](interactive/incident-response-sim.html) |
 
-### 安全架构与运营（[architecture/](architecture/X00-coverage-map.md)）：把防御建成体系
+### 架构与运营安全（[architecture/](architecture/X00-coverage-map.md)）：把防御建成体系
 
 前八篇讲攻击怎样发生、怎样防；这一部分讲**一个机构怎样把防御建成体系并持续运营**。全篇采用「4 大组平铺 40 章（`X00`–`X39`）」与「单点主讲 + 单章闭环（设计 × P0 验收门禁 × 恢复与运营）」结构：通用底座能力只在一个主讲章写透，其余业务章按需引用不重复展开。配套模板见 [T08–T12](templates/T08-control-matrix-risk-register.md)，练习在训练营 [L3 赛道](bootcamp/B70-offchain-l3-guide.md)。
 
