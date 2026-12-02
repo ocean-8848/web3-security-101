@@ -532,7 +532,9 @@ print("本季度先补：", [k for k, _ in worst])
 | 安全专题 | 典型事故模式 |
 |---|---|
 | 身份与访问 | 账号接管、SIM 劫持（[24](../chapters/24-physical-account-security.md)）；客服内部人（[23](../chapters/23-social-engineering-insiders.md)） |
+| 资产准入与外部链上数据 | 双花重组、失真 RPC 数据与伪造跨链消息，诱导误判充值到账或储备偿付（见 [X16](X16-cex-asset-listing-market-access.md)、[X18](X18-cex-wallet-custody.md)、[X22](X22-cex-funds-handoff.md)、[12 跨链桥安全](../chapters/12-cross-chain-bridges.md)、[16 共识与链级安全](../chapters/16-consensus-chain-security.md)） |
 | 交易结算信用 | 价格源、强平、账务故障（[X17](X17-cex-trading-settlement-credit.md) 展开） |
+| 接入与交易可用性 | 剧烈波动期发起 DDoS 攻击，阻断客户撤单与减仓并放大强平损失（见 [X17 §3.7](X17-cex-trading-settlement-credit.md)、[X20](X20-cex-production-data.md)） |
 | 钱包财资支付 | 热钱包被盗（[25 章 5.2](../chapters/25-custody-exchange-ops.md)）；签名路径（[33](../chapters/33-signing-path-2026.md)） |
 | 生产与数据 | 终端失陷、数据泄露（[26](../chapters/26-data-privacy.md)、[23](../chapters/23-social-engineering-insiders.md)） |
 | 反欺诈与运营 | 响应延迟、赃款追踪（[27](../chapters/27-fund-tracing-response.md)） |
