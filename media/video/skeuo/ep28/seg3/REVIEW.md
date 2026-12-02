@@ -1,16 +1,23 @@
-start: CAMS.patternsB (= seg2 end; B pattern wall + slotCabinet placed, slot ① lights at 1.7s, then L0 moves to reentryC)
-end: CAMS.priceC (static from L13 to the end = seg4 cam0)
+start: CAMS.linesB (= seg2 end; B zone objects placed from layout.mjs, so the first frame isn't empty)
+end: CAMS.guardC (static from ~102.8 s; = seg4 cam0)
 
-# seg3 review
+# ep28 seg3 · 排版机出错 · review
 
-- termCards: 术语卡 3 张：跨链桥@35.7s×3.6s，零地址@49.72s×3.6s，预言机@97.14s×3.6s
-- hyperframes check: 0 errors. Warnings: title card line_unread (segbase-owned), two dead_stretch at the camera arrivals (30–33s, 68–71s; badge pops/bumps are SVG-attribute moves the sampler can't see), code-row text 24px under the 28px floor (code cards needed the smaller mono to fit the 3–5 lines beside the scene).
-- layout_lint: 版面检查通过.
-- Images viewed: 2 contact sheets (1, 12, 15, 27, 50, 60, 86, 92, 101 s).
+- Cameras: linesB → L0 vyperK → L11 solcC → L16 poisonC → L20 guardK → L23 guardC.
+  vyperK and guardK are segment-only variants of vyperC/guardC (L.fit into x 720–1840), so the code cards A, B and C get the left side.
+- Subtitle: "源码再对也没用" (from the BRIEF subtitle).
+- Term cards report: 术语卡 4 张：存储槽位@7.29s×3.6s，CEI@38.61s×3.6s，via IR@52.77s×3.6s，FFI@81.65s×3.6s
+- `hyperframes check`: passed, 0 errors. Warnings:
+  - composition_file_too_large
+  - line_unread on the segbase title-card subtitle (1.53 s on screen)
+  - dead_stretch 57.6–61.3 s and 61.8–64.9 s. The scale tilt, the clock hands and the label bumps there are inside #cam, so the sampler can't see them (known kit issue).
+- `layout_lint`: passed (版面检查通过).
+- Snapshots: 4 contact sheets viewed.
 
-## Notes / deviations
-- C ① layout has no ledger, so card A row 3 ("后记账") connects to the Fei Rari vending (its balance) instead of a ledger.
-- Card B shown from L9 (key frame: row 2 → returnTag), then chips 等于零 / 零地址 / 未初始化 highlight in L11; added a 3rd row (uninitialised mapping) for the L11 third keyword.
-- Event cards carry name · date · chain + 公开报道; amounts are world labels (cards were overflowing the right edge with the amount).
-- slotCabinet drawer labels (重入 零值 价格 检查 签名 密钥) and the pattern-wall drawing were made here; seg2 draws the same B objects independently, so the first frame may not match seg2's last frame pixel-for-pixel (title card + crossfade cover it).
-- Hasps float at z 60 beside the panel with chains to all three buttons (shared lock); "turns green" is shown with the green label 共享重入锁 + green curve from nonReentrant.
+## Local deviations
+- The two byteBlocks moved to screen offsets (220,-120)/(220,-50) in C. At L.C_BYTES they were hidden behind the "已知 Bug 列表" doc.
+- B-zone continuity objects use static states (hwWallet "0x…", one cheque on the sign line). They may differ slightly from seg2's final states (field colours, labels).
+
+## Unresolved / notes
+- L19 "篡改编译产物" is a red label under the CI laptop. The solc tape cell can't be seen in poisonC.
+- The version padlock (C_VLOCK) stands on the ground next to the Bug list. It isn't lifted onto the solc version plate.

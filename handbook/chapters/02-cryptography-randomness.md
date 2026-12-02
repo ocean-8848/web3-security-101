@@ -6,7 +6,7 @@
 > 3. 评估门限签名（TSS / MPC）协议实现的已知漏洞类别，并说出后量子迁移的现状。
 >
 > 前置章节：[01 Web3 安全全景](01-security-landscape.md)
-> 相关章节：[18 钱包与密钥管理](18-wallet-key-management.md)
+> 相关章节：[20 钱包与密钥管理](20-wallet-key-management.md)
 > 交互实验：[signature-replay-lab.html](../interactive/signature-replay-lab.html)
 
 ---
@@ -63,7 +63,7 @@ flowchart LR
 
 - 整条链路有两处需要随机性：生成私钥时的熵，签名时的 nonce。任何一处出错，私钥都能被算出。
 - 从种子往下的派生是确定性的。种子安全，所有地址安全；种子泄露，所有地址一起泄露。
-- 局限：图里没有画"签名内容"。签名算法正确，用户签了攻击者的交易，见 [19 章](19-user-scams.md)。
+- 局限：图里没有画"签名内容"。签名算法正确，用户签了攻击者的交易，见 [21 章](21-user-scams.md)。
 
 ---
 
@@ -143,7 +143,7 @@ MPC 门限签名的安全性依赖协议里的每一步零知识证明。实现�
 
 - Profanity 1.60 及以前的版本只用一个 32 位种子初始化随机数，种子空间约 43 亿（CVE-2022-40769）。攻击者拿到公钥后，可以用 GPU 逆推私钥。
 - 1inch 于 2022 年 9 月 15 日公开披露。5 天后，Wintermute 的金库被盗约 1.6 亿美元。同期还有 Indexed Finance、QANplatform 等多个受害者。
-- 教训：私钥熵必须满 256 位。见 [18 章](18-wallet-key-management.md) 5.2 节的运营教训。
+- 教训：私钥熵必须满 256 位。见 [20 章](20-wallet-key-management.md) 5.2 节的运营教训。
 - 来源：[1inch 披露](https://blog.1inch.com/a-vulnerability-disclosed-in-profanity-an-ethereum-vanity-address-tool)、[NVD](https://nvd.nist.gov/vuln/detail/CVE-2022-40769)、[Amber Group 复现](https://medium.com/amber-group/exploiting-the-profanity-flaw-e986576de7ab)、[资损 101](../../web3-loss-101/index.html#c-wintermute)
 
 ### 5.2 Trust Wallet 浏览器扩展（2022 年 11 月，2023 年 4 月公开）
@@ -199,7 +199,7 @@ MPC 门限签名的安全性依赖协议里的每一步零知识证明。实现�
 
 | 检查项 | 发现时的证据 | 常见定级（用 [A02](../assessment/A02-risk-rating-reporting.md) 复核） | 练习位置 |
 |---|---|---|---|
-| CRY-1、CRY-2、CRY-4 | 随机源代码位置、已知答案测试结果 | Critical | [18 章](18-wallet-key-management.md) |
+| CRY-1、CRY-2、CRY-4 | 随机源代码位置、已知答案测试结果 | Critical | [20 章](20-wallet-key-management.md) |
 | CRY-3、CRY-8 | 监控规则、地址清单 | Medium | [A06](../assessment/A06-operational-key-security.md) |
 | CRY-5、CRY-6 | 库版本、修复证明、审计报告 | Critical / High | [A03](../assessment/A03-exchange-contracts-wallets.md) |
 | CRY-7 | 迁移流程和演练记录 | High | [T06](../templates/T06-ops-security-self-check.md) |

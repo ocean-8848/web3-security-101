@@ -10,7 +10,7 @@
 > 前置知识：完成阶段 0–1（[阶段 1 导读](B07-stage1-guide.md)），建议先完成链下赛道 L1（[L1 导读](B56-offchain-l1-guide.md)）；会用终端的 `cd`、`ls`；装好 Node.js、npm、git、openssl。
 > 预计用时：2–3 小时。
 > 交互实验：[多签签前复核](../interactive/multisig-review-lab.html)（第 6 步，可选）
-> 关联章节：[20 前端、DNS 与供应链](../chapters/20-frontend-dns-supply-chain.md)｜[T06 运营安全自查](../templates/T06-ops-security-self-check.md)｜[A06 运营与密钥安全](../assessment/A06-operational-key-security.md)｜[A09 应急响应](../assessment/A09-incident-response.md)｜[B40 Safe](B40-case-safe.md)｜[B59 社工与内部人](B59-social-engineering-practice.md)
+> 关联章节：[22 前端、DNS 与供应链](../chapters/22-frontend-dns-supply-chain.md)｜[T06 运营安全自查](../templates/T06-ops-security-self-check.md)｜[A06 运营与密钥安全](../assessment/A06-operational-key-security.md)｜[A09 应急响应](../assessment/A09-incident-response.md)｜[B40 Safe](B40-case-safe.md)｜[B59 社工与内部人](B59-social-engineering-practice.md)
 > 最后核对：2026-11-10（node v26.12.1、npm 11.20.0、git 2.54.0、OpenSSL 3.0.13、dig、whois、curl 均在本机运行过；浏览器结果来自本机 Chromium 内核浏览器的控制台；下文输出来自真实运行）
 
 > ⚠️ 警告：法律与道德边界。本章的"恶意"包和"被篡改"的文件都是你在空目录里自己造的，服务器只监听 `127.0.0.1`。`dig` 和 `whois` 只读取公开记录。不要扫描、探测或修改别人的域名、CDN 和代码仓库。对自己公司的系统做检查，也要先取得负责人的书面同意。
@@ -21,7 +21,7 @@
 
 你的团队 NoteDAO（示例）做了一个 DApp 前端。它依赖一个钱包连接库 `wallet-kit@1.0.0`。某天早上，这个库的维护者账号被钓鱼了。攻击者发布了带 Drainer 的新文件。
 
-这不是虚构的套路。2023 年 12 月，Ledger Connect Kit 的前员工 npm 账号被利用，恶意版本通过 CDN 直接进入了很多 DApp 的页面（原理与来源见 [20 章 §5.3](../chapters/20-frontend-dns-supply-chain.md)）。
+这不是虚构的套路。2023 年 12 月，Ledger Connect Kit 的前员工 npm 账号被利用，恶意版本通过 CDN 直接进入了很多 DApp 的页面（原理与来源见 [22 章 §5.3](../chapters/22-frontend-dns-supply-chain.md)）。
 
 <details class="predict"><summary>🤔 先猜再看：你的 package.json 写的是固定版本 "1.0.0"，没有 ^ 或 ~。攻击者把 1.0.0 的文件内容换掉，你下次构建会装进恶意代码吗？</summary>
 
@@ -37,7 +37,7 @@
 
 ## 1. 本章怎么练
 
-原理全部在 [20 章](../chapters/20-frontend-dns-supply-chain.md)。本章只做练习。每一步对应发布链路上的一个环节。第 1–2 步练构建之前的环节；第 3–6 步练构建之后的环节：托管、CDN、DNS 和签名。
+原理全部在 [22 章](../chapters/22-frontend-dns-supply-chain.md)。本章只做练习。每一步对应发布链路上的一个环节。第 1–2 步练构建之前的环节；第 3–6 步练构建之后的环节：托管、CDN、DNS 和签名。
 
 ```mermaid
 flowchart LR
@@ -54,12 +54,12 @@ flowchart LR
 
 | 步骤 | 你做什么 | 原理 | 检查项 |
 |---|---|---|---|
-| 第 1 步 | 让 `npm ci` 拒绝被换的包 | [20 §4.2](../chapters/20-frontend-dns-supply-chain.md) | FE-1、FE-2 |
-| 第 2 步 | 用 `grep` 找出动态加载和松散安装 | [20 §4.2](../chapters/20-frontend-dns-supply-chain.md) | FE-3、FE-4 |
-| 第 3 步 | 在浏览器里验证 SRI 和 CSP | [20 §4.3](../chapters/20-frontend-dns-supply-chain.md) | FE-5、FE-6 |
-| 第 4 步 | 比对线上文件与发布清单 | [20 §3.3](../chapters/20-frontend-dns-supply-chain.md) | FE-7 |
-| 第 5 步 | 读 NS、DS、RRSIG 和域名状态 | [20 §4.1](../chapters/20-frontend-dns-supply-chain.md) | FE-8、FE-9 |
-| 第 6 步 | 签名人走一条不经过前端的路径 | [20 §4.4](../chapters/20-frontend-dns-supply-chain.md) | FE-10 |
+| 第 1 步 | 让 `npm ci` 拒绝被换的包 | [22 §4.2](../chapters/22-frontend-dns-supply-chain.md) | FE-1、FE-2 |
+| 第 2 步 | 用 `grep` 找出动态加载和松散安装 | [22 §4.2](../chapters/22-frontend-dns-supply-chain.md) | FE-3、FE-4 |
+| 第 3 步 | 在浏览器里验证 SRI 和 CSP | [22 §4.3](../chapters/22-frontend-dns-supply-chain.md) | FE-5、FE-6 |
+| 第 4 步 | 比对线上文件与发布清单 | [22 §3.3](../chapters/22-frontend-dns-supply-chain.md) | FE-7 |
+| 第 5 步 | 读 NS、DS、RRSIG 和域名状态 | [22 §4.1](../chapters/22-frontend-dns-supply-chain.md) | FE-8、FE-9 |
+| 第 6 步 | 签名人走一条不经过前端的路径 | [22 §4.4](../chapters/22-frontend-dns-supply-chain.md) | FE-10 |
 
 ## 2. 第 1 步：lockfile 能挡住什么
 
@@ -210,13 +210,13 @@ grep -rn 'AWS_ACCESS_KEY_ID' .github/workflows/
 | `wallet-kit@latest` | 上游发布任何新版本，都直接进入用户浏览器，不经过你的构建 | FE-3 |
 | `chart-lib@4` | 范围版本，同样会跟随上游变化 | FE-3 |
 | `npm install` | 不严格按 lockfile 安装 | FE-2 |
-| 长期 AWS Key | 泄露后可以替换 S3 上的文件，Bybit 事件的托管环节就是这样被改的（[20 §5.4](../chapters/20-frontend-dns-supply-chain.md)） | FE-4 |
+| 长期 AWS Key | 泄露后可以替换 S3 上的文件，Bybit 事件的托管环节就是这样被改的（[22 §5.4](../chapters/22-frontend-dns-supply-chain.md)） | FE-4 |
 
 > 💡 注意：`grep` 只是第一遍筛查。真实项目还会在 JS 里动态创建 `<script>`。浏览器的"网络"面板能列出页面实际加载的全部资源。
 
 ## 4. 第 3 步：在浏览器里看 SRI 和 CSP 生效
 
-第 1–2 步用 lockfile 和 `grep` 守住了构建之前的环节。构建产物离开 CI 后，还要经过托管、CDN 和 DNS，才到达用户浏览器。Bybit 事件中，被改的是托管环节的文件；2025 年 Curve 事件中，被改的是 NS 委派（[20 §5.4、§5.1](../chapters/20-frontend-dns-supply-chain.md)）。第 3–6 步在本机和公开记录上练习这几个环节，最后为 NoteDAO（示例）填写 T06 第 3 部分。
+第 1–2 步用 lockfile 和 `grep` 守住了构建之前的环节。构建产物离开 CI 后，还要经过托管、CDN 和 DNS，才到达用户浏览器。Bybit 事件中，被改的是托管环节的文件；2025 年 Curve 事件中，被改的是 NS 委派（[22 §5.4、§5.1](../chapters/22-frontend-dns-supply-chain.md)）。第 3–6 步在本机和公开记录上练习这几个环节，最后为 NoteDAO（示例）填写 T06 第 3 部分。
 
 子资源完整性（SRI）：`<script>` 上的 `integrity` 属性。浏览器下载文件后算哈希，对不上就拒绝执行。
 内容安全策略（CSP）：服务器发给浏览器的一个响应头，规定页面能从哪里加载脚本、能连接哪些地址。
@@ -323,7 +323,7 @@ Connecting to 'https://evil.example/steal' violates the following Content Securi
 
 ## 5. 第 4 步：线上文件与发布清单比对
 
-原理见 [20 §4.3](../chapters/20-frontend-dns-supply-chain.md) 第 2 条。练习前先把 `site/app.js` 恢复成第 3 步的内容。
+原理见 [22 §4.3](../chapters/22-frontend-dns-supply-chain.md) 第 2 条。练习前先把 `site/app.js` 恢复成第 3 步的内容。
 
 1. 发布时生成清单。真实环境里，这一步在 CI 里做，清单存到另一个系统：
 
@@ -365,7 +365,7 @@ MISMATCH app.js
 
 <details class="predict"><summary>🤔 先猜再看：Bybit 事件里，恶意脚本只对一个多签地址生效，约 2 分钟后又换回干净版本。你的比对脚本每小时从办公室跑一次，能发现吗？</summary>
 
-大概率发现不了。文件被换的窗口很短，比对时刻落不进去。如果 CDN 只对部分用户改写，办公室拿到的也是干净文件。所以要提高比对频率、从多个位置比对、监控托管和 CDN 的配置变更，并保留每个版本的哈希和访问日志用于取证（[20 §3.3](../chapters/20-frontend-dns-supply-chain.md)）。
+大概率发现不了。文件被换的窗口很短，比对时刻落不进去。如果 CDN 只对部分用户改写，办公室拿到的也是干净文件。所以要提高比对频率、从多个位置比对、监控托管和 CDN 的配置变更，并保留每个版本的哈希和访问日志用于取证（[22 §3.3](../chapters/22-frontend-dns-supply-chain.md)）。
 
 </details>
 
@@ -386,7 +386,7 @@ hera.ns.cloudflare.com.
 elliott.ns.cloudflare.com.
 ```
 
-把这两行存下来。2025 年 Curve 事件中，攻击者改的正是 NS 委派（[20 §5.1](../chapters/20-frontend-dns-supply-chain.md)）。监控 NS 变化，就是把今天的输出和明天的输出比对。
+把这两行存下来。2025 年 Curve 事件中，攻击者改的正是 NS 委派（[22 §5.1](../chapters/22-frontend-dns-supply-chain.md)）。监控 NS 变化，就是把今天的输出和明天的输出比对。
 
 2. 看 DNSSEC。DS 记录在上级域里，证明这个域名签了名：
 
@@ -428,7 +428,7 @@ whois -h whois.verisign-grs.com example.com | grep -iE "^ *(registrar:|domain st
 
 `DNSSEC: signedDelegation` 和本步第 2 项的 DS 记录互相印证。
 
-| 状态码前缀 | 谁设置 | 对应 20 章的说法 |
+| 状态码前缀 | 谁设置 | 对应 22 章的说法 |
 |---|---|---|
 | `client…Prohibited` | 注册商 | 注册商锁（Registrar Lock） |
 | `server…Prohibited` | 注册局 | 注册局锁（Registry Lock），解锁需要线下流程 |
@@ -436,7 +436,7 @@ whois -h whois.verisign-grs.com example.com | grep -iE "^ *(registrar:|domain st
 
 <details class="predict"><summary>🤔 先猜再看：一个域名同时有 DNSSEC 和 clientUpdateProhibited。攻击者攻破了注册商本身（不是你的账号），这两项还能保护你吗？</summary>
 
-不一定。注册商能解除自己设置的 `client` 锁，也能改 DS 记录。这正是 Curve 两次事件的教训：注册商本身是风险。`server` 锁由注册局执行，解锁需要额外的线下核验，所以红线项要求两种锁都开（[20 §4.1](../chapters/20-frontend-dns-supply-chain.md)）。
+不一定。注册商能解除自己设置的 `client` 锁，也能改 DS 记录。这正是 Curve 两次事件的教训：注册商本身是风险。`server` 锁由注册局执行，解锁需要额外的线下核验，所以红线项要求两种锁都开（[22 §4.1](../chapters/22-frontend-dns-supply-chain.md)）。
 
 </details>
 
@@ -495,7 +495,7 @@ NoteDAO（示例）的情况如下。全部为本手册示例：
 | FE-9 | 域名有 `client` 和 `server` 两类锁；注册商账号用硬件密钥 | `whois` 状态码；账号设置截图 | 第 5 步 | |
 | FE-10 | 签名人有一条不经过前端的核对路径 | 一次独立解码记录 | 第 6 步 | |
 
-检查结果写进报告时，定级参考 [20 章第 6 节](../chapters/20-frontend-dns-supply-chain.md) 的对照表，发现格式用 [T03](../templates/T03-finding-report.md)。前端被篡改后的处置步骤见 [A09](../assessment/A09-incident-response.md)。
+检查结果写进报告时，定级参考 [22 章第 6 节](../chapters/22-frontend-dns-supply-chain.md) 的对照表，发现格式用 [T03](../templates/T03-finding-report.md)。前端被篡改后的处置步骤见 [A09](../assessment/A09-incident-response.md)。
 
 > 🪞 反思：回到你自己的项目。如果今晚 CDN 上的一个 JS 文件被换了，第一个发现的是谁：你的比对脚本、你的用户，还是一条推特？从发现到下线前端，需要几个人点头？
 

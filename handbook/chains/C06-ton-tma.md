@@ -5,7 +5,7 @@
 > 2. 识别 TON 合约与生态的核心攻击面：`bounced` 弹回处理遗漏、Gas 转发耗尽、Jetton 假通知、TonConnect 钓鱼与 TMA `initData` 验签绕过。
 > 3. 使用 `TON-1`–`TON-8` 清单审计 TON（FunC / Tact）合约、交易所充提接入与 Telegram Mini App。
 >
-> 前置章节：[13 非 EVM 生态](../chapters/13-non-evm-ecosystems.md)、[19 用户侧诈骗](../chapters/19-user-scams.md)、[20 前端、DNS 与供应链](../chapters/20-frontend-dns-supply-chain.md)
+> 前置章节：[13 非 EVM 生态](../chapters/13-non-evm-ecosystems.md)、[21 用户侧诈骗](../chapters/21-user-scams.md)、[22 前端、DNS 与供应链](../chapters/22-frontend-dns-supply-chain.md)
 > 配套工具：[链迁移检查](../interactive/chain-porting-lab.html) ｜ [钓鱼签名识别](../interactive/phishing-signature-lab.html)
 > 最后核对：2026-11-23
 
@@ -54,6 +54,8 @@ flowchart LR
 | 地址编码 | 单一 `0x` 十六进制地址 | 同一原始地址有 Bounceable（`EQ...`）与 Non-bounceable（`UQ...`）两种 Base64 形式 | 交易所或用户向未部署合约发 Bounceable 转账导致资金退回或入账识别失败 | 统一解析为原始 `workchain:hash` 内部地址再入账与比对 |
 | 合约重放保护 | 协议层自动递增 `nonce` | 钱包合约层自行维护 `seqno` 或 Highload Wallet 查询 ID | 自定义钱包忘记更新 `seqno` 或校验 `valid_until` 导致签名重放 | 强制校验 `seqno`、`subwallet_id` 与过期时间 |
 | 前端入口 | 独立网页浏览器 + 扩展 | Telegram Mini App（内置 WebView）+ TonConnect | 假 Bot、TMA 跳转钓鱼、服务端跳过 `initData` HMAC 验签 | 服务端用 Bot Token 校验 `initData` 签名与 `auth_date` 时效 |
+
+> 🧪 动手验证：打开[链迁移风险检查器](../interactive/chain-porting-lab.html)，勾选同步回滚与单笔交易原子性等以太坊假设，对照上表记录 TON 异步消息模型下必须改写为“可回滚/可补偿”的 3 个状态变更点。
 
 ## 4. 核心攻击路径与案例深潜
 

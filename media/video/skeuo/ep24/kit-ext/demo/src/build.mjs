@@ -3,28 +3,30 @@
 import fs from "node:fs";
 import { G, camAt, worldSvg, gridSvg, wlab, kitCss, runtimeJs } from "../../../../kit/iso.mjs";
 import * as O from "../../../../kit/objects.mjs";
-import * as E3 from "../../../../ep03/kit-ext/objects-ext.mjs";
-import * as E9 from "../../../../ep09/kit-ext/objects-ext.mjs";
+import * as E2 from "../../../../ep02/kit-ext/objects-ext.mjs";
 import * as X from "../../objects-ext.mjs";
 
-const CAMS = { s1: camAt([580, 500], 960, 640, 1.9) };
+const CAMS = { s1: camAt([700, 520], 960, 600, 1.45) };
 const Y_ = (o) => -o.u * Math.sin(35 * Math.PI / 180) * 0.5 + o.v * Math.cos(35 * Math.PI / 180) * 0.5;
 
 const items = [];
-// funnel + commitBox for scale; three shakers: full (shakes), 32-byte label (empties), broken preset 0.7; person for scale
-items.push([E3.hashFunnel, G(300, 560), { id: "fn" }, "hashFunnel"]);
-items.push([X.saltShaker, G(440, 500), { id: "s1" }, "saltShaker"]);
-items.push([X.saltShaker, G(560, 560), { id: "s2", label: "盐 · 32 字节" }, "label 盐 · 32 字节"]);
-items.push([X.saltShaker, G(680, 500), { id: "s3", state: "broken", scale: 0.7 }, "broken 0.7", "lab-r"]);
-items.push([E9.commitBox, G(830, 470), { id: "cb", scale: 0.7 }, "commitBox 0.7"]);
-items.push([O.person, G(470, 690), { id: "ps", role: "signer", scale: 0.55 }, "person 0.55"]);
+// left: victim phone + teal SIM, attacker SIM (red) + flat SIM ready for a slot; right: wrench vs gpuRig, attacker wrench; person for scale
+items.push([O.phone, G(260, 470), { id: "ph" }, "phone"]);
+items.push([X.simCard, G(420, 520), { id: "simV", tone: "teal" }, "simCard · tone teal"]);
+items.push([X.simCard, G(560, 600), { id: "simA", state: "attacker" }, "attacker", "lab-r"]);
+items.push([X.simCard, G(380, 700), { id: "simF", stand: false, state: "attacker", label: "新卡" }, "stand false"]);
+items.push([X.simCard, G(560, 420), { id: "simB", state: "broken", scale: 0.6 }, "broken 0.6", "lab-r"]);
+items.push([O.person, G(700, 700), { id: "ps", role: "signer" }, "person"]);
+items.push([E2.gpuRig, G(930, 420), { id: "gpu" }, "gpuRig"]);
+items.push([X.wrench, G(950, 640), { id: "wr", scale: 0.9 }, "wrench 0.9"]);
+items.push([X.wrench, G(1180, 560), { id: "wrA", state: "attacker", scale: 0.6 }, "attacker 0.6", "lab-r"]);
 
 const built = items.map(([fn, o, opts, label, cls]) => ({ Y: Y_(o), o, opts, label, cls, r: fn(o, opts) }));
 const objSvg = built.slice().sort((a, b) => a.Y - b.Y).map((b) => b.r.svg).join("\n");
 const labels = built.filter((b) => b.label).map((b) => wlab("lb-" + b.opts.id, b.r.anchors.top, b.label, (b.cls ?? "") + " lab-sm", "b")).join("");
-const dot = (q, c) => `<circle cx="${q[0]}" cy="${q[1]}" r="2.2" fill="${c}"/>`;
+const dot = (q, c) => `<circle cx="${q[0]}" cy="${q[1]}" r="3.5" fill="${c}"/>`;
 const A = Object.fromEntries(built.map((b) => [b.opts.id, b.r.anchors]));
-const dots = ["s1", "s2", "s3"].map((k) => dot(A[k].spout, "#e0453a") + dot(A[k].center, "#1f9d55") + dot(A[k].label, "#2aa3c9")).join("");
+const dots = dot(A.simV.chip, "#e0453a") + dot(A.simV.center, "#1f9d55") + dot(A.simF.chip, "#e0453a") + dot(A.wr.head, "#e0453a") + dot(A.wr.center, "#1f9d55");
 
 const world = worldSvg("world-svg", gridSvg({ u0: -2000, u1: 3000, v0: -2000, v1: 3000 }) + objSvg + dots, [-400, -600, 2400, 2000]);
 const html = `<template>
@@ -40,24 +42,22 @@ ${kitCss()}
         ${world}
         <div class="k-layer" id="labels">${labels}</div>
       </div>
-      <div class="ttl" id="ttl-0">盐罐 · 撒盐 · 删盐</div>
-      <div id="kit-sub">ep24 补充拟物物件 · 与 hashFunnel / commitBox / person 比例对照（锚点：红 spout · 绿 center · 蓝 label）</div>
+      <div class="ttl" id="ttl-0">SIM 卡 · 芯片闪烁　扳手 vs 算力机</div>
+      <div id="kit-sub">ep24 补充拟物物件 · 与 phone / person / gpuRig 比例对照（锚点：红 chip / head · 绿 center）</div>
     </div>
   </div>
   <script>
 ${runtimeJs()}
-${E3.runtimeExtJs()}
-${E9.runtimeExtJs()}
+${E2.runtimeExtJs()}
 ${X.runtimeExtJs()}
     (function () {
       const CAMS = ${JSON.stringify(CAMS)};
       const tl = gsap.timeline({ paused: true });
       KIT.camSet(tl, CAMS.s1);
-      KITX24.capLift(tl, "s1", 0.6, true);
-      KITX24.capLift(tl, "s1", 1.3, false);
-      KITX24.shake(tl, "s1", 1.8, [-60, -30]);
-      KITX24.shake(tl, "s1", 2.5, [-60, -30]);
-      KITX24.empty(tl, "s2", 3.0);
+      KITX22.chipFlash(tl, "simV", 0.8, 3, "teal");
+      KITX22.chip(tl, "simA", 2.2, true, "red");
+      KITX22.chip(tl, "simF", 2.6, true);
+      KITX22.chip(tl, "simV", 3.2, true, "gold");
       tl.to({}, { duration: 0.01 }, 5.9);
       window.__timelines["showcase"] = tl;
     })();

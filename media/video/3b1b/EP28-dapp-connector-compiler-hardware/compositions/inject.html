@@ -1,0 +1,145 @@
+<template>
+  <style>
+    @font-face { font-family: "NotoSC"; src: url("assets/fonts/noto-sc.woff2") format("woff2"); font-weight: 100 900; }
+    #root { position: absolute; inset: 0; background: #0f1117; overflow: hidden; }
+    #root svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #root text { font-family: "NotoSC", sans-serif; }
+    #root text.mono, #root tspan.mono { font-family: "JetBrains Mono", "NotoSC", monospace; }
+    #root .h { opacity: 0; }
+    #root .dr { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  </style>
+  <div id="root" data-composition-id="inject" data-duration="52.87" data-width="1920" data-height="1080">
+    <svg viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="i-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#58C4DD" /></marker>
+        <marker id="i-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#FC6255" /></marker>
+        <marker id="i-ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#83C167" /></marker>
+        <marker id="i-agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#F0B90B" /></marker>
+      </defs>
+      <g id="i-all">
+        <!-- 浏览器 -->
+        <g id="i-br" class="h">
+          <rect id="i-brr" x="100" y="150" width="1000" height="760" rx="20" fill="#13161d" stroke="#8a8f99" stroke-width="3" />
+          <path d="M100 210 H 1100" stroke="#8a8f99" stroke-width="2" />
+          <circle cx="140" cy="180" r="9" fill="#6b6f7a" /><circle cx="170" cy="180" r="9" fill="#6b6f7a" /><circle cx="200" cy="180" r="9" fill="#6b6f7a" />
+          <text x="600" y="192" font-size="28" fill="#8a8f99" text-anchor="middle">dApp 页面</text>
+        </g>
+        <!-- 收款地址（交易 = 金） -->
+        <g id="i-pay" class="h">
+          <text x="160" y="300" font-size="30" fill="#e8e6df">收款地址</text>
+          <text id="i-addr" x="320" y="300" font-size="30" fill="#F0B90B" class="mono">0x7a3f…c210</text>
+          <text id="i-addr2" x="320" y="300" font-size="30" fill="#FC6255" class="mono" opacity="0">0xd00d…9be1</text>
+        </g>
+        <!-- 全局唯一的位置 -->
+        <g id="i-slot" class="h">
+          <rect id="i-slotr" x="300" y="560" width="600" height="130" rx="16" fill="#1d1710" stroke="#FF9F43" stroke-width="3" />
+          <text x="600" y="610" font-size="32" fill="#FF9F43" text-anchor="middle" class="mono">window.ethereum</text>
+          <text id="i-who" x="600" y="665" font-size="30" fill="#58C4DD" text-anchor="middle">钱包 A</text>
+        </g>
+        <text id="i-one" class="h" x="640" y="540" font-size="28" fill="#FF9F43" text-anchor="middle">只有一个位置</text>
+
+        <!-- 扩展 -->
+        <g font-size="30" text-anchor="middle">
+          <g id="i-wa" class="h"><rect x="1360" y="200" width="400" height="100" rx="16" fill="#121a22" stroke="#58C4DD" stroke-width="3" /><text x="1560" y="261" fill="#58C4DD">钱包扩展 A（真钱包）</text></g>
+          <g id="i-wb" class="h"><rect x="1360" y="380" width="400" height="100" rx="16" fill="#121a22" stroke="#58C4DD" stroke-width="3" /><text x="1560" y="441" fill="#58C4DD">钱包扩展 B</text></g>
+          <g id="i-ev" class="h"><rect x="1360" y="560" width="400" height="100" rx="16" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="1560" y="621" fill="#FC6255">恶意扩展</text></g>
+        </g>
+        <path id="i-ia" class="dr h" pathLength="1" d="M1355 250 C 1150 250, 1050 560, 905 600" stroke="#58C4DD" stroke-width="3" fill="none" marker-end="url(#i-ab)" />
+        <path id="i-ib" class="dr h" pathLength="1" d="M1355 430 C 1150 430, 1050 600, 905 620" stroke="#58C4DD" stroke-width="3" fill="none" marker-end="url(#i-ab)" />
+        <path id="i-ie" class="dr h" pathLength="1" d="M1355 610 C 1150 610, 1050 640, 905 640" stroke="#FC6255" stroke-width="4" fill="none" marker-end="url(#i-ar)" />
+        <text id="i-over" class="h" x="1560" y="165" font-size="28" fill="#FF9F43" text-anchor="middle">后注入的覆盖先注入的</text>
+        <!-- 请求：页面 → 位置 → 真钱包 -->
+        <path id="i-req" class="dr h" pathLength="1" d="M420 320 V 552" stroke="#F0B90B" stroke-width="4" fill="none" marker-end="url(#i-agy)" />
+        <path id="i-fw" class="dr h" pathLength="1" d="M600 695 C 600 960, 1240 960, 1240 600 S 1240 262, 1350 258" stroke="#FC6255" stroke-width="3" fill="none" stroke-dasharray="1" marker-end="url(#i-ar)" />
+        <text id="i-swap" class="h" x="1060" y="1030" font-size="30" fill="#FC6255" text-anchor="middle" font-weight="700">到达真钱包之前，收款地址被换掉</text>
+
+        <!-- EIP-6963：每个钱包各自声明 -->
+        <g id="i-6963">
+          <text id="i-6t" class="h" x="600" y="420" font-size="34" fill="#83C167" text-anchor="middle" font-weight="700">EIP-6963</text>
+          <g class="i-an h"><rect x="200" y="560" width="360" height="130" rx="14" fill="#121a14" stroke="#83C167" stroke-width="3" /><text x="380" y="612" font-size="30" fill="#83C167" text-anchor="middle">钱包 A</text><text x="380" y="660" font-size="28" fill="#8a8f99" text-anchor="middle">名字 + 图标</text></g>
+          <g class="i-an h"><rect x="640" y="560" width="360" height="130" rx="14" fill="#121a14" stroke="#83C167" stroke-width="3" /><text x="820" y="612" font-size="30" fill="#83C167" text-anchor="middle">钱包 B</text><text x="820" y="660" font-size="28" fill="#8a8f99" text-anchor="middle">名字 + 图标</text></g>
+          <text id="i-evt" class="mono h" x="600" y="490" font-size="28" fill="#8a8f99" text-anchor="middle">eip6963:announceProvider</text>
+          <text id="i-pick" class="h" x="600" y="760" font-size="30" fill="#e8e6df" text-anchor="middle">页面让用户选</text>
+          <text id="i-ok" class="h" x="600" y="840" font-size="32" fill="#83C167" text-anchor="middle" font-weight="700">全局单点被覆盖：没有了 ✓</text>
+        </g>
+        <path id="i-na" class="dr h" pathLength="1" d="M1355 260 C 1000 260, 700 380, 420 552" stroke="#83C167" stroke-width="3" fill="none" marker-end="url(#i-ag)" />
+        <path id="i-nb" class="dr h" pathLength="1" d="M1355 440 C 1100 440, 950 470, 840 552" stroke="#83C167" stroke-width="3" fill="none" marker-end="url(#i-ag)" />
+
+        <!-- 普通插件注入脚本 -->
+        <g id="i-pl" class="h"><rect x="1300" y="720" width="520" height="130" rx="16" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="1560" y="775" font-size="30" fill="#FC6255" text-anchor="middle">翻译 · 比价插件</text><text x="1560" y="820" font-size="28" fill="#8a8f99" text-anchor="middle">所有网站权限</text></g>
+        <path id="i-sc" class="dr h" pathLength="1" d="M1295 785 C 1150 785, 1100 420, 1000 380" stroke="#FC6255" stroke-width="4" fill="none" marker-end="url(#i-ar)" />
+        <g id="i-fake" class="h">
+          <rect x="140" y="330" width="900" height="170" rx="14" fill="#FC6255" fill-opacity=".1" stroke="#FC6255" stroke-width="2" stroke-dasharray="8 6" />
+          <text x="170" y="390" font-size="30" fill="#e8e6df">合约地址 <tspan class="mono" fill="#e8e6df">0x1f98…f984</tspan></text>
+          <text x="170" y="455" font-size="30" fill="#e8e6df">安全检查：<tspan fill="#83C167">通过 ✓</tspan></text>
+          <text x="1010" y="455" font-size="30" fill="#FC6255" text-anchor="end" font-weight="700">伪装成正常</text>
+        </g>
+        <text id="i-cant" class="h" x="1560" y="920" font-size="28" fill="#FF9F43" text-anchor="middle">EIP-6963 管不了这一类</text>
+      </g>
+      <!-- 干净的签名配置 -->
+      <g id="i-clean" class="h">
+        <rect x="560" y="260" width="800" height="520" rx="22" fill="#121a14" stroke="#83C167" stroke-width="4" />
+        <path d="M560 330 H 1360" stroke="#83C167" stroke-width="2" />
+        <circle cx="600" cy="295" r="9" fill="#83C167" /><circle cx="630" cy="295" r="9" fill="#83C167" /><circle cx="660" cy="295" r="9" fill="#83C167" />
+        <text x="960" y="480" font-size="44" fill="#83C167" text-anchor="middle" font-weight="700">签名专用的浏览器配置</text>
+        <text x="960" y="570" font-size="34" fill="#e8e6df" text-anchor="middle">无关扩展：<tspan fill="#83C167">0</tspan></text>
+      </g>
+    </svg>
+  </div>
+  <script>
+    (function () {
+      const C = /*CUES*/{"d": 52.87, "L": [[0.6, 9.34], [9.79, 21.76], [22.21, 33.06], [33.51, 45.27], [45.72, 51.77]]}/*END*/;
+      const L = C.L, at = (i, f = 0) => L[i][0] + f * (L[i][1] - L[i][0]);
+      const tl = gsap.timeline({ paused: true });
+      const IN = (s, t, d = 0.7, from = {}, to = {}) => tl.fromTo(s, { opacity: 0, ...from }, { opacity: 1, duration: d, ease: "power3.out", ...to }, t);
+      const OUT = (s, t, d = 0.35) => tl.to(s, { opacity: 0, duration: d, ease: "power2.in" }, t);
+      const DRAW = (s, t, d = 0.6) => tl.fromTo(s, { strokeDashoffset: 1, opacity: 0 }, { strokeDashoffset: 0, opacity: 1, duration: d, ease: "power2.inOut" }, t);
+      const who = document.querySelector("#i-who");
+      const SETWHO = (t, a, b, ca, cb) => { const o = { v: 0 }; tl.fromTo(o, { v: 0 }, { v: 1, duration: 0.01, immediateRender: false, onUpdate: () => { who.textContent = o.v >= 1 ? b : a; who.setAttribute("fill", o.v >= 1 ? cb : ca); } }, t); };
+
+      // L0 浏览器、全局变量、钱包 A 挂上去
+      IN("#i-br", at(0, 0.05), 0.5);
+      IN("#i-wa", at(0, 0.3), 0.4, { x: 20 }, { x: 0 });
+      IN("#i-slot", at(0, 0.5), 0.5);
+      DRAW("#i-ia", at(0, 0.62), 0.6);
+      // L1 覆盖 → 恶意扩展抢占 → 换地址
+      IN("#i-one", at(1, 0.0), 0.4);
+      IN("#i-wb", at(1, 0.08), 0.4, { x: 20 }, { x: 0 });
+      DRAW("#i-ib", at(1, 0.15), 0.5);
+      SETWHO(at(1, 0.22), "钱包 A", "钱包 B", "#58C4DD", "#58C4DD");
+      IN("#i-over", at(1, 0.22), 0.4);
+      IN("#i-ev", at(1, 0.38), 0.4, { x: 20 }, { x: 0 });
+      DRAW("#i-ie", at(1, 0.44), 0.5);
+      SETWHO(at(1, 0.5), "钱包 B", "恶意扩展", "#58C4DD", "#FC6255");
+      tl.to("#i-slotr", { stroke: "#FC6255", strokeWidth: 5, duration: 0.3 }, at(1, 0.5));
+      IN("#i-pay", at(1, 0.58), 0.4);
+      DRAW("#i-req", at(1, 0.64), 0.4);
+      DRAW("#i-fw", at(1, 0.72), 0.7);
+      tl.to("#i-addr", { opacity: 0, duration: 0.3 }, at(1, 0.85));
+      tl.to("#i-addr2", { opacity: 1, duration: 0.3 }, at(1, 0.85));
+      IN("#i-swap", at(1, 0.86), 0.4);
+      // L2 EIP-6963
+      OUT(["#i-slot", "#i-one", "#i-ia", "#i-ib", "#i-ie", "#i-over", "#i-req", "#i-fw", "#i-swap", "#i-pay", "#i-ev"], at(2, 0), 0.4);
+      IN("#i-6t", at(2, 0.05), 0.4);
+      IN("#i-evt", at(2, 0.15), 0.4);
+      gsap.utils.toArray("#root .i-an").forEach((g, i) => IN(g, at(2, 0.22) + i * 0.15, 0.4, { y: 15 }, { y: 0 }));
+      DRAW("#i-na", at(2, 0.22), 0.5);
+      DRAW("#i-nb", at(2, 0.37), 0.5);
+      IN("#i-pick", at(2, 0.55), 0.4);
+      IN("#i-ok", at(2, 0.78), 0.4);
+      // L3 普通插件注入脚本，把页面伪装成正常
+      OUT(["#i-na", "#i-nb", "#i-ok"], at(3, 0), 0.3);
+      tl.to(["#i-6t", "#i-evt", "#root .i-an", "#i-pick"], { opacity: 0, duration: 0.3 }, at(3, 0));
+      IN("#i-pl", at(3, 0.1), 0.4, { x: 20 }, { x: 0 });
+      DRAW("#i-sc", at(3, 0.35), 0.6);
+      IN("#i-fake", at(3, 0.5), 0.5);
+      tl.to("#i-brr", { stroke: "#FC6255", duration: 0.3 }, at(3, 0.6));
+      IN("#i-cant", at(3, 0.25), 0.4);
+      // L4 干净的签名配置
+      tl.to("#i-all", { opacity: 0, filter: "blur(6px)", duration: 0.4, ease: "power2.in" }, at(4, 0));
+      IN("#i-clean", at(4, 0.15), 0.6, { scale: 0.9, svgOrigin: "960 520" }, { scale: 1 });
+      tl.to("#i-clean", { opacity: 0, filter: "blur(6px)", duration: 0.4, ease: "power2.in" }, C.d - 0.5);
+      window.__timelines["inject"] = tl;
+    })();
+  </script>
+</template>

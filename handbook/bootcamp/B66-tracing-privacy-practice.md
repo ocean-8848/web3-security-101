@@ -4,9 +4,9 @@
 > 1. 从一笔交易哈希出发，在本地链上画出资金流向图，并写出第一版地址清单。
 > 2. 亲手验证发行方冻结能拦住什么、拦不住什么，并写出一份冻结请求包。
 >
-> 前置知识：完成阶段 0–1（[阶段 1 导读](B07-stage1-guide.md)），建议先完成链下赛道 L1（[L1 导读](B56-offchain-l1-guide.md)）；会运行 `anvil` 和 `cast`；读过 [25 资金追踪](../chapters/25-fund-tracing-response.md) 第 1–4 节。
+> 前置知识：完成阶段 0–1（[阶段 1 导读](B07-stage1-guide.md)），建议先完成链下赛道 L1（[L1 导读](B56-offchain-l1-guide.md)）；会运行 `anvil` 和 `cast`；读过 [27 资金追踪](../chapters/27-fund-tracing-response.md) 第 1–4 节。
 > 预计用时：约 2–3 小时。
-> 关联章节：[25 资金追踪与事后处置](../chapters/25-fund-tracing-response.md)｜[23 托管、充提与合规安全](../chapters/23-custody-exchange-ops.md)｜[A09 应急响应](../assessment/A09-incident-response.md)｜[T06 运营安全自查](../templates/T06-ops-security-self-check.md)｜[B65 应急：检查链上委托、沙盘与 runbook](B65-incident-response-practice.md)｜[B67 数据隐私与合规：聚类误伤、数据最小化与制裁筛查](B67-privacy-compliance-practice.md)
+> 关联章节：[27 资金追踪与事后处置](../chapters/27-fund-tracing-response.md)｜[25 托管、充提与合规安全](../chapters/25-custody-exchange-ops.md)｜[A09 应急响应](../assessment/A09-incident-response.md)｜[T06 运营安全自查](../templates/T06-ops-security-self-check.md)｜[B65 应急：检查链上委托、沙盘与 runbook](B65-incident-response-practice.md)｜[B67 数据隐私与合规：聚类误伤、数据最小化与制裁筛查](B67-privacy-compliance-practice.md)
 > 最后核对：2026-11-10（anvil / cast / forge 1.5.1、jq、openssl 3.0.13、node 26 均在本机运行过；下文输出来自真实运行）
 
 > ⚠️ 警告：法律与道德边界。本章所有交易都发生在你本机的 Anvil 链上。地址、私钥和"被盗资金"都是练习数据。不要用本章方法追踪、标注或公开真实个人的地址。真实事件中的追踪和冻结请求，由受害方、执法机关或其授权的机构发起。
@@ -19,7 +19,7 @@
 
 <details class="predict"><summary>🤔 先猜再看：你手上只有第一笔交易哈希。第一个小时，你最应该联系谁？</summary>
 
-两方并行：tUSD 的发行方，以及收到充值的交易所。发行方能冻结 tUSD。交易所掌握充值地址背后的 KYC，并能冻结账户内的余额。ETH 没有发行方，只能在它进入有运营方的出口时拦截。原理见 [25 章 4.1 节](../chapters/25-fund-tracing-response.md)。
+两方并行：tUSD 的发行方，以及收到充值的交易所。发行方能冻结 tUSD。交易所掌握充值地址背后的 KYC，并能冻结账户内的余额。ETH 没有发行方，只能在它进入有运营方的出口时拦截。原理见 [27 章 4.1 节](../chapters/27-fund-tracing-response.md)。
 
 </details>
 
@@ -31,12 +31,12 @@
 
 | 第几步 | 你做什么 | 原理在哪里 | 检查项 |
 |---|---|---|---|
-| 1–2 | 搭本地案发现场，读交易图 | [25 章 3 节](../chapters/25-fund-tracing-response.md) | — |
-| 3 | 写地址清单 | [25 章 4.2 节](../chapters/25-fund-tracing-response.md) | TRC-4 |
-| 4 | 发行方冻结 | [25 章 5.4 节](../chapters/25-fund-tracing-response.md) | TRC-3 |
-| 5 | 冻结请求包与证据保全 | [A09](../assessment/A09-incident-response.md)、[25 章 7 节](../chapters/25-fund-tracing-response.md) | TRC-5、CUS-13 |
+| 1–2 | 搭本地案发现场，读交易图 | [27 章 3 节](../chapters/27-fund-tracing-response.md) | — |
+| 3 | 写地址清单 | [27 章 4.2 节](../chapters/27-fund-tracing-response.md) | TRC-4 |
+| 4 | 发行方冻结 | [27 章 5.4 节](../chapters/27-fund-tracing-response.md) | TRC-3 |
+| 5 | 冻结请求包与证据保全 | [A09](../assessment/A09-incident-response.md)、[27 章 7 节](../chapters/27-fund-tracing-response.md) | TRC-5、CUS-13 |
 
-> 💡 注意：本章的检查项编号沿用主线章节（TRC-1 至 TRC-10 来自 25 章，CUS-13 来自 23 章），含义与原章一致。
+> 💡 注意：本章的检查项编号沿用主线章节（TRC-1 至 TRC-10 来自 27 章，CUS-13 来自 25 章），含义与原章一致。
 
 聚类误判、哈希枚举和制裁筛查放在下一篇 [B67](B67-privacy-compliance-practice.md)。
 
@@ -274,7 +274,7 @@ cast send $H2 --value 1ether --private-key $A_PK --rpc-url $RPC   # 预期 statu
 
 ## 6. 第 5 步：冻结请求包与证据保全
 
-冻结方需要可核对的材料。按下面的格式写一份请求包，这是第二个交付物。流程依据 [A09 第 3 节](../assessment/A09-incident-response.md) 和 [25 章 4.2 节](../chapters/25-fund-tracing-response.md)。
+冻结方需要可核对的材料。按下面的格式写一份请求包，这是第二个交付物。流程依据 [A09 第 3 节](../assessment/A09-incident-response.md) 和 [27 章 4.2 节](../chapters/27-fund-tracing-response.md)。
 
 ```markdown
 # 冻结请求（示例，本地练习）
@@ -293,7 +293,7 @@ cast send $H2 --value 1ether --private-key $A_PK --rpc-url $RPC   # 预期 statu
 2. 对证据文件算指纹：`shasum -a 256 evidence-block3.json`。输出是 64 位十六进制串加文件名，例如 `00e401ea…8d95  evidence-block3.json`。你的值会不同。把它写进事件日志。
 3. 保全服务器日志和镜像之后，才开始恢复系统。恢复会覆盖证据（TRC-5）。
 
-> ⚠️ 警告：事发后会有人联系受害者，声称"付费即可追回"。这类"追回诈骗"几乎都是骗局（[25 章 7 节](../chapters/25-fund-tracing-response.md)）。请求包只发给你核实过联系方式的机构。
+> ⚠️ 警告：事发后会有人联系受害者，声称"付费即可追回"。这类"追回诈骗"几乎都是骗局（[27 章 7 节](../chapters/27-fund-tracing-response.md)）。请求包只发给你核实过联系方式的机构。
 
 ## 7. 检查清单
 

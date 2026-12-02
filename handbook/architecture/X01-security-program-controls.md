@@ -1,4 +1,4 @@
-# X01 安全体系怎么搭：资产、威胁、控制矩阵与组织
+# X01 安全治理与控制矩阵：安全体系怎么搭
 
 > 学习目标：读完本章，你能——
 > 1. 为一家机构列出资产清单，并按"丢了会怎样"给资产分级。
@@ -6,7 +6,7 @@
 > 3. 画出安全团队的分工与 RACI，写出首年 90 / 180 / 365 天路线图，并用风险登记表管理"暂时不做"的事。
 >
 > 适用角色：安全负责人、安全工程师、GRC（治理、风险、合规）人员、交易所 / 公链 / 项目方 / 钱包 / 托管机构的技术管理者
-> 前置章节：[01 安全全景](../chapters/01-security-landscape.md)、[28 事故案例库](../chapters/28-incident-casebook.md)、[T02 威胁建模模板](../templates/T02-threat-model.md)
+> 前置章节：[01 安全全景](../chapters/01-security-landscape.md)、[32 事故案例库](../chapters/32-incident-casebook.md)、[T02 威胁建模模板](../templates/T02-threat-model.md)
 > 交互实验 / 模板：本章第 4 节"控制矩阵表"与第 6 节"风险登记表"可直接复制；[incident-response-sim.html](../interactive/incident-response-sim.html)
 > 最后核对：2026-11-23
 
@@ -194,11 +194,11 @@ stateDiagram-v2
 
 | 主题 | 一句话 | 详见 |
 |---|---|---|
-| 签名路径 | 签名人看到的内容必须独立解码，并与账务单据绑定 | [29 签名路径](../chapters/29-signing-path-2026.md) |
-| 钱包分层 | 热钱包限额，大额走冷 / 温，并有延迟与双人 | [23 托管、充提](../chapters/23-custody-exchange-ops.md)、[18 钱包与密钥](../chapters/18-wallet-key-management.md) |
-| 发布与前端 | 前端、合约、基础设施的发布权限与签名权限分开 | [20 前端与供应链](../chapters/20-frontend-dns-supply-chain.md) |
-| 人与内部人 | 外包、客服、开发者的访问最小化并有审计 | [21 社工与内部人](../chapters/21-social-engineering-insiders.md)、[24 数据隐私](../chapters/24-data-privacy.md) |
-| 事后处置 | 暂停、冻结、追踪、对外沟通有预案 | [25 资金追踪](../chapters/25-fund-tracing-response.md) |
+| 签名路径 | 签名人看到的内容必须独立解码，并与账务单据绑定 | [33 签名路径](../chapters/33-signing-path-2026.md) |
+| 钱包分层 | 热钱包限额，大额走冷 / 温，并有延迟与双人 | [25 托管、充提](../chapters/25-custody-exchange-ops.md)、[20 钱包与密钥](../chapters/20-wallet-key-management.md) |
+| 发布与前端 | 前端、合约、基础设施的发布权限与签名权限分开 | [22 前端与供应链](../chapters/22-frontend-dns-supply-chain.md) |
+| 人与内部人 | 外包、客服、开发者的访问最小化并有审计 | [23 社工与内部人](../chapters/23-social-engineering-insiders.md)、[26 数据隐私](../chapters/26-data-privacy.md) |
+| 事后处置 | 暂停、冻结、追踪、对外沟通有预案 | [27 资金追踪](../chapters/27-fund-tracing-response.md) |
 
 ---
 
@@ -248,7 +248,7 @@ R = 负责执行，A = 最终负责（每行只能有一个），C = 被咨询�
 | 风险登记与接受 | R | C | C | C | R | C | C | A |
 | 审计与认证证据 | C | C | C | C | A | C | I | I |
 
-> ⚠️ 警告：每行只能有一个 A。"暂停提币"这类要在几分钟内做的决定，必须预先写明由谁拍板。事故发生后才争论谁有权，会白白浪费几十分钟（详见 [X16](X16-cex-fraud-compliance-secops.md)）。
+> ⚠️ 警告：每行只能有一个 A。"暂停提币"这类要在几分钟内做的决定，必须预先写明由谁拍板。事故发生后才争论谁有权，会白白浪费几十分钟（详见 [X21](X21-cex-fraud-compliance-secops.md)）。
 
 下图是"暂停提币"决策的预定流程。它把 RACI 里的 R 与 A 画成时间顺序。
 
@@ -278,7 +278,7 @@ sequenceDiagram
 |---|---|---|
 | 0–90 天 | 看清并堵住最大的洞 | 资产清单；L1 威胁列表；P0 控制上线；暂停开关；值班电话；第一次桌面推演；风险登记表 v1 |
 | 91–180 天 | 让控制可检测、可证明 | SIEM 与链上告警；检测规则回放测试；终端与云基线；供应商清单与访问盘点；控制矩阵每项有验证记录 |
-| 181–365 天 | 持续运营与外部验证 | 红队 / 紫队演练；一项标准的差距分析与整改（[X02](X02-standards-compliance-map.md)）；度量月报；灾备演练（[X06](X06-resilience-validation.md)） |
+| 181–365 天 | 持续运营与外部验证 | 红队 / 紫队演练；一项标准的差距分析与整改（[X02](X02-standards-compliance-map.md)）；度量月报；灾备演练（[X08](X08-resilience-validation.md)） |
 
 ### 6.4 风险登记表（模板）
 
@@ -375,19 +375,19 @@ security_signoff: "安全负责人姓名与日期"  # 缺少则不得上线
 |---|---|
 | 第 1 周 | 控制矩阵与风险登记评审；上季度行动项复盘 |
 | 第 2–4 周 | 选 2–3 个 P0 控制做真实验证（按 4.2 节"怎么验证"） |
-| 第 5–8 周 | 一次桌面推演（30–60 分钟，见 [X06](X06-resilience-validation.md)） |
+| 第 5–8 周 | 一次桌面推演（30–60 分钟，见 [X08](X08-resilience-validation.md)） |
 | 第 9–11 周 | 供应商与访问盘点；离职与转岗权限清理 |
 | 第 12 周 | 向管理层汇报：红线项、趋势、未关闭风险 |
 
 ### 7.3 告警与值班
 
-至少保证三件事：L1 资产的检测告警有人 7×24 接收；值班表里每个人都知道暂停开关怎么按；每次值班交接有记录。告警分级与 SIEM 设计见 [X05](X05-detection-response-engineering.md)。
+至少保证三件事：L1 资产的检测告警有人 7×24 接收；值班表里每个人都知道暂停开关怎么按；每次值班交接有记录。告警分级与 SIEM 设计见 [X07](X07-detection-response-engineering.md)。
 
 ---
 
 ## 8. 失效案例：控制在哪里断了
 
-以下案例只写摘要和教训。完整复盘见《Web3 行业安全资损 101》与 [28 事故案例库](../chapters/28-incident-casebook.md)。每个案例的公开来源均已单独核对。归因写"公开报道归因于"。
+以下案例只写摘要和教训。完整复盘见《Web3 行业安全资损 101》与 [32 事故案例库](../chapters/32-incident-casebook.md)。每个案例的公开来源均已单独核对。归因写"公开报道归因于"。
 
 ### 8.1 Ronin 桥（2022-03，Ronin 链 / 以太坊）
 
@@ -512,6 +512,8 @@ security_signoff: "安全负责人姓名与日期"  # 缺少则不得上线
 | 共识外依赖 | Off-chain Dependency | 不在链上、却决定链上结果的组件，例如预言机、桥验证者 |
 
 ---
+
+> 🪞 反思：画出你所在机构最核心的一条资产流转路径——如果第一道预防控制失效，第二道独立控制由哪个团队负责、它共用同一个失败点吗？
 
 ## 13. 动手练习与思考题
 

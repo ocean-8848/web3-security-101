@@ -5,7 +5,7 @@
 > 2. 批判性地阅读一份审计报告,识别它的局限和"已确认风险"。
 > 3. 设计一个漏洞赏金计划,包括奖金分级、范围和响应流程。
 >
-> 前置章节：[A01 评估方法论](A01-methodology.md)、[27 审计与测试](../chapters/27-audit-testing-workflow.md)
+> 前置章节：[A01 评估方法论](A01-methodology.md)、[31 审计与测试](../chapters/31-audit-testing-workflow.md)
 > 定位:外部审计是你自评的**补充**,不是替代。
 
 ---

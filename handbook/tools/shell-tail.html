@@ -226,16 +226,89 @@ const viewer = (() => {
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', rerenderForTheme);
 new MutationObserver(rerenderForTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
+// ---------- theme toggle ----------
+(() => {
+  const KEY = 'w3s-theme', btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  const applyTheme = t => {
+    if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    else document.documentElement.removeAttribute('data-theme');
+    const dark = isDark();
+    btn.textContent = dark ? '☀' : '☾';
+    btn.title = dark ? '切换为浅色主题' : '切换为深色主题';
+  };
+  let saved = null; try { saved = localStorage.getItem(KEY); } catch (e) {}
+  applyTheme(saved);
+  btn.addEventListener('click', () => {
+    const next = isDark() ? 'light' : 'dark';
+    try { localStorage.setItem(KEY, next); } catch (e) {}
+    applyTheme(next);
+  });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+    if (!document.documentElement.hasAttribute('data-theme')) applyTheme(null);
+  });
+})();
+
 // ---------- routing ----------
 const view = document.getElementById('view');
+let curDocId = 'home';
 function setCurrent(id) {
   document.querySelectorAll('.navlink').forEach(a => {
     if (a.dataset.nav === id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
   const cur = document.querySelector(`.navlink[data-nav="${CSS.escape(id)}"]`);
   for (let g = cur && cur.closest('details.group'); g; g = g.parentElement && g.parentElement.closest('details.group')) if (!g.open) g.open = true;
+  const sbtn = document.getElementById('slidesBtn');
+  if (sbtn) {
+    const has = slides.has(id), total = (DATA.decks || []).length;
+    sbtn.classList.toggle('has-deck', has);
+    sbtn.textContent = has ? '▶ 本章幻灯' : `▶ 幻灯库 (${total})`;
+    sbtn.title = has ? '打开本章幻灯讲解' : `当前页暂无独立幻灯，点击浏览全部 ${total} 章主线幻灯`;
+  }
 }
-function showDoc(id) {
+function headingSlug(text, i) {
+  const num = text.match(/^(\d+(?:\.\d+)*)\b/);
+  if (num) return 's-' + num[1].replace(/\./g, '-');
+  const ascii = text.toLowerCase().replace(/[^a-z0-9\u4e00-\u9fa5]+/g, '-').replace(/^-|-$/g, '').slice(0, 32);
+  return 's-' + (ascii || i);
+}
+function assignHeadingIds(docId) {
+  const used = new Set();
+  view.querySelectorAll(':scope > h2, :scope > h3').forEach((h, i) => {
+    const rawText = h.textContent.trim();
+    let sid = headingSlug(rawText, i);
+    if (used.has(sid)) sid += '-' + i;
+    used.add(sid);
+    h.id = sid;
+    if (!h.querySelector('.h-anchor')) {
+      const btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'h-anchor'; btn.textContent = '#';
+      btn.title = '复制本节直达链接'; btn.setAttribute('aria-label', '复制本节链接：' + rawText);
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const url = location.origin + location.pathname + '#' + docId + '/' + sid;
+        history.replaceState(null, '', '#' + docId + '/' + sid);
+        copyText(url).then(() => { btn.textContent = '✓'; btn.classList.add('copied'); setTimeout(() => { btn.textContent = '#'; btn.classList.remove('copied'); }, 1500); });
+      });
+      h.appendChild(btn);
+    }
+  });
+}
+function scrollToSection(sec) {
+  if (!sec) return false;
+  const norm = sec.replace(/^#/, '').trim();
+  const numNorm = 's-' + norm.replace(/^s-/, '').replace(/\./g, '-');
+  const heads = [...view.querySelectorAll(':scope > h2, :scope > h3')];
+  const hit = heads.find(h => h.id === norm || h.id === numNorm)
+    || heads.find(h => h.textContent.replace(/#$/, '').trim().toLowerCase().includes(norm.toLowerCase()));
+  if (!hit) return false;
+  hit.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  hit.classList.add('sec-flash');
+  setTimeout(() => hit.classList.remove('sec-flash'), 1600);
+  return true;
+}
+function showDoc(id, sec) {
+  curDocId = id;
   const d = docs[id];
   const i = order.indexOf(id);
   const prev = order[i - 1], next = order[i + 1];
@@ -243,10 +316,12 @@ function showDoc(id) {
   view.innerHTML = `<div class="eyebrow">${groupName[d.group]}</div>${d.html}
     <nav class="pager">${prev ? `<a href="#${prev}" data-nav="${prev}"><span class="k">← 上一篇</span><span class="t">${shortTitle(docs[prev].title)}</span></a>` : ''}
     ${next ? `<a class="next" href="#${next}" data-nav="${next}"><span class="k">下一篇 →</span><span class="t">${shortTitle(docs[next].title)}</span></a>` : ''}</nav>`;
+  assignHeadingIds(id);
   initChecks(id);
   enhanceCode(view);
-  renderMermaid(view);
+  renderMermaid(view).then(() => { if (sec) scrollToSection(sec); });
   buildToc();
+  if (sec) setTimeout(() => scrollToSection(sec), 80);
 }
 // ---------- 幻灯讲解：顶栏「▶ Slides」打开全屏播放器，拟物化 / 3b1b 两种风格切换，只加载当前那套 ----------
 const slides = (() => {
@@ -272,7 +347,7 @@ const slides = (() => {
   }
   function open(id, st) {
     if (!decks.length) return;
-    const here = (location.hash || '').slice(1);
+    const here = (location.hash || '').slice(1).split('/')[0];
     id = byId[id] ? id : byId[here] ? here : byId[store('deckLast')] ? store('deckLast') : decks[0].id;
     lastFocus = document.activeElement;
     box.hidden = false; document.body.classList.add('slides-open');
@@ -300,16 +375,20 @@ const tocEl = document.getElementById('toc'), tocList = document.getElementById(
 let tocHeads = [];
 function setTocOpen(open) { tocEl.classList.toggle('open', open); tocFab.setAttribute('aria-expanded', String(open)); }
 function buildToc() {
-  tocHeads = [...view.querySelectorAll(':scope > h2, :scope > h3')].filter(h => h.textContent.trim());
+  tocHeads = [...view.querySelectorAll(':scope > h2, :scope > h3')].filter(h => h.textContent.replace(/#$/, '').trim());
   const show = tocHeads.length >= 3;
   tocEl.hidden = tocFab.hidden = !show; mainEl.classList.toggle('has-toc', show); setTocOpen(false);
-  tocList.innerHTML = show ? tocHeads.map((h, i) => `<a href="#" class="${h.tagName === 'H3' ? 'l3' : 'l2'}" data-toc="${i}">${escHtml(h.textContent.trim())}</a>`).join('') : '';
+  tocList.innerHTML = show ? tocHeads.map((h, i) => `<a href="#${curDocId}/${h.id}" class="${h.tagName === 'H3' ? 'l3' : 'l2'}" data-toc="${i}">${escHtml(h.textContent.replace(/#$/, '').trim())}</a>`).join('') : '';
   spyToc();
 }
 tocList.addEventListener('click', e => {
   const a = e.target.closest('[data-toc]'); if (!a) return;
   e.preventDefault();
-  tocHeads[+a.dataset.toc].scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const h = tocHeads[+a.dataset.toc];
+  if (h) {
+    h.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (h.id && docs[curDocId]) history.replaceState(null, '', '#' + curDocId + '/' + h.id);
+  }
   setTocOpen(false);
 });
 tocFab.addEventListener('click', () => setTocOpen(!tocEl.classList.contains('open')));
@@ -322,14 +401,14 @@ function spyToc() {
   const line = (document.querySelector('.bar')?.offsetHeight || 52) + 24;
   let cur = 0;
   tocHeads.forEach((h, i) => { if (h.getBoundingClientRect().top <= line) cur = i; });
-  tocList.querySelectorAll('a').forEach((a, i) => a.classList.toggle('on', i === cur));
+  tocList.querySelectorAll('a').forEach((a, i) => { a.classList.toggle('on', i === cur); a.classList.toggle('seen', i < cur); });
   const on = tocList.querySelector('a.on');
   if (on && !tocEl.hidden) { const r = on.getBoundingClientRect(), b = tocEl.getBoundingClientRect(); if (r.top < b.top || r.bottom > b.bottom) on.scrollIntoView({ block: 'nearest' }); }
 }
 window.addEventListener('scroll', () => { if (!spyQueued) { spyQueued = true; requestAnimationFrame(spyToc); } }, { passive: true });
 // Code blocks: syntax highlight (highlight.js when it loaded) and a copy button.
-const LANG_ALIAS = { sh: 'bash', shell: 'bash', zsh: 'bash', js: 'javascript', ts: 'typescript', yul: 'solidity', sol: 'solidity', cvl: 'solidity', move: 'rust', toml: 'ini' };
-const LANG_LABEL = { solidity: 'Solidity', bash: 'Shell', javascript: 'JS', typescript: 'TS', python: 'Python', rust: 'Rust', go: 'Go', yaml: 'YAML', json: 'JSON', markdown: 'Markdown', html: 'HTML', text: '文本', ini: 'TOML' };
+const LANG_ALIAS = { sh: 'bash', shell: 'bash', zsh: 'bash', js: 'javascript', ts: 'typescript', py: 'python', yml: 'yaml', yul: 'solidity', sol: 'solidity', cvl: 'solidity', move: 'rust', tact: 'typescript', hcl: 'ini', toml: 'ini', csv: 'text' };
+const LANG_LABEL = { solidity: 'Solidity', yul: 'Yul', cvl: 'CVL', move: 'Move', tact: 'Tact', hcl: 'HCL', bash: 'Shell', javascript: 'JS', typescript: 'TS', python: 'Python', sql: 'SQL', rust: 'Rust', go: 'Go', yaml: 'YAML', json: 'JSON', xml: 'XML', diff: 'Diff', csv: 'CSV', markdown: 'Markdown', html: 'HTML', text: '文本', ini: 'TOML', toml: 'TOML' };
 function copyText(text) {
   if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
   return Promise.resolve(fallbackCopy(text));
@@ -351,7 +430,7 @@ function enhanceCode(root) {
         code.classList.add('hljs');
       } catch (e) {}
     }
-    if (m && (LANG_LABEL[lang] || LANG_LABEL[m])) { const tag = document.createElement('span'); tag.className = 'lang-tag'; tag.textContent = LANG_LABEL[lang] || LANG_LABEL[m]; wrap.appendChild(tag); }
+    if (m && (LANG_LABEL[m] || LANG_LABEL[lang])) { const tag = document.createElement('span'); tag.className = 'lang-tag'; tag.textContent = LANG_LABEL[m] || LANG_LABEL[lang]; wrap.appendChild(tag); }
     const b = document.createElement('button'); b.type = 'button'; b.className = 'copy-btn'; b.textContent = '复制'; b.setAttribute('aria-label', '复制代码');
     b.addEventListener('click', () => {
       // shell prompts like "$ " are not part of commands
@@ -385,21 +464,58 @@ function initChecks(id) {
     b.addEventListener('change', () => { st[k] = b.checked; li.classList.toggle('checked', b.checked); save(); upd(); });
     li.addEventListener('click', e => { if (e.target === b || e.target.closest('a, button, input, summary')) return; b.checked = !b.checked; b.dispatchEvent(new Event('change')); });
   });
-  view.addEventListener('click', e => {
-    const r = e.target.closest('.ck-reset'); if (!r) return;
-    const l = r.parentElement.nextElementSibling;
-    l.querySelectorAll(':scope > li > input[type=checkbox]').forEach(b => { if (b.checked) { b.checked = false; b.dispatchEvent(new Event('change')); } });
-  });
   upd();
 }
+// Single delegated listener on #view (avoids duplicate listeners across chapter navigations)
+view.addEventListener('click', e => {
+  const r = e.target.closest('.ck-reset'); if (!r) return;
+  const l = r.parentElement.nextElementSibling;
+  l && l.querySelectorAll(':scope > li > input[type=checkbox]').forEach(b => { if (b.checked) { b.checked = false; b.dispatchEvent(new Event('change')); } });
+});
 function showLabs() {
+  curDocId = 'labs';
   view.className = 'doc';
-  view.innerHTML = `<div class="eyebrow">交互实验</div><h1>亲手验证，而不是只读结论</h1>
-    <p>每个实验对应一章。拖动滑块、点击按钮，观察系统在不同参数和状态下怎样运行。所有参数都是示例值。实验页里的章节链接会带你回到对应章节。</p>
-    <div class="labs-grid">${labs.map(l => `<a class="lab-card" href="#${l.id}" data-nav="${l.id}"><span class="from">LAB</span><span class="t">${l.title}</span></a>`).join('')}</div>`;
+  const groups = [];
+  labs.forEach(l => {
+    const gname = l.group || '其他实验';
+    let g = groups.find(x => x.name === gname);
+    if (!g) groups.push(g = { name: gname, sub: l.groupSub || '', items: [] });
+    g.items.push(l);
+  });
+  view.innerHTML = `<div class="eyebrow">交互实验 · 共 ${labs.length} 项</div><h1>亲手验证，而不是只读结论</h1>
+    <p>每个实验对应具体章节。拖动滑块、单步执行或切换防御方案，观察漏洞在哪一步触发、控制在哪一步拦住。所有参数均为<strong>示例值</strong>。</p>
+    <div class="labs-bar"><input id="labFilter" type="search" placeholder="筛选实验名称、章节或关键词（如：重入、多签、EVM、风控、签名）" autocomplete="off"></div>
+    <div class="labs-cats" id="labCats">
+      <button type="button" class="labs-cat" data-cat="" aria-pressed="true">全部 (${labs.length})</button>
+      ${groups.map(g => `<button type="button" class="labs-cat" data-cat="${escHtml(g.name)}" aria-pressed="false">${escHtml(g.name)} (${g.items.length})</button>`).join('')}
+    </div>
+    <div id="labsBody"></div>`;
+  const body = document.getElementById('labsBody'), inp = document.getElementById('labFilter'), cats = document.getElementById('labCats');
+  let activeCat = '';
+  const card = l => `<a class="lab-card" href="#${l.id}" data-nav="${l.id}">
+    <span class="from">${escHtml(l.num || 'LAB')}</span><span class="t">${escHtml(l.title)}</span>
+    ${l.desc ? `<span class="d">${escHtml(l.desc)}</span>` : ''}
+    ${(l.tags && l.tags.length) ? `<span class="tags">${l.tags.map(t => `<span class="tag">${escHtml(t)}</span>`).join('')}</span>` : ''}</a>`;
+  const render = () => {
+    const kw = inp.value.trim().toLowerCase();
+    const parts = groups.filter(g => !activeCat || g.name === activeCat).map(g => {
+      const items = g.items.filter(l => !kw || `${l.title} ${l.num || ''} ${l.desc || ''} ${(l.tags || []).join(' ')} ${g.name}`.toLowerCase().includes(kw));
+      return items.length ? `<section class="labs-sec"><h2>${escHtml(g.name)}${g.sub ? `<small>${escHtml(g.sub)}</small>` : ''}</h2><div class="labs-grid">${items.map(card).join('')}</div></section>` : '';
+    }).filter(Boolean);
+    body.innerHTML = parts.length ? parts.join('') : '<p style="color:var(--ink-2)">没有匹配的实验，换个关键词或切换分类试试。</p>';
+  };
+  cats.addEventListener('click', e => {
+    const b = e.target.closest('.labs-cat'); if (!b) return;
+    activeCat = b.dataset.cat;
+    cats.querySelectorAll('.labs-cat').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    render();
+  });
+  inp.addEventListener('input', render);
+  render();
   buildToc();
 }
 function showLab(id) {
+  curDocId = id;
   const l = labs.find(x => x.id === id);
   view.className = 'labview'; tocEl.hidden = tocFab.hidden = true; mainEl.classList.remove('has-toc');
   view.innerHTML = `<div class="labhead"><h1>${l.title}</h1><span class="muted">交互实验 · 页面内的链接会带你回到对应章节</span></div>
@@ -407,16 +523,19 @@ function showLab(id) {
 }
 function route() {
   viewer.close();
-  let id = (location.hash || '#home').slice(1);
+  const raw = (location.hash || '#home').slice(1);
+  const slash = raw.indexOf('/');
+  let id = slash >= 0 ? raw.slice(0, slash) : raw;
+  const sec = slash >= 0 ? decodeURIComponent(raw.slice(slash + 1)) : '';
   if (/^[vd]\d\d$/.test(id) && aliases[id]) deckWant = id[0] === 'v' ? 'skeuo' : '3b1b';
-  if (aliases[id]) { id = aliases[id]; history.replaceState(null, '', '#' + id); }
+  if (aliases[id]) { id = aliases[id]; history.replaceState(null, '', '#' + id + (sec ? '/' + encodeURIComponent(sec) : '')); }
   document.body.classList.remove('menu-open');
-  if (docs[id]) showDoc(id);
+  if (docs[id]) showDoc(id, sec);
   else if (id === 'labs') showLabs();
   else if (labs.some(l => l.id === id)) showLab(id);
   else { showDoc('home'); }
   setCurrent(id);
-  if (!id.startsWith('lab')) window.scrollTo(0, 0);
+  if (!id.startsWith('lab') && !sec) window.scrollTo(0, 0);
   if (deckWant) { const st = deckWant; deckWant = null; if (slides.has(id)) slides.open(id, st); }
 }
 function go(id) { if (location.hash === '#' + id) route(); else location.hash = id; }
@@ -428,7 +547,11 @@ window.addEventListener('hashchange', route);
 window.addEventListener('message', e => {
   const m = e.data || {};
   if (m.cexNav) go(m.cexNav);
-  else if (m.cexNavMd) { const id = mdMap['../' + m.cexNavMd.split('#')[0].replace(/^(\.\.\/)+/, '')]; if (id) go(id); }
+  else if (m.cexNavMd) {
+    const [p, frag] = m.cexNavMd.split('#');
+    const id = mdMap['../' + p.replace(/^(\.\.\/)+/, '')];
+    if (id) go(frag ? `${id}/${frag}` : id);
+  }
 });
 document.getElementById('menuBtn').addEventListener('click', () => document.body.classList.toggle('menu-open'));
 

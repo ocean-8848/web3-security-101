@@ -241,4 +241,4 @@ CEX 的充值系统做的事情和跨链桥一样：**相信链上发生了一�
 2. BSC 在 Token Hub 事故后暂停了整条链。从用户角度，这是好事还是坏事？从"去中心化"角度呢？
 3. 打开 [incident-explorer.html](../interactive/incident-explorer.html)，筛选"跨链"。按根因分组，哪一类损失最多？
 
-下一章：[27 审计、测试与开发流程](27-audit-testing-workflow.md) —— 把前面所有知识变成一套可执行的流程。
+下一章：[13 非 EVM 生态](13-non-evm-ecosystems.md) —— 换一种账户模型，换一组漏洞。

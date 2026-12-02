@@ -1,19 +1,19 @@
 # 视频系列：Web3 安全学习视频（三套风格）
 
-> 来源：《Web3 安全学习手册》主线 01–30 章、评估篇 A01–A11、链专题 C00–C03。
+> 来源：《Web3 安全学习手册》主线 01–33 章、评估篇 A01–A11、链专题 C00–C03。
 > **观看**：用浏览器打开 [index.html](index.html)（选集播放器，`tools/make-player.mjs` 生成）。左侧按篇目选章，每章可在下面几种方式之间切换：
 >
 > | 方式 | 内容 | 位置 | 覆盖 |
 > |---|---|---|---|
-> | 视频 · 拟物化 | 等距实物世界，8–12 分钟 | 源工程 [skeuo/](skeuo/PIPELINE.md)，成片 `skeuo/epNN/out/epNN-full.mp4` | 主线 30 集 |
-> | 视频 · 3b1b | 深色图形推演，5–8 分钟 | 源工程 [3b1b/](3b1b/README.md)，成片 `3b1b/output/EPNN-*.mp4` | 主线 30 集 |
+> | 视频 · 拟物化 | 等距实物世界，8–12 分钟 | 源工程 [skeuo/](skeuo/PIPELINE.md)，成片 `skeuo/epNN/out/epNN-full.mp4` | 主线 33 集 |
+> | 视频 · 3b1b | 深色图形推演，5–8 分钟 | 源工程 [3b1b/](3b1b/README.md)，成片 `3b1b/output/EPNN-*.mp4` | 主线 33 集 |
 > | 视频 · 讲解页 | 讲师白板课，9–15 分钟 | 讲解页 `slides/`，成片 `output/` | 主线 13 集 + 评估篇 10 集 + 链专题 4 集（尚未渲染） |
 > | 幻灯 · 讲解页 | 上面讲解页的可翻页版，讲稿逐句同步、可自动翻页 | `slides/*.html` | 同上 |
-> | 幻灯 · 拟物化 / 3b1b | 两套知识讲解幻灯 | `../decks/skeuo/chNN/`、`../decks/3b1b/chNN.html` | 主线 30 章 |
+> | 幻灯 · 拟物化 / 3b1b | 两套知识讲解幻灯 | `../decks/skeuo/chNN/`、`../decks/3b1b/chNN.html` | 主线 33 章 |
 >
 > MP4 / 字幕 / 字体不进 git（见仓库根目录 `.gitignore`），放在主 checkout 的同一路径下。新出片或新增幻灯后，运行 `node tools/make-player.mjs` 刷新 index.html，播放器会自动识别哪些成片存在。双击 `index.html` 即可离线打开；用本地服务器打开时，服务器需要支持 HTTP Range，视频才能拖动进度。
 >
-> 编号：所有系列都用手册现行章号。讲解页主线原为 EP01–EP13（旧手册编号），已改为 EP01、EP03–EP12、EP27、EP28，与章号一致（例如 EP04 = 第 04 章 重入）。
+> 编号：所有系列都用手册现行章号。讲解页主线原为 EP01–EP13（旧手册编号），已改为 EP01、EP03–EP12、EP31、EP32，与章号一致（例如 EP04 = 第 04 章 重入）。2026-11 手册按篇章顺序重排为 01–33 章后，拟物化 epNN、3b1b EPNN、讲解页 EPNN 与幻灯 chNN 都已改成新章号（旧 30→18、31→19、18–25→20–27、32→28、26→29、33→30、27–29→31–33）。
 
 ## 1. 剧集表
 
@@ -47,8 +47,8 @@
 | EP10 | 可升级合约与代理：维修门的两面 | 10 | storage-proxy-lab |
 | EP11 | DeFi 经济安全：代码没错，规则错了 | 11 | oracle-manipulation-lab |
 | EP12 | 跨链桥安全：两条链之间的那条缝 | 12 | signature-replay-lab |
-| EP27 | 审计、测试与开发流程：把安全写进流水线 | 27 | chain-porting-lab |
-| EP28 | 事故案例库：同样的错误，换个名字再来一次 | 28 | incident-explorer |
+| EP31 | 审计、测试与开发流程：把安全写进流水线 | 31 | chain-porting-lab |
+| EP32 | 事故案例库：同样的错误，换个名字再来一次 | 32 | incident-explorer |
 
 ### 链专题（C 系列，4 集）
 

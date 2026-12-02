@@ -1,19 +1,17 @@
-start: CAMS.defendD (= seg5 end; zone D objects placed from layout.mjs, so frame 0 is not empty)
-end: CAMS.wide (static, end card "AI 与 Web3 安全")
+start: CAMS.archiveE
+end: CAMS.wide
 
-# ep26 seg6 review
+# ep26 seg6 自审
 
-- termCards report: 术语卡 2 张：白名单@20.01s×3.6s，解码@38.49s×3.6s
-- hyperframes check: 0 errors. Warnings: line_unread on the starter's title subtitle (title card timing comes from segbase); dead_stretch at 54.7–58.7, 68.5–72.0 and 72.3–75.5 s. These did not change after I added moves at those times, so the detector probably does not see world-layer tweens.
-- layout_lint: 版面检查通过
-- Images viewed: 1 contact sheet (9 frames: 0.5 / 23.5 / 37 / 50 / 58.5 / 74.5 / 85 / 89.5 / 95.5 s)
+- 起始：`cam0 = archiveE`（= seg5 段尾），E 链上档案物件（公链、哈希漏斗、枚举机、盐罐、承诺箱、红叉密钥、挂锁、节点、区牌）都已放好，开头 2 秒不是空网格。L0 左移到 `backB`；L1 段内镜头 `deskB`（后台 + 三工位 + 导出摞）；L2 到 `homeA`；L11 到 `wide`，静止到结束。
+- 全景：A–E 五区的主要物件都已放上（C、D、E 控制室各取代表物件），grid/box 覆盖全部镜头。L11 红虚线（A 来电、B 导出、C 四根支管、D 地址连线）出现、闪两下后换成青蓝。
+- 结束卡：标题"数据与隐私安全"（按统筹要求，BRIEF 写的是"数据与隐私"），收束句"数据里没有密码，可它告诉骗子该骗谁、该怎么说"，下一集 · 资金追踪与事后处置。
+- termCards report：`术语卡 2 张：代收地址@12.32s×3.6s，提币白名单@25.04s×3.6s`（无推迟、无偏短）。
+- `hyperframes check`：0 error。剩余 warning：标题卡副标题停留 1.53 s（segbase 标题卡固定时长）、overlapping_gsap_tweens 0–0.01 s（segbase 自带）、文件行数。
+- `layout_lint`：版面检查通过。
+- 看图：contact sheet 共 3 张（11 帧 + 3 帧复查）。
 
-## Notes
-- Segment-only cameras: `gateE2` is gateE fitted to x 680–1820, which leaves the left side for code card B and the L10 审查/测试/审计 cards. `answerE2` is answerE plus the agent, so at L15 the robot is visibly outside the green boundary frame. Start, end and the userE camera are the shared presets.
-- The wide end shot has background objects for zones A–C (main pieces only) and most of zone D. All the markings on that shot are screen-layer (end card only).
-- Extra local positions: E_OBOT (L7 "另一个模型" robot), E_UMAIN (L11 user's main wallet, gold safe wrapped at 0.5), E_TRUST0 (L9 letter start), EPIPE (local pipe agent → 3 checkpoints → low-limit wallet).
-- Checkpoint door plates show ①②③. The names 额度 / 白名单 / 人工确认 are world labels.
-- The hwWallet screen keeps its default text. "解码后的交易" is a label above it.
-
-## Unresolved
-- No final render checked. The L11 usafe slide and the L14 letter bounce were only checked by timing, not frame by frame.
+## 偏差 / 未解决
+- 手机挂断（屏幕变灰）放在 L10 的"挂断"一词上，没有放在 L9 关键画面里；L9 关键画面是红色"请转到安全钱包"被划掉 + 两块绿牌"交易所永远不会这样要求""也不会索要助记词"。
+- L8 的虚线连到右侧"可能早就泄露 →"小卡，没有拉出画面边缘连到 B 的文件摞。
+- 手机屏幕文字（社交页 name.eth / 来电 / 官方 App）在 homeA 尺度下很小；对应的意思都另有世界标签说明。

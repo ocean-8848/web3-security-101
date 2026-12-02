@@ -38,7 +38,7 @@
     <a class="back" href="index.html">← 交互实验目录</a>
     <h1>钓鱼签名识别</h1>
   </header>
-  <p class="lead">10 个钱包签名请求，来自 10 个不同网站。每个请求先看钱包的原始显示，再决定签还是拒。然后切到"解码视图"，看这个签名到底授权了什么。配套章节：<a href="../chapters/19-user-scams.md">19 用户侧诈骗</a>、<a href="../chapters/09-mev-signatures.md">09 MEV 与签名安全</a>、<a href="../chapters/18-wallet-key-management.md">18 钱包与密钥管理</a>、<a href="../chapters/20-frontend-dns-supply-chain.md">20 前端与供应链</a>。</p>
+  <p class="lead">10 个钱包签名请求，来自 10 个不同网站。每个请求先看钱包的原始显示，再决定签还是拒。然后切到"解码视图"，看这个签名到底授权了什么。配套章节：<a href="../chapters/21-user-scams.md">21 用户侧诈骗</a>、<a href="../chapters/09-mev-signatures.md">09 MEV 与签名安全</a>、<a href="../chapters/20-wallet-key-management.md">20 钱包与密钥管理</a>、<a href="../chapters/22-frontend-dns-supply-chain.md">22 前端与供应链</a>。</p>
 
   <div class="card">
     <h3>怎么玩</h3>
@@ -157,7 +157,7 @@
       raw: JSON.stringify({ domain: { chainId: 1, verifyingContract: A.safe }, primaryType: 'SafeTx', message: { to: A.evilImpl, value: 0, data: '0xa9059cbb' + pad(A.evil2) + pad('0'), operation: 1, safeTxGas: 45746, baseGas: 0, gasPrice: 0, gasToken: '0x0000000000000000000000000000000000000000', refundReceiver: '0x0000000000000000000000000000000000000000', nonce: 71 } }, null, 1),
       dec: [['界面显示', '"转账 30,000 ETH 到热钱包"'], ['to', A.evilImpl + '（不是热钱包）', 'bad'], ['operation', '1 = DELEGATECALL', 'bad'], ['data', 'transfer(…) 的选择器，但在 delegatecall 下执行攻击合约代码', 'bad'], ['效果', '攻击合约在 Safe 的存储上下文中运行，可改写实现地址', 'bad']],
       ans: 'reject', flags: ['界面写着"转账"，但真正被签名的是 operation=1（DELEGATECALL）到陌生合约。', '这正是 2025 年 Bybit 事件的形态：签名人看到的界面和签名内容不一致。', '例行转账应该是 operation=0（CALL），to 是代币合约或热钱包地址。'],
-      fix: '多签签名人在硬件钱包上独立核对 to、operation、data 和 safeTxHash。见 18、20 章。' },
+      fix: '多签签名人在硬件钱包上独立核对 to、operation、data 和 safeTxHash。见 20、22 章。' },
     { site: 'nft-verify.support', kind: 'eth_sign · 签名原始哈希', title: '验证你的 NFT 持有',
       raw: 'Message (32 bytes):\n0x4b2a7c9e0d81f53a6e2c10b94f7d8a35c6e1b0f29d43a7e8c51f06b2d9e3a174',
       dec: [['类型', 'eth_sign：对任意 32 字节哈希签名'], ['可读内容', '无', 'bad'], ['可能代表', '一笔完整的交易哈希、一张 Permit、一份多签授权', 'bad']],

@@ -8,7 +8,7 @@
 > 前置章节：[B73 检测工程实战](B73-detection-engineering-practice.md)（你已经会用 `logread.py` 和 `replay.py`）；建议先读 [B72](B72-withdrawal-risk-rules-practice.md)（S1 的风控规则）和 [B74](B74-signing-policy-practice.md)（S6 的签名校验）。
 > 前置知识：会写 20 行以内的 Python 脚本；读过 [B65](B65-incident-response-practice.md) 的沙盘。
 > 预计用时：约 3–4 小时（脚本与时间线 1.5 小时；推演 30 分钟加准备；复盘 1 小时）。
-> 配套章节：[X06 韧性与验证](../architecture/X06-resilience-validation.md)（桌面推演、无责复盘）｜[X16 反欺诈、合规与安全运营](../architecture/X16-cex-fraud-compliance-secops.md)（处置权限、恢复）｜[X05 检测与响应工程](../architecture/X05-detection-response-engineering.md)（指挥与证据保全）｜[T10 推演剧本与复盘模板](../templates/T10-tabletop-script-scorecard.md)｜[T09 事故 runbook](../templates/T09-incident-runbook-oncall.md)｜[A09 应急响应](../assessment/A09-incident-response.md)
+> 配套章节：[X08 韧性与验证](../architecture/X08-resilience-validation.md)（桌面推演、无责复盘）｜[X21 反欺诈、合规与安全运营](../architecture/X21-cex-fraud-compliance-secops.md)（处置权限、恢复）｜[X07 检测与响应工程](../architecture/X07-detection-response-engineering.md)（指挥与证据保全）｜[T10 推演剧本与复盘模板](../templates/T10-tabletop-script-scorecard.md)｜[T09 事故 runbook](../templates/T09-incident-runbook-oncall.md)｜[A09 应急响应](../assessment/A09-incident-response.md)
 > 最后核对：2026-11-23（命令在本机 Python 3.12.3 上运行过；下文输出来自真实运行）
 
 > ⚠️ 警告：本章的数据全部是合成的。MiniEx 是虚构交易所，账户、IP、地址、员工号都不对应任何真实对象。推演只在笔记本上做。不要对真实系统执行本章的"处置"动作。
@@ -218,7 +218,7 @@ python3 my_b76/timeline.py --entity A01432 --since 2026-03-09T06:00:00Z --until 
 2. 相邻两个事件之间最长的空档在哪？这个空档里本该有人介入。
 3. 哪一步是"换账户状态"（改绑、找回、改 MFA、加地址）？
 
-S1-03 的答案：最长的空档是加地址（14:50）到提币申请（次日 12:40）之间的约 21.8 小时。这 21.8 小时是 X11 里"新地址延迟"（IC-07）和"受害者介入"能起作用的窗口。
+S1-03 的答案：最长的空档是加地址（14:50）到提币申请（次日 12:40）之间的约 21.8 小时。这 21.8 小时是 X15 里"新地址延迟"（IC-07）和"受害者介入"能起作用的窗口。
 
 ## 3. 第 2 步：S6 与 S7 的时间线
 
@@ -382,7 +382,7 @@ phone_change          26
 
 提币里只有 1 笔 `frozen`（W000293，S1-02）。账户事件里没有"冻结账户""重置会话""撤销找回"这类事件类型。云审计和 k8s 审计里也没有"隔离主机""吊销凭证"的记录。
 
-结论一：**处置动作没有进入日志**。复盘时无法证明"当时做了什么"，也算不出 MTTR。这对应 X16 的 FRD-3（处置动作经执行器执行，带原因码和不可篡改日志）。
+结论一：**处置动作没有进入日志**。复盘时无法证明"当时做了什么"，也算不出 MTTR。这对应 X21 的 FRD-3（处置动作经执行器执行，带原因码和不可篡改日志）。
 
 ### 4.1 S1：账户接管
 
@@ -474,7 +474,7 @@ n  first                 last
 
 ## 5. 第 4 步：30 分钟桌面推演
 
-桌面推演（Tabletop Exercise）：一组人围着桌子，按剧本逐条收到"注入"，口头说出自己会怎么做，不触碰任何生产系统。完整方法见 [X06 第 6.3 节](../architecture/X06-resilience-validation.md)和 [T10](../templates/T10-tabletop-script-scorecard.md)。
+桌面推演（Tabletop Exercise）：一组人围着桌子，按剧本逐条收到"注入"，口头说出自己会怎么做，不触碰任何生产系统。完整方法见 [X08 第 6.3 节](../architecture/X08-resilience-validation.md)和 [T10](../templates/T10-tabletop-script-scorecard.md)。
 
 本章的推演把 MiniEx 的真实日志当"注入"（Inject）：主持人每次读出一条新事实，并给出当时能看到的日志。你扮演指挥官（Incident Commander，IC）：唯一对事件做决策的人。
 
@@ -611,7 +611,7 @@ python3 code/offchain-ops/solutions/b76/drill_score.py my_b76/score.csv
 
 ## 6. 第 5 步：写无责复盘
 
-无责复盘（Blameless Postmortem）：事后写的复盘，只问"流程和设计为什么允许这样的错误发生"，不问"谁犯了错"。原因：追责会让人隐瞒信息，下一次你会更晚发现问题。模板见 [T10 第 4 节](../templates/T10-tabletop-script-scorecard.md)和 [X06 第 6.6 节](../architecture/X06-resilience-validation.md)。
+无责复盘（Blameless Postmortem）：事后写的复盘，只问"流程和设计为什么允许这样的错误发生"，不问"谁犯了错"。原因：追责会让人隐瞒信息，下一次你会更晚发现问题。模板见 [T10 第 4 节](../templates/T10-tabletop-script-scorecard.md)和 [X08 第 6.6 节](../architecture/X08-resilience-validation.md)。
 
 对象选 S1-01：它有真实资金流出，链条完整，全部证据都在你的时间线里。时间线用第 2 步的输出，不要重新编。
 
@@ -654,13 +654,13 @@ MTTD = __ 分钟；MTTR = __ 分钟；告警到资金离开的窗口 = __ 分钟
 
 - **摘要和影响**的数字全部来自时间线。金额写"约"并注明估值时点。
 - **做得好的**别写空。S1-02 的提币被风控冻结（W000293）就是一条。
-- **根因五问**的第一问是"为什么资金被转走"。往下问时，每个"因为"都要能在时间线或第 3 步的缺口表里找到证据。X06 第 6.6 节有一个完整示例。
+- **根因五问**的第一问是"为什么资金被转走"。往下问时，每个"因为"都要能在时间线或第 3 步的缺口表里找到证据。X08 第 6.6 节有一个完整示例。
 - **行动项**的控制 ID 来自第 3 步的缺口表。负责人写**角色**（如"风控负责人"），不写个人名字。截止日期要具体。
 - 把措辞检查一遍：句子的主语是"系统""流程""规则"，不是某个人。比如写"AP-W000889 只有一名审批人"，不写"ST033 少批了一次"。
 
 ### 6.2 算 MTTD 与 MTTR
 
-MTTD（Mean Time To Detect，平均检测时间）：从事件开始到被发现的时间。MTTR（Mean Time To Respond，平均响应时间）：本章定义为从被发现到遏制完成的时间。X06 第 7.1 节有同样思路的脚本。
+MTTD（Mean Time To Detect，平均检测时间）：从事件开始到被发现的时间。MTTR（Mean Time To Respond，平均响应时间）：本章定义为从被发现到遏制完成的时间。X08 第 7.1 节有同样思路的脚本。
 
 每个事件需要 4 个时间点，都来自你的时间线：
 

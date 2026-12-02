@@ -1,18 +1,18 @@
-start: CAMS.signD
-end: CAMS.nftE
+start: CAMS.socialD (= seg4 end; D social corner objects placed so the first 2 s show phones / Action rack / registry / simulator) → L0 supplyE
+end: CAMS.screenE (static from L15; = seg6 cam0)
 
-# seg5 自审
+# seg5 ⑤ 验钞机屏幕 · review
 
-- 术语卡 report：术语卡 3 张：验证者@8.23s×3.6s，MPC@14.43s×3.6s，时间锁@27.08s×3.6s
-- `hyperframes check`：0 error。warning：dead_stretch ×3（18.43–21.50、47.70–51.14、51.50–54.57）；文件过大；配音时长比槽短 0.06 s
-- `layout_lint`：通过（每 0.5 s 一次，查到 108.2 s）
-- 看过的图：3 张（8 帧拼图、52 s 单帧拼图、1.7 s + 52 s 拼图）
+- 术语卡 report：术语卡 5 张：安全芯片@26.34s×3.6s，电压故障注入@35.46s×3.6s，侧信道@49.25s×3.6s，Passphrase@65.61s×3.6s，ERC-7730@85.96s×3.6s
+- Starter build failure fixed: 「安全芯片」is not in L5 (第二种风险在芯片里) → anchored to L6；「电压故障注入」never spoken → anchored to「拉低」in L7.
+- Subtitle: 芯片守私钥，屏幕守意图
+- hyperframes check: 0 errors, passed (dead_stretch warnings only; kit known issue — motion lives on SVG attrs).
+- layout_lint: 版面检查通过（0.5 s step, to 114.1 s）.
+- Snapshot: 12 frames, 2 contact sheets viewed (2 images).
+- Camera route: socialD → supplyE (L0) → chipE (L5) → screenE (L15).
+- Segment-local extras: E_IFACE doc stack "接口定义" and E_FAKE small red browserWin (inside the screenE frame).
 
-## 衔接
-- 开场是 signD，摆出 D ⑥ 柜的全部物件（Bybit 展柜 + 多签界面、签名人 ×2、支票、权限卡、硬件钱包、盾牌、⑥ 牌）。按统筹的说明，还加上了 ④⑤ 牌和开场就可见的 ④⑤⑥ 徽章（位置和样式与 seg4 相同）。
-- L0 镜头移到 keysE。结尾停在 nftE，最后约 6 s 静止。
-
-## 未解决 / 备注
-- dead_stretch 警告还在：L3 已加了 bump / flash，沙漏也一直流到 L9，但警告没消失。可能是这几个变化太小，检测不到。只是 warning。
-- seg4 结尾时支票、权限卡等物件的具体状态（比如支票的红栏）没有对齐：这一段用的是默认状态，靠交叉淡化盖过去。
-- E 区镜头缩放约 0.66–0.76，人物和桌子偏小。三块屏幕变红（L10、L12）能看出来，但不算醒目。
+## Unresolved / notes
+- Code card D (x 60–620, y 300) sits over the left edge of the screenE frame (seed jar / tree / Passphrase lock visible there); lint finds no overlap, but it is busy.
+- hwWallet screen is only 70×40 local, so readable text is carried by world labels (Data: 0x095ea7b3… → 授权 / 500 USDC / Uniswap Router); the in-device screen swaps too.
+- L23 "字段对不上 ✕" replaces the "Uniswap Router" label (the field the fake front-end tried to change).

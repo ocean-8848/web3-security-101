@@ -145,7 +145,7 @@ flowchart LR
 | 1 | S：伪造 Deposit 事件 | F2 | 无抵押铸造 | 校验事件来源地址和最终性 | 低 | [12](../chapters/12-cross-chain-bridges.md) |
 | 2 | T：重放已签消息 | F5 | 重复铸造 | 已处理消息集合 | 低 | [09](../chapters/09-mev-signatures.md) |
 | 3 | T：跨链重用签名 | F4 | 在错误的链铸造 | 域分隔符包含链 ID 和合约地址 | 低 | [09](../chapters/09-mev-signatures.md) |
-| 4 | I：3 把守护者密钥泄露 | K | 可能损失全部资金 | HSM、独立运营方、每小时铸造上限 | **高** | [18](../chapters/18-wallet-key-management.md) |
+| 4 | I：3 把守护者密钥泄露 | K | 可能损失全部资金 | HSM、独立运营方、每小时铸造上限 | **高** | [20](../chapters/20-wallet-key-management.md) |
 | 5 | E：恶意升级铸造合约 | F6 | 全部资金 | 多签、时间锁、公开告警 | 中 | [10](../chapters/10-upgradeable-proxy.md) |
 | 6 | D：链 A 重组 | F2 | 重组后已铸造资产失去抵押 | 只处理已最终确定的区块 | 低 | [16](../chapters/16-consensus-chain-security.md) |
 

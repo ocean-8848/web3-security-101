@@ -1,27 +1,16 @@
-起始：CAMS.wide（= seg2 终点）
-结束：CAMS.guardD（= seg4 起点），最后 1 秒静止
+start: lineC
+end: backupC
 
-# ep20 seg3 自审
+# ep20 seg3 REVIEW
 
-- 术语卡 report：`术语卡 6 张：DNS@5.1s×3.6s，注册商@9.68s×3.6s，证书@27.81s×3.6s，委派@44.57s×3.6s，注册局锁@81.99s×3.6s，DNSSEC@88.2s×3.6s`（没有推迟，也没有偏短）
-- `npx hyperframes check`：通过，0 error。还剩 2 条 warning：composition_file_too_large（整条街的物件都在一个合成里），以及标题卡副标题 line_unread（segbase 默认 0–1.6 秒的标题卡，不归本段管）
-- `layout_lint`：版面检查通过
-- 看过的图：3 张（2 张拼图 + 1 张修改后的复查拼图）
+- 起始镜头 `CAMS.lineC`（starter 的 cam0），止于 `CAMS.backupC`（静止，文件头已写 `ends static on CAMS.backupC`）。镜头路线：lineC → genC (L2) → storeC (L11) → releaseC (L16) → backupC (L21)。
+- 术语卡 report：术语卡 5 张：靶号地址@13.51s×3.6s，GPU@20.5s×3.6s，遥测@63.56s×3.6s，GitHub secrets@87.68s×3.6s，CI@92.16s×3.6s（无推迟、无偏短）。
+- `npx hyperframes check`：0 error。警告：composition_file_too_large、narration 时长差 0.06s、3 处 dead_stretch（3.5–7.4s 牌子依次长出 + 传送带走动，L7 29–32s 门牌/金币 bump，L18 80–83s 红线淡入；画面里有小动作，采样器判不出，未加 data-hold）。
+- `layout_lint`：版面检查通过。
+- 看图：1 张 contact sheet（5 / 39.5 / 81.5 / 127.5s）。
+- 物件全部复用：kit safe/hwWallet/key/phone/dbLedger/browserWin/rack/person/clock；E01 signBoard/pipe/letter；E02 conveyor/prngCounter/gpuRig/addrPlate；E05 keycard。不支持 scale 的 gpuRig/safe/browserWin/rack 绕地面点包一层并换算 anchors。点阵、金币、支管、闸门、金条、云账户框、分离后的青蓝框为原生 SVG。时钟位置为段内补点（ADMIN_C 右后方）。
 
-## 镜头
-wide →（L0）dnsD →（L2）regD →（L3）dnsD →（L9）regD →（L17）guardD
-
-## 怎么处理的
-- E 区不在 D 区的镜头里，所以 L4–L8 用一个屏幕层的"浏览器小窗"（地址栏 `https://curve.fi` + 绿锁，按钮从"连接钱包"换成红色"授权"；L8 三个勾"域名 / 锁 / 证书"变灰）。L7 的青蓝虚线从小窗里的锁连到克隆站
-- L1 问号气泡沿管道从 E 的方向（画面右上）飞到路牌
-- L11 "引导到新域名"用勾选卡，没有用 wood 牌（BACKUP 不在 regD 里）。`bak` 牌"备用域名"在 L21 立起
-- L14 三块小路牌（compound / celer / ……，scale 0.55）放在注册商柜台左后。L16 加了第二个告警灯 `bcn2`，转起来后 celer 那块扳回去。主告警灯 `bcn` 在 L19 立起，配"监控"标签
-- 锁（0.5）和硬件密钥（0.6）是包一层缩小的，L17/L18 平移到立杆 / 柜台上
-
-## 规则更新（cam0 = 上段终点镜头时要放那一区的关键物件）
-cam0 = `wide`（全街），已经按 layout.mjs 放了 A/B/C/E/F 各区的关键物件，加上 D 区全部物件、石板路和管道。0.3 秒那张截图里，标题卡下面整条街都有东西，不是空网格。不需要再改。
-
-## 没解决的问题 / 交给统筹
-- **seg4 的首帧**：guardD 结束时，路牌是青蓝发光状态（DNSSEC），两把小锁挂在立杆上，硬件密钥在柜台上，告警灯和"备用域名"牌立着，迁移时钟、三块小路牌（中间那块已扳回，另外两块是红的）、管理员小人也在场。seg4 要从这一帧起步，就得补上这些物件（或者统筹接受这里有一点跳变）
-- **seg2 末帧**：写这段时 seg2 还没写完。这里的 wide 开场把全街每个区的主要物件都按默认状态放好了（管道 `flow: true`，cert 已经立着，cert2 还没出现）。要拿 seg2 实际的终态比一下（尤其是管道从 A 到 D 是否点亮）
-- 小路牌在 regD 里偏小
+## 未解决 / 留意
+- shared 镜头 genC / storeC / releaseC / backupC 的缩放约 0.57–0.83，物件在画面中偏小（layout 设计如此，没改）。
+- 事件卡里的金额挪到点阵图例里（避免右上卡片出框）：e2/e3/e4 文案已缩短。
+- 字幕按逐字估算计时，L0 牌子长出提前 0.5s 对齐口播。

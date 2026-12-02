@@ -1,16 +1,20 @@
-start: CAMS.gatesB (= seg2 end; L0 pushes to specB)
-end: CAMS.formalC (static from ~103.4 s; = seg4 cam0)
+start: CAMS.exitC (= seg2 end; zone C objects placed, so the title card sits on the full exit scene)
+end: CAMS.counterC (static from ~114.6 s; = seg4 cam0)
 
-# ep27 seg3 ③ 测试三层 — self-review
+# ep27 seg3 ③ 前排拦截 — self-review
 
-- Camera route: gatesB → specB (L0) → unitC (L4) → fuzzC (L6) → invC (L11) → formalC (L22).
-- 术语卡 3 张：舍入@47.49s×3.6s，重入@67.79s×3.6s，健康因子@92.89s×3.6s
-- `npx hyperframes check`: 0 errors. Warnings: composition file size, a 0.01 s tween overlap at t=0, title subtitle under its reading floor (segbase title card), dead_stretch at 4.7–8.1 s and 109.9–113.3 s (SVG motion inside #cam that the sampler does not see), text_below_floor (24 px code-card rows, 22 px xs labels).
-- `layout_lint`: passed (0.5 s step, through 118.2 s).
-- Images viewed: 2 contact sheets (8 frames, then 2 frames).
+- Camera route: L0 exitC → L1 heistA → L5 mintB → L7 `bAll` (segment-local: mint presses + addr plates + AMM + T3 sign + law dots) → L10 lawB → L18 counterC.
+- termCards report: 术语卡 3 张：延迟提款@8.59s×3.6s，临时限制令@63.55s×3.6s，风控名单@108.61s×3.6s
+- `hyperframes check`: passed, 0 errors. Warnings: file size (generated), narration slot 0.08 s longer than the audio, 3 × craft `dead_stretch` (17.3–20.4, 84.4–87.9, 104.6–107.9 s). Those times did not move when I added actions in those windows, so they look like they come from index.html/captions, not from the story timeline.
+- `layout_lint`: passed (checked every 0.5 s up to 117.5 s).
+- Images viewed: 1 contact sheet (0.3/23/46/71/86/96/108/117 s). Objects are recognisable and each frame matches its line: L3 key frame (reach arrow blocked at the time lock, switch, green cmETH frame, 43 dots), T3 + 45 dots, LIBRA docs + grey dots, 6-hour clock + 23 red dots flowing right, GENIUS doc, counter + risk list "命中" + gate down + robber walking to the OTC stall.
 
-Notes / unresolved
-- B zone (gates ①②③, belt, magnifier, beacons with "已结论" tags, gate-name labels, plane corner without labels) is placed here independently of seg2. Check seg2's last frame for small differences, such as green dots on the version card, labels, or wind lines. The crossfade covers small differences.
-- At the end frame, the callback arm stays extended and `bal2` is restored (fixed, tilt 6) before the camera reaches formalC. Gate ⑤ arm stays down.
-- Code-card rows are 24 px (shrunk from 30 px so the rows fit the card).
-- Version cards on the belt have no per-gate green dots in this segment.
+## Deviations / notes
+- Event and source share one card: the source is a second line inside the card, faded in at the line the BRIEF names. Card tops are staggered 120–136 px so check doesn't flag them as stacked.
+- L13: there's no padlock in the law corner, so "锁打开" is shown as the 58 teal dots turning grey and hollow, labelled "冻结解除". "解除冻结" slides over "临时限制令".
+- L6 padlock is a new local lock dropped onto the middle attacker address plate (zb(-450,215)); the layout's LOCK_B locks are not placed.
+- Local positions: engineer za(-520,-120), "执法请求" doc zb(1000,150) (faded out at L14 before the 6-hour clock appears).
+- Hero coins (A), out-coins (B), C coins, car plate and the C sign are not placed in this segment.
+
+## Unresolved
+- I didn't read seg2's final state, so exit labels or coin states from seg2's last frame may not match exactly. The crossfade and title card cover the first 1.6 s.

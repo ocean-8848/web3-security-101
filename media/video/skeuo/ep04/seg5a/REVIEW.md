@@ -11,7 +11,7 @@
 - `hyperframes check`：0 error。保留的 warning：
   - `dead_stretch`（9.3–13.6、14.1–17.5、38.6–41.6 s）：这几段的动作在 `#cam` 里（钩子臂、币飞行、标签、闸杆），取样器看不到（kit README 已知事项），抽帧确认在动。
   - `clip_media_fit`：配音 95.84 s，槽 95.92 s，末尾 0.08 s 是静止画面，有意保留。
-  - `composition_file_too_large`：静态几何烘焙进 HTML，与 ep29 / ep03 做法相同。
+  - `composition_file_too_large`：静态几何烘焙进 HTML，与 ep33 / ep03 做法相同。
 - 逐句中点 + 0.8 s + 段尾抽帧，共 7 轮（review/r1–r7，final）；另在三次钩子臂按压的最高点（17.4、48.7、71.85 s）单独抽帧，确认指尖按到目标按钮 / 投币口。
 
 ## 自审改过的问题

@@ -14,7 +14,7 @@
 
 ## 开场：价格是新的，也是错的
 
-2026 年 2 月 15 日，Moonwell 在 Base 上执行治理提案 MIP-X48 后，cbETH 的美元价格只用了 cbETH/ETH 汇率。合约把约 2,200 美元的 cbETH 报成约 1.12 美元。清算机器人清算了 1,096.317 枚 cbETH，协议留下约 178 万美元坏账（[The Block](https://www.theblock.co/post/390302/defi-lending-protocol-moonwell-hit-with-1-8-million-bad-debt-after-oracle-misconfiguration)）。
+2026 年 2 月 15 日，Moonwell 在 Base 上执行治理提案 MIP-X39 后，cbETH 的美元价格只用了 cbETH/ETH 汇率。合约把约 2,200 美元的 cbETH 报成约 1.12 美元。清算机器人清算了 1,096.317 枚 cbETH，协议留下约 178 万美元坏账（[The Block](https://www.theblock.co/post/390302/defi-lending-protocol-moonwell-hit-with-1-8-million-bad-debt-after-oracle-misconfiguration)）。
 
 <details class="predict"><summary>🤔 先猜再看：这个价格大于 0，并且刚刚更新。只检查正值和时效，能拦住这次错误吗？</summary>
 
@@ -239,7 +239,7 @@ BNB Chain 早期 DeFi 生态快速扩张，大量协议使用 PancakeSwap 池子
 3. 读取链下预言机时，检查正值、时效、上下限、精度；L2 上检查排序器状态。
 4. 关键资产使用多源价格，源之间偏离超过阈值时暂停。
 5. 对低流动性抵押品设置供应上限（Supply Cap）和更低的抵押率。
-6. 把"一笔交易内借款 + 还款"的模式纳入监控告警（[27 章](27-audit-testing-workflow.md)）。
+6. 把"一笔交易内借款 + 还款"的模式纳入监控告警（[31 章](31-audit-testing-workflow.md)）。
 
 ### 7.1 用代码验证修复
 

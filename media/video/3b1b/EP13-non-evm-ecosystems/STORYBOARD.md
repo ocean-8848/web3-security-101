@@ -1,6 +1,6 @@
 # EP13 非 EVM 生态：换一种账户模型，换哪些检查（脚本与分镜）
 
-> 来源：《Web3 安全学习手册》第 13 章 [handbook/chapters/13-non-evm-ecosystems.md](../../13-non-evm-ecosystems.md)。
+> 来源：《Web3 安全学习手册》第 13 章 [handbook/chapters/13-non-evm-ecosystems.md](../../../../handbook/chapters/13-non-evm-ecosystems.md)。
 > 风格：3Blue1Brown 式，深色背景，一次引入一个新对象。旁白：微软云希 `zh-CN-YunxiNeural`（语速 +5%，音调 +3Hz）。
 > 成片：`../output/EP13-non-evm-ecosystems.mp4`（1920×1080，30 fps，7 分 34 秒）＋ `.srt` 字幕。旁白原文见 [narration.json](narration.json)，时间见 [cues.json](cues.json)。
 

@@ -1,6 +1,6 @@
 # EP03 EVM 与 Solidity 基础：一次调用里，谁是 msg.sender（脚本与分镜）
 
-> 来源：《Web3 安全学习手册》第 03 章 [handbook/chapters/03-evm-solidity-basics.md](../../03-evm-solidity-basics.md)。
+> 来源：《Web3 安全学习手册》第 03 章 [handbook/chapters/03-evm-solidity-basics.md](../../../../handbook/chapters/03-evm-solidity-basics.md)。
 > 风格：3Blue1Brown 式，深色背景，画面上只放当前要讲的对象，一次引入一个新对象。旁白：微软云希 `zh-CN-YunxiNeural`（edge-tts，语速 +5%，音调 +3Hz）。
 > 成片：`../output/EP03-evm-solidity-basics.mp4`（1920×1080，30 fps，7 分 0 秒）＋ `.srt` 字幕。旁白原文在 [narration.json](narration.json)，镜头时间由配音长度决定，见 [cues.json](cues.json)。
 

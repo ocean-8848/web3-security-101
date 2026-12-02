@@ -6,7 +6,7 @@
 > 3. 使用 `RLP-1`–`RLP-9` 清单评估 Rollup 协议部署与交易所接入风险。
 >
 > 前置章节：[C00 以太坊](C00-ethereum.md)、[C03 Mantle](C03-mantle.md)、[14 ZK 与证明系统](../chapters/14-zk-proof-systems.md)、[16 共识层与链级安全](../chapters/16-consensus-chain-security.md)
-> 配套章节：[X32 L2、跨链桥与预言机运营方](../architecture/X32-l2-bridge-oracle-ops.md) ｜ 交互实验：[链迁移检查](../interactive/chain-porting-lab.html)
+> 配套章节：[X27 L2、跨链桥与预言机运营方](../architecture/X27-l2-bridge-oracle-ops.md) ｜ 交互实验：[链迁移检查](../interactive/chain-porting-lab.html)
 > 最后核对：2026-11-23
 
 ## 开场：同一份 Solidity 源码，为什么换一条 L2 就会算错地址甚至锁死资金
@@ -57,6 +57,8 @@ flowchart TB
 | `msg.value` 与系统调用 | 与主网一致 | 与主网一致 | `delegatecall` / `msg.value` 经 `MsgValueSimulator` 处理，手写内联汇编调用易踩坑 | 避免在 zkSync 中用裸 `assembly { call(...) }` 转发 ETH，使用标准高级调用 |
 | Gas 模型与 `2300 gas` | 额外收取 L1 数据费 | 二维 Gas + Stylus（WASM 合约互操作） | 独有 Ergs / 计费表，冷热存储与系统调用开销不同 | 弃用 `transfer()`/`send()`，避免硬编码固定 Gas 限额 |
 | L1→L2 跨层消息 | 触发地址别名（`addr + 0x1111...1111`） | 触发地址别名 + **Retryable Ticket（重试票据）** | L1→L2 优先队列与别名机制 | 合约发出的 L1→L2 消息需校验别名后地址；Arbitrum 重试票据必须防过期丢资金 |
+
+> 🧪 动手验证：打开[链迁移风险检查器](../interactive/chain-porting-lab.html)，勾选 `block.number`、`CREATE2`、`2300 gas` 与排序器假设，生成风险清单并对照上表标出部署到 Arbitrum 与 zkSync Era 前必须修改的条款。
 
 ## 4. 核心漏洞模式与案例深潜
 

@@ -1,6 +1,6 @@
 # 第 06 章：算术与精度 · 分镜
 
-全片约 10.9 分钟（651.7 秒）（不含段间间隔），6 个工程：seg1、seg2、seg3、seg4、seg5a、seg5b（都在 `hf/ep06/` 下）。讲稿 `script.json`，逐句时间见各段 `timing.json`。统一视觉、颜色语义、字号、运动、段首段尾规则见 `../PIPELINE.md` 第 0、4 节和 `../ep29/BRIEF-FULL.md` 第 2、3、5 节，这里不重抄。
+全片约 10.9 分钟（651.7 秒）（不含段间间隔），6 个工程：seg1、seg2、seg3、seg4、seg5a、seg5b（都在 `hf/ep06/` 下）。讲稿 `script.json`，逐句时间见各段 `timing.json`。统一视觉、颜色语义、字号、运动、段首段尾规则见 `../PIPELINE.md` 第 0、4 节和 `../ep33/BRIEF-FULL.md` 第 2、3、5 节，这里不重抄。
 
 胶囊（`sections`）：① 一次只错一点点 ② 五类缺陷 ③ 舍入方向 ④ 金库通胀 ⑤ 守住余数。seg5b 属于 ⑤ 的后半段，用小标签"今天能做什么"过渡，不出大标题卡。
 
@@ -59,7 +59,7 @@
 - ep03：`contractMachine`（BEC 合约、Balancer 池、Uranium 池、KyberSwap 池，铭牌各写名字）、`slotCabinet` + `byteBlock`（截断、移位）、`signboard`（seg5b 可选）。
 - 点阵：用 kit.css 的点阵样式（每点 = 1 个最小单位），seg1、seg2 L16–L19、seg4 L8–L11 用。
 
-## 3. 代码卡（每张只放关键 3–6 行，JetBrains Mono，白底墨字（kit 代码卡样式，与 ep29 相同），红色虚线从某一行连到场景物件）
+## 3. 代码卡（每张只放关键 3–6 行，JetBrains Mono，白底墨字（kit 代码卡样式，与 ep33 相同），红色虚线从某一行连到场景物件）
 
 - **卡 A · BEC**（seg2 L5–L10）：
   ```

@@ -11,7 +11,7 @@
 - `hyperframes check`：0 error。保留的 warning：
   - `dead_stretch` 71.9–75.5 s：这段的动作在 `#cam` 里的 SVG（沙漏流沙、抽屉拉出、绿框）和世界标签，取样器看不到（kit README 已知事项）。
   - `clip_media_fit`：配音 93.34 s，槽 93.42 s，末尾 0.08 s 是静止画面，有意保留。
-  - `composition_file_too_large`：静态几何烘焙进 HTML，与 ep29 做法相同。
+  - `composition_file_too_large`：静态几何烘焙进 HTML，与 ep33 做法相同。
 - 逐句中点 + 0.8 s + 段尾抽帧，看了 5 轮（review/r1–r6）。
 
 ## 自审改过的问题

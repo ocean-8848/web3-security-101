@@ -1,6 +1,6 @@
 # EP06 算术与精度：差一个 wei，为什么能丢一个金库（脚本与分镜）
 
-> 来源：《Web3 安全学习手册》第 06 章 [handbook/chapters/06-arithmetic-precision.md](../../06-arithmetic-precision.md)。
+> 来源：《Web3 安全学习手册》第 06 章 [handbook/chapters/06-arithmetic-precision.md](../../../../handbook/chapters/06-arithmetic-precision.md)。
 > 风格：3Blue1Brown 式，深色背景，画面上只放当前要讲的对象，一次引入一个新对象。旁白：微软云希 `zh-CN-YunxiNeural`（edge-tts，语速 +5%，音调 +3Hz）。
 > 成片：`../output/EP06-arithmetic-precision.mp4`（1920×1080，30 fps，7 分 41 秒）＋ `.srt` 字幕。旁白原文在 [narration.json](narration.json)，镜头时间由配音长度决定，见 [cues.json](cues.json)。
 

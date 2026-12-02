@@ -1,280 +1,266 @@
-// ep27/seg3「③ 测试三层」— 画面生成脚本（kit/segbase.mjs）。运行：node src/build-story.mjs
-// 读 kit/SEGBASE.md。起始镜头 CAMS.gatesB（BRIEF）。
+// ep27/seg3「③ 前排拦截」— 画面生成脚本（kit/segbase.mjs）。运行：node src/build-story.mjs
+// 读 kit/SEGBASE.md。起始镜头 CAMS.exitC（BRIEF）。
 // 可用镜头（shared/layout.mjs 的 CAMS）：
-//   wide         全景：A 展台 + B–E 整条流水线，八道关口都在画内（seg2 L0–L3、L13–L17、L21；seg6 L1、L11 结束卡）
-//   incidentA    A 售货机 + 攻击者 + 流出的币 + 点阵（seg1 起点 L0–L5）
-//   versionA     A 两张版本卡 + 审计报告 + 公章 + 题卡 + 售货机（seg1 L6–L11 终点；seg2 起点）
-//   planeB       B 比喻角：模型飞机 + 图纸 + 风洞 + 公章 + 黑匣子 + 塔 + 扳手 + 焊死投递箱（seg2 L4–L12）
-//   gatesB       B 关口 ①②③ + 传送带 + 放大镜 + 告警灯（seg2 L18–L23 终点；seg3 起点）
-//   specB        B 规格台 + 规格文件 + 天平 + 角色板 + 编码规范（seg3 L0–L3）
-//   unitC        C 阅卷机 + 答题卡 + 关口 ④（seg3 L4–L5）
-//   fuzzC        C 摇奖机 + 金库份额机 + 份额 + 台秤 + 取整刀（seg3 L6–L10；代码卡 A 在左侧）
-//   invC         C 银行柜台 + 回调臂 + 顺序条 + 天平 + 按钮面板 + 不变量清单（seg3 L11–L21；代码卡 B 在右侧）
-//   formalC      C 证明卡 + 数学库机器 + 小工程师 + 关口 ⑤（seg3 L22–L24 终点；seg4 起点）
-//   auditD       D 冰封版本卡 + 规格文件 + 两名审计 + 竞赛小人 + 竞赛牌 + 修复单 + 编译器手册 + 关口 ⑥（seg4 L0–L7）
-//   deployD      D 笔记本 + 链 + 浏览器 + 部署账户 + 钥匙 + 多签保险柜 + 时间锁 + 关口 ⑦（seg4 L8–L12）
-//   chainD       D 三块链牌 + 刻度尺 + 时钟 + 回执签 + 两枚币 + 分叉扳道器（seg4 L13–L19 终点；seg5 起点）
-//   monitorE     E 关口 ⑧ + 合约 + 监控墙 + 赏金（seg5 L0–L7）
-//   warE         E 值班 + 闸刀 + 作战室 + 安全地址 + 冻结 + 公告，带上合约和告警灯（seg5 L8–L14）
-//   methE        E mETH 售货机 + 沙漏 + 闸刀 + 塔 + cmETH 币（seg5 L15–L19 终点；seg6 起点 L0）
-//   checkE       E 核对台：审计版本卡 + 线上字节码 + 放大镜 + 证明卡 + 改动小卡（seg6 L2–L10）
+//   wide         全景：整座追赃城（seg2 L2–L6、L15–L20；seg6 L7–L13 结束卡）
+//   heistA       A 被盗现场：热钱包 + 五枚币 + 攻击者 + 暂停闸 + 时间锁 + mETH 机器 + cmETH 份额（seg1 起点 L0–L1；seg3 L1–L4）
+//   mintB        B 发行方：两台铸币机 + 攻击者地址牌 + 冻结锁 + 37 分钟钟 + AMM 池 + 点阵（seg1 L2–L12 终点；seg2 起点 L0–L1；seg3 L5–L10）
+//   lawB         B 右半法规角：限制令 / 解除冻结 / 公章 / T3 牌 / GENIUS / 6 小时钟，右边缘露出 C 的跨链桥（seg3 L11–L17）
+//   exitC        C 出城口：四个出口 + 关卡 + 分散地址 + 国道 + 劫匪（seg2 L7–L14、L21–L22 终点；seg3 起点 L0）
+//   counterC     C 交易所柜台 + 风控名单 + 关卡特写（seg3 L18–L20 终点；seg4 起点 L0）
+//   chainD       D 链级冻结：链 + 验证者转台 + 多签保险箱 + 安全委员会（seg4 L1–L9）
+//   talkD        D 谈判：喊话塔 + 赏金信封 + 归还签 + 点阵（seg4 L10–L15）
+//   courtD       D 法院：天平 + 云存储桶 + 私钥 + 沙漏 + 两份文件（seg4 L16–L20 终点；seg5 起点）
+//   warE         E 作战室：工位 + 告警灯 + 时钟 + 暂停闸 + 地址清单（seg5 L0–L3、L15–L16）
+//   notifyE      E 通知：地址清单 + 五封信 + 五块收件牌 + 登记台（seg5 L4–L6）
+//   prepE        E 准备：喊话塔（左）+ 证据保全相机 + 机柜 + 报案 + 安全港盾 + 监控放大镜 + 值守板（seg5 L7–L14、L17 终点；seg6 起点）
+//   userE        E 用户角：你 + 手机 + 全新地址 + 新助记词 + 新设备 + 两份记录 + 追回诈骗者（seg6 L0–L6）
 import { segInit, codeCard, codeRowY, ck, kw, evt, gtag, at, Wp, f } from "../../../kit/segbase.mjs";
 import * as O from "../../../kit/objects.mjs";
-import * as X from "../../kit-ext/objects-ext.mjs";
 import * as E1 from "../../../ep01/kit-ext/objects-ext.mjs";
 import * as E2 from "../../../ep02/kit-ext/objects-ext.mjs";
 import * as E3 from "../../../ep03/kit-ext/objects-ext.mjs";
 import * as E4 from "../../../ep04/kit-ext/objects-ext.mjs";
-import * as E5 from "../../../ep05/kit-ext/objects-ext.mjs";
 import * as E6 from "../../../ep06/kit-ext/objects-ext.mjs";
-import * as E7 from "../../../ep07/kit-ext/objects-ext.mjs";
-import * as E14 from "../../../ep14/kit-ext/objects-ext.mjs";
-import * as E22 from "../../../ep22/kit-ext/objects-ext.mjs";
+import * as E8 from "../../../ep08/kit-ext/objects-ext.mjs";
+import * as E11 from "../../../ep11/kit-ext/objects-ext.mjs";
 import * as L from "../../shared/layout.mjs";
+// ends static on CAMS.counterC
 
-// ends static on CAMS.formalC
-const S = segInit(import.meta.url, { cams: L.CAMS, ext: [E1, E2, E3, E4, E5, E6, E7, E14, E22, X] });
+// 段内镜头：B 区铸币机 + T3 牌 + 法规角点阵（L7–L9）
+const bAll = L.fit([L.rect(L.MINT[0], "mintPress"), L.rect(L.MINT[1], "mintPress"), ...L.ADDR_B.map((q) => L.rect(q, "addrPlate")),
+  L.rect(L.AMM, "ammPool"), L.rect(L.T3, "signPlate"), L.rect(L.DOTS_LAW, "dotsLaw")], [100, 280, 1820, 860], 1.4);
+const S = segInit(import.meta.url, { cams: { ...L.CAMS, bAll }, ext: [E1, E2, E3, E4, E6, E8, E11] });
 const { A, put, add, lb, pin, up, LS, LE, w, we } = S;
+const P = (o) => at(o);                                         // 世界画布点
+const zc = (U0) => (du, dv) => ({ u: U0 + du, v: dv });
+const za = zc(0), zb = zc(3200), zC = zc(6900);
+/** 不支持 opts.scale 的物件：绕地面点包一层并换算 anchors；hid 给出时整组先隐藏 */
+function wput(key, o, r, k, dy = 0, hid) {
+  const [gx, gy] = P(o), sc = (p) => [gx + (p[0] - gx) * k, gy + (p[1] - gy) * k];
+  put(key, o, r, dy, { wrap: (svg) => { const g = `<g transform="translate(${gx},${gy}) scale(${k}) translate(${-gx},${-gy})">${svg}</g>`; return hid ? S.hid(hid, g) : g; } });
+  for (const n of Object.keys(A[key])) { const v = A[key][n]; if (Array.isArray(v) && typeof v[0] === "number" && v.length === 2) A[key][n] = sc(v); }
+}
+const poly = (pts, attrs) => `<polygon points="${pts.map((p) => P(p).map((x) => x.toFixed(1)).join(",")).join(" ")}" ${attrs}/>`;
+/** 点阵：n 点，cols 列，原生 SVG 圆，整组隐藏 */
+function dots(id, o, n, cols, { fill = "#1f9d55", stroke = "none", sp = 20, r = 6.5 } = {}) {
+  const [x0, y0] = P(o); let s = "";
+  for (let i = 0; i < n; i++) s += `<circle cx="${x0 + 10 + (i % cols) * sp}" cy="${y0 + 10 + Math.floor(i / cols) * sp}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`;
+  add(o, S.hid(id, s), 900);
+}
 
 // ---------------------------------------------------------------- 世界物件（put(key, 位置, 物件(位置, { id: key }))）
-/** 不支持 opts.scale 的物件：绕地面点包一层缩放，并换算 anchors（SEGBASE 常见坑 1） */
-const wput = (key, o, r, k, dy = 0, extra = {}) => {
-  const [gx, gy] = at(o), sc = (p) => [gx + (p[0] - gx) * k, gy + (p[1] - gy) * k];
-  put(key, o, r, dy, { ...extra, wrap: (svg) => `<g transform="translate(${gx},${gy}) scale(${k}) translate(${-gx},${-gy})">${svg}</g>` });
-  const isP = (v) => Array.isArray(v) && v.length >= 2 && typeof v[0] === "number" && typeof v[1] === "number";
-  for (const [n, v] of Object.entries(A[key])) if (isP(v)) A[key][n] = sc(v); else if (Array.isArray(v) && v.every(isP)) A[key][n] = v.map(sc);
-};
-const zcard = (o) => ({ ...o, z: L.BELT_Z });
-// 传送带（B、C 两段）+ 关口 ①–⑤
-put("beltB", L.BELT[0].o, E2.conveyor(L.BELT[0].o, { id: "beltB", len: L.BELT[0].len, width: L.BELT_W }));
-put("beltC", L.BELT[1].o, E2.conveyor(L.BELT[1].o, { id: "beltC", len: L.BELT[1].len, width: L.BELT_W }));
-const GATES = [...L.B_GATES, ...L.C_GATES], GN = ["①", "②", "③", "④", "⑤"];
-const GNAME = ["规格与威胁模型", "编码规范", "静态分析", "测试", "形式化验证"];
-GATES.forEach((o, i) => wput(`g${i + 1}`, o, O.checkpoint(o, { id: `g${i + 1}`, n: GN[i], road: false }), 0.6));
-put("cardB", L.B_CARD, E4.punchCard(zcard(L.B_CARD), { id: "cardB", kind: "card", title: "版本", scale: 0.7 }), 0.2);
-put("cardC", L.C_CARD, E4.punchCard(zcard(L.C_CARD), { id: "cardC", kind: "card", title: "版本", scale: 0.7 }), 0.2);
-put("magB", L.B_MAG, O.magnifier(L.B_MAG, { id: "magB", z: 150 }), 0.5);
-L.B_BEACONS.forEach((o, i) => put(`bcn${i}`, o, O.beacon(o, { id: `bcn${i}` })));
-// B 比喻角（gatesB 起始画面左下角能看到，不加标签）
-put("plane", L.B_PLANE, X.planeModel(L.B_PLANE, { id: "plane", scale: 0.9 }));
-put("bprint", L.B_BLUEPRINT, O.doc(L.B_BLUEPRINT, { id: "bprint", title: "图纸", w: 140, h: 110 }));
-wput("sealB", L.B_SEAL, O.seal(L.B_SEAL, { id: "sealB" }), 0.6);
-wput("hsmB", L.B_HSM, O.hsm(L.B_HSM, { id: "hsmB", plate: "黑匣子" }), 0.6);
-wput("towerB", L.B_TOWER, O.tower(L.B_TOWER, { id: "towerB" }), 0.5);
-put("wrench", L.B_WRENCH, E22.wrench(L.B_WRENCH, { id: "wrench", scale: 0.8 }));
-put("burn", L.B_BURN, E6.burnBox(L.B_BURN, { id: "burn", plate: "不可升级", scale: 0.6 }));
-// B 规格台
-wput("deskB", L.B_DESK, O.desk(L.B_DESK, { id: "deskB" }), 0.6);
-put("spec", L.B_SPEC, O.doc(L.B_SPEC, { id: "spec", title: "规格", lines: ["前置条件", "后置条件", "不变量"], standing: true, w: 120, h: 150 }), 0, { grow: true });
-wput("bal", L.B_BAL, E1.balance(L.B_BAL, { id: "bal" }), 0.6);
-wput("roles", L.B_ROLES, E5.roleBoard(L.B_ROLES, { id: "roles", title: "特权角色" }), 0.6);
-wput("manual", L.B_MANUAL, E3.manual(L.B_MANUAL, { id: "manual", title: "编码规范", sub: "" }), 0.6);
-put("signB", L.B_SIGN, E1.signBoard(L.B_SIGN, { id: "signB", style: "plate", text: "设计台" }));
-// C 单元测试
-put("gm", L.C_GRADER, E14.gradingMachine(L.C_GRADER, { id: "gm", title: "单元测试", scale: 0.7 }));
-put("sheet", L.C_SHEET, E14.answerSheet(L.C_SHEET, { id: "sheet", title: "想到的情况", scale: 0.7 }));
-// C 模糊测试
-wput("lot", L.C_LOTTERY, E2.lottery(L.C_LOTTERY, { id: "lot", plate: "随机输入" }), 0.6);
-put("disp", L.C_DISP, E6.shareDispenser(L.C_DISP, { id: "disp", scale: 0.7 }));
-put("cert", L.C_CERT, E6.shareCert(L.C_CERT, { id: "cert", scale: 0.8 }));
-put("scl", L.C_SCALE, E7.scale(L.C_SCALE, { id: "scl", scale: 0.7 }));
-put("rc", L.C_CUTTER, E6.roundCutter(L.C_CUTTER, { id: "rc", scale: 0.55, labels: { L: "金库", R: "用户" } }));
-// C 不变量测试
-put("bank", L.C_COUNTER, E4.tellerCounter(L.C_COUNTER, { id: "bank", scale: 0.7, sign: "银行", cash: 4 }));
-put("cba", L.C_CALLBACK, E4.callbackArm(L.C_CALLBACK, { id: "cba", scale: 0.7, s: 0, target: A.bank.slot }));
-wput("bal2", L.C_BAL, E1.balance(L.C_BAL, { id: "bal2" }), 0.7);
-wput("panel", L.C_PANEL, E5.funcPanel(L.C_PANEL, { id: "panel", buttons: ["存款", "取款", "转账"], title: "BANK · 外部函数" }), 0.6);
-put("invl", L.C_INVLIST, O.doc(L.C_INVLIST, { id: "invl", title: "不变量清单", lines: ["余额 ≥ 存款", "取回 ≤ 存入", ""], standing: true, w: 120, h: 150 }), 0, { grow: true });
-// C 形式化验证
-put("proof", L.C_PROOF, E2.proofCard(L.C_PROOF, { id: "proof", missing: true }));
-wput("math", L.C_MATHLIB, E3.contractMachine(L.C_MATHLIB, { id: "math", name: "数学库" }), 0.5);
-put("eng", L.C_ENG, O.person(L.C_ENG, { id: "eng", role: "engineer", scale: 0.45 }), 0, { grow: true });
-put("signC", L.C_SIGN, E1.signBoard(L.C_SIGN, { id: "signC", style: "plate", text: "测试车间" }));
+// 石板路 + 资金管（全程），国道（C 出城后）
+add({ u: 0, v: 0 }, poly([{ u: L.ROAD.u0, v: L.ROAD.v0 }, { u: L.ROAD.u1, v: L.ROAD.v0 }, { u: L.ROAD.u1, v: L.ROAD.v1 }, { u: L.ROAD.u0, v: L.ROAD.v1 }],
+  `fill="#dcd6cb" stroke="#c4bcae" stroke-width="2"`), -1e6);
+add(L.HIGHWAY, poly([zC(1700, -230), zC(2900, -230), zC(2900, 230), zC(1700, 230)], `fill="#c9c6c0" stroke="#aaa59c" stroke-width="2"`)
+  + poly([zC(1750, -6), zC(2850, -6), zC(2850, 6), zC(1750, 6)], `fill="#fffdf8" opacity="0.9"`), -1e6 + 1);
+put("pipe", L.PIPE.o, E1.pipe(L.PIPE.o, { id: "pipe", pts: L.PIPE.pts, r: 8, flowColor: "#e0453a" }), -1e6 + 2);
+
+// A 被盗现场
+put("hotsafe", L.HOTSAFE, O.safe(L.HOTSAFE, { id: "hotsafe", variant: "hot", plate: "热钱包", open: 105, state: "broken" }));
+put("atkA", L.ATK_A, O.person(L.ATK_A, { id: "atkA", role: "attacker", scale: L.ATK_A.scale }));
+wput("pause", L.PAUSE_A, O.knifeSwitch(L.PAUSE_A, { id: "pause", on: false, text: "协议暂停" }), 0.7);
+wput("tlock", L.TLOCK_A, E1.timeLock(L.TLOCK_A, { id: "tlock", frac: 1 }), 0.6);
+wput("meth", L.METH, E3.contractMachine(L.METH, { id: "meth", name: "mETH" }), 0.55);
+L.CMETH.forEach((q, i) => put(`cm${i}`, q, E6.shareCert(q, { id: `cm${i}`, scale: q.scale, text: "cmETH", stand: true })));
+add(L.CMETH[0], S.hid("cmGlow", poly([za(1190, -240), za(1650, -240), za(1650, -100), za(1190, -100)], `fill="#1f9d55" fill-opacity="0.12" stroke="#1f9d55" stroke-width="4" stroke-dasharray="10 6"`)), -40);
+const ENG_A = za(-520, -120);
+put("engA", ENG_A, O.person(ENG_A, { id: "engA", role: "engineer", scale: 0.5 }), 0, { grow: true });
+put("signA", L.SIGN_A, E1.signBoard(L.SIGN_A, { id: "signA", style: "plate", text: "被盗现场" }));
+dots("dA", L.DOTS_A, 43, 11, { sp: 26, r: 8.5 });
+{ const [x0, y0] = P(L.DOTS_A); add(L.DOTS_A, S.hid("dAring", `<rect x="${x0 - 14}" y="${y0 - 14}" width="318" height="132" rx="40" fill="none" stroke="#1f9d55" stroke-width="5"/>`), 901); }
+// 攻击者伸向 mETH 出口 → 被时间锁挡住
+{ const a0 = up(A.atkA.top, 4), a1 = A.tlock.center, mx = (a0[0] + a1[0]) / 2, my = Math.min(a0[1], a1[1]) - 120;
+  add(L.TLOCK_A, S.hid("reach", `<path d="M${a0[0]} ${a0[1]} Q${mx} ${my} ${a1[0] - 30} ${a1[1] + 10}" fill="none" stroke="#e0453a" stroke-width="5" stroke-dasharray="12 8"/>
+    <g transform="translate(${a1[0] - 30},${a1[1] + 10})"><circle r="24" fill="#fff" stroke="#e0453a" stroke-width="4"/><path d="M-11 -11L11 11M11 -11L-11 11" stroke="#e0453a" stroke-width="5" stroke-linecap="round"/></g>`), 600); }
+
+// B 发行方路口（铸币机一侧）
+L.MINT.forEach((q, i) => put(`mint${i}`, q, E11.mintPress(q, { id: `mint${i}`, scale: q.scale, plate: ["USDT", "USDC"][i] })));
+L.ADDR_B.forEach((q, i) => wput(`addrB${i}`, q, E2.addrPlate(q, { id: `addrB${i}`, text: "攻击者地址" }), q.scale));
+const LKB = zb(-450, 215);
+wput("lkB", LKB, O.padlock(LKB, { id: "lkB" }), 0.6, 0, "lkBg");
+put("clk37", L.CLOCK_B[0], O.clock(L.CLOCK_B[0], { id: "clk37" }));
+put("amm", L.AMM, E8.ammPool(L.AMM, { id: "amm", scale: L.AMM.scale, labelL: "USDT", labelR: "ETH" }));
+put("signB", L.SIGN_B, E1.signBoard(L.SIGN_B, { id: "signB", style: "plate", text: "发行方路口" }));
+// B 法规角
+put("t3", L.T3, E1.signBoard(L.T3, { id: "t3", style: "plate", text: "T3 金融犯罪部门", size: 34 }), 0, { grow: true });
+const DOC_REQ = zb(1000, 150);
+put("dreq", DOC_REQ, O.doc(DOC_REQ, { id: "dreq", title: "执法请求", standing: true, lines: ["请求冻结", "地址 · 金额"] }), 0, { grow: true });
+wput("seal", L.SEAL_B, O.seal(L.SEAL_B, { id: "seal", markText: "法院", stamped: false }), L.SEAL_B.scale);
+put("dtro", L.DOC_TRO, O.doc(L.DOC_TRO, { id: "dtro", title: "临时限制令", standing: true, stampText: "法院", lines: ["冻结 USDC", "约 5760 万美元"] }), 0, { grow: true });
+put("dlift", L.DOC_LIFT, O.doc(L.DOC_LIFT, { id: "dlift", title: "解除冻结", standing: true, lines: ["8 月 · 法官", "未证明不可弥补损害"] }), 400, { grow: true });
+put("dgen", L.DOC_GENIUS, O.doc(L.DOC_GENIUS, { id: "dgen", title: "GENIUS 法案", standing: true, lines: ["冻结", "扣押", "阻止转账"] }), 0, { grow: true });
+put("clk6", L.CLOCK_B[1], O.clock(L.CLOCK_B[1], { id: "clk6" }), 0, { grow: true });
+dots("dT3", L.DOTS_LAW, 45, 15);
+dots("dTro", L.DOTS_LAW, 58, 15, { fill: "#2aa3c9" });
+dots("dTroG", L.DOTS_LAW, 58, 15, { fill: "none", stroke: "#a39d92" });
+dots("dDrift", L.DOTS_LAW, 23, 12, { fill: "#e0453a" });
+
+// C 出城口
+wput("bridge", L.BRIDGE, E1.bridge(L.BRIDGE, { id: "bridge" }), L.BRIDGE.scale);
+wput("mixer", L.LOTTERY, E2.lottery(L.LOTTERY, { id: "mixer", plate: "混币器" }), L.LOTTERY.scale);
+put("stall", L.STALL, E8.marketStall(L.STALL, { id: "stall", scale: L.STALL.scale, head: "场外交易" }));
+put("counter", L.COUNTER, E4.tellerCounter(L.COUNTER, { id: "counter", scale: L.COUNTER.scale, sign: "交易所 · 风控" }));
+L.CHECKS.forEach((q, i) => wput(`chk${i}`, q, O.checkpoint(q, { id: `chk${i}`, n: "①②③④"[i], armUp: true }), q.scale));
+put("rdoc", L.RISKDOC, O.doc(L.RISKDOC, { id: "rdoc", title: "风控名单", standing: true, lines: ["地址 4", "地址 5", "地址 6"] }));
+L.ADDR_C.forEach((q, i) => wput(`addrC${i}`, q, E2.addrPlate(q, { id: `addrC${i}`, text: `地址 ${i + 1}` }), q.scale));
+put("robber", L.ROBBER, O.person(L.ROBBER, { id: "robber", role: "attacker", scale: L.ROBBER.scale }));
+// L20 劫匪绕开柜台 → 场外交易摊（红虚线箭头）
+const RB = P(L.ROBBER), RT = P(zC(560, -300)), RM = P(zC(1250, -60));
+add(zC(560, -300), S.hid("dodge", `<path d="M${RB[0]} ${RB[1] - 20} Q${RM[0] + 60} ${RM[1] + 90} ${RT[0] + 24} ${RT[1] + 6}" fill="none" stroke="#e0453a" stroke-width="5" stroke-dasharray="12 8"/>
+  <path d="M${RT[0] + 4} ${RT[1] - 4} l30 -4 l-14 24 z" fill="#e0453a"/>`), 2000);
 
 // ---------------------------------------------------------------- 世界标签（默认隐藏，用 pop 出现）
-// 关口名（seg2 结尾就在）+ 告警灯"已结论"
-GATES.forEach((o, i) => lb(`lb-g${i + 1}`, up(A[`g${i + 1}`].top, 6), GNAME[i], "lab-g lab-sm"));
-L.B_BEACONS.forEach((o, i) => lb(`lb-bc${i}`, up(A[`bcn${i}`].top, 4), "已结论", "lab-gs lab-xs"));
-// L0–L3 规格台
-lb("lb-desk", up(A.deskB.top, 6), "规格台", "lab-ink lab-sm");
-lb("lb-pre", up(A.spec.top, 70), "前置条件 · 调用前", "lab-cs lab-sm");
-lb("lb-post", up(A.spec.top, 12), "后置条件 · 调用后", "lab-cs lab-sm");
-lb("lb-bal", up(A.bal.top, 6), "不变量 · 任何时候都成立", "lab-gs lab-sm");
-lb("lb-roles", up(A.roles.top, 6), "每个特权角色 · 最大破坏力", "lab-rs lab-sm");
-(A.roles.cards || []).slice(0, 4).forEach((p, i) => pin(`lb-rx${i}`, p, `<span class="lab lab-rs lab-xs hide" id="lb-rx${i}-in">!</span>`));
-// L5 单元测试
-lb("lb-gm", up(A.gm.top, 6), "单元测试", "lab-ink lab-sm");
-lb("lb-sheet", up(A.sheet.top, 6), "想到的情况", "lab-cs lab-sm", "r");
-// L6–L10 模糊测试
-lb("lb-lot", up(A.lot.top, 6), "随机输入", "lab-cs lab-sm");
-const AMT = ["37", "1,000,000", "5", "250,000", "7"];
-AMT.forEach((v, i) => lb(`lb-amt${i}`, [A.lot.tray[0] + 60 + i * 2, A.lot.tray[1] - 10 + i], v, "lab-ink lab-xs", "l"));
-lb("lb-disp", up(A.disp.top, 6), "金库", "lab-ink lab-sm");
-lb("lb-scl", up(A.scl.top, 6), "取回 ≤ 存入", "lab-cs lab-sm");
-lb("lb-ok", [A.scl.top[0] + 60, A.scl.top[1] + 40], "通过", "lab-gs lab-sm", "l");
-lb("lb-bad", [A.scl.top[0] + 62, A.scl.top[1] + 41], "取回 &gt; 存入 · 失败", "lab-rs lab-sm", "l");
-lb("lb-rc", [A.rc.trayL[0], A.rc.trayL[1] + 8], "舍入偏向金库", "lab-gs lab-sm", "t");
-// L11–L21 不变量测试
-lb("lb-panel", up(A.panel.top, 6), "调用顺序随机", "lab-cs lab-sm");
-lb("lb-bank", [A.bank.top[0] - 60, A.bank.top[1] - 4], "银行合约", "lab-ink lab-sm");
-lb("lb-bal2", [A.bal2.foot[0], A.bal2.foot[1] + 10], "余额 ≥ 存款总和", "lab-gs lab-sm", "t");
-lb("lb-cba", [A.cba.ground[0] + 40, A.cba.ground[1] + 6], "回调", "lab-rs lab-xs", "t");
-const OR = at(L.C_ORDER);
-lb("lb-o1", [OR[0] - 70, OR[1] + 10], "存款", "lab-cs lab-sm", "c");
-lb("lb-o2", [OR[0] + 50, OR[1] + 10], "→ 回调", "lab-rs lab-sm", "c");
-lb("lb-o3", [OR[0] + 180, OR[1] + 10], "→ 转账", "lab-cs lab-sm", "c");
-lb("lb-oq", [OR[0] + 50, OR[1] - 40], "?", "lab-ink lab-sm", "b");
-lb("lb-only", [OR[0] - 150, OR[1] - 60], "只随机参数", "lab-ink lab-sm", "b");
-lb("lb-only-x", [OR[0] - 149, OR[1] - 59], "只随机参数 ✕", "lab-rs lab-sm", "b");
-lb("lb-found", [A.bal2.top[0], A.bal2.top[1] - 8], "发现", "lab-gs lab-sm");
-lb("lb-wrap", [A.cba.ground[0] + 40, A.cba.ground[1] + 52], "封装合约", "lab-cs lab-xs", "t");
-const IL = A.invl.top, ILx = IL[0] + 100;
-lb("lb-inv1", [ILx, IL[1] + 30], "✓ 余额 ≥ 存款", "lab-gs lab-xs", "l");
-lb("lb-inv2", [ILx, IL[1] + 74], "✓ 取回 ≤ 存入", "lab-gs lab-xs", "l");
-lb("lb-inv3", [ILx, IL[1] + 132], "健康因子 ≥ 1 或可被清算<br>清算后协议不亏", "lab-dash lab-xs", "l");
-lb("lb-euler", [ILx, IL[1] - 14], `Euler 事故 ${gtag("示例")}`, "lab-rs lab-xs", "l");
-lb("lb-miss", [ILx, IL[1] + 222], "测试工具 · 不会发现", "lab-off lab-xs", "l");
-// L22–L24 形式化验证
-lb("lb-math", up(A.math.top, 6), "数学库", "lab-ink lab-sm");
-const MR = [A.math.top[0] + 110, A.math.top[1] + 70];
-lb("lb-liq", MR, "清算逻辑", "lab-cs lab-xs", "l");
-lb("lb-bridge", [MR[0], MR[1] + 44], "跨链桥证明验证", "lab-cs lab-xs", "l");
-lb("lb-proof", up(A.proof.top, 6), "所有输入 · 所有状态", "lab-gs lab-sm");
-lb("lb-eng", up(A.eng.top, 6), "规格编写成本高", "lab-ink lab-xs");
+// L0 三道拦截点（资金管上方，exitC 画面里从左到右）
+[["① 协议", -1050], ["② 发行方", -150], ["③ 交易所", 750]].forEach(([s, du], i) => lb(`lb-row${i}`, up(P(zC(du, 0)), 60), s, "lab-cs"));
+lb("lb-pause", up(A.pause.top, 8), "协议暂停", "lab-ink");
+lb("lb-tlock", up(A.tlock.top, 8), "提款延迟 8 小时", "lab-ink");
+lb("lb-meth", [A.meth.center[0] - 95, A.meth.center[1]], "mETH Protocol", "lab-ink", "r");
+lb("lb-eng", up(A.engA.top, 6), "有人值守", "lab-cs lab-sm");
+lb("lb-cm", [P(za(1420, -100))[0], P(za(1420, -100))[1] + 30], "cmETH 留在协议里", "lab-g lab-sm", "t");
+{ const [x0, y0] = P(L.DOTS_A); lb("lb-dA", [x0 + 145, y0 + 128], "约 4300 万美元 cmETH · 每点约 100 万", "lab-g lab-sm", "t");
+  lb("lb-dAmax", [x0 + 312, y0 + 50], "单项最多", "lab-g", "l"); }
+lb("lb-mint0", up(A.mint0.top, 8), "USDT 发行方", "lab-ink");
+lb("lb-mint1", up(A.mint1.top, 8), "USDC 发行方", "lab-ink");
+lb("lb-lkB", [A.lkB.ground[0], A.lkB.ground[1] + 16], "合约层冻结", "lab-cs lab-sm", "t");
+{ const g = A.t3.ground; ["Tether", "TRON", "TRM"].forEach((s, i) => lb(`lb-t3${i}`, [g[0] - 240 + i * 240, g[1] + 16], s, "lab-cs lab-sm", "t")); }
+{ const [x0, y0] = P(L.DOTS_LAW);
+  lb("lb-dT3", [x0 + 150, y0 + 96], "4.5 亿美元以上 · 自报", "lab-g lab-sm", "t");
+  lb("lb-dTro", [x0 + 150, y0 + 96], "约 5760 万美元 USDC · 每点约 100 万", "lab-cs lab-sm", "t");
+  lb("lb-dTroG", [x0 + 150, y0 + 96], "冻结解除", "lab-ink lab-sm", "t");
+  lb("lb-dDrift", [x0 + 150, y0 + 60], "约 2.32 亿美元转走", "lab-r lab-sm", "t");
+  lb("lb-claim", [x0 + 130, y0 + 20], "个人指控 · 未见 Circle 回应", "lab-ink lab-sm", "c"); }
+lb("lb-clk6", up(A.clk6.top, 8), "约 6 小时", "lab-r");
+lb("lb-counter", up(A.counter.top, 10), "第三道 · 交易所冻结", "lab-cs");
+lb("lb-hit", [A.rdoc.center[0] + 70, A.rdoc.center[1]], "命中", "lab-r", "l");
+lb("lb-robber", up(A.robber.top, 6), "攻击者", "lab-r lab-sm");
 
 // ---------------------------------------------------------------- 屏幕层卡片
-const CA = { x: 60, y: 590, w: 620 }, CB = { x: 466, y: 96, w: 600 };
-const cardA = codeCard("ca", { ...CA, head: "模糊测试", tag: gtag("示意"), mono: true, rows: [
-  "function testFuzz(uint96 <b>assets</b>)",
-  "  shares = vault.deposit(assets)",
-  "  back   = vault.redeem(shares)",
-  "  assertLe(back, assets)  // 取回 ≤ 存入",
-] });
-const cardB = codeCard("cbk", { ...CB, head: "不变量测试", tag: gtag("示意"), mono: true, rows: [
-  "targetContract(handler)  // 随机调用",
-  "function invariant_solvent()",
-  "  assertGe(bank.balance, sumOfDeposits)",
-] });
-S.curve("cvA0", [CA.x + CA.w + 4, codeRowY(CA.y, 0)], S.scr("fuzzC", A.lot.tray), { color: "#e0453a" });
-S.curve("cvA3", [CA.x + CA.w + 4, codeRowY(CA.y, 3)], S.scr("fuzzC", A.scl.pan), { color: "#e0453a" });
-S.curve("cvB0", [CB.x + CB.w + 4, codeRowY(CB.y, 0)], S.scr("invC", A.panel.top), { color: "#e0453a" });
-S.curve("cvB2", [CB.x + CB.w + 4, codeRowY(CB.y, 2)], S.scr("invC", A.bal2.top), { color: "#e0453a" });
-const TIER = (id, txt, y) => `<div class="tier hide" id="${id}" style="left:400px;top:${y}px">${txt}</div>`;
-const html = cardA + cardB + TIER("tr0", "单元测试 · 想到的情况", 330) + TIER("tr1", "模糊测试 · 随机输入", 254) + TIER("tr2", "不变量测试 · 随机顺序", 178)
-  + kw("kw-q", `先猜一道题 <b>?</b>`, { x: 1180, y: 120, size: 40, accent: "#2aa3c9" });
+const src = (id, s) => `<div class="ev-src" id="${id}">${s}</div>`;
+const html = [
+  kw("kw-design", "事先<b>设计</b>", { x: 660, y: 120, size: 38, accent: "#2aa3c9" }),
+  kw("kw-watch", "有人<b>值守</b>", { x: 660, y: 196, size: 38, accent: "#2aa3c9" }),
+  evt("e-bybit", `Bybit 被盗 · 2025 年 2 月${src("s-bybit", "The Block 报道")}`, { top: 120 }),
+  evt("e-t3", `T3 成立 · 2024 年 9 月${src("s-t3", "The Block 报道 · TRM")}`, { top: 124 }),
+  kw("kw-gate", "门槛", { x: 640, y: 120, size: 38, accent: "#1c1c1c" }),
+  kw("kw-lag", `时延<i class="rdot"></i>`, { x: 790, y: 124, size: 38, accent: "#1c1c1c" }),
+  kw("kw-rev", `可能被撤销<i class="rdot"></i>`, { x: 960, y: 128, size: 38, accent: "#1c1c1c" }),
+  evt("e-libra", `LIBRA 案 · 2025 年 5 月${src("s-libra", "Cointelegraph 报道")}`, { top: 128, color: "#e0453a" }),
+  evt("e-drift", `Drift 被盗 · 2026 年 4 月${src("s-drift", "The Block 报道")}`, { top: 132, color: "#e0453a" }),
+  evt("e-genius", `GENIUS 法案 · 2025 年 7 月${src("s-genius", "法律原文")}`, { top: 136 }),
+  kw("kw-hour", "时效：<b>小时级</b>", { x: 660, y: 124, size: 40, accent: "#17809f" }),
+].join("\n");
 const css = `
-  #ca .c-row, #cbk .c-row { font-size: 24px; }
-  .lab-xs { font-size: 22px; padding: 2px 10px 4px; border-radius: 8px; }
-  .lab-dash { background: #fff6f4; border: 3px dashed #e0453a; color: #c3352b; }
-  .lab-off { background: #e6e2da; border-color: #b5afa3; color: #8a857b; }
-  .tier { position: absolute; width: 360px; padding: 10px 18px; border-radius: 12px; background: #fffdf8; border-left: 8px solid #2aa3c9;
-    box-shadow: 0 8px 20px rgba(70,60,40,0.12); font-size: 30px; font-weight: 900; white-space: nowrap; }`;
+  .ev-src{margin-top:6px;font-size:28px;font-weight:600;color:#6d685e;opacity:0}
+  .rdot{display:inline-block;width:14px;height:14px;border-radius:50%;background:#e0453a;margin-left:10px;vertical-align:middle}
+  #lb-claim{color:#6d685e;border-color:#a39d92;background:#f4f1ea}`;
 
 // ---------------------------------------------------------------- 词语时刻（w("词语", 句号)）
 const TM = {
-  pre: w("调用前", 1), post: w("调用后", 1), inv: w("不变量", 2), role: w("特权角色", 3),
-  unit: w("单元测试", 5), fuzz: w("模糊测试", 6), dep: w("存进去", 7), wd: w("取出来", 7),
-  more: w("取回的", 9), fail: w("失败", 9), round: w("舍入", 10),
-  order: w("调用的顺序", 11), bank: w("银行合约", 12), check: w("检查", 13), solv: w("余额", 13),
-  dep15: w("存款", 15), cb15: w("回调", 15), tr15: w("转账", 15),
-  only: w("只随机参数", 16), no: w("通常不能", 17), seq: w("随机调用序列", 18), wrapc: w("封装合约", 18), find: w("发现", 18),
-  only19: w("写下的不变量", 19), euler: w("Euler", 20), hf: w("健康因子", 20), miss: w("不会发现", 21),
-  liq: w("清算逻辑", 22), bridge: w("跨链桥", 22), formal: w("形式化验证", 22), proof: w("证明", 23), all: w("所有输入", 23),
-  cost: w("规格难写", 24),
+  delay: w("延迟提款", 1), design: w("事先设计", 2), watch: w("有人值守", 2),
+  bybit: w("Bybit", 3), tdelay: w("提款延迟", 3), pause: w("暂停了合约", 3), back: w("追回约", 3),
+  most: w("追回最多", 4), mint: w("稳定币发行方", 5), freeze: w("冻结一个地址", 6),
+  t3: w("T3", 7), self: w("累计冻结", 8),
+  gate: w("有门槛", 9), lag: w("有时延", 9), rev: w("撤销", 9),
+  req: w("执法请求", 10), court: w("法院命令", 10),
+  libra: w("LIBRA", 11), tro: w("临时限制令", 12), froze: w("冻结了", 12),
+  lift: w("解除了冻结", 13), drift: w("Drift", 14), lagc: w("延迟了", 15), gone: w("转走", 15),
+  claim: w("个人指控", 16), genius: w("GENIUS", 17), seize: w("扣押", 17),
+  exch: w("交易所冻结", 18), list: w("地址清单", 19), hit: w("风控名单", 19), hour: w("小时级", 19), avoid: w("避开", 20),
 };
 const t = (x) => f(x);
+// L20 劫匪走到场外交易摊前
+const DODGE = [RT[0] + 30 - RB[0], RT[1] + 30 - RB[1]];
+// L15 红点沿资金管右移（+u 方向的屏幕位移）
+const FLOW = [P({ u: 700, v: 0 })[0] - P({ u: 0, v: 0 })[0], P({ u: 700, v: 0 })[1] - P({ u: 0, v: 0 })[1]];
 
 S.build({
-  cam0: "gatesB", sub: "随机的是输入，还是调用顺序",
-  grid: { u0: 1200, u1: 9600, v0: -4400, v1: 3900 }, box: [1300, -3100, 6000, 2900],   // 盖住本段镜头 gatesB · specB · unitC · fuzzC · invC · formalC
-  shown: ["#lb-g1", "#lb-g2", "#lb-g3", "#lb-bc0", "#lb-bc1", "#lb-bc2"], css, html,
+  cam0: "exitC", sub: "越靠前，越管用",
+  grid: { u0: -2000, u1: 10900, v0: -6700, v1: 5800 }, box: [-1460, -3560, 9690, 4180],   // 盖住本段镜头 exitC / heistA / mintB / lawB / counterC（含上一段终点）
+  shown: [], css, html,
   terms: [
-    { id: "t0", t: "舍入", d: "除不尽时取整，零头归哪一方", at: w("舍入", 10) },
-    { id: "t1", t: "重入", d: "合约在外部调用中被再次调用进来", at: w("重入", 15) },
-    { id: "t2", t: "健康因子", d: "抵押与借款之比，过低就会被清算", at: w("健康因子", 20) },
+    { id: "t0", t: "延迟提款", d: "大额提款要等一段时间才到账", at: w("延迟提款", 1) },
+    { id: "t1", t: "临时限制令", d: "法院判决前先下的紧急禁令", at: w("临时限制令", 12) },
+    { id: "t2", t: "风控名单", d: "交易所拒绝或冻结的地址名单", at: w("风控名单", 19) },
   ],
   // end: 只有全集最后一段才有结束卡
   js: `
-      const PR = (i, tt) => X5.press(tl, "panel", i, tt);
-      // ===== L0 测试之前，先要写清楚测什么。
-      cam(${t(LS[0] + 0.2)}, "specB", 1.6);
-      pop("#lb-desk", ${t(LS[0] + 1.3)}); grow("spec", ${t(LS[0] + 1.5)});
-      // ===== L1 规格里，写出每个函数调用前要满足什么，调用后保证什么。
-      bump("#spec", ${t(LS[1] + 0.3)}, 1.06, 1); pop("#lb-pre", ${t(TM.pre)}); pop("#lb-post", ${t(TM.post)});
-      // ===== L2 再写出系统的不变量，也就是任何时候都必须成立的性质。
-      pop("#lb-bal", ${t(TM.inv)}); X1.tilt(tl, "bal", ${t(TM.inv + 0.3)}, -2, 0.5); X1.tilt(tl, "bal", ${t(TM.inv + 0.9)}, 6, 0.8);
-      // ===== L3 还要列出每个特权角色，最多能造成多大破坏。
-      pop("#lb-roles", ${t(TM.role)}); [0, 1, 2, 3].forEach((i) => pop("#lb-rx" + i + "-in", ${t(TM.role + 0.6)} + i * 0.25, 0.2));
-      // ===== L4 有了这些，测试分三层。
-      out("#lb-bc0, #lb-bc1, #lb-bc2", ${t(LS[4] - 0.2)});
-      out("#lb-desk, #lb-pre, #lb-post, #lb-bal, #lb-roles, #lb-rx0-in, #lb-rx1-in, #lb-rx2-in, #lb-rx3-in", ${t(LS[4] - 0.2)});
-      cam(${t(LS[4])}, "unitC", 1.5); pop("#lb-g4", ${t(LS[4] + 1.2)});
-      pop("#tr0", ${t(LS[4] + 1.2)}); pop("#tr1", ${t(LS[4] + 1.5)}); pop("#tr2", ${t(LS[4] + 1.8)});
-      // ===== L5 第一层，单元测试，验证你想到的情况。
-      pop("#lb-gm", ${t(TM.unit)}); pop("#lb-sheet", ${t(TM.unit + 0.3)}); bump("#tr0", ${t(TM.unit)}, 1.08, 1);
-      X5.moveUV(tl, "sheet", ${t(TM.unit + 1.0)}, ${L.C_GRADER.u - L.C_SHEET.u}, ${L.C_GRADER.v - L.C_SHEET.v - 20}, 70, 0.8, 30);
-      out("#sheet, #lb-sheet", ${t(TM.unit + 1.8)}, 0.3); X14.card(tl, "gm", ${t(TM.unit + 1.8)}, true, 0.3);
-      X14.grade(tl, "gm", ${t(TM.unit + 2.2)}, "green", "通过");
-      // ===== L6 第二层，模糊测试，让工具生成大量随机输入。
-      out("#tr0, #tr1, #tr2, #lb-gm", ${t(LS[6] - 0.2)}); cam(${t(LS[6])}, "fuzzC", 1.4);
-      pop("#lb-lot", ${t(TM.fuzz + 0.6)}); KIT.drum(tl, "lot", ${t(TM.fuzz + 0.8)}, 2.4, 3);
-      [0, 1].forEach((i) => KIT.ballOut(tl, "lot", ${t(TM.fuzz + 1.6)} + i * 0.9, 0.5));
-      pop("#lb-amt0", ${t(TM.fuzz + 2.0)}); out("#lb-amt0", ${t(LE[6])}, 0.2);
-      // ===== L7 比如一个金库，存进去，马上取出来，用户不能多拿。
-      pop("#ca", ${t(LS[7])}); draw("cvA0", ${t(LS[7] + 0.5)}); pop("#lb-disp", ${t(LS[7] + 0.3)}); pop("#lb-scl", ${t(LS[7] + 0.6)});
-      X6.issue(tl, "disp", ${t(TM.dep)}, 0); X6.tally(tl, "disp", ${t(TM.dep)}, 0.5, 0, 100);
-      draw("cvA3", ${t(TM.wd)}); X7.weigh(tl, "scl", ${t(TM.wd)}); X7.read(tl, "scl", ${t(TM.wd)}, "before", 100, 0.3); X7.read(tl, "scl", ${t(TM.wd + 0.3)}, "after", 100, 0.3);
-      X7.diff(tl, "scl", ${t(TM.wd + 0.6)}, true, "≤"); pop("#lb-ok", ${t(TM.wd + 0.7)});
-      // ===== L8 工具会换着各种随机金额，一遍遍去试。
-      [1, 2, 3].forEach((k) => { const tt = ${t(LS[8] + 0.2)} + (k - 1) * 1.0;
-        KIT.ballOut(tl, "lot", tt, 0.4); pop("#lb-amt" + k, tt + 0.1, 0.15); out("#lb-amt" + k, tt + 0.85, 0.12);
-        X7.weigh(tl, "scl", tt + 0.4); X7.read(tl, "scl", tt + 0.4, "before", [0, 1000000, 5, 250000][k], 0.2); X7.read(tl, "scl", tt + 0.5, "after", [0, 1000000, 5, 250000][k], 0.2); });
-      KIT.drum(tl, "lot", ${t(LS[8])}, 3.0, 4);
-      // ===== L9 只要有一个金额，让取回的比存入的多，测试就失败。
-      KIT.ballOut(tl, "lot", ${t(LS[9] + 0.2)}, 0.4); pop("#lb-amt4", ${t(LS[9] + 0.3)});
-      X7.read(tl, "scl", ${t(TM.more)}, "before", 7, 0.2); X7.read(tl, "scl", ${t(TM.more + 0.2)}, "after", 8, 0.2); X7.diff(tl, "scl", ${t(TM.more + 0.4)}, false, "&gt;");
-      hot("#ca-r3", ${t(TM.more + 0.4)}); out("#lb-ok", ${t(TM.fail - 0.15)}, 0.12); pop("#lb-bad", ${t(TM.fail)});
-      out("#lb-bad, #lb-amt4", ${t(LE[9] - 0.1)}, 0.2); X7.diff(tl, "scl", ${t(LE[9])}, true, "≤"); pop("#lb-ok", ${t(LE[9] + 0.05)});
-      // ===== L10 这条性质背后的规则是，舍入必须偏向金库。
-      X6.cut(tl, "rc", ${t(TM.round + 0.4)}, "L"); pop("#lb-rc", ${t(TM.round + 1.2)});
-      // ===== L11 第三层，不变量测试，随机的不是参数，是调用的顺序。
-      out("#ca, #cvA0, #cvA3, #lb-lot, #lb-disp, #lb-scl, #lb-ok, #lb-rc", ${t(LS[11] - 0.2)}); cam(${t(LS[11])}, "invC", 1.5);
-      pop("#lb-bank", ${t(LS[11] + 1.3)}); [0, 1, 2].forEach((i) => PR(i, ${t(TM.order)} + i * 0.3)); pop("#lb-panel", ${t(TM.order + 0.2)});
-      // ===== L12 比如一个银行合约，存款、取款、转账，被随机组合着连续调用。
-      pop("#cbk", ${t(TM.bank)}); draw("cvB0", ${t(TM.bank + 0.5)});
-      [0, 2, 1, 0].forEach((b, k) => { const tt = ${t(LS[12] + 2.0)} + k * 0.85; PR(b, tt); X4.cashOut(tl, "bank", k, tt + 0.2, 0.5); });
-      // ===== L13 每一步之后都检查一次，银行的余额，不少于所有存款加起来。
-      draw("cvB2", ${t(TM.check)}); pop("#lb-bal2", ${t(TM.solv)});
-      [1, 2, 0, 1].forEach((b, k) => { const tt = ${t(TM.check + 0.6)} + k * 1.05; PR(b, tt); X1.tilt(tl, "bal2", tt + 0.25, 2, 0.3); X1.tilt(tl, "bal2", tt + 0.6, 6, 0.35); bump("#lb-bal2", tt + 0.6, 1.08, 1); });
-      // ===== L14 先猜一道题。
-      out("#cbk, #cvB0, #cvB2, #lb-panel", ${t(LS[14] - 0.2)}); pop("#kw-q", ${t(LS[14])});
-      // ===== L15 一个重入漏洞，要先调用存款，再在回调里调用转账，才会触发。
-      pop("#lb-o1", ${t(TM.dep15)}); X4.callArm(tl, "cba", ${t(TM.cb15)}, 1, 0.6); pop("#lb-cba", ${t(TM.cb15 + 0.2)}); pop("#lb-o2", ${t(TM.cb15)}); pop("#lb-o3", ${t(TM.tr15)});
-      // ===== L16 只随机参数的模糊测试，能发现它吗？
-      pop("#lb-only", ${t(TM.only)}); pop("#lb-oq", ${t(TM.only + 0.6)});
-      // ===== L17 通常不能，因为它不会打乱调用顺序。
-      out("#lb-only", ${t(TM.no)}, 0.15); pop("#lb-only-x", ${t(TM.no + 0.05)});
-      // ===== L18 不变量测试生成随机调用序列，再配上能触发回调的封装合约，才有机会发现。
-      out("#kw-q, #lb-oq", ${t(LS[18] - 0.2)}); PR(0, ${t(TM.seq)}); bump("#lb-o1", ${t(TM.seq)}, 1.1, 1);
-      pop("#lb-wrap", ${t(TM.wrapc)}); X4.callArm(tl, "cba", ${t(TM.wrapc + 0.3)}, 0.6, 0.3); X4.callArm(tl, "cba", ${t(TM.wrapc + 0.65)}, 1, 0.3); bump("#lb-o2", ${t(TM.wrapc + 0.4)}, 1.1, 1);
-      PR(2, ${t(TM.wrapc + 1.1)}); bump("#lb-o3", ${t(TM.wrapc + 1.1)}, 1.1, 1); X4.cashOut(tl, "bank", 3, ${t(TM.wrapc + 1.2)}, 0.5);
-      X1.tilt(tl, "bal2", ${t(TM.find - 0.5)}, -16, 0.5); KIT.broke(tl, "bal2", ${t(TM.find - 0.1)}, { ghost: 1, badge: false });
-      out("#lb-bal2", ${t(TM.find - 0.2)}, 0.15); pop("#lb-found", ${t(TM.find)});
-      // ===== L19 但要注意，不变量测试只检查你写下的不变量。
-      out("#lb-o1, #lb-o2, #lb-o3, #lb-only-x, #lb-cba, #lb-wrap", ${t(LS[19] - 0.2)});
-      grow("invl", ${t(LS[19])}); pop("#lb-inv1", ${t(TM.only19)}); pop("#lb-inv2", ${t(TM.only19 + 0.3)});
-      // ===== L20 Euler 事故里那一条，每个账户健康因子不低于 1，或者能被清算，而且清算后协议不亏。
-      pop("#lb-euler", ${t(TM.euler)}); pop("#lb-inv3", ${t(TM.hf)});
-      // ===== L21 如果它没写进测试，工具也不会发现。
-      flash("#lb-inv3", ${t(LS[21])}, 2, 0.4); pop("#lb-miss", ${t(TM.miss)});
-      // ===== L22 核心数学库、清算逻辑、跨链桥的证明验证，还可以再做形式化验证。
-      KIT.fixed(tl, "bal2", ${t(LS[22] - 0.4)}); X1.tilt(tl, "bal2", ${t(LS[22] - 0.4)}, 6, 0.4);
-      out("#lb-bank, #lb-found, #lb-inv1, #lb-inv2, #lb-inv3, #lb-euler, #lb-miss", ${t(LS[22] - 0.2)}); cam(${t(LS[22])}, "formalC", 1.4);
-      pop("#lb-math", ${t(LS[22] + 1.2)}); X3.spin(tl, "math", ${t(LS[22] + 1.2)}, 4.0, 2);
-      pop("#lb-liq", ${t(Math.max(TM.liq, LS[22] + 1.5))}); pop("#lb-bridge", ${t(TM.bridge)}); pop("#lb-g5", ${t(TM.formal)});
-      // ===== L23 它用数学方法证明，代码在所有输入和状态下都满足规格。
-      KIT.swap(tl, "#proof-slot", "#proof-card", ${t(TM.proof)}, 0.3); bump("#proof", ${t(TM.proof + 0.3)}, 1.06, 1); pop("#lb-proof", ${t(TM.all)}); X3.spin(tl, "math", ${t(TM.all + 1.0)}, 2.0, 1); bump("#lb-proof", ${t(TM.all + 1.6)}, 1.06, 1);
-      // ===== L24 代价是规格难写，需要专门的人才。
-      grow("eng", ${t(LS[24])}); pop("#lb-eng", ${t(TM.cost + 0.2)});
+      // SHOTS ———— 只写这里。可用：tl CAMS KIT X<NN> $ fadeIn out pop grow draw cam bump flash hot
+      // ===== L0 从早到晚，能拦钱的地方排成一列。（exitC）
+      [0, 1, 2].forEach((i) => pop("#lb-row" + i, ${t(LS[0] + 0.6)} + i * 0.5, 0.3));
+      // ===== L1 最靠前的，是协议自己的暂停和延迟提款。（左移到 heistA）
+      out("#lb-row0, #lb-row1, #lb-row2", ${t(LS[1] - 0.25)}, 0.2);
+      cam(${t(LS[1])}, "heistA", 1.8);
+      pop("#lb-pause", ${t(LS[1] + 1.8)}); pop("#lb-tlock", ${t(TM.delay)}); 
+     
+      // ===== L2 条件是合约里事先设计了暂停或延迟机制，而且有人值守。
+      pop("#kw-design", ${t(TM.design)}); pop("#kw-watch", ${t(TM.watch)});
+      grow("engA", ${t(TM.watch)}); pop("#lb-eng", ${t(TM.watch + 0.4)});
+      // ===== L3 关键画面：攻击者伸手被 8 小时延迟挡住，闸刀拉下，cmETH 留住，43 点
+      out("#kw-design, #kw-watch", ${t(LS[3] - 0.2)});
+      pop("#e-bybit", ${t(TM.bybit)}); pop("#lb-meth", ${t(TM.bybit + 1.4)}); fadeIn("#s-bybit", ${t(TM.bybit + 0.5)}, 0.3);
+      fadeIn("#reach", ${t(TM.tdelay - 0.4)}, 0.4); X1.countdown(tl, "tlock", ${t(TM.tdelay)}, 2.0, 0.55);
+      KIT.toggle(tl, "pause", ${t(TM.pause)}, true, 0.5);
+      fadeIn("#cmGlow", ${t(TM.back)}, 0.4); pop("#lb-cm", ${t(TM.back + 0.2)});
+      fadeIn("#dA", ${t(TM.back + 0.4)}, 0.6); pop("#lb-dA", ${t(TM.back + 0.8)});
+      // ===== L4 这是那次事件里，追回最多的单项。
+      fadeIn("#dAring", ${t(TM.most)}, 0.4); pop("#lb-dAmax", ${t(TM.most + 0.3)});
+      // ===== L5 第二道，是稳定币发行方冻结。（右移到 mintB）
+      out("#e-bybit, #reach, #lb-pause, #lb-tlock, #lb-meth, #lb-eng, #lb-cm, #lb-dA, #lb-dAmax", ${t(LS[5] - 0.25)}, 0.2);
+      cam(${t(LS[5])}, "mintB", 1.6);
+      pop("#lb-mint0", ${t(TM.mint + 0.6)}); pop("#lb-mint1", ${t(TM.mint + 0.9)});
+      // ===== L6 发行方在合约层面冻结一个地址：锁挂到地址牌上
+      tl.fromTo("#lkBg", { opacity: 0, y: -90 }, { opacity: 1, y: 0, duration: 0.5, ease: "bounce.out", immediateRender: false }, ${t(TM.freeze)});
+      pop("#lb-lkB", ${t(TM.freeze + 0.5)});
+      // ===== L7 T3 成立（拉到 bAll：铸币机 + T3 牌 + 点阵）
+      out("#lb-lkB", ${t(LS[7] - 0.2)}, 0.2);
+      cam(${t(LS[7])}, "bAll", 1.4);
+      grow("t3", ${t(TM.t3)}); [0, 1, 2].forEach((i) => pop("#lb-t3" + i, ${t(TM.t3 + 0.5)} + i * 0.25, 0.25));
+      pop("#e-t3", ${t(TM.t3 + 0.2)}); fadeIn("#s-t3", ${t(TM.t3 + 0.6)}, 0.3);
+      // ===== L8 自报累计冻结 4.5 亿美元以上：45 点绿
+      fadeIn("#dT3", ${t(TM.self)}, 0.6); pop("#lb-dT3", ${t(TM.self + 0.5)});
+      // ===== L9 门槛、时延、可能被撤销
+      out("#e-t3", ${t(LS[9] - 0.2)}, 0.2);
+      pop("#kw-gate", ${t(TM.gate)}); pop("#kw-lag", ${t(TM.lag)}); pop("#kw-rev", ${t(TM.rev)});
+      // ===== L10 门槛：执法请求或法院命令（lawB）
+      out("#lb-t30, #lb-t31, #lb-t32, #dT3, #lb-dT3, #lb-mint0, #lb-mint1", ${t(LS[10] - 0.25)}, 0.2);
+      cam(${t(LS[10])}, "lawB", 1.4);
+      out("#kw-gate, #kw-lag, #kw-rev", ${t(LS[10] + 1.6)}, 0.25);
+      grow("dreq", ${t(TM.req)}); KIT.stamp(tl, "seal", ${t(TM.court)});
+      // ===== L11 撤销的例子：LIBRA 案
+      pop("#e-libra", ${t(TM.libra)});
+      // ===== L12 临时限制令冻结约 5760 万美元：58 点青蓝
+      grow("dtro", ${t(TM.tro)}); fadeIn("#s-libra", ${t(TM.tro)}, 0.3);
+      fadeIn("#dtro-stampmark", ${t(TM.tro + 0.8)}, 0.2);
+      fadeIn("#dTro", ${t(TM.froze)}, 0.6); pop("#lb-dTro", ${t(TM.froze + 0.4)});
+      // ===== L13 8 月法官解除冻结：解除冻结压到上面，点阵变灰空心
+      grow("dlift", ${t(TM.lift)});
+      tl.to("#dlift", { x: ${f(P(L.DOC_TRO)[0] - P(L.DOC_LIFT)[0] + 40)}, y: ${f(P(L.DOC_TRO)[1] - P(L.DOC_LIFT)[1] + 30)}, duration: 0.7, ease: "power2.out" }, ${t(TM.lift + 0.5)});
+      out("#dTro, #lb-dTro", ${t(TM.lift + 0.6)}, 0.4); fadeIn("#dTroG", ${t(TM.lift + 0.6)}, 0.4); pop("#lb-dTroG", ${t(TM.lift + 1.0)});
+      // ===== L14 时延的例子：Drift
+      out("#e-libra, #dTroG, #lb-dTroG, #dreq", ${t(LS[14] - 0.2)}, 0.2);
+      pop("#e-drift", ${t(TM.drift)});
+      // ===== L15 延迟约 6 小时，约 2.32 亿美元转走（23 红点沿资金管流向跨链桥）
+      grow("clk6", ${t(TM.lagc - 0.3)}); pop("#lb-clk6", ${t(TM.lagc + 0.2)}); KIT.clock(tl, "clk6", ${t(TM.lagc + 0.2)}, 7.0, 360);
+      fadeIn("#s-drift", ${t(TM.lagc)}, 0.3);
+      fadeIn("#dDrift", ${t(TM.lagc + 1.2)}, 0.4); pop("#lb-dDrift", ${t(TM.lagc + 1.5)});
+      tl.to("#dDrift", { x: ${f(FLOW[0])}, y: ${f(FLOW[1])}, opacity: 0.25, duration: 2.2, ease: "power1.in" }, ${t(TM.gone)});
+      // ===== L16 个人指控、未见回应
+      out("#lb-dDrift", ${t(LS[16] - 0.2)}, 0.2); pop("#lb-claim", ${t(TM.claim)});
+      // ===== L17 GENIUS 法案：冻结 / 扣押 / 阻止转账
+      out("#e-drift, #lb-claim, #dDrift", ${t(LS[17] - 0.2)}, 0.2);
+      grow("dgen", ${t(TM.genius)}); pop("#e-genius", ${t(TM.genius + 0.2)}); fadeIn("#s-genius", ${t(TM.genius + 0.8)}, 0.3);
+     
+      // ===== L18 第三道，交易所冻结（右移到 counterC）
+      out("#e-genius, #lb-clk6", ${t(LS[18] - 0.25)}, 0.2);
+      cam(${t(LS[18])}, "counterC", 1.8);
+      pop("#lb-counter", ${t(LS[19] + 0.4)});
+      // ===== L19 地址清单 / 风控名单命中 → 道闸落下，小时级
+      pop("#lb-hit", ${t(TM.hit)}); KIT.arm(tl, "chk3", ${t(TM.hit + 0.3)}, false);
+      pop("#kw-hour", ${t(TM.hour)});
+      // ===== L20 攻击者会避开合规交易所：劫匪绕开柜台走向场外交易摊
+            pop("#lb-robber", ${t(LS[20] + 0.2)}); fadeIn("#dodge", ${t(TM.avoid - 0.2)}, 0.5);
+      tl.to("#robber", { x: ${f(DODGE[0])}, y: ${f(DODGE[1])}, duration: 2.0, ease: "power1.inOut" }, ${t(TM.avoid + 0.2)});
+      out("#lb-robber, #kw-hour", ${t(TM.avoid + 0.3)}, 0.2);
 `,
 });

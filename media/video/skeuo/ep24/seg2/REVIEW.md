@@ -1,17 +1,18 @@
-start: CAMS.homeA (= seg1 end)
-end: CAMS.backB (static; = seg3 cam0)
+start: CAMS.simC
+end: CAMS.linkB
 
-# ep24 seg2 review
+# ep24 seg2 自审
 
-- Camera: homeA (L0–L2) → bookA (L3–L7) → homeA (L8–L12) → backB (L13 pan 2.4 s, static to end).
-- First frame: zone A objects placed from layout.mjs (user, phone, mailbox, hw wallet, parcel, SIM, envelopes, whitelist doc, caller attacker, sign) — not an empty grid.
-- termCards: 术语卡 2 张：账号接管@47.81s×3.6s，遮蔽@83.39s×3.6s (none deferred / short).
-- hyperframes check: 0 errors (warnings only: file size, narration 0.08 s shorter than slot).
-- layout_lint: 版面检查通过.
-- Images viewed: 1 contact sheet (1, 22, 36, 55, 59, 92, 101.5 s).
-- Key frame L7: codeCard 肥羊通讯录 row "地址 0x…" → red dashed curve → 5-block public chain lights up, label 全部历史 · 当前余额.
+- 首帧 = 上段终点 simC，已放 C 区受害者手机 / 原 SIM 卡（青蓝）/ 攻击者新卡（红）/ 攻击者手机，L0 横移到 safeE。
+- 段内专用镜头 `doorE`（海报 + 门牌 + 书桌 + 持币人 + 多签金库 + 攻击者两处站位），用于 L6–L9（safeE 装不下门牌和海报）。
+- 段尾静止在 linkB（等于 seg3 的 cam0），最后 1 秒无动作。
+- 术语卡 2 张：私钥@7.58s×3.6s，KYC@66.95s×3.6s
+- hyperframes check：0 error，1 warning（标题卡副标题 line_unread，属于 segbase 标题卡的公共时长，段内不改）
+- layout_lint：版面检查通过
+- 看图：2 张拼图（contact-sheet-1/2，12 帧）
 
-## Notes / unresolved
-- Frame 2 (账号接管) stays at the SIM's original spot while the SIM slides to the caller attacker — reads as "taken", by design.
-- Continuity fix (coordinator): frame 0 = seg1 end — normal phone screen, no attackers. Caller attacker grows at 1.9 s, "未知号码" call screen fades in at 2.1 s (after the title card); door attacker still grows at L11. L9 swaps the caller name to "交易所客服".
-- Export stack in B is shown from frame 0 (assumed existing from seg1); L15 adds a 4th sheet flying from desk 2.
+## 未解决 / 留意
+- C 区物件不全（未放柜台、号码转移锁、伪造证件），只放了 simC 构图里的四件；如果 seg1 的结尾放了别的东西，首帧会有差别（被标题卡盖住大半）。
+- E 区扳手和算力机在 safeE 里偏小，可以认出但不突出。
+- 只放了 D 区的广播塔和账号设置笔记本，供 L18 全景"攻账号"箭头指向；D 区其余物件在全景里是空的。
+- L12 的放大镜做的是左右平移一次，不是真正扫过地址行。

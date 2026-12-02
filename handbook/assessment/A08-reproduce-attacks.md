@@ -6,7 +6,7 @@
 > 3. 用不变量测试、模糊测试和分叉环境验证"修复真的有效"，而不是写攻击程序。
 > 4. 知道用哪些合法的靶场和课程练手。
 >
-> 前置章节：[27 审计与测试](../chapters/27-audit-testing-workflow.md)、[28 事故案例库](../chapters/28-incident-casebook.md)、[A02 评级与报告](A02-risk-rating-reporting.md)
+> 前置章节：[31 审计与测试](../chapters/31-audit-testing-workflow.md)、[32 事故案例库](../chapters/32-incident-casebook.md)、[A02 评级与报告](A02-risk-rating-reporting.md)
 > 交互实验：[incident-explorer.html](../interactive/incident-explorer.html)
 
 > ⚠️ 本章的边界：目标是**读懂已发生的事故、验证防御**。不提供针对真实合约的攻击代码，也不鼓励在未授权的合约和主网上做任何尝试。评估工作里你需要的是"证明这个洞存在并且修好了"，通常不需要一个可运行的攻击程序。

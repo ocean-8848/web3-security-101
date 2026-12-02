@@ -5,7 +5,8 @@ const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => ['node
 const ext = new Map(); let bad = 0;
 for (const f of [...walk(ROOT), ...walk(path.resolve(ROOT, "..", "code"))]) {
   const s = fs.readFileSync(f, 'utf8');
-  for (const [, u] of s.matchAll(/\]\(([^)\s]+)\)/g)) {
+  const prose = s.replace(/```[\s\S]*?```/g, '').replace(/`[^`\n]+`/g, '');
+  for (const [, u] of prose.matchAll(/\]\(([^)\s]+)\)/g)) {
     if (/^https?:/.test(u)) { if (!ext.has(u)) ext.set(u, path.relative(ROOT, f)); continue; }
     if (u.startsWith('#') || u.startsWith('mailto:')) continue;
     const t = path.resolve(path.dirname(f), u.split('#')[0]);

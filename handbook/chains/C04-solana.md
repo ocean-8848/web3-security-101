@@ -57,6 +57,8 @@ flowchart LR
 | 代币标准 | ERC-20（钩子需 ERC-777 等） | SPL Token 与 Token-2022 扩展 | Token-2022 转账税、Transfer Hook、永久委托破坏记账 | 按实收记账，对高危扩展（Permanent Delegate 等）建白名单 |
 | 交易原子性 | 单笔交易调用单个入口合约 | 单笔交易可串联多条指令（Instruction） | 闪电贷或前置指令在同一交易内操纵状态 | 校验指令内省（Instructions Sysvar）与全局不变量 |
 
+> 🧪 动手验证：对照[Solana 漏洞靶场](../../code/non-evm/solana-vault/README.md)中的缺失 Signer/PDA 校验与账户关闭复活（Revival）示例，并在[链迁移风险检查器](../interactive/chain-porting-lab.html)中勾选账户模型假设，记录从 EVM 迁移到 Solana 时最容易遗漏的 3 项账户校验。
+
 ## 4. 核心漏洞模式与案例深潜
 
 ### 4.1 缺失 Signer 与 Owner 校验

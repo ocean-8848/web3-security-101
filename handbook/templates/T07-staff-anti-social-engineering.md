@@ -1,7 +1,7 @@
 # T07 员工防社工清单
 
 > 用途：分两部分。第 1 部分是发给全体员工的"一页纸"，入职时签收，每年复习。第 2 部分是关键岗位（签名人、运维、开发、客服、高管、官方账号管理员）的附加检查项，由安全团队每季度核对。
-> 配套：[21 社工与内部人](../chapters/21-social-engineering-insiders.md)、[22 人身与账号安全](../chapters/22-physical-account-security.md)、[24 数据与隐私](../chapters/24-data-privacy.md)、[T06 运营安全自查](T06-ops-security-self-check.md)
+> 配套：[23 社工与内部人](../chapters/23-social-engineering-insiders.md)、[24 人身与账号安全](../chapters/24-physical-account-security.md)、[26 数据与隐私](../chapters/26-data-privacy.md)、[T06 运营安全自查](T06-ops-security-self-check.md)
 
 ## 第 1 部分：全体员工一页纸
 

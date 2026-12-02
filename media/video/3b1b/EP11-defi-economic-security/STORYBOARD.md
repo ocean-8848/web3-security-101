@@ -1,6 +1,6 @@
 # EP11 DeFi 经济安全：代码没错，规则错了（脚本与分镜）
 
-> 来源：《Web3 安全学习手册》第 11 章 [handbook/chapters/11-defi-economic-security.md](../../11-defi-economic-security.md)。
+> 来源：《Web3 安全学习手册》第 11 章 [handbook/chapters/11-defi-economic-security.md](../../../../handbook/chapters/11-defi-economic-security.md)。
 > 风格：3Blue1Brown 式，深色背景，一次引入一个新对象。旁白：微软云希 `zh-CN-YunxiNeural`（语速 +5%，音调 +3Hz）。
 > 成片：`../output/EP11-defi-economic-security.mp4`（1920×1080，30 fps，7 分 24 秒）＋ `.srt` 字幕。旁白原文见 [narration.json](narration.json)，时间见 [cues.json](cues.json)。
 

@@ -1,17 +1,19 @@
-start: CAMS.nodesA
-end: CAMS.hallA
+start: CAMS.launchA (first segment, no previous)
+end: CAMS.seamA (static from ~65.4s; = seg2 cam0)
 
 # ep30 seg1 review
 
-- 镜头：L0–L3 nodesA → L4 hashA → L11 hallA，末尾静止在 hallA（题卡在 L14 收起，只剩 A 区物件基础状态：灯绿、工牌挂上、账本恢复、扳道器扳回）。
-- 术语卡 report：`术语卡 2 张：联盟链@2.01s×3.6s，世界状态@35.03s×3.6s`
-- `hyperframes check`：0 error；警告 3 条：composition 文件行数、标题卡副标题 line_unread（segbase 标题卡固定 1.6 s）、dead_stretch 54.07–57.19（快照里 55.1 s 题卡已出现，属误报或可忽略）。
-- `layout_lint`：版面检查通过。
-- 看图：1 张 contact sheet（9 帧）。
+- Camera path: launchA (L0–L3) → heistA (L4–L6) → seamA (L7–L8) → wide (L9–L11) → seamA (L12–L14, static end).
+- termCards report: 术语卡 3 张：Memecoin@4.62s×3.6s，联合曲线@8.47s×3.6s，闪电贷@26.31s×3.6s
+- `npx hyperframes check`: passed, 0 errors (1 warning: composition_file_too_large, same as every segbase segment).
+- `layout_lint`: 版面检查通过（每 0.5s 一次，共检查到 68.0s）.
+- Snapshots: 2 contact sheets (10/23/29.5/35/40/54/59.5/66.5 s, then 23/29.5/35/66.5 s after fixes).
 
-## 偏离分镜 / 未解决
-- L14"右侧 B 区联盟大厦牌和闸机淡入"未做：hallA 看不到 B 区，交给 seg2 L0 右移时出现；"题卡缩到右上"改成题卡淡出，保证末帧 = seg2 起始帧。
-- 题卡用世界标签（lb）而不是原生 SVG，字号固定；标题"风险在哪里？"渲染出来和三行小牌差不多大，未强调。
-- 工牌 0.5 倍在 nodesA 下很小，主要靠绿勾标签读出"有效证书"。
-- 攻击者用灰色身体（`color` #9a958c），头部仍是 kit 攻击者红色。
-- 事件卡与来源卡合并成一张（同位置两张会报错）。
+Notes / deviations
+- Subtitle is "早该收回的权限" (7 chars); "一项早该收回的权限" tripped the craft line_unread floor on the 1.54 s title card.
+- Event card text split onto two lines (was 45 px too wide for ZONE.event).
+- E05 keycard "离职" uses scale 0.9 instead of BRIEF's 0.5 (at 0.5 it was an unreadable speck on the hook post).
+- The question card "接缝在哪里？" is a screen-layer card (not world SVG at A_TITLE); at L14 it shrinks to under the pill.
+- L14 "镜头微推回坡道" was replaced by re-showing and bumping the "联合曲线" label so the segment ends static on seamA, as BRIEF section 2 requires.
+- Wide shot (L10–L11): other halls show one hero each (ammPool, gloveBox, 5 rpc, tellerCounter, desk). At wide scale 0.113 they are small; the zone theme labels and the teal chain highlight carry the shot.
+- Weld ring ① is drawn at z 60, centred on the pipe end, not z 40, so it wraps the pipe.

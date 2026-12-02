@@ -1,177 +1,192 @@
-// ep30「联盟大厦」shared world layout — one continuous isometric world, fixed for all six segments:
+// ep30「前沿港」shared world layout — one continuous isometric world, fixed for all six segments:
 //   import * as L from "../../shared/layout.mjs";   (from ep30/segN/src/build-story.mjs)
-//   zone positions (A_*, B_*, C_*, D_*, E_*, F_* below); L.EXT, L.rect, L.fit, L.R, L.INSIDE, L.ZONE_RECTS, L.CAMS, L.world.
+//   zone positions (A_*, B_*, C_*, D_*, E_*, F_* below); L.EXT, L.rect, L.fit, L.R, L.INSIDE, L.ZONE_RECTS, L.CAMS, L.world,
+//   L.CHAINS / L.SEAMS / L.PIPES (the ledger chain behind every hall, the four weld rings, the pipe routes into them), L.routeAt.
 // Positions only; ids, states, labels and per-shot opts stay in each segment. Object ids must never be `cam` or `root`.
 // World (u, v) ground coords; projection = kit/iso.mjs Wp(u,v,z) = (u·0.819 + v·0.574, −u·0.287 + v·0.410 − z·0.866).
 // +u runs to the upper-right on screen, +v to the lower-right; front (+v) faces look at the viewer.
-// Like ep28, every position is written as a SCREEN px offset (X, Y) from its zone's anchor (U0, 0), converted to world (u, v)
+// Like ep18, every position is written as a SCREEN px offset (X, Y) from its zone's anchor (U0, 0), converted to world (u, v)
 //   (so the numbers read as on-screen ground positions at camera scale 1). The visitor route (native SVG dashed teal arrow) runs
 //   along +u at v = 0 through every anchor: L.routeAt(u) gives a point on it, L.ROUTE_U its start / end.
-// SCALE CAVEAT (kit/SEGBASE.md 常见坑 1): `scale` = the opts.scale to pass to the object. Only kit person / ledgerBook, E04 tellerCounter,
-//   E05 keycard, E07 parcel, E09 rotaWheel, E11 snapshotCamera / mintPress, E16 forkSwitch, E17 peerPanel, E22 wrench and E24 saltShaker
-//   take opts.scale. Everything else here that carries `scale` IGNORES it: the segment MUST put it with the wrap helper
-//   (translate · scale · translate around its ground point) and rescale its anchors — marked "(wrap X!)" below; rect() / CAMS already
-//   assume the scaled size. E01 signBoard (size, w) and kit doc (w, h) are sized by their own opts (rect() assumes the ep27/28 sizes:
-//   docStanding = standing default, docFlat = flat card, docNote = small note); kit magnifier and beacon are original size (magnifier lifted with `z`).
-//   E01 firewall: A uses len 160 (wrap 0.5!), B the gate len 160 (wrap 0.6!), E len 120 (wrap 0.4!).
+// SCALE CAVEAT (kit/SEGBASE.md 常见坑 1): `scale` = the opts.scale to pass to the object. Only kit person / ledgerBook / envelope(w,h),
+//   E01 miniVend, E03 gasGauge, E04 tellerCounter, E05 keycard, E06 shareCert, E07 returnTag / scale, E08 ammPool / liqBot,
+//   E11 mintPress, E13 passport, E14 gradingMachine, E16 forkSwitch, E17 peerPanel and ep30 bondingRamp / gloveBox take opts.scale.
+//   Everything else here that carries `scale` IGNORES it: the segment MUST put it with the wrap helper (translate · scale · translate
+//   around its ground point) and rescale its anchors — marked "(wrap X!)" below; rect() / CAMS already assume the scaled size.
+//   E01 signBoard (size, w), E03 signboard (w 260, h 150), kit doc (w, h) and E02 conveyor (len 360, width 80) are sized by their own
+//   opts (rect() assumes those sizes: docStanding = standing default, docFlat = flat card); kit magnifier is original size (lift with `z`);
+//   E01 pipe is a route (L.PIPES / C_PIPE), E02 die / proofCard original size.
 // Zones (left → right, anchors U0 on v = 0; screen X of an anchor = 0.819·U0, screen Y = −0.287·U0):
-//   A 记账大厅 U0 = 0 · B 门禁大堂 U0 = 4200 (广场 X < −900, 写字楼 −900..250, 不成立角 front, 阶梯 500, Ronin 850..1410)
-//   · C Fabric 流水线 U0 = 8800 (①②③ back X −1250..180, 策略 / Raft 400..1400, 隐私角 front-left, 确定性角 front-right)
-//   · D 治理层 U0 = 13400 (根 CA X < −700, 管理员 −450..310, 配置 / 退出 500..1220, 共谋 front-left, 云 front-right)
-//   · E 两座别馆 U0 = 18200 (Corda X < 0, Besu 230..830, P2P front 130..830, 退役 ≥ 1000) · F 问询台 U0 = 22600.
-// Native-SVG areas (hash label, path tags, title card, plaza, gate numbers, org dots, hash tags, partition, zone tags …) are given as a
-//   ground origin + a box kind in EXT, so the segment knows where it may draw them.
-// Overlap rule used by the check: within a zone no two object rects intersect, except the plaza floor and the five persons standing on it (INSIDE).
+//   A 发射台 U0 = 0 (坡道 X −150..175, 曲线资金 330, 特权角 480..940, 狙击机器人在坡道右前方) · B 毕业码头 U0 = 2600 (迁移线 X −1140..−370,
+//   蜜罐角 −50..390, 修复角 540..1210) · C 暗箱机房 U0 = 6200 (手套箱 X ≈ −900, 分支角 −330..−30, 门限角 100..560, 证明角 660..1330)
+//   · D 矿机田 U0 = 10200 (田垄 X −1060..−340 + 前排防御角, 女巫 / 拆机 / 伪造角 −250..440, 经济角 590..1050)
+//   · E 合规典当行 U0 = 13700 (代币角 X < −440, 借贷池 −400..240, 链下角 360..970, 防御角 front 350..970) · F 问询台 U0 = 16500.
+// Behind every hall (−v, screen Y ≈ −500) one kit chain n 3 (wrap 0.5!) = "链上账本" (L.CHAINS); the segment joins neighbouring segments
+//   with native SVG chain lines so it reads as one chain. Weld rings ①–④ (native SVG, L.SEAMS, ring centre = seam ground point lifted z 40)
+//   sit in front of the A / C / D / E chain segments; B shares ring ① (no ring of its own), F has a chain segment but no ring.
+// Overlap rule used by the check: within a zone no two object rects intersect, except the floors listed in INSIDE (D field, E fence,
+//   F cradle) and what stands on them.
 import { Wp, camAt } from "../../kit/iso.mjs";
 
 /** zone-local placer: (X, Y) = SCREEN px offset (world-canvas px at camera scale 1) from the zone's anchor (U0, 0). */
 const zone = (U0) => (X, Y, extra = {}) => ({ u: Math.round(U0 + 0.8192 * X - 1.1472 * Y), v: Math.round(0.5736 * X + 1.6383 * Y), ...extra });
+/** axis-aligned pipe route a → b for E01 pipe: { o, pts } — put(id, r.o, E1.pipe(r.o, { id, pts: r.pts })). Leaves a along v first (toward −v), then u. */
+const route = (a, b, z = 60) => {
+  const du = b.u - a.u, dv = b.v - a.v;
+  return { o: { u: a.u, v: a.v }, pts: [[0, 0, z], [0, dv, z], [du, dv, z]] };
+};
 
-export const U_A = 0, U_B = 4200, U_C = 8800, U_D = 13400, U_E = 18200, U_F = 22600;
+export const U_A = 0, U_B = 2600, U_C = 6200, U_D = 10200, U_E = 13700, U_F = 16500;
 /** visitor route (native SVG dashed teal arrow on the floor, v = 0): from left of A to the F desk */
-export const ROUTE_U = [-1800, U_F + 1400];
+export const ROUTE_U = [-1600, U_F + 1300];
 export const routeAt = (u) => ({ u: Math.round(u), v: 0 });
 
-// ---------------------------------------------------------------- A 记账大厅 (seg1 全段; seg2 L0) — U0 = 0
+// ---------------------------------------------------------------- A 发射台 (seg1 全段; seg2 L0–L4) — U0 = 0
 const a = zone(U_A);
-export const A_RACKS = [a(-700, -100), a(-450, -100), a(450, -100), a(700, -100)].map((q) => ({ ...q, scale: 0.5 })); // kit rack ×4 tag "Org1"–"Org4" (wrap 0.5!)
-export const A_CARDS = A_RACKS.map((q, i) => a([-700, -450, 450, 700][i] + 85, -80, { scale: 0.5 })); // E05 keycard ×4 green "有效证书" 0.5, right of each rack
-export const A_LEDGERS = [-700, -450, 450, 700].map((X) => a(X, 40, { scale: 0.4 })); // kit ledgerBook ×4 "世界状态" 0.4, in front of each rack (left two "A B C", right two "A C B")
-export const A_CHAIN = a(0, -260, { scale: 0.6 });          // kit chain n 3 (wrap 0.6!), last block labels "区块"
-export const A_HASHLBL = a(0, -400);                         // native SVG hash label "同一个哈希" above the chain, EXT.hashLbl
-export const A_FUNNEL = a(0, -10, { scale: 0.6 });          // E03 hashFunnel "解析" (wrap 0.6!), under the chain
-export const A_PATHS = [a(-220, -60), a(220, -60)];          // native SVG path tags: left teal "交易 A B C" → left racks, right red "交易 A C B" → right racks, EXT.pathTag
-export const A_FORK = a(0, 150, { scale: 0.6 });            // E16 forkSwitch "账本分叉" 0.6 (thrown), in front of the funnel
-export const A_PROOF = a(1000, 120);                         // E02 proofCard "编码无歧义" (original size), repair corner (small text "修复版本 2.2.14 / 2.5.5")
-export const A_GATE = a(-1050, 300, { scale: 0.5 });        // E01 firewall len 160 "门禁" (wrap 0.5!), outside, front-left
-export const A_ATTACKER = a(-1250, 330, { scale: 0.4 });    // kit person attacker 0.4, grey, held outside the gate
-export const A_TITLE = a(0, 390);                            // native SVG title card "风险在哪里？" + three lines, EXT.titleCard
-export const A_TAG = a(-700, 300);                           // native SVG zone tag "记账大厅", EXT.zoneTag
+export const A_RAMP = a(0, 0);                               // ep30 bondingRamp "联合曲线" (scale 1, hero): cursor = 已售位置, flag "毕业"
+export const A_SAFE = a(330, -40, { scale: 0.6 });          // kit safe gold "曲线资金" (wrap 0.6!), right of the ramp top
+export const A_BUYERS = [a(-380, 80), a(-320, 110), a(-260, 140), a(-200, 170)].map((q) => ({ ...q, scale: 0.4 })); // kit person ×4 散户 0.4, queue to the ramp foot
+export const A_SNIPERS = [a(250, 150), a(310, 180), a(370, 210)].map((q) => ({ ...q, scale: 0.4 })); // E08 liqBot ×3 red "MEV 机器人" 0.4 (BRIEF B 狙击角, placed by the ramp for curveA); bundle rope = native SVG
+export const A_STAFF = a(560, 150, { scale: 0.45 });        // kit person engineer grey "前员工" 0.45
+export const A_KEY = a(650, 170, { scale: 0.6 });           // kit key red "特权提款" (wrap 0.6!)
+export const A_BADGE = a(480, 40, { scale: 0.5 });          // E05 keycard blank "离职" 0.5, on the door hook (hook = native SVG)
+export const A_FLASH = a(820, -60, { scale: 0.55 });        // E01 flashDesk "闪电贷" (wrap 0.55!)
+export const A_TITLE = a(0, 330);                            // native SVG event title card, EXT.titleCard
+export const A_DOTS = a(260, 290);                           // native SVG 19-dot matrix (190 万美元): flies from the safe down-right to here, EXT.dots
+export const A_TAG = a(-420, 300);                           // native SVG zone tag "A · 发射台", EXT.zoneTag
 
-// ---------------------------------------------------------------- B 门禁大堂 (seg2 全段; seg3 L0) — U0 = 4200
+// ---------------------------------------------------------------- B 毕业码头 (seg2 L5–L21; seg3 L0) — U0 = 2600
 const b = zone(U_B);
-export const B_PLAZA = b(-1300, 50);                         // native SVG round plaza "公共广场" (floor), EXT.plaza — the five persons stand on it
-export const B_CROWD = [b(-1420, 40), b(-1340, 90), b(-1250, 20), b(-1180, 100), b(-1300, -30)].map((q) => ({ ...q, scale: 0.35 })); // kit person ×5 0.35
-export const B_PCHAIN = b(-1500, -250, { scale: 0.35 });    // kit chain n 3 (wrap 0.35!), small, behind the plaza
-export const B_DEPOSIT = b(-1050, -250, { scale: 0.45 });   // kit safe "押金" (wrap 0.45!)
-export const B_SIGN = b(-800, -230);                         // E01 signBoard plate "联盟大厦" (default size)
-export const B_GATE = b(-600, 0, { scale: 0.6 });           // E01 firewall len 160 "门禁闸机" (wrap 0.6!), card reader
-export const B_HERO = b(-480, 80, { scale: 0.6 });          // E05 keycard teal role "成员" 0.6 (the hero badge, swiped at the gate)
-export const B_TELLER = b(-250, -150, { scale: 0.55 });     // E04 tellerCounter "前台 · 发工牌" 0.55
-export const B_STACK = [b(-60, -60), b(-25, -50), b(10, -40)].map((q) => ({ ...q, scale: 0.45 })); // E05 keycard ×3 0.45, badge stack by the counter
-export const B_MASTER = b(150, -130, { scale: 0.6 });       // kit key "万能钥匙" (wrap 0.6!)
-export const B_STAFF = b(150, 30, { scale: 0.45 });         // kit person engineer "物业" 0.45
-export const B_CAMERA = b(-700, 380, { scale: 0.5 });       // E11 snapshotCamera "监控" 0.5 (metaphor-break corner)
-export const B_ALARM = b(-500, 380);                         // kit beacon "报警" (original size)
-export const B_SIGNERS = [b(-330, 330), b(-200, 290), b(-70, 330)].map((q) => ({ ...q, scale: 0.4 })); // kit person signer ×3 "多数成员" 0.4
-export const B_BOOK = b(-200, 420, { scale: 0.5 });         // kit ledgerBook "业务状态" 0.5 (red dashed box + grey "合法" drawn by the segment)
-export const B_ROLES = b(500, -80, { scale: 0.7 });         // E05 roleBoard title "攻击者控制的资源" (wrap 0.7!), four rows
-export const B_KEYS = Array.from({ length: 9 }, (_, i) => b(850 + i * 70, 150, { scale: 0.35 })); // kit key ×9 (wrap 0.35!), five turn red
-export const B_METER = b(1150, -80, { scale: 0.6 });        // E05 thresholdMeter max 9 th 5 "Ronin 桥" (wrap 0.6!)
-export const B_TAG = b(-1300, 350);                          // native SVG zone tag "门禁大堂", EXT.zoneTag
+export const B_BELT = b(-900, 0);                            // E02 conveyor len 360 width 80 "迁移脚本" (runs along +u, from the A side)
+export const B_POOL = b(-450, -60, { scale: 0.6 });         // E08 ammPool "交易所新池子" 0.6, at the belt's +u end
+export const B_FAKEPOOL = b(-450, 150, { scale: 0.4 });     // E08 ammPool red lvlL low / lvlR high "抢先建好" 0.4
+export const B_SQUATTER = b(-300, 170, { scale: 0.4 });     // kit person attacker 0.4
+export const B_VEND = b(0, -40, { scale: 0.7 });            // E01 miniVend kind "token" "新币" 0.7 (coin-in green)
+export const B_LOCK = b(60, 80, { scale: 0.5 });            // kit padlock red on the coin-out (wrap 0.5!)
+export const B_SIGN = b(250, -60);                           // E03 signboard w 260 h 150 "卖出税 99%"
+export const B_MAG = b(600, 150);                            // kit magnifier "目标池已存在？" (original size, z per segment)
+export const B_MSIG = b(800, -50, { scale: 0.5 });          // E05 thresholdMeter "多签" (wrap 0.5!)
+export const B_TLOCK = b(950, 0, { scale: 0.5 });           // E01 timeLock "时间锁" (wrap 0.5!)
+export const B_SIM = b(1150, 50, { scale: 0.5 });           // kit checkpoint n "✓" "模拟买入加卖出" (wrap 0.5!)
+export const B_TAG = b(-1000, 300);                          // native SVG zone tag "B · 毕业码头", EXT.zoneTag
 
-// ---------------------------------------------------------------- C Fabric 流水线 (seg3 全段; seg4 L0) — U0 = 8800
+// ---------------------------------------------------------------- C 暗箱机房 (seg3 全段; seg4 L0) — U0 = 6200
 const c = zone(U_C);
-export const C_ENDORSERS = [c(-1200, -100), c(-950, -100)].map((q) => ({ ...q, scale: 0.5 })); // kit rack ×2 "背书节点" tag "Org1" "Org2" (wrap 0.5!)
-export const C_RWSETS = [c(-1200, 120), c(-950, 120)].map((q) => ({ ...q, scale: 0.6 })); // E02 sigPaper ×2 "读写集" (wrap 0.6!)
-export const C_SORTER = c(-550, -50, { scale: 0.6 });       // E01 sorter blockLabel "区块" "排序服务" (wrap 0.6! no walk for its letters)
-export const C_LETTER = c(-400, 100);                        // E01 letter red-grey "无效" (original size), the rejected tx left in the block
-export const C_GATE = c(-150, -50, { scale: 0.55 });        // kit checkpoint n "③" "背书策略 · 读集版本" (wrap 0.55!)
-export const C_STATE = c(100, -20, { scale: 0.5 });         // kit ledgerBook "世界状态" 0.5
-export const C_NUMS = [c(-1075, 250), c(-550, 150), c(-150, 150)]; // native SVG floor numbers ①②③, EXT.gateNum
-export const C_POLICY = [c(450, -150), c(650, -150)];        // kit doc standing ×2 title "背书策略", lines ["通道成员多数"] green / ["任一组织"] red
-export const C_ORGDOTS = c(550, 0);                          // native SVG four org dots under the policy boards, EXT.orgDots
-export const C_RAFT = [900, 1010, 1120, 1230, 1340].map((X) => c(X, 0, { scale: 0.35 })); // kit rack ×5 "Raft" (wrap 0.35!), one turns red (leader)
-export const C_RAFTLBL = c(1120, 120);                       // native SVG labels "崩溃容错 · 只防宕机" → "BFT · 分运营方", EXT.raftLbl
-export const C_SAFE = c(-900, 450, { scale: 0.55 });        // kit safe "私有数据集合" (wrap 0.55!), door open, row "客户等级"
-export const C_TRANSIENT = c(-650, 450);                     // kit envelope "transient" (default size)
-export const C_FUNNEL = c(-450, 450, { scale: 0.45 });      // E03 hashFunnel "哈希" (wrap 0.45!), the second funnel
-export const C_HASHTAGS = [c(-200, 330), c(-200, 400), c(-200, 470)]; // native SVG hash tags "A" "B" "C", EXT.hashTag
-export const C_OUTSIDER = c(-20, 450, { scale: 0.4 });      // kit person attacker grey "圈外组织" 0.4
-export const C_SALT = c(150, 450, { scale: 0.8 });          // E24 saltShaker "随机盐" 0.8
-export const C_CLOCK = c(500, 450, { scale: 0.5 });         // kit clock "本地时间" (wrap 0.5!)
-export const C_DIE = c(650, 450, { scale: 0.6 });           // E02 die "随机数" (wrap 0.6!)
-export const C_DETSETS = [c(850, 450), c(1000, 450)].map((q) => ({ ...q, scale: 0.6 })); // E02 sigPaper ×2 (wrap 0.6!), mismatch red ✕ → match
-export const C_TAG = c(-1300, 300);                          // native SVG zone tag "Fabric 流水线", EXT.zoneTag
+export const C_BOX = c(-900, 0);                             // ep30 gloveBox "FHE" (scale 1, hero), hatch = ACL
+export const C_ENVS = [c(-1100, 150), c(-1000, 190), c(-900, 230)].map((q) => ({ ...q, scale: 0.6 })); // kit envelope ×3 sealed "密文" ("余额" "出价") 0.6
+export const C_ACL = c(-600, -40);                           // kit doc standing title "访问控制列表"
+export const C_SNOOP = c(-650, 150, { scale: 0.4 });        // kit person attacker 0.4, at the view interface
+export const C_FORK = c(-300, -60, { scale: 0.6 });         // E16 forkSwitch red "按密文分支" 0.6
+export const C_PIPE = c(-300, 90);                           // E01 pipe straight "无分支选择" green: pts [[0,0,30],[160,0,30]] (along +u), EXT.pipeRun
+export const C_GAS = c(-80, -20, { scale: 0.6 });           // E03 gasGauge "Gas" 0.6
+export const C_KMS = [c(150, -80), c(260, -40), c(370, 0)].map((q) => ({ ...q, scale: 0.4 })); // kit rack ×3 "门限网络" tag "KMS1"–"KMS3" (wrap 0.4!)
+export const C_GATE = c(300, 180, { scale: 0.5 });          // kit checkpoint n "网关" (wrap 0.5!)
+export const C_TAGS = [c(480, 160), c(540, 190)].map((q) => ({ ...q, scale: 0.8 })); // E07 returnTag ×2 "请求编号" 0.8 (second one stamped "已用")
+export const C_HCHAIN = c(750, -150, { scale: 0.4 });       // kit chain n 3 labels "高度 100" "200" "300" (wrap 0.4!)
+export const C_PROOF = c(950, -60);                          // E02 proofCard "证明" (original size)
+export const C_GRADER = c(1120, -40, { scale: 0.5 });       // E14 gradingMachine "链上验证" 0.5
+export const C_MODELS = [c(800, 170), c(1000, 170)].map((q) => ({ ...q, scale: 0.45 })); // E03 contractMachine ×2 "官方模型" teal / "假模型" red (wrap 0.45!)
+export const C_WHASH = c(1180, 160);                         // kit doc standing title "权重哈希"
+export const C_HOUR = c(1300, -40, { scale: 0.5 });         // kit hourglass "挑战期" (wrap 0.5!)
+export const C_TAG = c(-1150, 350);                          // native SVG zone tag "C · 暗箱机房", EXT.zoneTag
 
-// ---------------------------------------------------------------- D 治理层 (seg4 全段; seg5 L0) — U0 = 13400
+// ---------------------------------------------------------------- D 矿机田 (seg4 全段; seg5 L0) — U0 = 10200
 const d = zone(U_D);
-export const D_HSM = d(-1200, -100, { scale: 0.7 });        // kit hsm "根 CA · 离线" (wrap 0.7!), cut network line = native SVG
-export const D_ONLINE = d(-950, -100, { scale: 0.5 });      // kit rack "在线服务器" (wrap 0.5!), broken demo
-export const D_ICA = [d(-1200, 150), d(-1000, 150)].map((q) => ({ ...q, scale: 0.5 })); // kit seal ×2 "中间 CA" (wrap 0.5!)
-export const D_CADOCS = [d(-1150, 380), d(-850, 380)];       // kit doc ×2 flat "身份 CA" / "TLS CA" (docFlat size)
-export const D_WALL = d(-990, 380);                          // native SVG teal partition between the two CA docs, EXT.partition
-export const D_VENDOR = d(-350, -100, { scale: 0.6 });      // kit desk "技术服务商" (wrap 0.6!)
-export const D_VSTAFF = d(-350, 80, { scale: 0.45 });       // kit person engineer 0.45 (the vendor)
-export const D_ADMINCARDS = [d(-180, -120), d(-140, -100), d(-100, -80)].map((q) => ({ ...q, scale: 0.5 })); // E05 keycard ×3 "Org1" "Org2" "Org3" 管理员 0.5
-export const D_HOMES = [d(0, -150), d(130, -110), d(260, -70)].map((q) => ({ ...q, scale: 0.4 })); // kit rack ×3 (wrap 0.4!), each org's own rack the cards fly back to
-export const D_CONFIG = d(550, -150);                        // kit doc standing title "通道配置"
-export const D_SEALS = [d(500, 50), d(680, 50), d(860, 50)].map((q) => ({ ...q, scale: 0.5 })); // kit seal ×3 (wrap 0.5!), multi-org signatures
-export const D_TRAIL = d(800, -150, { scale: 0.45 });       // kit ledgerBook "变更留痕" 0.45
-export const D_REVOKED = d(1000, -150, { scale: 0.5 });     // E05 keycard red ✕ "吊销" 0.5
-export const D_SHARED = d(1150, -150, { scale: 0.45 });     // kit ledgerBook "已分发数据" 0.45
-export const D_HOUR = d(1050, 50, { scale: 0.5 });          // kit hourglass "不会自动过期" (wrap 0.5!), sand still
-export const D_COLLUDERS = [d(-350, 380), d(-250, 420), d(-150, 380)].map((q) => ({ ...q, scale: 0.4 })); // kit person signer ×3 "达到门槛" 0.4
-export const D_FAKE = d(-250, 520, { scale: 0.45 });        // kit ledgerBook red "虚假状态" 0.45
-export const D_DIGEST = d(50, 450);                          // kit doc flat "账本摘要" (docFlat size)
-export const D_PUBCHAIN = d(350, 450, { scale: 0.4 });      // kit chain n 3 "公链" (wrap 0.4!)
-export const D_BUCKETS = [d(700, 450), d(870, 450), d(1040, 450)].map((q) => ({ ...q, scale: 0.6 })); // kit bucket ×3 "云账户" (wrap 0.6!), first one holds all racks
-export const D_TAG = d(-1450, 250);                          // native SVG zone tag "治理层", EXT.zoneTag
+export const D_FIELD = d(-700, 50);                          // native SVG field rows (floor grid), EXT.field — the hotspots stand on it
+export const D_HOTSPOTS = [d(-950, -20), d(-820, 30), d(-690, 80), d(-560, 130), d(-430, 180)].map((q) => ({ ...q, scale: 0.5 })); // kit rpc ×5 "热点" (wrap 0.5!)
+export const D_GPU = d(-780, -170, { scale: 0.5 });         // E02 gpuRig "GPU 算力" (wrap 0.5!), back of the field
+export const D_TOWER = d(-500, -120, { scale: 0.4 });       // kit tower small "位置" (wrap 0.4!)
+export const D_RANGE = d(-690, 80);                          // native SVG ranging circles between hotspots [1]–[3], EXT.range (on the field)
+export const D_CLOUD = d(-200, -120, { scale: 0.6 });       // kit bucket "云服务器" (wrap 0.6!)
+export const D_GHOSTS = d(-140, -80);                        // native SVG row of translucent red rpc ghosts (rpc 0.35 each), EXT.row
+export const D_OPENED = d(-150, 130, { scale: 0.5 });       // kit rpc (wrap 0.5!) with a native SVG side lid opened
+export const D_PLAINKEY = d(-60, 170, { scale: 0.4 });      // kit key red "明文私钥" (wrap 0.4!)
+export const D_CLONES = d(0, 120);                           // red rpc clone row (kit rpc 0.35 each, wrap!), EXT.row
+export const D_HSM = d(300, 150, { scale: 0.5 });           // kit hsm "安全芯片" (wrap 0.5!)
+export const D_SPOOF = d(250, -130, { scale: 0.4 });        // kit tower red "GPS 模拟器" (wrap 0.4!)
+export const D_PROXY = d(400, -60, { scale: 0.5 });         // E17 peerPanel "代理转发" 0.5
+export const D_MINT = d(650, -150, { scale: 0.5 });         // E11 mintPress "奖励排放" 0.5
+export const D_TREASURY = d(850, -120, { scale: 0.5 });     // kit safe "国库" (wrap 0.5!), drains
+export const D_REVENUE = d(1000, 0, { scale: 0.5 });        // E07 scale "真实收入" 0.5 (small reading)
+export const D_REVOKE = d(-900, 330);                        // kit doc standing title "吊销列表"
+export const D_DIE = d(-750, 330);                           // E02 die "随机挑战" (default size)
+export const D_STAKE = d(-600, 330, { scale: 0.35 });       // kit safe small "质押金" (wrap 0.35!)
+export const D_SLASH = d(-420, 330, { scale: 0.5 });        // kit seal markText "罚没" (wrap 0.5!)
+export const D_TAG = d(-1300, 250);                          // native SVG zone tag "D · 矿机田", EXT.zoneTag
 
-// ---------------------------------------------------------------- E 两座别馆 (seg5 全段; seg6 L0) — U0 = 18200
+// ---------------------------------------------------------------- E 合规典当行 (seg5 全段; seg6 L0) — U0 = 13700
 const e = zone(U_E);
-export const E_CORDA = [e(-1300, -100), e(-1100, -100), e(-900, -100)].map((q) => ({ ...q, scale: 0.45 })); // kit rack ×3 "Corda 节点" (wrap 0.45!)
-export const E_NOTARY = [e(-650, -120), e(-420, -80), e(-190, -40)].map((q) => ({ ...q, scale: 0.45 })); // E04 tellerCounter ×3 0.45: [0] "公证人", [1][2] appear as the cluster
-export const E_SEAL = e(-650, 130, { scale: 0.5 });         // kit seal "公证" (wrap 0.5!)
-export const E_STATE = e(-420, 130);                         // kit doc flat "同一状态" (stamped twice = red) (docFlat size)
-export const E_PARCEL = e(-1200, 200, { scale: 0.6 });      // E07 parcel "对方数据" 0.6
-export const E_MAG = e(-1000, 250);                          // kit magnifier "先校验" (original size, z per segment)
-export const E_ACCEPT = e(0, 200);                         // kit doc standing title "always-accept" red ✕, small tag "只用于测试"
-export const E_ROTA = e(300, -100, { scale: 0.6 });         // E09 rotaWheel "QBFT 验证者" 4 seats, one red, 0.6
-export const E_MINT = e(550, -100, { scale: 0.5 });         // E11 mintPress "原生币" 0.5, red coins
-export const E_CONTRACT = e(750, -100);                      // kit doc standing title "合同" grey
-export const E_PANEL = e(350, 250, { scale: 0.6 });         // E17 peerPanel "验证者 P2P 端口" 0.6
-export const E_FW = e(180, 280, { scale: 0.4 });            // E01 firewall len 120 "网络层限制" (wrap 0.4!)
-export const E_ADMIT = [e(550, 250), e(730, 250), e(550, 380), e(730, 380)]; // kit doc ×4 "本地准入" (docNote size)
-export const E_LEGACY = [e(1050, -100), e(1250, -100)].map((q) => ({ ...q, scale: 0.45 })); // kit rack ×2 grey tag "GoQuorum" "Tessera" (wrap 0.45!), lamps off
-export const E_SIGN = e(1500, -50);                          // E01 signBoard plate "已归档 · 已弃用" (default size)
-export const E_WRENCH = e(1100, 150, { scale: 0.6 });       // E22 wrench "自行维护" 0.6
-export const E_MIGRATE = e(1300, 200);                       // native SVG teal arrow "迁移", EXT.arrow
-export const E_TAGS = [e(-1100, 380), e(450, -350)];         // native SVG hall tags "Corda 馆" / "Besu 馆", EXT.zoneTag
+export const E_CERTS = [e(-1100, 0), e(-1020, 30), e(-940, 60)];  // E06 shareCert ×3 "ERC-3643" (scale 1)
+export const E_PASS = e(-1050, -120, { scale: 0.6 });       // E13 passport "链上身份" 0.6
+export const E_GATE = e(-800, -60, { scale: 0.55 });        // kit checkpoint n "合规" "身份注册表 · 合规模块" (wrap 0.55!)
+export const E_ISSUER = e(-1200, -100, { scale: 0.45 });    // kit person signer "发行方" 0.45
+export const E_FREEZE = e(-650, 100, { scale: 0.5 });       // kit padlock "冻结" (wrap 0.5!)
+export const E_FORCE = e(-520, 100, { scale: 0.5 });        // kit seal markText "强制" "强制划转" (wrap 0.5!)
+export const E_BOT = e(-640, -140, { scale: 0.45 });        // E08 liqBot "清算机器人" 0.45, stopped by the compliance gate
+export const E_LIQUIDATOR = e(-560, -150, { scale: 0.4 });  // kit person "清算人" 0.4
+export const E_POOL = e(-200, -120, { scale: 0.55 });       // E04 tellerCounter "借贷池" 0.55
+export const E_BADDEBT = e(-150, 80, { scale: 0.45 });      // kit ledgerBook red "坏账" 0.45
+export const E_DEPOSITORS = [e(0, 60), e(60, 90), e(120, 120), e(180, 150)].map((q) => ({ ...q, scale: 0.35 })); // kit person ×4 "存款人" 0.35
+export const E_BAL = e(150, -120, { scale: 0.55 });         // E01 balance "总资产" | "余额" (wrap 0.55!), tilted = broken
+export const E_CUSTODY = e(450, -100, { scale: 0.5 });      // kit safe "托管银行" (wrap 0.5!)
+export const E_AUDIT = e(620, -60);                          // kit doc standing title "储备审计" red ✕
+export const E_REDEEM = e(850, -40);                         // E01 signBoard plate "赎回权" (default size)
+export const E_ISO = e(500, 200, { scale: 0.4 });           // E04 tellerCounter small "隔离池" 0.4, inside the fence
+export const E_FENCE = e(500, 200);                          // native SVG fence ring around E_ISO, EXT.fence
+export const E_BREAKER = e(750, 200, { scale: 0.5 });       // kit knifeSwitch "熔断预案" (wrap 0.5!)
+export const E_WHITELIST = e(920, 200);                      // kit doc standing title "清算人白名单"
+export const E_TAG = e(-1150, 300);                          // native SVG zone tag "E · 合规典当行", EXT.zoneTag
 
-// ---------------------------------------------------------------- F 问询台 (seg6 全段) — U0 = 22600
+// ---------------------------------------------------------------- F 问询台 (seg6 全段) — U0 = 16500
 const g = zone(U_F);
 export const F_DESK = g(-300, 0, { scale: 0.7 });           // kit desk "问询台" (wrap 0.7!)
-export const F_ASSUME = g(-550, -50);                        // kit doc standing title "安全假设", lines ["依赖哪几家组织"]
-export const F_HERO = g(-120, -120, { scale: 0.7 });        // E05 keycard (the hero badge) 0.7, back at the desk
-export const F_USER = g(100, 50, { scale: 0.5 });           // kit person (user) 0.5
-export const F_PHONE = g(200, 50, { scale: 0.5 });          // kit phone "上链了，不可篡改" (wrap 0.5!)
-export const F_QS = [g(450, -100), g(720, -100), g(990, -100)]; // E01 signBoard plate ×3 "谁能写" / "谁能看" / "谁能改规则" (default size)
-export const F_ERASE = g(-500, 300);                         // kit doc flat "删除 · 更正" (docFlat size)
-export const F_ANCHOR = g(-150, 300, { scale: 0.4 });       // kit chain n 3 "公链锚定" (wrap 0.4!)
-export const F_AUDIT = g(100, 300);                          // kit doc flat "审计报告" (docFlat size)
-export const F_SIGN = g(-850, -50);                          // E01 signBoard plate "问询台" (default size)
-export const F_TAG = g(-850, 300);                           // native SVG zone tag "问询台", EXT.zoneTag
+export const F_USER = g(-100, 60, { scale: 0.5 });          // kit person (user) 0.5
+export const F_PHONE = g(0, 40, { scale: 0.5 });            // kit phone "新币" (wrap 0.5!)
+export const F_CHECK = g(150, -50, { scale: 0.4 });         // kit checkpoint small "能买也能卖？" (wrap 0.4!)
+export const F_CERT = g(150, 100, { scale: 0.9 });          // E06 shareCert "RWA" 0.9
+export const F_CUSTODY = g(300, 120);                        // kit doc flat title "托管 · 赎回 · 冻结" (docFlat size)
+export const F_RPC = g(350, -60, { scale: 0.4 });           // kit rpc "矿机" (wrap 0.4!)
+export const F_RULES = g(560, 0);                            // kit doc flat title "奖励规则" (docFlat size)
+export const F_ROLES = g(850, -120, { scale: 0.7 });        // E05 roleBoard title "接缝清单" five rows (wrap 0.7!)
+export const F_SIGN = g(-600, -80);                          // E01 signBoard plate "问询台" (default size)
+// metaphor corner (front row)
+export const F_GLOVE = g(-600, 300, { scale: 0.4 });        // ep30 gloveBox small (reused) 0.4 — "黑箱手套"
+export const F_CRADLE = g(-400, 320);                        // native SVG rocking cradle under F_PEDO, EXT.cradle
+export const F_PEDO = g(-400, 320, { scale: 0.5 });         // kit phone on the cradle "按步数发奖金" (wrap 0.5!)
+export const F_DEED = g(-200, 330);                          // kit doc flat title "房产证" stamp 查封 (docFlat size)
+export const F_PAWN = g(100, 320, { scale: 0.35 });         // E04 tellerCounter small "典当行" 0.35
+export const F_TAG = g(-650, 120);                           // native SVG zone tag "F · 问询台", EXT.zoneTag
+
+// ---------------------------------------------------------------- the ledger chain, weld rings, pipes
+/** kit chain n 3 per zone (wrap 0.5!), all at the back (−v); join neighbours with native SVG chain lines */
+export const CHAINS = { A: a(250, -500, { scale: 0.5 }), B: b(0, -450, { scale: 0.5 }), C: c(-900, -480, { scale: 0.5 }),
+  D: d(-700, -480, { scale: 0.5 }), E: e(-200, -520, { scale: 0.5 }), F: g(0, -500, { scale: 0.5 }) };
+/** weld rings ①–④ (native SVG ring + small "接缝" sign; ring centre = seam ground point lifted z 40), EXT.seam */
+export const SEAMS = { A: a(330, -330), C: c(-850, -330), D: d(-600, -340), E: e(-150, -380) };
+/** E01 pipe routes from each hall's hero into its weld ring: put(id, r.o, E1.pipe(r.o, { id, pts: r.pts })) */
+export const PIPES = { A: route(A_SAFE, SEAMS.A), C: route(C_BOX, SEAMS.C), D: route(D_GPU, SEAMS.D), E: route(E_POOL, SEAMS.E) };
 
 // ---------------------------------------------------------------- footprints
-// Each object's on-screen footprint relative to its ground point, world-canvas px at scale 1 (from ep17–ep28 layouts:
-// visible geometry only). [x0, y0, x1, y1]; y0 includes signs / heads. E02 die has no earlier measurement: estimated.
+// Each object's on-screen footprint relative to its ground point, world-canvas px at scale 1 (from ep17–ep18 layouts:
+// visible geometry only; ep30 bondingRamp / gloveBox / E03 signboard w260 / conveyor len360 measured with headless Chrome, glow and shadow left out).
 export const EXT = {
-  rack: [-113, -349, 113, 51], keycard: [-28, -85, 26, 9], ledgerBook: [-158, -89, 158, 74], chain3: [-213, -171, 213, 85],
-  hashFunnel: [-111, -294, 111, 54], forkSwitch: [-44, -117, 53, 23], proofCard: [-61, -158, 59, 23],
-  firewall160: [-150, -215, 150, 56], firewall120: [-117, -203, 117, 43], person: [-50, -208, 50, 7], personAtk: [-50, -229, 50, 7],
-  safe: [-180, -376, 181, 82], signPlate: [-146, -245, 119, 54], tellerCounter: [-228, -343, 241, 92], key: [-75, -35, 84, 31],
-  snapshotCamera: [-52, -162, 47, 22], beacon: [-61, -118, 61, 30], roleBoard: [-208, -366, 202, 77], thresholdMeter: [-52, -290, 71, 26],
-  sigPaper: [-84, -264, 79, 31], sorter: [-211, -281, 253, 76], letter: [-28, -56, 26, 0], checkpoint: [-172, -305, 115, 80],
-  docStanding: [-51, -154, 49, 12], docFlat: [-89, -45, 141, 58], docNote: [-70, -47, 98, 36], envelope: [-72, -36, 72, 34],
-  saltShaker: [-27, -95, 27, 14], clock: [-76, -193, 61, 2], die: [-40, -70, 40, 20], hsm: [-97, -119, 97, 44], seal: [-146, -142, 147, 69],
-  desk: [-147, -272, 147, 74], hourglass: [-56, -201, 56, 28], bucket: [-76, -164, 76, 28], parcel: [-38, -57, 38, 18],
-  magnifier: [-58, -260, 120, -105], rotaWheel: [-112, -113, 112, 56], mintPress: [-114, -238, 114, 55], peerPanel: [-78, -156, 78, 33],
-  wrench: [-57, -68, 56, 19], phone: [-70, -195, 58, 27],
+  bondingRamp: [-150, -260, 175, 72], gloveBox: [-118, -152, 150, 56],
+  safe: [-180, -376, 181, 82], person: [-50, -208, 50, 7], personAtk: [-50, -229, 50, 7], liqBot: [-40, -77, 45, 20], key: [-75, -35, 84, 31],
+  keycard: [-28, -85, 26, 9], flashDesk: [-223, -328, 223, 103], conveyor: [-240, -140, 240, 110], ammPool: [-136, -215, 136, 61],
+  miniVend: [-72, -197, 72, 31], padlock: [-56, -138, 62, 28], signboard: [-140, -280, 140, 60], magnifier: [-58, -260, 120, -105],
+  thresholdMeter: [-52, -290, 71, 26], timeLock: [-64, -182, 64, 27], checkpoint: [-172, -305, 115, 80], envelope: [-72, -36, 72, 34],
+  docStanding: [-51, -154, 49, 12], docFlat: [-89, -45, 141, 58], forkSwitch: [-44, -117, 53, 23], gasGauge: [-96, -256, 84, 32],
+  rack: [-113, -349, 113, 51], returnTag: [-30, -62, 29, 7], chain3: [-213, -171, 213, 85], proofCard: [-61, -158, 59, 23],
+  gradingMachine: [-91, -128, 91, 43], contractMachine: [-155, -250, 169, 76], hourglass: [-56, -201, 56, 28], rpc: [-77, -258, 78, 38],
+  gpuRig: [-143, -349, 143, 56], tower: [-106, -417, 106, 53], bucket: [-76, -164, 76, 28], hsm: [-97, -119, 97, 44], peerPanel: [-78, -156, 78, 33],
+  mintPress: [-114, -238, 114, 55], scaleE7: [-89, -212, 89, 39], die: [-40, -70, 40, 20], seal: [-146, -142, 147, 69],
+  shareCert: [-35, -17, 35, 16], passport: [-29, -76, 29, 12], ledgerBook: [-158, -89, 158, 74], tellerCounter: [-228, -343, 241, 92],
+  balance: [-163, -267, 163, 40], signPlate: [-146, -245, 119, 54], knifeSwitch: [-153, -344, 133, 48], desk: [-147, -272, 147, 74],
+  phone: [-70, -195, 58, 27], roleBoard: [-208, -366, 202, 77],
   // native-SVG areas, from their ground origin
-  hashLbl: [-110, -30, 110, 10], pathTag: [-80, -30, 80, 10], titleCard: [-220, -140, 220, 10], zoneTag: [-110, -24, 110, 30],
-  plaza: [-280, -110, 280, 110], gateNum: [-30, -20, 30, 20], orgDots: [-100, -20, 100, 20], raftLbl: [-180, -20, 180, 20],
-  hashTag: [-60, -25, 60, 10], partition: [-12, -170, 12, 35], arrow: [-80, -20, 80, 20],
+  titleCard: [-220, -140, 220, 10], zoneTag: [-110, -24, 110, 30], dots: [-20, -40, 200, 60], pipeRun: [-15, -60, 145, 10],
+  field: [-360, -140, 360, 140], range: [-200, -80, 200, 80], row: [0, -90, 240, 10], fence: [-150, -60, 150, 60], cradle: [-60, -20, 60, 25],
+  seam: [-50, -90, 50, 20],
 };
 // rect(o, kind, scale) → world-canvas bbox [x0, y0, x1, y1] of that object standing at o (z lifts it)
 export const rect = (o, kind, scale = o.scale ?? 1) => {
@@ -190,52 +205,57 @@ export const fit = (rects, [x0, y0, x1, y1], kmax = 1.4) => {
 const r = (o, kind) => rect(o, kind);
 export const R = {
   // A
-  nodes: [...A_RACKS.map((q) => r(q, "rack")), ...A_CARDS.map((q) => r(q, "keycard")), ...A_LEDGERS.map((q) => r(q, "ledgerBook"))],
-  door: [r(A_GATE, "firewall160"), r(A_ATTACKER, "personAtk"), r(A_TAG, "zoneTag")],
-  hash: [r(A_CHAIN, "chain3"), r(A_HASHLBL, "hashLbl"), r(A_FUNNEL, "hashFunnel"), ...A_PATHS.map((q) => r(q, "pathTag")), r(A_FORK, "forkSwitch"),
-    r(A_PROOF, "proofCard")],
-  titleA: [r(A_TITLE, "titleCard")],
+  ramp: [r(A_RAMP, "bondingRamp"), r(A_SAFE, "safe"), ...A_BUYERS.map((q) => r(q, "person"))],
+  snipers: A_SNIPERS.map((q) => r(q, "liqBot")),
+  heist: [r(A_STAFF, "person"), r(A_KEY, "key"), r(A_BADGE, "keycard"), r(A_FLASH, "flashDesk"), r(A_DOTS, "dots")],
+  seamA: [r(CHAINS.A, "chain3"), r(SEAMS.A, "seam")],
+  titleA: [r(A_TITLE, "titleCard"), r(A_TAG, "zoneTag")],
   // B
-  plaza: [r(B_PCHAIN, "chain3"), r(B_DEPOSIT, "safe"), r(B_TAG, "zoneTag")],
-  gate: [r(B_SIGN, "signPlate"), r(B_GATE, "firewall160"), r(B_HERO, "keycard"), r(B_TELLER, "tellerCounter"), ...B_STACK.map((q) => r(q, "keycard")),
-    r(B_MASTER, "key"), r(B_STAFF, "person")],
-  breakB: [r(B_CAMERA, "snapshotCamera"), r(B_ALARM, "beacon"), ...B_SIGNERS.map((q) => r(q, "person")), r(B_BOOK, "ledgerBook")],
-  roles: [r(B_ROLES, "roleBoard")],
-  ronin: [...B_KEYS.map((q) => r(q, "key")), r(B_METER, "thresholdMeter")],
+  grad: [r(B_BELT, "conveyor"), r(B_POOL, "ammPool"), r(B_FAKEPOOL, "ammPool"), r(B_SQUATTER, "personAtk")],
+  honey: [r(B_VEND, "miniVend"), r(B_LOCK, "padlock"), r(B_SIGN, "signboard")],
+  fix: [r(B_MAG, "magnifier"), r(B_MSIG, "thresholdMeter"), r(B_TLOCK, "timeLock"), r(B_SIM, "checkpoint")],
+  backB: [r(CHAINS.B, "chain3"), r(B_TAG, "zoneTag")],
   // C
-  pipe: [...C_ENDORSERS.map((q) => r(q, "rack")), ...C_RWSETS.map((q) => r(q, "sigPaper")), r(C_SORTER, "sorter"), r(C_LETTER, "letter"),
-    r(C_GATE, "checkpoint"), r(C_STATE, "ledgerBook"), ...C_NUMS.map((q) => r(q, "gateNum")), r(C_TAG, "zoneTag")],
-  policy: [...C_POLICY.map((q) => r(q, "docStanding")), r(C_ORGDOTS, "orgDots"), ...C_RAFT.map((q) => r(q, "rack")), r(C_RAFTLBL, "raftLbl")],
-  privacy: [r(C_SAFE, "safe"), r(C_TRANSIENT, "envelope"), r(C_FUNNEL, "hashFunnel"), ...C_HASHTAGS.map((q) => r(q, "hashTag")),
-    r(C_OUTSIDER, "personAtk"), r(C_SALT, "saltShaker")],
-  det: [r(C_CLOCK, "clock"), r(C_DIE, "die"), ...C_DETSETS.map((q) => r(q, "sigPaper"))],
+  box: [r(C_BOX, "gloveBox"), ...C_ENVS.map((q) => r(q, "envelope")), r(C_ACL, "docStanding"), r(C_SNOOP, "personAtk")],
+  branch: [r(C_FORK, "forkSwitch"), r(C_PIPE, "pipeRun"), r(C_GAS, "gasGauge")],
+  kms: [...C_KMS.map((q) => r(q, "rack")), r(C_GATE, "checkpoint"), ...C_TAGS.map((q) => r(q, "returnTag"))],
+  proof: [r(C_HCHAIN, "chain3"), r(C_PROOF, "proofCard"), r(C_GRADER, "gradingMachine"), ...C_MODELS.map((q) => r(q, "contractMachine")),
+    r(C_WHASH, "docStanding"), r(C_HOUR, "hourglass")],
+  seamC: [r(CHAINS.C, "chain3"), r(SEAMS.C, "seam"), r(C_TAG, "zoneTag")],
   // D
-  ca: [r(D_HSM, "hsm"), r(D_ONLINE, "rack"), ...D_ICA.map((q) => r(q, "seal")), ...D_CADOCS.map((q) => r(q, "docFlat")), r(D_WALL, "partition"), r(D_TAG, "zoneTag")],
-  admin: [r(D_VENDOR, "desk"), r(D_VSTAFF, "person"), ...D_ADMINCARDS.map((q) => r(q, "keycard")), ...D_HOMES.map((q) => r(q, "rack"))],
-  config: [r(D_CONFIG, "docStanding"), ...D_SEALS.map((q) => r(q, "seal")), r(D_TRAIL, "ledgerBook"), r(D_REVOKED, "keycard"), r(D_SHARED, "ledgerBook"),
-    r(D_HOUR, "hourglass")],
-  collude: [...D_COLLUDERS.map((q) => r(q, "person")), r(D_FAKE, "ledgerBook"), r(D_DIGEST, "docFlat"), r(D_PUBCHAIN, "chain3")],
-  cloud: [...D_BUCKETS.map((q) => r(q, "bucket"))],
+  field: [...D_HOTSPOTS.map((q) => r(q, "rpc")), r(D_GPU, "gpuRig"), r(D_TOWER, "tower")],
+  forge: [r(D_CLOUD, "bucket"), r(D_GHOSTS, "row"), r(D_OPENED, "rpc"), r(D_PLAINKEY, "key"), r(D_CLONES, "row"), r(D_HSM, "hsm")],
+  spoof: [r(D_SPOOF, "tower"), r(D_PROXY, "peerPanel")],
+  econ: [r(D_MINT, "mintPress"), r(D_TREASURY, "safe"), r(D_REVENUE, "scaleE7")],
+  def: [r(D_REVOKE, "docStanding"), r(D_DIE, "die"), r(D_STAKE, "safe"), r(D_SLASH, "seal")],
+  seamD: [r(CHAINS.D, "chain3"), r(SEAMS.D, "seam"), r(D_TAG, "zoneTag")],
   // E
-  corda: [...E_CORDA.map((q) => r(q, "rack")), ...E_NOTARY.map((q) => r(q, "tellerCounter")), r(E_SEAL, "seal"), r(E_STATE, "docFlat"),
-    r(E_PARCEL, "parcel"), r(E_MAG, "magnifier"), r(E_ACCEPT, "docStanding"), r(E_TAGS[0], "zoneTag")],
-  besu: [r(E_ROTA, "rotaWheel"), r(E_MINT, "mintPress"), r(E_CONTRACT, "docStanding"), r(E_TAGS[1], "zoneTag")],
-  p2p: [r(E_PANEL, "peerPanel"), r(E_FW, "firewall120"), ...E_ADMIT.map((q) => r(q, "docNote"))],
-  legacy: [...E_LEGACY.map((q) => r(q, "rack")), r(E_SIGN, "signPlate"), r(E_WRENCH, "wrench"), r(E_MIGRATE, "arrow")],
+  token: [...E_CERTS.map((q) => r(q, "shareCert")), r(E_PASS, "passport"), r(E_GATE, "checkpoint"), r(E_ISSUER, "person"), r(E_FREEZE, "padlock"),
+    r(E_FORCE, "seal")],
+  pool: [r(E_BOT, "liqBot"), r(E_LIQUIDATOR, "person"), r(E_POOL, "tellerCounter"), r(E_BADDEBT, "ledgerBook"), ...E_DEPOSITORS.map((q) => r(q, "person")),
+    r(E_BAL, "balance")],
+  custody: [r(E_CUSTODY, "safe"), r(E_AUDIT, "docStanding"), r(E_REDEEM, "signPlate")],
+  iso: [r(E_FENCE, "fence"), r(E_BREAKER, "knifeSwitch"), r(E_WHITELIST, "docStanding")],
+  seamE: [r(CHAINS.E, "chain3"), r(SEAMS.E, "seam"), r(E_TAG, "zoneTag")],
   // F
-  desk: [r(F_DESK, "desk"), r(F_ASSUME, "docStanding"), r(F_HERO, "keycard"), r(F_USER, "person"), r(F_PHONE, "phone"), ...F_QS.map((q) => r(q, "signPlate"))],
-  user: [r(F_ERASE, "docFlat"), r(F_ANCHOR, "chain3"), r(F_AUDIT, "docFlat")],
-  signF: [r(F_SIGN, "signPlate"), r(F_TAG, "zoneTag")],
+  desk: [r(F_DESK, "desk"), r(F_USER, "person"), r(F_PHONE, "phone"), r(F_CHECK, "checkpoint"), r(F_CERT, "shareCert"), r(F_CUSTODY, "docFlat"),
+    r(F_RPC, "rpc"), r(F_RULES, "docFlat"), r(F_ROLES, "roleBoard"), r(F_SIGN, "signPlate")],
+  metaphor: [r(F_GLOVE, "gloveBox"), r(F_CRADLE, "cradle"), r(F_DEED, "docFlat"), r(F_PAWN, "tellerCounter")],
+  backF: [r(CHAINS.F, "chain3"), r(F_TAG, "zoneTag")],
 };
-// standing on the plaza floor on purpose — excluded from the overlap check
-export const INSIDE = { B: [r(B_PLAZA, "plaza"), ...B_CROWD.map((q) => r(q, "person"))] };
+// standing on a floor on purpose — excluded from the overlap check
+export const INSIDE = {
+  D: [r(D_FIELD, "field"), r(D_RANGE, "range")],
+  E: [r(E_ISO, "tellerCounter")],
+  F: [r(F_PEDO, "phone")],
+};
 export const ZONE_RECTS = {
-  A: [...R.nodes, ...R.door, ...R.hash, ...R.titleA],
-  B: [...R.plaza, ...R.gate, ...R.breakB, ...R.roles, ...R.ronin],
-  C: [...R.pipe, ...R.policy, ...R.privacy, ...R.det],
-  D: [...R.ca, ...R.admin, ...R.config, ...R.collude, ...R.cloud],
-  E: [...R.corda, ...R.besu, ...R.p2p, ...R.legacy],
-  F: [...R.desk, ...R.user, ...R.signF],
+  A: [...R.ramp, ...R.snipers, ...R.heist, ...R.seamA, ...R.titleA],
+  B: [...R.grad, ...R.honey, ...R.fix, ...R.backB],
+  C: [...R.box, ...R.branch, ...R.kms, ...R.proof, ...R.seamC],
+  D: [...R.field, ...R.forge, ...R.spoof, ...R.econ, ...R.def, ...R.seamD],
+  E: [...R.token, ...R.pool, ...R.custody, ...R.iso, ...R.seamE],
+  F: [...R.desk, ...R.metaphor, ...R.backF],
 };
 const Z = ZONE_RECTS;
 const SAFE = [100, 280, 1820, 860];                      // default target: below the term-card corner (y ≥ 280), inside x 60–1860 / y 160–860
@@ -243,57 +263,52 @@ const MID = [300, 300, 1620, 860];                       // close-ups: a little 
 
 // ---------------------------------------------------------------- camera presets → KIT.camSet(tl, CAMS.x) / KIT.cam(tl, t, CAMS.x, dur)
 export const CAMS = {
-  // 全景：A–F 整座联盟大厦（seg6 L8–L10、L13–L14 结束卡）
+  // 全景：A–F 前沿港 + 背后整条链上账本（seg1 L10–L11；seg6 L5–L7、L10–L13 + 结束卡）
   wide: fit([...Z.A, ...Z.B, ...Z.C, ...Z.D, ...Z.E, ...Z.F], [60, 220, 1860, 860], 1),
   // 分区全景
-  A: fit(Z.A, SAFE),
-  B: fit([...Z.B, ...INSIDE.B], SAFE),
-  C: fit(Z.C, SAFE),
-  D: fit(Z.D, SAFE),
-  E: fit(Z.E, SAFE),
-  F: fit(Z.F, SAFE),
-  // A 四台机柜 + 工牌 + 账本 + 门外门禁与攻击者（seg1 起点 L0–L3）
-  nodesA: fit([...R.nodes, ...R.door], SAFE),
-  // A 区块链 + 哈希漏斗两路 + 扳道器 + 证明卡 + 四本账本（seg1 L4–L9）
-  hashA: fit([...R.hash, ...R.nodes], SAFE),
-  // A 大厅全景 + 门外门禁 + 题卡（seg1 L10–L14 终点；seg2 起点）
-  hallA: fit(Z.A, SAFE),
-  // B 门禁闸机 + 前台 + 工牌堆 + 万能钥匙 + 物业（seg2 L0–L5）
-  gateB: fit(R.gate, MID),
-  // B 广场 vs 写字楼 + 监控报警 vs 改写账本（seg2 L6–L12）
-  metaphorB: fit([...R.plaza, ...INSIDE.B, ...R.gate, ...R.breakB], SAFE),
-  // B 资源阶梯 roleBoard（+ 前台 / 万能钥匙在左侧）（seg2 L13–L17）
-  rolesB: fit([...R.roles, r(B_MASTER, "key"), r(B_STAFF, "person")], MID),
-  // B Ronin 角：九把钥匙 + 门槛表（seg2 L18–L20 终点；seg3 起点）
-  roninB: fit(R.ronin, MID),
-  // C 三道关：背书节点 + 读写集 + 排序服务 + 关卡 + 世界状态（seg3 L0–L5）
-  pipeC: fit(R.pipe, SAFE),
-  // C 策略牌 + 五台 Raft 机柜 + 关卡（seg3 L6–L12）
-  policyC: fit([...R.policy, r(C_GATE, "checkpoint")], SAFE),
-  // C 私有数据保险柜 + 信封 + 哈希漏斗 + 三张哈希签 + 圈外组织 + 盐罐（seg3 L13–L17）
-  privacyC: fit(R.privacy, MID),
-  // C 时钟 + 骰子 + 两张读写集（seg3 L18–L19 终点；seg4 起点）
-  detC: fit(R.det, MID),
-  // D 根 CA 加密机 + 在线服务器 + 中间 CA 公章 + 身份 / TLS CA + 隔板（seg4 L0–L5）
-  caD: fit(R.ca, SAFE),
-  // D 服务商工位 + 三张管理员卡 + 三台自家机柜（seg4 L6–L9）
-  adminD: fit(R.admin, MID),
-  // D 通道配置 + 三枚公章 + 变更留痕 + 吊销工牌 + 已分发数据 + 沙漏（seg4 L10–L14）
-  configD: fit(R.config, MID),
-  // D 三名成员 + 红账本 + 账本摘要 → 公链（seg4 L15–L18）
-  colludeD: fit(R.collude, MID),
-  // D 云桶拆分（seg4 L19 终点；seg5 起点）
-  cloudD: fit(R.cloud, MID, 1.2),
-  // E Corda 节点 + 公证人柜台 + 同一状态 + 包裹 + 放大镜 + always-accept（seg5 L0–L7）
-  cordaE: fit(R.corda, SAFE),
-  // E Besu 轮值台 + 铸币机 + 合同（seg5 L8–L14）
-  besuE: fit(R.besu, MID, 1.3),
-  // E 插线板 + 防火墙 + 四份本地准入（seg5 L15–L17）
-  p2pE: fit(R.p2p, MID, 1.3),
-  // E 退役机柜 + 牌子 + 扳手 + 迁移箭头（seg5 L18–L21 终点；seg6 起点）
-  legacyE: fit(R.legacy, MID, 1.3),
-  // F 问询台 + 安全假设 + 工牌 + 用户 / 手机 + 三块牌子 + 删除更正 / 锚定 / 审计（seg6 L0–L7、L11–L12）
-  deskF: fit(Z.F, SAFE),
+  A: fit(Z.A, SAFE), B: fit(Z.B, SAFE), C: fit(Z.C, SAFE), D: fit([...Z.D, ...INSIDE.D], SAFE), E: fit([...Z.E, ...INSIDE.E], SAFE), F: fit([...Z.F, ...INSIDE.F], SAFE),
+  // A 坡道 + 曲线资金 + 散户（seg1 起点 L0–L3）
+  launchA: fit(R.ramp, MID),
+  // A 前员工 + 特权钥匙 + 离职工牌 + 闪电贷柜台 + 曲线资金 + 点阵（seg1 L4–L6）
+  heistA: fit([...R.heist, r(A_SAFE, "safe")], MID),
+  // A 背后链段 + 焊缝环 ① + 曲线资金 + 题卡（seg1 L7–L14 终点；seg2 起点）
+  seamA: fit([...R.seamA, r(A_SAFE, "safe"), ...R.titleA], SAFE),
+  // A 坡道特写 + 狙击机器人（seg2 L0–L4）
+  curveA: fit([r(A_RAMP, "bondingRamp"), ...R.snipers], MID, 1.5),
+  // B 迁移传送带 + 两只池子 + 抢注者（seg2 L5–L12）
+  gradB: fit(R.grad, MID),
+  // B 新币售币机 + 挂锁 + 告示牌（seg2 L13–L16）
+  honeyB: fit(R.honey, MID, 1.5),
+  // B 放大镜 + 多签表 + 时间锁 + 模拟关卡（seg2 L17–L21 终点；seg3 起点）
+  fixB: fit(R.fix, MID, 1.5),
+  // C 手套箱 + 密文信封 + ACL + 攻击者（seg3 L0–L7）
+  boxC: fit(R.box, MID),
+  // C 扳道器 vs 直管 + 油表（seg3 L8–L11）
+  branchC: fit(R.branch, MID, 1.6),
+  // C 门限机柜 + 网关关卡 + 请求编号（seg3 L12–L16）
+  kmsC: fit(R.kms, MID),
+  // C 区块高度链 + 证明卡 + 阅卷机 + 两台模型机 + 权重哈希 + 沙漏（seg3 L17–L23 终点；seg4 起点）
+  proofC: fit(R.proof, MID),
+  // D 田垄热点 + GPU + 塔（seg4 L0–L3）
+  fieldD: fit([...R.field, r(D_FIELD, "field")], MID),
+  // D 云桶幽灵 + 拆开的热点 + 明文私钥 + 克隆排 + 安全芯片（seg4 L4–L7）
+  forgeD: fit(R.forge, MID),
+  // D 红塔 + 插线板（seg4 L8）
+  spoofD: fit(R.spoof, MID, 1.6),
+  // D 铸币机 + 国库 + 台秤（seg4 L9–L10）
+  econD: fit(R.econ, MID, 1.6),
+  // D 吊销列表 + 测距圆（田垄上）+ 骰子 + 质押金 + 罚没章（seg4 L11–L14 终点；seg5 起点）
+  defD: fit([...R.def, r(D_RANGE, "range"), ...D_HOTSPOTS.slice(1, 4).map((q) => r(q, "rpc"))], MID),
+  // E 代币卡 + 护照 + 合规关卡 + 发行方 + 挂锁 + 公章（seg5 L0–L6）
+  tokenE: fit(R.token, MID),
+  // E 借贷柜台 + 清算机器人 / 清算人（挡在关卡外）+ 坏账账本 + 存款人 + 天平（seg5 L7–L12）
+  poolE: fit([...R.pool, r(E_GATE, "checkpoint")], SAFE),
+  // E 托管保险柜 + 储备审计 + 赎回权牌（seg5 L13–L14）
+  custodyE: fit(R.custody, MID, 1.5),
+  // E 隔离池 + 熔断闸刀 + 白名单（seg5 L15–L16 终点；seg6 起点）
+  isoE: fit([...R.iso, r(E_ISO, "tellerCounter")], MID, 1.5),
+  // F 问询台 + 用户 + 比方角 + 接缝清单（seg6 L0–L4、L8–L9）
+  deskF: fit([...Z.F, ...INSIDE.F], SAFE),
 };
 /** alias (ep11 convention): the whole world */
 export const world = CAMS.wide;

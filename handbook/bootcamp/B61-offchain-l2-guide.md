@@ -20,13 +20,13 @@
 
 | 主题 | 在哪学 | 掌握标准 |
 |---|---|---|
-| 前端依赖与构建 | [B62](B62-frontend-supply-chain-practice.md)、主线 [20](../chapters/20-frontend-dns-supply-chain.md) | 你拿到 `EINTEGRITY`，并能从 `git diff` 里指出被换的那一行；grep 找出 4 个命中，每个写出一句影响。 |
+| 前端依赖与构建 | [B62](B62-frontend-supply-chain-practice.md)、主线 [22](../chapters/22-frontend-dns-supply-chain.md) | 你拿到 `EINTEGRITY`，并能从 `git diff` 里指出被换的那一行；grep 找出 4 个命中，每个写出一句影响。 |
 | 前端发布、浏览器防护与 DNS | [B62](B62-frontend-supply-chain-practice.md) | 你在控制台看到 SRI、CSP 的 3 条拦截，比对脚本输出 `MISMATCH app.js`，并能解释 `ad` 标志。 |
 | RPC 多源仲裁与入账确认 | [B63](B63-node-rpc-practice.md)、主线 [17](../chapters/17-node-rpc-infrastructure.md)、[16](../chapters/16-consensus-chain-security.md) | 你跑出冲突暂停、达不到法定数、降级后放行 3 种结论，并看到一笔已到账的充值在重组后消失。 |
 | 节点暴露面与验证者风险 | [B63](B63-node-rpc-practice.md)、主线 [17](../chapters/17-node-rpc-infrastructure.md) | 你的网关拦下 4 种请求，只放行带令牌的 `eth_blockNumber`。 |
-| 热钱包水位、提现风控与多签哈希 | [B64](B64-custody-ops-ir-practice.md)、主线 [23](../chapters/23-custody-exchange-ops.md)、[29](../chapters/29-signing-path-2026.md) | 你算出热钱包上下限 24.0M 和 7.1M；`sh safe-hash.sh 1` 的输出与多签实验 #42 的重算哈希相同。 |
-| 链上委托检查与应急 runbook | [B65](B65-incident-response-practice.md)、主线 [29](../chapters/29-signing-path-2026.md)、[A09](../assessment/A09-incident-response.md) | 你在本地链完成"委托 → ALERT → 撤销 → OK"，并交付 RB-01 runbook。 |
-| 资金追踪、冻结与隐私合规 | [B66](B66-tracing-privacy-practice.md)、[B67](B67-privacy-compliance-practice.md)、主线 [25](../chapters/25-fund-tracing-response.md)、[24](../chapters/24-data-privacy.md)、[23](../chapters/23-custody-exchange-ops.md) | 你从起点哈希写出 4 行地址清单，每行都有交易哈希和可冻结方；你能用枚举命中不加盐的邮箱哈希。 |
+| 热钱包水位、提现风控与多签哈希 | [B64](B64-custody-ops-ir-practice.md)、主线 [25](../chapters/25-custody-exchange-ops.md)、[33](../chapters/33-signing-path-2026.md) | 你算出热钱包上下限 24.0M 和 7.1M；`sh safe-hash.sh 1` 的输出与多签实验 #42 的重算哈希相同。 |
+| 链上委托检查与应急 runbook | [B65](B65-incident-response-practice.md)、主线 [33](../chapters/33-signing-path-2026.md)、[A09](../assessment/A09-incident-response.md) | 你在本地链完成"委托 → ALERT → 撤销 → OK"，并交付 RB-01 runbook。 |
+| 资金追踪、冻结与隐私合规 | [B66](B66-tracing-privacy-practice.md)、[B67](B67-privacy-compliance-practice.md)、主线 [27](../chapters/27-fund-tracing-response.md)、[26](../chapters/26-data-privacy.md)、[25](../chapters/25-custody-exchange-ops.md) | 你从起点哈希写出 4 行地址清单，每行都有交易哈希和可冻结方；你能用枚举命中不加盐的邮箱哈希。 |
 | 密码学、ZK 与跨链实现风险 | [B68](B68-crypto-zk-bridge-practice.md)、[B69](B69-zk-bridge-practice.md)、主线 [02](../chapters/02-cryptography-randomness.md)、[14](../chapters/14-zk-proof-systems.md)、[12](../chapters/12-cross-chain-bridges.md) | 你用两笔共享 r 的签名恢复私钥，并在 ZK 实验里复现 `b4 = 30` 和 `a = 96 → r = 21` 两组恶意见证。 |
 
 > 💡 注意：L1 的弱随机数练习针对钱包工具生成的私钥。本阶段 B68 针对签名实现：nonce 重用和时间戳种子。阶段 4 的 [B32](B32-audit-5-echobridge.md) 审计桥合约代码；本阶段 B69 评审桥的消息绑定、Merkle 哈希域和验证者门限。

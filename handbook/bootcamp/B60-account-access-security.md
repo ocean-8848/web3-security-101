@@ -8,7 +8,7 @@
 > 前置知识：完成阶段 0–1（[阶段 1 导读](B07-stage1-guide.md)）；会用终端的 `cd`、`ls`；本机有 `python3`。
 > 预计用时：约 1 小时（本篇与 [B59](B59-social-engineering-practice.md) 合计 2–3 小时）。
 > 交互实验：[关键人员风险自评](../interactive/personal-risk-lab.html)
-> 关联章节：[22 人身与账号安全](../chapters/22-physical-account-security.md)｜[21 社工与内部人](../chapters/21-social-engineering-insiders.md)｜[20 前端、DNS 与供应链](../chapters/20-frontend-dns-supply-chain.md)｜[T07 员工防社工清单](../templates/T07-staff-anti-social-engineering.md)｜[T06 运营安全自查](../templates/T06-ops-security-self-check.md)｜[A06 运营与密钥安全](../assessment/A06-operational-key-security.md)｜[B59 识破社工](B59-social-engineering-practice.md)
+> 关联章节：[24 人身与账号安全](../chapters/24-physical-account-security.md)｜[23 社工与内部人](../chapters/23-social-engineering-insiders.md)｜[22 前端、DNS 与供应链](../chapters/22-frontend-dns-supply-chain.md)｜[T07 员工防社工清单](../templates/T07-staff-anti-social-engineering.md)｜[T06 运营安全自查](../templates/T06-ops-security-self-check.md)｜[A06 运营与密钥安全](../assessment/A06-operational-key-security.md)｜[B59 识破社工](B59-social-engineering-practice.md)
 > 最后核对：2026-11-10（node v26.12.1、npm 11.20.0、git、unzip、file、python3、dig 均在本机运行过；下文输出来自真实运行；两个实验页的题目和计算逻辑已逐条读过）
 
 > ⚠️ 警告：法律与道德边界。本章的"恶意"样本都是你自己在空目录里造的无害文件。只在你自己的设备和账号上练习。对同事做钓鱼演练、假招聘测试或电话社工，必须先有公司的书面授权（例如安全团队主办的意识培训项目），并事先约定范围和数据处理方式。不要用本章的方法测试陌生人或其他公司。
@@ -21,7 +21,7 @@
 
 ## 1. 本章怎么练
 
-原理不在这里重讲。账号与 SIM 劫持见 [22 章 §3](../chapters/22-physical-account-security.md)，内部人风险的信号和流程见 [21 章 §4.3–4.4](../chapters/21-social-engineering-insiders.md)。第 1 步盘点你自己的账号与 SIM 劫持防护，第 2 步审一张示例团队的权限表。
+原理不在这里重讲。账号与 SIM 劫持见 [24 章 §3](../chapters/24-physical-account-security.md)，内部人风险的信号和流程见 [23 章 §4.3–4.4](../chapters/23-social-engineering-insiders.md)。第 1 步盘点你自己的账号与 SIM 劫持防护，第 2 步审一张示例团队的权限表。
 
 **准备**：第 1 步的练习文件放在 [B59](B59-social-engineering-practice.md) 用过的练习目录 `b50-lab` 里。如果你没有做 B59，先新建它：
 
@@ -31,7 +31,7 @@ mkdir b50-lab && cd b50-lab   # 练习目录，做完可以整个删除
 
 ## 2. 第 1 步：账号与 SIM 劫持防护盘点
 
-原理见 [22 章 §3.2](../chapters/22-physical-account-security.md)。2024 年 1 月，攻击者对 SEC 官方 X 账号绑定的号码做 SIM 劫持。SEC 承认此前曾请 X 关闭该账号的 MFA（[SEC 声明](https://www.sec.gov/secgov-x-account)）。
+原理见 [24 章 §3.2](../chapters/24-physical-account-security.md)。2024 年 1 月，攻击者对 SEC 官方 X 账号绑定的号码做 SIM 劫持。SEC 承认此前曾请 X 关闭该账号的 MFA（[SEC 声明](https://www.sec.gov/secgov-x-account)）。
 
 ### 2.1 看懂验证码到底是什么
 
@@ -73,7 +73,7 @@ seconds left    : 19
 
 <details class="predict"><summary>🤔 先猜再看：你在一个仿冒的交易所登录页输入了密码和 TOTP 验证码。攻击者能用吗？</summary>
 
-能，只要在验证码失效前转发到真网站。上面的输出显示，一个码大约有效 30 秒，足够自动化脚本转发。硬件安全密钥（FIDO2 / 通行密钥）会把签名绑定到真实域名，仿冒域名拿不到可用的签名。所以 [22 章 §4.3](../chapters/22-physical-account-security.md) 要求关键账号用硬件密钥。短信码比 TOTP 更弱：它还能被 SIM 劫持截走。
+能，只要在验证码失效前转发到真网站。上面的输出显示，一个码大约有效 30 秒，足够自动化脚本转发。硬件安全密钥（FIDO2 / 通行密钥）会把签名绑定到真实域名，仿冒域名拿不到可用的签名。所以 [24 章 §4.3](../chapters/24-physical-account-security.md) 要求关键账号用硬件密钥。短信码比 TOTP 更弱：它还能被 SIM 劫持截走。
 
 </details>
 
@@ -123,7 +123,7 @@ SIM 卡劫持：高 81%   账号接管：高 61%   人身暴露：中 41%
 
 ## 3. 第 2 步：权限最小化与离职回收
 
-内部人风险的信号和流程见 [21 章 §4.3–4.4](../chapters/21-social-engineering-insiders.md)。这一步你审一张示例团队的权限表。
+内部人风险的信号和流程见 [23 章 §4.3–4.4](../chapters/23-social-engineering-insiders.md)。这一步你审一张示例团队的权限表。
 
 示例团队"NoteDAO"（虚构）有 5 个人。下表是你从各系统导出的权限：
 
@@ -141,10 +141,10 @@ SIM 卡劫持：高 81%   账号接管：高 61%   人身暴露：中 41%
 <details class="predict"><summary>🤔 提示：至少有 6 个问题。按"单人可完成 / 边缘权限 / 数据访问"三类去找。</summary>
 
 1. A 可以自合并并部署合约，单人能完成"改代码 → 上线"（SOC-4、SOC-5）。
-2. E 离职一个月，仍有 npm 发布权和多签签名人身份（SOC-7）。Ledger Connect Kit 事件就是漏了 npm 权限（[20 章 5.3 节](../chapters/20-frontend-dns-supply-chain.md)）。
+2. E 离职一个月，仍有 npm 发布权和多签签名人身份（SOC-7）。Ledger Connect Kit 事件就是漏了 npm 权限（[22 章 5.3 节](../chapters/22-frontend-dns-supply-chain.md)）。
 3. 多签移除 E 之前，应先确认阈值和剩余签名人是否足够独立。
 4. C 用个人账号登录官方 X，交接时容易关闭 MFA（PHY-4）。
-5. C 和 D 都能查全量用户，超出岗位需要（SOC-8）。2025 年 Coinbase 泄露来自被收买的外包客服（[21 章 5.6 节](../chapters/21-social-engineering-insiders.md)）。
+5. C 和 D 都能查全量用户，超出岗位需要（SOC-8）。2025 年 Coinbase 泄露来自被收买的外包客服（[23 章 5.6 节](../chapters/23-social-engineering-insiders.md)）。
 6. B 有 npm 发布权但不是发布负责人，应收回或改成短期凭证（T07 D3）。
 
 </details>
@@ -176,7 +176,7 @@ SIM 卡劫持：高 81%   账号接管：高 61%   人身暴露：中 41%
 
 ## 5. 检查清单
 
-检查项编号沿用 [21 章 §6](../chapters/21-social-engineering-insiders.md)（SOC）和 [22 章 §6](../chapters/22-physical-account-security.md)（PHY），含义相同。用 NoteDAO 或你自己的团队填写：
+检查项编号沿用 [23 章 §6](../chapters/23-social-engineering-insiders.md)（SOC）和 [24 章 §6](../chapters/24-physical-account-security.md)（PHY），含义相同。用 NoteDAO 或你自己的团队填写：
 
 | 检查项 | 本章对应练习 | 结论（✅ / ⚠️ / ❌） | 证据 |
 |---|---|---|---|
@@ -210,6 +210,6 @@ SOC-1、SOC-2、SOC-4、SOC-6、SOC-9、SOC-10 在 [B59](B59-social-engineering-
 ## 8. 思考题
 
 1. 一位签名人说："我的交易所账号用了 TOTP，所以不怕 SIM 劫持。"用第 1 步的结果，指出这句话成立需要哪个前提，以及它仍然防不住哪种攻击。
-2. NoteDAO 准备把前员工 E 移出多签。移除本身也是一笔多签交易。按 [21 章 §4.3](../chapters/21-social-engineering-insiders.md) 和本章第 2 步，写出你会按什么顺序回收 E 的各项权限，并说明理由。
+2. NoteDAO 准备把前员工 E 移出多签。移除本身也是一笔多签交易。按 [23 章 §4.3](../chapters/23-social-engineering-insiders.md) 和本章第 2 步，写出你会按什么顺序回收 E 的各项权限，并说明理由。
 
 - 下一章：[链下赛道 L2 导读：固若金汤——基础设施与运营](B61-offchain-l2-guide.md)

@@ -7,7 +7,7 @@
 > 前置知识：完成阶段 0–1（[阶段 1 导读](B07-stage1-guide.md)）；会用终端的 `cd`、`ls`；装好 Node.js 和 npm。
 > 预计用时：1.5–2 小时（本篇与 [B60](B60-account-access-security.md) 合计 2–3 小时）。
 > 交互实验：[社工场景判断](../interactive/social-engineering-lab.html)
-> 关联章节：[21 社工与内部人](../chapters/21-social-engineering-insiders.md)｜[20 前端、DNS 与供应链](../chapters/20-frontend-dns-supply-chain.md)｜[T07 员工防社工清单](../templates/T07-staff-anti-social-engineering.md)｜[B62 前端供应链与 DNS](B62-frontend-supply-chain-practice.md)｜[B60 账号、SIM 与权限](B60-account-access-security.md)
+> 关联章节：[23 社工与内部人](../chapters/23-social-engineering-insiders.md)｜[22 前端、DNS 与供应链](../chapters/22-frontend-dns-supply-chain.md)｜[T07 员工防社工清单](../templates/T07-staff-anti-social-engineering.md)｜[B62 前端供应链与 DNS](B62-frontend-supply-chain-practice.md)｜[B60 账号、SIM 与权限](B60-account-access-security.md)
 > 最后核对：2026-11-10（node v26.12.1、npm 11.20.0、git、unzip、file、python3、dig 均在本机运行过；下文输出来自真实运行；两个实验页的题目和计算逻辑已逐条读过）
 
 > ⚠️ 警告：法律与道德边界。本章的"恶意"样本都是你自己在空目录里造的无害文件。只在你自己的设备和账号上练习。对同事做钓鱼演练、假招聘测试或电话社工，必须先有公司的书面授权（例如安全团队主办的意识培训项目），并事先约定范围和数据处理方式。不要用本章的方法测试陌生人或其他公司。
@@ -18,21 +18,21 @@
 
 （示例场景）你是一家交易所的后端工程师。一位"DeFi 基金招聘者"在 LinkedIn 联系你，月薪很高。第一轮是代码作业：clone 一个仓库，`npm install` 后跑测试，今晚 12 点前交。
 
-这不是虚构的套路。2026 年 9 月，一名 Binance 工程师在工作电脑上下载了面试作业仓库。仓库在安装时运行了恶意代码。原文见 [21 章 5.8 节](../chapters/21-social-engineering-insiders.md)。
+这不是虚构的套路。2026 年 9 月，一名 Binance 工程师在工作电脑上下载了面试作业仓库。仓库在安装时运行了恶意代码。原文见 [23 章 5.8 节](../chapters/23-social-engineering-insiders.md)。
 
 <details class="predict"><summary>🤔 先猜再看：你只打算 clone 仓库，用编辑器看看代码，不运行 npm install。这样安全吗？</summary>
 
-不一定安全。编辑器可以在"打开文件夹"时自动运行任务。VS Code 的 `.vscode/tasks.json` 支持 `"runOn": "folderOpen"`。多国机构 2026 年 9 月的联合告警专门建议检查这个文件（[21 章 5.3 节](../chapters/21-social-engineering-insiders.md)）。第 1 步你会亲手造一个这样的仓库。
+不一定安全。编辑器可以在"打开文件夹"时自动运行任务。VS Code 的 `.vscode/tasks.json` 支持 `"runOn": "folderOpen"`。多国机构 2026 年 9 月的联合告警专门建议检查这个文件（[23 章 5.3 节](../chapters/23-social-engineering-insiders.md)）。第 1 步你会亲手造一个这样的仓库。
 
 </details>
 
 > 🎯 打个比方：社工攻击像有人往你家门缝塞一张"快递取件码"。纸条本身无害。危险的是你照着纸条去做的那个动作：扫码、开门、交出钥匙。本章练的就是"先看纸条，不急着做动作"。
 >
-> 比喻的局限：纸条只能骗你一次。真实攻击者会长期经营关系，有时几个月后才提出请求。Drift 事件里，攻击者在行业会议上接触贡献者，经营数月后才诱导预签（[21 章 5.8 节](../chapters/21-social-engineering-insiders.md)）。
+> 比喻的局限：纸条只能骗你一次。真实攻击者会长期经营关系，有时几个月后才提出请求。Drift 事件里，攻击者在行业会议上接触贡献者，经营数月后才诱导预签（[23 章 5.8 节](../chapters/23-social-engineering-insiders.md)）。
 
 ## 1. 本章怎么练
 
-原理不在这里重讲。四类手法的攻击路径见 [21 章 §3](../chapters/21-social-engineering-insiders.md)，账号与 SIM 劫持见 [22 章 §3](../chapters/22-physical-account-security.md)。本章只做一件事：在每个环节找一个**你能亲手打断**的点。本篇练前两环：接触和诱饵。凭证和动作两环（账号、SIM 与权限）在 [B60](B60-account-access-security.md)。
+原理不在这里重讲。四类手法的攻击路径见 [23 章 §3](../chapters/23-social-engineering-insiders.md)，账号与 SIM 劫持见 [24 章 §3](../chapters/24-physical-account-security.md)。本章只做一件事：在每个环节找一个**你能亲手打断**的点。本篇练前两环：接触和诱饵。凭证和动作两环（账号、SIM 与权限）在 [B60](B60-account-access-security.md)。
 
 ```mermaid
 flowchart LR
@@ -49,7 +49,7 @@ flowchart LR
 读图要点：
 - 实线是攻击者希望你走的路。虚线是本章每一步练习打断的位置。
 - 越靠左打断，代价越小。到了"动作"一格，只能靠流程和权限兜底。
-- 局限：图只画了一个人。真实事件常常攻破几个人，再横向移动，见 [23 章 5.2 节](../chapters/23-custody-exchange-ops.md)的 Binance 路径图。
+- 局限：图只画了一个人。真实事件常常攻破几个人，再横向移动，见 [25 章 5.2 节](../chapters/25-custody-exchange-ops.md)的 Binance 路径图。
 
 ## 2. 第 1 步：拆一份假面试作业
 
@@ -208,7 +208,7 @@ A 没有产生标记文件。B 在你没有输入任何"运行"命令的情况�
 
 ## 3. 第 2 步：不解压，先看清一个"复盘 PDF"
 
-2024 年 Radiant Capital 的入口是 Telegram 上的一个 zip。内容伪装成复盘 PDF，实际是 macOS 程序（[21 章 5.1 节](../chapters/21-social-engineering-insiders.md)）。这一步造一个无害的同类样本。
+2024 年 Radiant Capital 的入口是 Telegram 上的一个 zip。内容伪装成复盘 PDF，实际是 macOS 程序（[23 章 5.1 节](../chapters/23-social-engineering-insiders.md)）。这一步造一个无害的同类样本。
 
 1. 回到 `b50-lab`，造两个文件并打包。`.command` 文件在 macOS 上双击就会在终端里运行：
 
@@ -264,7 +264,7 @@ shasum -a 256 Incident_Review.zip
 
 </details>
 
-> 💡 注意：这一步的检查只是"粗筛"。真实恶意文件可能是真 PDF 加漏洞利用。粗筛通过，也不在签名设备或工作电脑上打开。规则见 [21 章 §4.1](../chapters/21-social-engineering-insiders.md) 设备分离表。
+> 💡 注意：这一步的检查只是"粗筛"。真实恶意文件可能是真 PDF 加漏洞利用。粗筛通过，也不在签名设备或工作电脑上打开。规则见 [23 章 §4.1](../chapters/23-social-engineering-insiders.md) 设备分离表。
 
 ## 4. 第 3 步：核对域名和发件渠道
 
@@ -356,7 +356,7 @@ dig +short TXT _dmarc.google.com
 
 ## 7. 检查清单
 
-检查项编号沿用 [21 章 §6](../chapters/21-social-engineering-insiders.md)（SOC）和 [22 章 §6](../chapters/22-physical-account-security.md)（PHY），含义相同。用你自己的团队填写：
+检查项编号沿用 [23 章 §6](../chapters/23-social-engineering-insiders.md)（SOC）和 [24 章 §6](../chapters/24-physical-account-security.md)（PHY），含义相同。用你自己的团队填写：
 
 | 检查项 | 本章对应练习 | 结论（✅ / ⚠️ / ❌） | 证据 |
 |---|---|---|---|

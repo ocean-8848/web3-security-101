@@ -311,7 +311,7 @@ sequenceDiagram
 | AMM-5 | TWAP 窗口和操纵成本估算 | High / Medium | [08 章](../chapters/08-oracle-flashloan.md) |
 | AMM-8、9 | 直接调用 Hook 的 PoC | Critical | [05 章](../chapters/05-access-control.md) |
 | AMM-10、11、15 | 部署脚本；池子白名单 | High | [B42](B42-perps.md) |
-| AMM-12、13、14 | 账本对账不变量 | High | [27 章](../chapters/27-audit-testing-workflow.md) |
+| AMM-12、13、14 | 账本对账不变量 | High | [31 章](../chapters/31-audit-testing-workflow.md) |
 
 ## 12. 跑通全部演示
 

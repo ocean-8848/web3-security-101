@@ -1,20 +1,16 @@
-start: CAMS.hotB
-end: CAMS.delegB (static from ~49 s; matches seg2 cam0)
+start: CAMS.inviteA
+end: CAMS.laptopC
 
-# ep23 seg1 自审
+# ep23 seg1 review
 
-- 术语卡 report：`术语卡 2 张：热钱包@4.8s×3.6s，EIP-7702 委托@56.94s×3.6s`（无推迟、无偏短）
-- `npx hyperframes check`：0 error（Lint 1 警告 composition 文件长；Runtime 1 警告音频 67.98 vs 68.04；Craft 2 警告：标题卡副标题 1.53 s 读不完（segbase 标题卡固有）、25.6–29.6 s dead_stretch（实际有 KIT.clock 指针转动 + 信封 + 告警灯，检测未计入））
-- `layout_lint`：版面检查通过
-- 看图：2 张拼图（14/22/34/45/60/67 s，及 14/67 s 复查）
+- Camera path: inviteA (L0–L3) → deskC (pans 2.6 s from L4; the parcel slides from A to C and the B gate barrier lifts and drops) → laptopC (L9 to the end, static from about 47.6 s).
+- termCards: 代码仓库@16.26s×3.6s, 部署令牌@33.43s×3.6s
+- hyperframes check: 0 errors. Warnings left: the starter title-card subtitle line_unread (1.53 s; segbase owns it), composition_file_too_large, and narration 49.34 s vs slot 49.42 s.
+- layout_lint: passes (every 0.5 s through 49.4 s).
+- Images viewed: 2 contact sheets.
 
-## 做法
-- B 区：冷钱包、温钱包（0.8 包层）、三只热钱包（0.65 包层）、三把熔断闸刀（0.5 包层）、告警灯、时钟、热钱包地址门牌 + 委托挂牌（on:false，L12 tagDrop）、攻击者合约 miniVend、真币 oddCoin（L13 从左飞来停在门牌左侧半空）。
-- 出口管：每只热钱包一根短管 → 汇流管（沿 v）→ 出口（沿 u，tollClip 夹在 L.TOLL）。L2 每只 3 封红信封沿管道飞出画外；L4 ETH 绕闸红虚线 + 3 封信封沿绕行路线飞出。
-- 点阵 63（9×7）在 DOTS_B，L7 红虚线外框。
-- 题卡、"保管者 / 检查站"剪影是屏幕层；L14 题卡缩到右上胶囊下（scale 0.8），两块剪影放在右侧空白区（左侧会压到热钱包）。
-
-## 未解决 / 注意
-- tollClip "变绿" 用绿色标签"暂停提现"表达，物件本身没有绿色状态。
-- 段尾题卡与两块剪影留在画面上，seg2 开场没有它们，靠交叉淡化过渡。
-- 剪影不在画面"左右两侧"，而是并排在右侧（避让物件）。
+## Notes / unresolved
+- Continuity: the end state is laptopC with the hero laptop back on its normal (code) screen. The red desk screens, curves, attacker, dots and token are reset at L9. Only the parcel "作业" and the shrunken question card (top right, under the pill) stay on screen. seg2's first frame should match this.
+- The recruiter's "HR" keycard (E05, scale 0.35) is very small at inviteA. It reads as texture, not text.
+- The dot legend sits low in the deskC frame (~y 890). Lint passes, but it is close to the caption band.
+- The road is drawn from ROAD.u0 to u = 5600 only (A → C). Later segments draw their own.

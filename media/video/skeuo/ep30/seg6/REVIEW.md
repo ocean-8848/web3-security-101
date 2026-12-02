@@ -1,21 +1,18 @@
-start: CAMS.legacyE（= seg5 结尾；E 区退役机柜 / 牌子 / 扳手 / 迁移箭头已摆好）
-end: CAMS.wide（= CAMS.world，全集最后一段，结束卡静止）
+start: CAMS.isoE
+end: CAMS.wide (series finale; end card, no next line)
 
-# ep30 seg6「⑥ 三个问题」自审
+# ep30 seg6 review
 
-## 做了什么
-- 镜头：legacyE → L0 段内镜头 `deskR`（= fit(ZONE_RECTS.F) 偏右，左栏留给勾选卡）→ L8 `wide` → L11 `deskR` → L13 `wide`（结束卡）。
-- 世界：F 区全部物件（问询台、安全假设、主角工牌、用户 + 手机、三块牌子、删除 · 更正、公链锚定、审计报告、问询台牌）；A–E 每区摆代表物件（机柜、门禁、前台、排序机、关卡、加密机、管理员卡、共谋成员、云桶、Corda 机柜、轮值台、退役角），全景不空。地面青蓝参观路线（原生 SVG）。不支持 scale 的物件统一用 wrap 包一层并换算 anchors。
-- 全景（k 0.086）标记全部在屏幕层：门禁绿圈 + 门里四个红色虚线圈（发证书的人 / 管理员密钥 / 达到门槛的成员 / 没人维护的软件），关键词卡"风险在哪里？"→"风险在门里面 · 解读"。
-- 问询台：左栏按角色三张卡（运营者 / 写链码 / 选框架），L12 换成"单点写下来 / 分给不同组织 / 定期演练"，安全假设盖章；L11 牌子下"规则写对了吗？ · 解读"。
-- 结束卡：标题"企业级与许可链安全"，收束句取 BRIEF，`next: ""`（无下一集一行），at = LS[13] + 2.2。
+- Start: cam0 `isoE` with E-zone isolation corner placed from layout.mjs (fence, small tellerCounter "隔离池", knifeSwitch, whitelist doc), so the title card is not over an empty grid. L0 pans to a segment-local camera `deskN` (F front row, tighter than CAMS.deskF; it leaves out the back chain, the roleBoard and the zone tag).
+- Shots: L0–L4 deskN (labels on the phone/checkpoint/RWA/miner); L5–L7 wide (question card, 4 weld rings light in narration order, C ring has two tags 密文/证明, five-cell 接缝清单 strip on top); L8–L9 deskN metaphor corner (gloveBox with hatch open + gloves, rocking phone on a cradle, sealed deed moved into the small pawn counter, two dashed dividers); L10–L13 wide (teal dashed curves from each hall's hero to its ring, "外部信任假设 → 链上账本", strip gets green ticks at L11, "解读" closing card at L12, end card at LS[12]+3.4).
+- World: all six zones have representative objects for the wide shot (A ramp/safe/buyers, B belt/pool/vend/checkpoint, C gloveBox/3 racks, D 5 rpc/gpuRig, E certs/gate/pool/custody/iso corner, F full desk), back chain per zone + joining line, 4 pipes + native weld rings, visitor route.
+- End card: title "前沿赛道安全", line from BRIEF, `next: ""`, no nextAt (no "下一集" in narration).
+- termCards report: 术语卡 1 张：滑点@15.83s×3.6s
+- check: 0 errors. Warnings: composition_file_too_large (whole world in one file), dead_stretch 55.65–58.83s (motion is the phone rocking inside #cam SVG, which the sampler can't see; known kit limitation).
+- layout_lint: 版面检查通过.
+- Images viewed: 2 contact sheets.
 
-## 检查
-- 术语卡 report：`术语卡 0 张：`（BRIEF 本段无术语卡）
-- hyperframes check：通过（0 error；warning：rect 0.01s tween 重叠、文件行数、标题卡副标题 line_unread——都是 segbase 骨架自带）
-- layout_lint：版面检查通过
-- 看图：1 张拼图（6 帧：0.5 / 9 / 38 / 52.5 / 66 / 76.5s）
-
-## 未解决
-- BRIEF L2 写的小时钟 / 骰子 / 盐罐图标没有放进世界，改用左栏勾选卡文字；L3"一绿一灰"小签也并进同一张卡。
-- 全景里物件极小（k 0.086），只靠屏幕层圈和标签读；起始帧 legacyE 的退役机柜被标题卡遮住大半（交叉淡入覆盖）。
+Unresolved / notes
+- In wide (scale 0.113) individual objects are tiny; the rings/strip/curves are screen-layer overlays at S.scr("wide", …) points.
+- The roleBoard in the F world is decorative (keys mode, 5 hooks); the readable checklist is the screen-layer strip.
+- seg5's exact end-state labels at isoE are not reproduced (only objects); the crossfade + title card cover it.

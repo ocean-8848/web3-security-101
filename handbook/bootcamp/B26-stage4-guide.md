@@ -20,12 +20,12 @@
 
 | 主题 | 在哪学 | 掌握标准 |
 |---|---|---|
-| 受理、范围与排期 | [B27 第 1–4 节](B27-what-is-audit.md)、主线 [27](../chapters/27-audit-testing-workflow.md)、[T01](../templates/T01-intake-checklist.md) | 你能为一次 2 周、2 人的审计写出范围表和日历，并说明每个角色不做什么。 |
+| 受理、范围与排期 | [B27 第 1–4 节](B27-what-is-audit.md)、主线 [31](../chapters/31-audit-testing-workflow.md)、[T01](../templates/T01-intake-checklist.md) | 你能为一次 2 周、2 人的审计写出范围表和日历，并说明每个角色不做什么。 |
 | 评审、沟通与修复复查 | [B27 第 5–8 节](B27-what-is-audit.md)、[A02](../assessment/A02-risk-rating-reporting.md) | 你能说出修复复查的步骤，以及终版报告的提交哈希为什么必须等于部署代码。 |
 | 漏洞模式库与触发点 | [B28](B28-bug-patterns.md) | 你能在 `MooringPool.sol` 中把至少 3 个候选位置转成测试问题，并说出 2 个"模式命中但漏洞不成立"的例子。 |
 | 漏报机制与自审 | [B29](B29-why-audits-miss.md) | 你对最近一次代码审查，能指出至少 2 种自己的机制失误，并为每种选一个对策。 |
 | 假设驱动的审计节奏 | [B30](B30-think-aloud.md) | 你写下了至少 2 个被自己否定的假设，并能解释 TA-1、TA-4 的等级为什么被修正。 |
-| 工具工程化 | [B31](B31-automation-tools.md)、主线 [26](../chapters/26-ai-web3-security.md) | 你写出一个自定义检测器，并能说出静态分析、模糊测试、符号执行、形式化验证各自不能发现什么。 |
+| 工具工程化 | [B31](B31-automation-tools.md)、主线 [29](../chapters/29-ai-web3-security.md) | 你写出一个自定义检测器，并能说出静态分析、模糊测试、符号执行、形式化验证各自不能发现什么。 |
 | 跨链签名绑定与 L2 差异 | [B32](B32-audit-5-echobridge.md)、主线 [12](../chapters/12-cross-chain-bridges.md)、[09](../chapters/09-mev-signatures.md) | 你找到 EchoBridge 全部 3 个 Critical；EB-L2-1 写明了"什么已验证、什么没有"。 |
 | 时盒多合约审计 | [B33](B33-audit-6-guardvault.md) | 你在 8 小时时盒内提交完整报告，评分表总分不低于 70。 |
 

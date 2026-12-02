@@ -1,19 +1,14 @@
-start: CAMS.hallA
-end: CAMS.patternsB
+start: CAMS.hookA (= seg1 end; A 区物件已放：4 池、小 Vyper 排版机、源码、审计章、小硬件钱包、题卡、区牌)
+end: CAMS.linesB (static from ~74.5 s; = seg3 cam0)
 
-# ep28 seg2 review
+# ep28 seg2 「② 三道盲区」review
 
-- 术语卡 report：术语卡 3 张：分叉@11.19s×3.6s，复盘@40.9s×3.6s，根因@57.55s×3.6s
-- hyperframes check：0 error。warnings：composition_file_too_large、clip_media_fit（音频 90.44s vs 槽 90.52s，统筹层面）、dead_stretch 83.1–86.4s（L18 两个分组框是 #cam 内 SVG 的淡入，取样器看不到，已知假阳性）
-- layout_lint：版面检查通过
-- 截图：1 张 contact sheet（7 帧：1/12/30/46/62/76/89s）
-
-## 做法
-- 开场 hallA 上放好 A 区全部物件（三只展柜 + 售货机、账本、回调臂、币、破锁、编译器手册、按钮面板、三组红点阵、串联红虚线 + "先交互 → 后记账"标签、入口牌），与 seg1 结尾状态按 BRIEF 推测对齐；seg1 尚未填写，实际结尾若不同（比如题卡、徽章①）需要统筹核对。
-- wide（k 0.088）上的标记全部在屏幕层：关键词卡 + 4 个青蓝路线小标签（S.scr("wide", …) 定位）。C–F 只放展柜 / 复盘台 / 区牌，让全景看得出整座馆。
-- B 区：比喻角（塔台、黑匣子、公开报告立起、公章盖章 + 报告上绿章"独立"）、对照（项目复盘 + 红缺口"?"、安全公司分析、链上数据、"多方一致"重叠区）、阅读位、档案柜（8 抽屉，标签为根因类别）、六面展墙依次立起、空白牌红框、模式墙（8 槽，①–⑤青蓝框"代码与版本"、⑥–⑧墨框"签名 · 密钥 · 人"，抽屉 → 徽章红虚线）。
-
-## 未解决
-- patternsB 是共享预设，模式墙在画面里偏小（徽章约 40px），可读但不醒目。
-- 抽屉 → 徽章的红线起点都挤在档案柜同一区域，看起来像从柜子散出，不是逐个抽屉。
-- 本段没用 A 区 seg1 的题卡 / 模式徽章①（seg1 尚未实现，无法对齐）。
+- 副标题："从源码到确认，隔着三层"（11 字）
+- 镜头：hookA → L0 chequeB → L5 metaphorB → L13 linesB（静止结尾）。grid/box 已放宽，覆盖 A、B 两区。
+- 物件：E08 ammPool ×4、E09 cheque（主角 hq + 三张小支票 aq/tq/rq + 沿签名线走的 rq2）、ep28 typesetter ×3（avy/ts/tsl）、kit doc/seal/hwWallet/magnifier/person/chain/browserWin/phone/rpc（不支持 scale 的都包了一层，anchors 已换算）。路线 = 原生 SVG 虚线，用 clipPath 宽度依次画出。
+- 未用 extPiece（seg2 用不到）。
+- 术语卡 report：`术语卡 1 张：盲签@71.58s×3.6s`
+- hyperframes check：0 error；warnings = composition_file_too_large、title 副标题 line_unread（标题卡时长由 segbase 固定）、dead_stretch 7.87–12.38 / 12.64–15.74（L2–L4 期间世界层标签 bump，取样器看不到 #cam 内 SVG 变化，同 kit-ext 已知不足）。
+- layout_lint：版面检查通过。
+- 抽帧：3 张拼图（contact sheet），已确认：开场 A 区不空；比喻角四个物件 + 标签可读；关键画面（支票被换 → 盲签 → 芯片 ✓ → 亲手批准 + 支票红虚线框）成立。
+- 未解决：攻击者用灰度滤镜表示"灰"；"参数被换"标签留在连接层位置，支票走到硬件钱包后与之分开（有意保留，表示在哪一环被换）。

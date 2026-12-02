@@ -1,6 +1,6 @@
 # Vyper 编译器重入锁示例（vyper-reentrancy）
 
-本示例配套 [32 dApp 连接层、编译器工具链与硬件钱包底层安全](../../../handbook/chapters/32-dapp-connector-compiler-hardware.md) 与 [04 重入攻击](../../../handbook/chapters/04-reentrancy.md)，演示 2023 年 7 月 Curve Finance 事故同源的 **Vyper 0.2.15–0.3.0 编译器重入锁缺陷** 与防御写法。
+本示例配套 [28 dApp 连接层、编译器工具链与硬件钱包底层安全](../../../handbook/chapters/28-dapp-connector-compiler-hardware.md) 与 [04 重入攻击](../../../handbook/chapters/04-reentrancy.md)，演示 2023 年 7 月 Curve Finance 事故同源的 **Vyper 0.2.15–0.3.0 编译器重入锁缺陷** 与防御写法。
 
 ## 文件说明
 

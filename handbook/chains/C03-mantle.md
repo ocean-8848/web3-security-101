@@ -218,8 +218,8 @@ Mantle 作为 L2，链下风险主要来自运营方的权限和用户进出 L2 
 |---|---|---|---|
 | 排序器 | 单一排序器出块；停机或审查时依赖 L1 强制包含 | 充提监控 unsafe 与 finalized 头的差距 | [16](../chapters/16-consensus-chain-security.md) |
 | 升级与证明模式 | 桥合约可由安全多签升级；输出预言机可切换模式（见第 4.3 节） | 关注升级公告；按 L2BEAT 风险设充提额度 | [14](../chapters/14-zk-proof-systems.md)、[12](../chapters/12-cross-chain-bridges.md) |
-| 桥入口钓鱼 | 仿冒官方桥和"领取 MNT"空投页面 | 只用官方入口；核对代币合约地址 | [19](../chapters/19-user-scams.md)、[20](../chapters/20-frontend-dns-supply-chain.md) |
-| 流动性质押 | mETH / cmETH 的提款延迟与暂停能力 | 延迟本身是安全参数：Bybit 事件中它帮助追回资产（第 4.1 节） | [25](../chapters/25-fund-tracing-response.md) |
+| 桥入口钓鱼 | 仿冒官方桥和"领取 MNT"空投页面 | 只用官方入口；核对代币合约地址 | [21](../chapters/21-user-scams.md)、[22](../chapters/22-frontend-dns-supply-chain.md) |
+| 流动性质押 | mETH / cmETH 的提款延迟与暂停能力 | 延迟本身是安全参数：Bybit 事件中它帮助追回资产（第 4.1 节） | [27](../chapters/27-fund-tracing-response.md) |
 | RPC | 官方和第三方 RPC 的可用性 | 交易所充值用多源校验 | [17](../chapters/17-node-rpc-infrastructure.md) |
 
 > 💡 注意：截至本书核查时，没有查到 Mantle 自身的前端或密钥被攻破的公开事件。这不代表风险不存在：L2 的安全有很大一部分落在运营方的多签和流程上。

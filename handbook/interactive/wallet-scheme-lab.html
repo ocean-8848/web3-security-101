@@ -27,7 +27,7 @@
     <a class="back" href="index.html">← 交互实验目录</a>
     <h1>钱包方案对比器</h1>
   </header>
-  <p class="lead">五种密钥方案：助记词软件钱包、硬件钱包、多签、MPC、HSM。先选使用场景，再调整你在意的维度权重，看哪种方案更合适、红线在哪里。配套章节：<a href="../chapters/18-wallet-key-management.md">18 钱包与密钥管理</a>、<a href="../chapters/23-custody-exchange-ops.md">23 托管与交易所运营</a>、<a href="../chapters/15-account-abstraction-wallets.md">15 账户抽象与新型钱包</a>。</p>
+  <p class="lead">五种密钥方案：助记词软件钱包、硬件钱包、多签、MPC、HSM。先选使用场景，再调整你在意的维度权重，看哪种方案更合适、红线在哪里。配套章节：<a href="../chapters/20-wallet-key-management.md">20 钱包与密钥管理</a>、<a href="../chapters/25-custody-exchange-ops.md">25 托管与交易所运营</a>、<a href="../chapters/15-account-abstraction-wallets.md">15 账户抽象与新型钱包</a>。</p>
 
   <div class="card">
     <p class="small muted" style="margin:0">评分（1–5 分）是本手册对各方案<strong>典型实现</strong>的定性判断，用于讨论，不是对任何产品的测评。实现质量和运营流程对结果的影响，往往大于方案本身。</p>
@@ -78,19 +78,19 @@
   const SCHEMES = {
     seed: { name: '助记词软件钱包', s: { spof: 1, blind: 1, speed: 5, cost: 5, recover: 3, audit: 1, chains: 5 },
       risk: ['助记词是唯一的单点：被截屏、被上传到日志、被恶意扩展读取，资产就会丢失。', '浏览器扩展和移动端的发布链路本身是攻击面。'],
-      cases: '方向：Slope 钱包把助记词写入日志（2022）；Trust Wallet 扩展恶意版本导出助记词（2025）。见 18 章。' },
+      cases: '方向：Slope 钱包把助记词写入日志（2022）；Trust Wallet 扩展恶意版本导出助记词（2025）。见 20 章。' },
     hw: { name: '硬件钱包', s: { spof: 3, blind: 3, speed: 3, cost: 4, recover: 3, audit: 2, chains: 4 },
       risk: ['私钥不离开设备，但签名人仍可能在屏幕上批准一个看不懂的哈希（盲签）。', '助记词备份的物理保管仍是单点。'],
-      cases: '方向：设备本身较少被直接攻破；更多损失来自盲签和助记词备份被盗。见 18、19 章。' },
+      cases: '方向：设备本身较少被直接攻破；更多损失来自盲签和助记词备份被盗。见 20、21 章。' },
     msig: { name: '多签（如 Safe）', s: { spof: 4, blind: 3, speed: 2, cost: 3, recover: 4, audit: 5, chains: 3 },
       risk: ['阈值的意义取决于签名人的独立性。所有签名人使用同一个前端，前端被篡改就等于一个单点。', '只有部分链有成熟的多签合约；非 EVM 链要另选方案。'],
-      cases: '方向：Bybit（2025，前端被篡改）、WazirX（2024，界面与签名内容不一致）、Radiant（2024，签名人终端被控）。见 18、20、21 章。' },
+      cases: '方向：Bybit（2025，前端被篡改）、WazirX（2024，界面与签名内容不一致）、Radiant（2024，签名人终端被控）。见 20、22、23 章。' },
     mpc: { name: 'MPC 门限签名', s: { spof: 4, blind: 3, speed: 4, cost: 3, recover: 3, audit: 3, chains: 5 },
       risk: ['链上只看到一个普通地址，阈值和签名人在链下，外部无法验证。', '如果所有分片服务器在同一个人或同一个云账户下，"门限"只是名义上的。', '依赖供应商的协议实现和密钥刷新流程。'],
-      cases: '方向：Multichain（2023，MPC 节点集中在 CEO 个人云账户）。见 18 章。' },
+      cases: '方向：Multichain（2023，MPC 节点集中在 CEO 个人云账户）。见 20 章。' },
     hsm: { name: 'HSM 硬件安全模块', s: { spof: 3, blind: 2, speed: 5, cost: 1, recover: 4, audit: 4, chains: 3 },
       risk: ['HSM 保护私钥不被导出，但不判断交易是否合理。调用 HSM 的签名服务被攻破，攻击者可以合法地让 HSM 签任何交易。', '需要专门的运维团队和机房或云 HSM 合同。'],
-      cases: '方向：交易所热钱包事故多数不是"私钥被导出"，而是签名服务或审批流程被绕过。见 23 章。' },
+      cases: '方向：交易所热钱包事故多数不是"私钥被导出"，而是签名服务或审批流程被绕过。见 25 章。' },
   };
   const SCEN = {
     retailSmall: { name: '个人 · 日常小额', desc: '金额小，交互频繁，单人操作。', w: { spof: 2, blind: 4, speed: 5, cost: 5, recover: 3, audit: 0, chains: 3 } },

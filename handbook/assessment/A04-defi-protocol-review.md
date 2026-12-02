@@ -40,7 +40,7 @@
 | 经济 | 偿付不变量?治理快照?清算激励?延迟与限额? | [11](../chapters/11-defi-economic-security.md) |
 | 链差异 | 目标链的行为差异? | [C00–C03](../chains/C00-ethereum.md) |
 
-通用清单的落地工具是[审计速查表](../chapters/27-audit-testing-workflow.md#5-一页审计速查表)和[链迁移检查器](../interactive/chain-porting-lab.html)。
+通用清单的落地工具是[审计速查表](../chapters/31-audit-testing-workflow.md#5-一页审计速查表)和[链迁移检查器](../interactive/chain-porting-lab.html)。
 
 ---
 

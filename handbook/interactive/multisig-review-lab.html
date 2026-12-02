@@ -31,7 +31,7 @@
     <a class="back" href="index.html">← 交互实验目录</a>
     <h1>多签签前复核</h1>
   </header>
-  <p class="lead">你是一个 Safe 多签的签名人。队列里有 6 笔待签交易。前端显示的内容可能被篡改。对每一笔，先运行独立解码，再批准或拒绝。场景模仿 2025 年 Bybit 事件的结构，所有地址和金额都是示例。配套章节：<a href="../chapters/29-signing-path-2026.md">29 2026 专题</a>、<a href="../chapters/18-wallet-key-management.md">18 钱包与密钥管理</a>、<a href="../chapters/20-frontend-dns-supply-chain.md">20 前端与供应链</a>。</p>
+  <p class="lead">你是一个 Safe 多签的签名人。队列里有 6 笔待签交易。前端显示的内容可能被篡改。对每一笔，先运行独立解码，再批准或拒绝。场景模仿 2025 年 Bybit 事件的结构，所有地址和金额都是示例。配套章节：<a href="../chapters/33-signing-path-2026.md">33 2026 专题</a>、<a href="../chapters/20-wallet-key-management.md">20 钱包与密钥管理</a>、<a href="../chapters/22-frontend-dns-supply-chain.md">22 前端与供应链</a>。</p>
 
   <div class="callout info small"><strong>怎么玩：</strong>"前端显示"是网页告诉你的内容。"硬件钱包"显示真正要签的哈希。点击<strong>运行独立解码</strong>后，本页从原始字段重新计算 EIP-712 哈希，并逐层解码 calldata。这部分计算在你的浏览器中真实执行。</div>
 
@@ -64,7 +64,7 @@
   <div class="card" id="summary"><p class="small muted">处理完全部 6 笔后，这里显示结果。</p></div>
   <div class="btn-row"><button id="reset">重新开始</button></div>
 
-  <footer class="note">所有地址、金额和模拟结果都是本页构造的示例，不对应真实账户。Bybit 的攻击交易结构参考 <a href="https://www.nccgroup.com/research/in-depth-technical-analysis-of-the-bybit-hack/">NCC Group 技术分析</a>；WazirX 的说法存在争议，见 <a href="../chapters/29-signing-path-2026.md">29 章</a>。本页不连接任何网络。</footer>
+  <footer class="note">所有地址、金额和模拟结果都是本页构造的示例，不对应真实账户。Bybit 的攻击交易结构参考 <a href="https://www.nccgroup.com/research/in-depth-technical-analysis-of-the-bybit-hack/">NCC Group 技术分析</a>；WazirX 的说法存在争议，见 <a href="../chapters/33-signing-path-2026.md">33 章</a>。本页不连接任何网络。</footer>
 </div>
 <script>
 (function () {
@@ -267,7 +267,7 @@
     $('summary').innerHTML = '<div class="stat"><span class="k">判断正确</span><span class="v">' + right + ' / ' + TXS.length + '</span></div>' +
       '<p class="small">本机最好成绩：' + best + ' / 6。' + (danger ? '<strong style="color:var(--sell)">你批准了 ' + danger + ' 笔恶意交易。</strong>' : '你没有批准恶意交易。') + (noDec ? ' 有 ' + noDec + ' 笔没有运行独立解码。' : ' 每一笔都运行了独立解码。') + '</p>' +
       '<div class="callout small"><strong>要点：</strong><ul class="tight"><li>前端和签名内容可以不同。比较哈希只能发现"不一致"，不能告诉你内容是否安全，所以还要解码。</li><li><code>operation = 1</code> 要看目标和批量内每一项。第 44 笔是正常的，第 45 笔不是。</li><li>函数名不能证明安全。第 43 笔的函数名是 transfer。</li><li><code>chainId</code> 和退款字段也在哈希里。第 46、47 笔的 to 和 data 都正确。</li><li>事后防线：Guard 合约拒绝未批准的 DELEGATECALL，并监控实现合约地址（slot 0）的变化。</li></ul></div>' +
-      '<p class="small">继续阅读：<a href="../chapters/29-signing-path-2026.md">29 2026 专题</a> ｜ <a href="../bootcamp/B40-case-safe.md">B40 Safe 多签</a> ｜ <a href="audit-safetx.html">多签交易签前复核面板</a>（手工输入字段）</p>';
+      '<p class="small">继续阅读：<a href="../chapters/33-signing-path-2026.md">33 2026 专题</a> ｜ <a href="../bootcamp/B40-case-safe.md">B40 Safe 多签</a> ｜ <a href="audit-safetx.html">多签交易签前复核面板</a>（手工输入字段）</p>';
   }
   $('reset').onclick = init;
   window.__msLab = { safeHash, keccak, k256str, TXS, DOMAIN_TH, SAFE_TH, parseMulti, decodeCall };

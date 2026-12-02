@@ -8,7 +8,7 @@ the artifact's file-count limit. Usage: python3 tools/deck_sprite.py [ch11 ...] 
 import glob, math, os, shutil, sys
 from PIL import Image
 
-DECK = os.path.expanduser('~/Workon/Learning/web3/web3-security-101/handbook/deck')
+DECK = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))), 'decks', 'skeuo')  # media/decks/skeuo
 COLS, W, H = 6, 1280, 720
 
 chs = sys.argv[1:] or sorted(os.path.basename(d) for d in glob.glob(os.path.join(DECK, 'ch*')))

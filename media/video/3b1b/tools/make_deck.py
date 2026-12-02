@@ -79,7 +79,7 @@ def main():
     page = tpl.replace("/*DECK_DATA*/null", json.dumps(data, ensure_ascii=False).replace("</", "<\\/")) \
               .replace("{{TITLE}}", html.escape(spec["title"]))
     os.makedirs(out, exist_ok=True)
-    path = os.path.join(out, spec["chapter"].replace("s", "ch", 1) + ".html")
+    path = os.path.join(out, "ch" + spec["chapter"][1:] + ".html")  # "n18" -> ch18.html
     open(path, "w", encoding="utf-8").write(page)
     print(f"{path}: {len(slides)} pages + {len(data['quiz'])} quiz, {len(page) / 1e6:.2f} MB (pictures {total / 1e6:.2f} MB)")
 

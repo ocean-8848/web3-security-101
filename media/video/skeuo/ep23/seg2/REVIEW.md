@@ -1,19 +1,18 @@
-start: CAMS.delegB (= seg1 end; B zone hot wallets, knife switches, toll clip, hot-wallet address post + red delegateTag, attacker miniVend placed so frame 0 is not empty)
-end: CAMS.flowAC (static from L16 to the end; = seg3 cam0)
+start: CAMS.laptopC (= seg1 end; work laptop on a normal code screen, 作业 parcel beside it, no attacker)
+end: CAMS.wide (static; = seg3 cam0)
 
 # ep23 seg2 review
 
-- termCards: 术语卡 3 张：归集@59.31s×3.6s，水位@63.47s×3.6s，签名服务@81.8s×3.6s
-- hyperframes check: 0 errors. Warnings: composition file size (generic), narration 0.08 s shorter than slot, title subtitle on screen 1.53 s (standard segbase title card timing)
+- termCards report: 术语卡 2 张：多签@21.75s×3.6s，前端@54.97s×3.6s
+- hyperframes check: 0 errors. Warnings: file size, narration 0.08 s shorter than the slot, and the title-card subtitle under its read floor. All three come from the segbase template.
 - layout_lint: 版面检查通过
-- Snapshot contact sheets viewed: 2 (0.3, 9, 22, 35, 48, 58, 64, 68, 80, 103.8 s)
+- Images viewed: 1 contact sheet (2, 14, 30, 46, 51, 58, 98 s)
 
-## Camera route
-delegB → (L0) airport → (L12) vaultB → (L13) collectAB (segment-local fit: A 充值地址 + B hot wallets + meter) → (L14) vaultB → (L16) flowAC.
+## Shot path
+laptopC → L0 deskC → L3 signD → L6 vaultD (metaphor: three doors, keys, letters; key frame L8 at about 44–47 s) → L10 signD (shared frontend, threshold) → L11 wide (five slots, red rings A/A/E/F/B, 防的是手法).
 
 ## Notes / unresolved
-- airport is scale 0.144, so L0–L11 objects (checkpoints, attacker, letters, legal doc) are small; meaning is carried by fixed-size world labels (保管者 / 检查站 / 托管 / 法币世界 / 用户丢钱 / 赃款洗白 · 交易所担责 / zone sign labels).
-- L13 collection uses an E01 pipe from the three A deposit addresses along v=330 into the XRP hot wallet; it stays in the world for later segments' frames (seg3 starts on flowAC, where it is visible).
-- Vault-internal flows (hot → cold return, cold → warm → hot supply) are screen-layer curves instead of pipes (no clean pipe routes between adjacent safes).
-- seg1's exact end state (door / tag state, exit pipe route under the toll clip) is not known here; the hot wallets are closed, the tag is red "攻击者合约", and a short exit pipe runs under the toll clip. Crossfade + title card cover small differences.
-- Sign E (用户柜台) fades out at L12 because flowAC puts it under the chapter pills.
+- The world is drawn for all zones so the wide end frame is populated. Left out: PASS_A, ENV_A, GRASS, LEAVE-adjacent extras, ISO, SHIELD_C, BROWSER_C, HWKEY_C, CHEQUE, PHONE_D and SEAL. Seg3 may add some of them, which would make a small difference at the wide start.
+- Added in this segment and present at the end: a second parcel in A (L13 "任务", since seg1 moved its parcel to C), ATK_B attacker grown at L16, the B passport (PASS_B, normal) and the attacker at F. The rings, slots and number labels are screen or overlay elements, so they won't carry over into seg3's first frame.
+- Opening state matches seg1's written end: normal screens, no attacker, nothing fades back at L0. seg1's shrunken question card (top-right) is screen-layer and not carried here.
+- At wide (0.155) the objects are tiny. The rings carry the L12–L16 beats.

@@ -10,7 +10,7 @@
 > 前置知识：完成阶段 0–1（[阶段 1 导读](B07-stage1-guide.md)），建议先完成链下赛道 L1（[L1 导读](B56-offchain-l1-guide.md)）；会用 `anvil` 和 `cast`（[B06](B06-foundry-basics.md)）；会用 `curl`、`jq`。
 > 预计用时：约 3–3.5 小时。
 > 交互实验：[RPC 多源仲裁实验](../interactive/rpc-quorum-lab.html)｜[确认深度实验](../interactive/confirmation-depth-lab.html)
-> 关联章节：[17 节点、RPC 与验证者基础设施](../chapters/17-node-rpc-infrastructure.md)｜[16 共识层与链级安全](../chapters/16-consensus-chain-security.md)｜[30 企业链安全](../chapters/30-enterprise-blockchain-security.md)｜[C00 以太坊](../chains/C00-ethereum.md)｜[C01 BNB Chain](../chains/C01-bnb-chain.md)｜[C02 TRON](../chains/C02-tron.md)｜[C03 Mantle](../chains/C03-mantle.md)｜[A06 运营与密钥安全](../assessment/A06-operational-key-security.md)｜[B62 前端供应链与 DNS](B62-frontend-supply-chain-practice.md)
+> 关联章节：[17 节点、RPC 与验证者基础设施](../chapters/17-node-rpc-infrastructure.md)｜[16 共识层与链级安全](../chapters/16-consensus-chain-security.md)｜[18 企业链安全](../chapters/18-enterprise-blockchain-security.md)｜[C00 以太坊](../chains/C00-ethereum.md)｜[C01 BNB Chain](../chains/C01-bnb-chain.md)｜[C02 TRON](../chains/C02-tron.md)｜[C03 Mantle](../chains/C03-mantle.md)｜[A06 运营与密钥安全](../assessment/A06-operational-key-security.md)｜[B62 前端供应链与 DNS](B62-frontend-supply-chain-practice.md)
 > 最后核对：2026-11-10（anvil / cast 1.5.1、node v26.12.1、OpenSSL 3.0.13、curl、jq、lsof 均在本机运行过；两个实验页的结果用页面自带的计算逻辑逐条复算过；下文输出来自真实运行）
 
 > ⚠️ 警告：法律与道德边界。本章的节点都是你本机的 Anvil，只监听 `127.0.0.1`。文中的私钥是 Anvil 公开的默认测试私钥，人人都知道，只能用于本地练习，绝不能向它转入真实资产。不要扫描别人的 8545 端口，不要调用别人的 RPC 去测试漏洞。
@@ -428,7 +428,7 @@ ls -l jwt.hex | awk '{print $1, $5, $NF}'
 
 64 个十六进制字符就是 32 字节。权限 `-rw-------` 表示只有文件所有者能读。真实节点上，所有者应当是节点进程的专用低权限账户。
 
-> 💡 注意：企业链（Fabric、Besu 等）的 P2P 和 gRPC 端口同样只对成员网络开放，并启用 mTLS，见 [30 章 §4.4](../chapters/30-enterprise-blockchain-security.md)。
+> 💡 注意：企业链（Fabric、Besu 等）的 P2P 和 gRPC 端口同样只对成员网络开放，并启用 mTLS，见 [18 章 §4.4](../chapters/18-enterprise-blockchain-security.md)。
 
 ## 9. 第 8 步：验证者与共识风险速查
 

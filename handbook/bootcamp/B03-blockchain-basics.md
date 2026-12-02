@@ -195,7 +195,7 @@ sequenceDiagram
 - 第 1–3 步需要私钥。第 5–7 步只需要公开数据。
 - 以太坊交易不携带 `from` 字段。节点从签名恢复公钥，再算出发送方地址。
 - 出错点：`k` 被重复使用或可被预测时，攻击者能算出 `d`。[RFC 6979](https://www.rfc-editor.org/rfc/rfc6979) 用确定性方法生成 `k`，避免依赖运行时随机源。
-- 局限：验证通过只说明私钥持有人签了这段数据，不说明用户看懂了这段数据（见 [19 章](../chapters/19-user-scams.md)）。
+- 局限：验证通过只说明私钥持有人签了这段数据，不说明用户看懂了这段数据（见 [21 章](../chapters/21-user-scams.md)）。
 
 <details class="predict"><summary>🤔 先猜再看：同一把私钥用同一个 k 签了两笔不同的交易。攻击者只看链上数据，能做什么？</summary>
 
@@ -289,7 +289,7 @@ TLS 握手用非对称密码学验证身份，再协商对称密钥传输数据�
 | 共识客户端 → 执行客户端 Engine API | JWT（HS256），默认端口 8551（[规范](https://github.com/ethereum/execution-apis/blob/main/src/engine/authentication.md)） | 双方共享的 256 位密钥 | 规范说明 JWT 不防窃听和重放。这条连接要留在本机或私有网段 |
 | 执行层节点之间 | devp2p / RLPx（[ethereum.org](https://ethereum.org/developers/docs/networking-layer/)） | 节点密钥，不依赖 CA | 公开网络中的对端不可信。加密不等于可信 |
 | 共识层节点之间 | discv5 发现 + libp2p Noise 通道 | 节点记录 ENR，不依赖 CA | 同上 |
-| 验证者客户端 → 远程签名服务 | 业界通用做法：私有网段 + 双向 TLS | 内部 CA | 证书泄露等于获得签名入口（见 [18 章](../chapters/18-wallet-key-management.md)） |
+| 验证者客户端 → 远程签名服务 | 业界通用做法：私有网段 + 双向 TLS | 内部 CA | 证书泄露等于获得签名入口（见 [20 章](../chapters/20-wallet-key-management.md)） |
 | 联盟链 Fabric 节点之间 | TLS + X.509 身份（[MSP](https://hyperledger-fabric.readthedocs.io/en/latest/membership/membership.html)） | 成员组织的 CA | CA 私钥是整个成员体系的根 |
 
 <details class="predict"><summary>🤔 先猜再看：RPC 地址是 https，证书也有效。这能证明它返回的余额是真实余额吗？</summary>

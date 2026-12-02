@@ -10,7 +10,7 @@
 > 前置知识：完成阶段 0–1（[阶段 1 导读](B07-stage1-guide.md)）；会用 `cast` 和 `anvil`；建议先做 [B57](B57-wallet-key-practice.md)。
 > 预计用时：3–4 小时。
 > 交互实验：[钓鱼签名识别](../interactive/phishing-signature-lab.html)｜[地址投毒比对](../interactive/address-poisoning-lab.html)｜[签名与重放实验](../interactive/signature-replay-lab.html)｜[多签签前复核](../interactive/multisig-review-lab.html)
-> 关联章节：[19 用户侧诈骗](../chapters/19-user-scams.md)｜[29 签名路径](../chapters/29-signing-path-2026.md)｜[09 MEV 与签名安全](../chapters/09-mev-signatures.md)｜[15 账户抽象](../chapters/15-account-abstraction-wallets.md)｜[T07 防社工](../templates/T07-staff-anti-social-engineering.md)｜[B40 Safe 多签](B40-case-safe.md)｜[B57 钱包与私钥实操](B57-wallet-key-practice.md)
+> 关联章节：[21 用户侧诈骗](../chapters/21-user-scams.md)｜[33 签名路径](../chapters/33-signing-path-2026.md)｜[09 MEV 与签名安全](../chapters/09-mev-signatures.md)｜[15 账户抽象](../chapters/15-account-abstraction-wallets.md)｜[T07 防社工](../templates/T07-staff-anti-social-engineering.md)｜[B40 Safe 多签](B40-case-safe.md)｜[B57 钱包与私钥实操](B57-wallet-key-practice.md)
 > 最后核对：2026-11-10（cast、anvil、forge 1.5.1 在本机运行过；链上步骤只在本地 Anvil 上执行；下文输出来自真实运行）
 
 > ⚠️ 警告：法律与道德边界。本章只在本地 Anvil 链上用公开的测试私钥操作。不要对真实用户发送任何签名请求或粉尘转账。地址投毒和钓鱼演练，只能在公司书面授权的安全意识项目中进行，并且只用测试资产。
@@ -23,7 +23,7 @@
 
 <details class="predict"><summary>🤔 先猜再看：这个签名不上链，也不花 Gas。签完以后，攻击者能转走你的代币吗？</summary>
 
-能。如果 JSON 是一张 Permit，它就是一张授权支票。攻击者拿着签名自己提交上链，再调用 `transferFrom`。2024 年 9 月，一名受害者签了 permit 链下签名，被转走约 3,243 万美元的 spWETH（事发时估值，[19 §5.2](../chapters/19-user-scams.md)）。第 3 步你会亲手证明：一个看不懂的哈希，可能就是一张 Permit。
+能。如果 JSON 是一张 Permit，它就是一张授权支票。攻击者拿着签名自己提交上链，再调用 `transferFrom`。2024 年 9 月，一名受害者签了 permit 链下签名，被转走约 3,243 万美元的 spWETH（事发时估值，[21 §5.2](../chapters/21-user-scams.md)）。第 3 步你会亲手证明：一个看不懂的哈希，可能就是一张 Permit。
 
 </details>
 
@@ -33,7 +33,7 @@
 
 ## 1. 本章做什么
 
-原理见 [19 §3.1 五类危险签名](../chapters/19-user-scams.md) 和 [09 §3 签名安全](../chapters/09-mev-signatures.md)。本章把每种签名都动手做一遍。第 1–4 步做"读懂"：解码交易数据、三种链下签名和 7702 授权。第 5–8 步在本地 Anvil 链上看签下去会发生什么：模拟、授权被使用、撤销、地址投毒和多签签前复核。
+原理见 [21 §3.1 五类危险签名](../chapters/21-user-scams.md) 和 [09 §3 签名安全](../chapters/09-mev-signatures.md)。本章把每种签名都动手做一遍。第 1–4 步做"读懂"：解码交易数据、三种链下签名和 7702 授权。第 5–8 步在本地 Anvil 链上看签下去会发生什么：模拟、授权被使用、撤销、地址投毒和多签签前复核。
 
 ```mermaid
 flowchart TB
@@ -349,7 +349,7 @@ Error: Failed to estimate gas: … execution reverted: panic: arithmetic underfl
 
 ## 8. 第 7 步：地址投毒，算一算成本
 
-原理见 [19 §3.3](../chapters/19-user-scams.md)。2025 年 12 月，一名用户先转 50 USDT 测试，约 26 分钟后从记录里复制了投毒地址，转出约 5,000 万美元（[19 §5.4](../chapters/19-user-scams.md)）。
+原理见 [21 §3.3](../chapters/21-user-scams.md)。2025 年 12 月，一名用户先转 50 USDT 测试，约 26 分钟后从记录里复制了投毒地址，转出约 5,000 万美元（[21 §5.4](../chapters/21-user-scams.md)）。
 
 1. 零额转账不需要授权。刚才授权已经是 0，攻击者仍能"从你的地址转出 0 枚"：
 
@@ -418,7 +418,7 @@ echo "${REAL:0:6}…${REAL: -4}  ${FAKE:0:6}…${FAKE: -4}"   # 模仿钱包的�
 | #46 | 拒绝 | `domain.chainId` | | |
 | #47 | 拒绝 | `baseGas`、`gasPrice`、`gasToken`、`refundReceiver` | | |
 
-#43 是 Bybit 的结构：界面显示转账，实际签的是 `DELEGATECALL`（[09 §4](../chapters/09-mev-signatures.md)、[29 §3.1](../chapters/29-signing-path-2026.md)）。#44 说明 `operation = 1` 不一定是攻击：MultiSend 必须用它。判断要看目标和批量内容。
+#43 是 Bybit 的结构：界面显示转账，实际签的是 `DELEGATECALL`（[09 §4](../chapters/09-mev-signatures.md)、[33 §3.1](../chapters/33-signing-path-2026.md)）。#44 说明 `operation = 1` 不一定是攻击：MultiSend 必须用它。判断要看目标和批量内容。
 
 ## 10. 交付物
 
@@ -450,7 +450,7 @@ echo "${REAL:0:6}…${REAL: -4}  ${FAKE:0:6}…${FAKE: -4}"   # 模仿钱包的�
 
 ## 11. 检查清单
 
-本章检查项前缀是 **SGN**（个人与小团队的签名习惯）。机构签名服务的检查项见 [29 章 SIG 清单](../chapters/29-signing-path-2026.md)，钱包产品的检查项见 [19 章 SCM 清单](../chapters/19-user-scams.md)。
+本章检查项前缀是 **SGN**（个人与小团队的签名习惯）。机构签名服务的检查项见 [33 章 SIG 清单](../chapters/33-signing-path-2026.md)，钱包产品的检查项见 [21 章 SCM 清单](../chapters/21-user-scams.md)。
 
 - [ ] **SGN-1** 签名前先确认请求类型；`eth_sign` 在钱包设置里保持关闭。
 - [ ] **SGN-2** 交易请求逐项解码：`to`、函数、spender 或 operator、数额。
@@ -461,7 +461,7 @@ echo "${REAL:0:6}…${REAL: -4}  ${FAKE:0:6}…${FAKE: -4}"   # 模仿钱包的�
 - [ ] **SGN-7** 每月检查一次授权列表，撤销不用的授权，包括 Permit2 子授权。
 - [ ] **SGN-8** 收款地址从地址簿或安全渠道取，不从交易记录复制；用工具比对完整地址。
 - [ ] **SGN-9** 多签签名人在自己的设备上独立解码并核对哈希；`operation = 1` 进入额外审批。
-- [ ] **SGN-10** 签错时有处置步骤：撤销授权、转移剩余资产、上报（[19 §7](../chapters/19-user-scams.md)、[25 章](../chapters/25-fund-tracing-response.md)）。
+- [ ] **SGN-10** 签错时有处置步骤：撤销授权、转移剩余资产、上报（[21 §7](../chapters/21-user-scams.md)、[27 章](../chapters/27-fund-tracing-response.md)）。
 
 把检查结果写进报告：
 

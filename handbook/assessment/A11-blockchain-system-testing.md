@@ -5,7 +5,7 @@
 > 2. 为九个系统层次编写带工具和通过标准的测试用例。
 > 3. 把测试结果写成报告，完成复测，并映射到上线门禁。
 >
-> 前置章节：[A01 评估方法论](A01-methodology.md)、[16 共识安全](../chapters/16-consensus-chain-security.md)、[17 节点与 RPC](../chapters/17-node-rpc-infrastructure.md)、[27 审计与测试流程](../chapters/27-audit-testing-workflow.md)
+> 前置章节：[A01 评估方法论](A01-methodology.md)、[16 共识安全](../chapters/16-consensus-chain-security.md)、[17 节点与 RPC](../chapters/17-node-rpc-infrastructure.md)、[31 审计与测试流程](../chapters/31-audit-testing-workflow.md)
 > 模板：[T02 威胁模型](../templates/T02-threat-model.md)、[T03 发现报告](../templates/T03-finding-report.md)、[T04 上线门禁](../templates/T04-go-live-gate.md)
 > 交互实验：[threat-model-lab.html](../interactive/threat-model-lab.html) ｜ [rpc-quorum-lab.html](../interactive/rpc-quorum-lab.html) ｜ [confirmation-depth-lab.html](../interactive/confirmation-depth-lab.html)
 > 最后核对：2026-11-10

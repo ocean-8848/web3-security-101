@@ -8,7 +8,7 @@
 > 前置知识：完成阶段 0–1（[阶段 1 导读](B07-stage1-guide.md)），建议先完成链下赛道 L1（[L1 导读](B56-offchain-l1-guide.md)）；会用 `anvil` 和 `cast`（[B06](B06-foundry-basics.md)）；读过 [B59](B59-social-engineering-practice.md) 更好。
 > 预计用时：约 1.5–2 小时。
 > 交互实验：[热钱包应急演练](../interactive/incident-response-sim.html)｜[安全事故浏览器](../interactive/incident-explorer.html)
-> 关联章节：[23 托管与充提安全](../chapters/23-custody-exchange-ops.md)｜[29 2026 签名路径专题](../chapters/29-signing-path-2026.md)｜[25 资金追踪、冻结与事后处置](../chapters/25-fund-tracing-response.md)｜[A09 应急响应](../assessment/A09-incident-response.md)｜[T06 运营安全自查](../templates/T06-ops-security-self-check.md)｜[B64 热钱包水位、提现风控与多签复核](B64-custody-ops-ir-practice.md)
+> 关联章节：[25 托管与充提安全](../chapters/25-custody-exchange-ops.md)｜[33 2026 签名路径专题](../chapters/33-signing-path-2026.md)｜[27 资金追踪、冻结与事后处置](../chapters/27-fund-tracing-response.md)｜[A09 应急响应](../assessment/A09-incident-response.md)｜[T06 运营安全自查](../templates/T06-ops-security-self-check.md)｜[B64 热钱包水位、提现风控与多签复核](B64-custody-ops-ir-practice.md)
 > 最后核对：2026-11-10（anvil / cast 1.5.1、node v26.12.1 在本机运行过；下文命令输出来自真实运行；应急演练的三组结果和多签实验 #42 的哈希在本机浏览器中跑过）
 
 > ⚠️ 警告：法律与道德边界。本章只在本机的 Anvil 链和浏览器实验页上操作。文中的私钥是 Anvil 公开的默认测试私钥，只能用于本地，任何人都知道它，绝不能往对应地址转真实资产。不要对任何真实交易所或钱包做提现测试、签名测试或"应急演练"。真实的应急演练只在你所在组织的授权范围内进行。
@@ -17,7 +17,7 @@
 
 ## 开场：提现已经暂停，钱还在流出
 
-2026 年 10 月 29 日，Binance 发现大额转账后暂停了提现。按项目方报告，暂停提现没有阻止全部未授权的资产转移。以太坊热钱包上的恶意 EIP-7702 委托在链上存活了约 3 小时 50 分（[23 章 5.2 节](../chapters/23-custody-exchange-ops.md)，来源：[Binance 初步报告](https://www.linkedin.com/pulse/29-october-binance-security-incident-initial-findings-response-modgf/)）。
+2026 年 10 月 29 日，Binance 发现大额转账后暂停了提现。按项目方报告，暂停提现没有阻止全部未授权的资产转移。以太坊热钱包上的恶意 EIP-7702 委托在链上存活了约 3 小时 50 分（[25 章 5.2 节](../chapters/25-custody-exchange-ops.md)，来源：[Binance 初步报告](https://www.linkedin.com/pulse/29-october-binance-security-incident-initial-findings-response-modgf/)）。
 
 <details class="predict"><summary>🤔 先猜再看：你是值班负责人。提现接口已关闭，热钱包服务也停了。你还要去哪里确认"钱不会再流出"？</summary>
 
@@ -151,7 +151,7 @@ OK     0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC
 
 7. 在第二个终端按 `Ctrl+C` 关闭 Anvil。
 
-> ⚠️ 警告：本地撤销只用了一条命令，因为你手里有私钥。真实的 MPC 热钱包没有一把能立刻发交易的单独私钥。先切断签名路径，再走独立的应急路径撤销，步骤见 [29 章 §4.9](../chapters/29-signing-path-2026.md)。
+> ⚠️ 警告：本地撤销只用了一条命令，因为你手里有私钥。真实的 MPC 热钱包没有一把能立刻发交易的单独私钥。先切断签名路径，再走独立的应急路径撤销，步骤见 [33 章 §4.9](../chapters/33-signing-path-2026.md)。
 
 ## 3. 第 2 步：应急沙盘
 
@@ -179,7 +179,7 @@ OK     0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC
 
 ## 4. 第 3 步：写一份 runbook
 
-runbook（运行手册）：值班人在事故中照着执行的步骤清单。它不是解释文档，每一行都是一个动作、一个负责人、一个时限。决策树见 [A09 §3](../assessment/A09-incident-response.md)，前 6 小时的通知清单见 [25 章 §4](../chapters/25-fund-tracing-response.md)。
+runbook（运行手册）：值班人在事故中照着执行的步骤清单。它不是解释文档，每一行都是一个动作、一个负责人、一个时限。决策树见 [A09 §3](../assessment/A09-incident-response.md)，前 6 小时的通知清单见 [27 章 §4](../chapters/27-fund-tracing-response.md)。
 
 下面是 Nebula 交易所"热钱包异常流出"的 runbook 示范。时限是示例值。请你把"负责人"一列填成你团队的角色，并补完 ⑦、⑧ 两行：
 

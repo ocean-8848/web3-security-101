@@ -9,7 +9,7 @@
 > 交互实验：[闪电贷治理攻击与防御](../interactive/audit-governance.html) ｜ [风险评级计算器](../interactive/severity-calculator.html)
 > 最后核对：2026-11-09
 
-> 🔗 关联：主线 [05 访问控制](../chapters/05-access-control.md)、[13 非 EVM](../chapters/13-non-evm-ecosystems.md)、[18 钱包与密钥](../chapters/18-wallet-key-management.md)、[21 社会工程](../chapters/21-social-engineering-insiders.md) ｜ 实验 [治理与时间锁](../interactive/audit-governance.html) ｜ 评估 [A02 定级](../assessment/A02-risk-rating-reporting.md)、[A06 运营密钥安全](../assessment/A06-operational-key-security.md)
+> 🔗 关联：主线 [05 访问控制](../chapters/05-access-control.md)、[13 非 EVM](../chapters/13-non-evm-ecosystems.md)、[20 钱包与密钥](../chapters/20-wallet-key-management.md)、[23 社会工程](../chapters/23-social-engineering-insiders.md) ｜ 实验 [治理与时间锁](../interactive/audit-governance.html) ｜ 评估 [A02 定级](../assessment/A02-risk-rating-reporting.md)、[A06 运营密钥安全](../assessment/A06-operational-key-security.md)
 
 ---
 

@@ -1,19 +1,18 @@
-start: CAMS.callB
-end: CAMS.homeA (static from ~47 s; L13 only draws the cyan line + label, last action 67.1 s)
+start: postS1（段内近景镜头，D 区 postD 范围内：广播塔 + 官方 X 账号帖子 + 粉丝 + 价格小折线；seg1 是首段，无前段衔接）
+end: simC（静止，等于 seg2 的 cam0）
 
-# ep24 seg1 review
+# ep24 seg1 自审
 
-- 术语卡 report: 术语卡 2 张：外包客服@6.64s×3.6s，SEC@34.6s×3.6s
-- `npx hyperframes check`: 0 errors. Warnings: composition_file_too_large (structural, all segments), craft dead_stretch 14.87–18.50 s (false positive: the 69-dot rows fade in, the legends pop and the ledger flashes in that window; visible in the 17 s frame).
-- `layout_lint`: 版面检查通过.
-- Snapshot contact sheet viewed once (8 frames: 4 / 11.8 / 17 / 27.5 / 40 / 44.5 / 58.5 / 69.5 s). 1 image total.
+- 术语卡 report：`术语卡 1 张：多因素认证@40.84s×3.6s`
+- hyperframes check：0 error（警告：segbase 标题卡副标题 1.54 s 低于阅读下限；t=0 处 rect attr tween 重叠；文件行数多 —— 均来自 segbase 骨架或可忽略）
+- layout_lint：版面检查通过
+- 看图：3 张 contact sheet（8 帧 + 4 帧 + 1 帧）
 
-## Notes
-- seg1 is the first segment, so there is no continuity constraint at the start. It starts on callB with all B objects placed.
-- End frame (homeA) contains: sign "用户家", user, phone (incoming-call screen), addrPlate "住址", hwWallet, parcel, SIM "手机号", two envelopes, whitelist doc, the "先猜 / 他是真客服吗？" card shrunk to the top right (scale 0.8), and the cyan dashed line plus the "导出的数据" label. The two attackers (ATK_CALL, ATK_DOOR) are deliberately **not** placed, so the answer is not given away. seg2 should not expect them in its first frame.
-- WL_A doc: the title is "白名单" with the line "提币地址". The kit `doc` title is fixed at 30 px, so "提币白名单" would overflow a 120-wide sheet. seg2/seg6 should use the same title.
-- The dbLedger has no `tag` option, so "客服后台" is a world label (pops at L0, hidden from L8).
-- The L4 and L7 red dashed lines are screen-layer curves (S.curve). They cross the desk area or the sign pole, which is acceptable for a dashed overlay.
+## 说明
+- 起始镜头改用段内 `postS1`：共享的 `postD` 还框了入口牌和点阵（seg3 用），帖子字太小读不清。D 区物件都在 layout.mjs 原位。
+- L6 关键画面：受害者手机号码变淡 → 红色虚线到红色新卡芯片（芯片亮红）→ 立卡隐去、平放新卡滑到攻击者手机底座 → 攻击者手机亮起同一号码，受害者手机显示"无服务"。
+- L8 没有把卡放大到画面级 1.2 特写，只把手机前的平放新卡放大到 1.2 并闪芯片，同时出"解读"关键词卡。
+- L11 题卡缩到 0.78（缩到 0.5 的话字会小于 28 px 的下限），放在胶囊下方。
 
-## Unresolved
-- None blocking.
+## 未解决
+- 号码用占位"•••• 0000"，字很小（手机屏幕内）；"受害者的手机号 / 攻击者的新手机"世界标签负责让观众读懂。

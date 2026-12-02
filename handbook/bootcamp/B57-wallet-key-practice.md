@@ -9,7 +9,7 @@
 > 前置知识：完成阶段 0–1（[阶段 1 导读](B07-stage1-guide.md)）；会打开终端；已安装 Foundry（`cast`）和 Node.js。
 > 预计用时：2–3 小时。
 > 交互实验：[钱包方案对比器](../interactive/wallet-scheme-lab.html)
-> 关联章节：[18 钱包与密钥管理](../chapters/18-wallet-key-management.md)｜[15 账户抽象与新钱包范式](../chapters/15-account-abstraction-wallets.md)｜[02 密码学基础与实现风险](../chapters/02-cryptography-randomness.md)｜[A06 运营与密钥安全](../assessment/A06-operational-key-security.md)｜[T06 运营安全自查](../templates/T06-ops-security-self-check.md)｜[B40 Safe 多签](B40-case-safe.md)｜[B58 签名识别与钓鱼防御](B58-signing-phishing-practice.md)
+> 关联章节：[20 钱包与密钥管理](../chapters/20-wallet-key-management.md)｜[15 账户抽象与新钱包范式](../chapters/15-account-abstraction-wallets.md)｜[02 密码学基础与实现风险](../chapters/02-cryptography-randomness.md)｜[A06 运营与密钥安全](../assessment/A06-operational-key-security.md)｜[T06 运营安全自查](../templates/T06-ops-security-self-check.md)｜[B40 Safe 多签](B40-case-safe.md)｜[B58 签名识别与钓鱼防御](B58-signing-phishing-practice.md)
 > 最后核对：2026-11-10（cast 1.5.1、Node.js 26、OpenSSL 3.0 均在本机运行过；下文输出来自真实运行，助记词和私钥都是一次性练习值）
 
 > ⚠️ 警告：法律与道德边界。本章只在你自己的电脑上生成练习密钥。练习密钥永远不要接收真实资金。不要把真实助记词或私钥输入终端、网页或聊天窗口。不要用本章的枚举脚本扫描任何他人的地址。
@@ -34,7 +34,7 @@
 
 ## 1. 本章做什么
 
-原理见 [18 钱包与密钥管理 §3.2](../chapters/18-wallet-key-management.md) 和 [02 密码学基础 §3.1](../chapters/02-cryptography-randomness.md)。本章只动手。
+原理见 [20 钱包与密钥管理 §3.2](../chapters/20-wallet-key-management.md) 和 [02 密码学基础 §3.1](../chapters/02-cryptography-randomness.md)。本章只动手。
 
 ```mermaid
 flowchart LR
@@ -280,7 +280,7 @@ Address:    0xE5EECF9fF996726A983C0C7975B0e6061cf24f04
 
 ## 6. 第 5 步：扫描日志里的密钥
 
-2022 年 8 月，Slope 钱包把助记词以明文发到它的 Sentry 日志服务器。Solana 官方通报约 9,231 个钱包受影响，损失约 410 万美元。来源：[Solana 官方通报](https://solana.com/news/8-2-2022-application-wallet-incident)、[Sentry 声明](https://blog.sentry.io/slope-wallet-solana-hack)。原理见 [18 §5.1](../chapters/18-wallet-key-management.md)。
+2022 年 8 月，Slope 钱包把助记词以明文发到它的 Sentry 日志服务器。Solana 官方通报约 9,231 个钱包受影响，损失约 410 万美元。来源：[Solana 官方通报](https://solana.com/news/8-2-2022-application-wallet-incident)、[Sentry 声明](https://blog.sentry.io/slope-wallet-solana-hack)。原理见 [20 §5.1](../chapters/20-wallet-key-management.md)。
 
 1. 在练习目录建一个假日志 `logs/app.log`，内容如下：
 
@@ -317,7 +317,7 @@ grep -nE '0x[0-9a-fA-F]{64}' logs/app.log | wc -l                  # 只按长�
 
 ## 7. 第 6 步：选方案
 
-方案对比原理见 [18 §3.1](../chapters/18-wallet-key-management.md)。账户抽象钱包（Passkey、社交恢复、Session Key）的取舍见 [15 §3.3–3.4](../chapters/15-account-abstraction-wallets.md)。
+方案对比原理见 [20 §3.1](../chapters/20-wallet-key-management.md)。账户抽象钱包（Passkey、社交恢复、Session Key）的取舍见 [15 §3.3–3.4](../chapters/15-account-abstraction-wallets.md)。
 
 > 🧪 动手验证：打开[钱包方案对比器](../interactive/wallet-scheme-lab.html)，依次选 5 个场景，记录第一名、第二名和红线。
 
@@ -341,8 +341,8 @@ grep -nE '0x[0-9a-fA-F]{64}' logs/app.log | wc -l                  # 只按长�
 
 记住三条选型结论：
 
-- 分数接近时，决定因素是签名人独立性和流程。Multichain 的 MPC 节点都在 CEO 个人云账户下，门限只是名义上的（[18 §5.3](../chapters/18-wallet-key-management.md)）。
-- 硬件钱包的屏幕只显示哈希时，等于盲签。WazirX 的签名人看到的内容和实际签名不一致（[18 §5.4](../chapters/18-wallet-key-management.md)）。
+- 分数接近时，决定因素是签名人独立性和流程。Multichain 的 MPC 节点都在 CEO 个人云账户下，门限只是名义上的（[20 §5.3](../chapters/20-wallet-key-management.md)）。
+- 硬件钱包的屏幕只显示哈希时，等于盲签。WazirX 的签名人看到的内容和实际签名不一致（[20 §5.4](../chapters/20-wallet-key-management.md)）。
 - 对比器的分数是本手册的示例打分，不是行业标准。
 
 ## 8. 第 7 步：交付物——示例团队的密钥分级表
@@ -360,11 +360,11 @@ grep -nE '0x[0-9a-fA-F]{64}' logs/app.log | wc -l                  # 只按长�
 
 1. 每个等级用不同的助记词。L0 不能和 L3 共用助记词。
 2. 每个等级写一个数字上限。超过上限就升级到上一级。
-3. 写清"谁离职时要轮换哪些密钥，并撤销哪些链上权限"。Wintermute 转走了余额，但没撤销管理员权限（[18 §5.2](../chapters/18-wallet-key-management.md)）。
+3. 写清"谁离职时要轮换哪些密钥，并撤销哪些链上权限"。Wintermute 转走了余额，但没撤销管理员权限（[20 §5.2](../chapters/20-wallet-key-management.md)）。
 
 ## 9. 检查清单
 
-本章的检查项前缀是 **WAL**。机构级的密钥检查见 [18 章 KEY 清单](../chapters/18-wallet-key-management.md) 和 [T06 第 1 节](../templates/T06-ops-security-self-check.md)。
+本章的检查项前缀是 **WAL**。机构级的密钥检查见 [20 章 KEY 清单](../chapters/20-wallet-key-management.md) 和 [T06 第 1 节](../templates/T06-ops-security-self-check.md)。
 
 - [ ] **WAL-1** 助记词由主流钱包或硬件设备生成，熵至少 128 位；不用网页、小工具或靶号生成器。
 - [ ] **WAL-2** 助记词只有离线物理备份；没有截图、云笔记、聊天记录或剪贴板历史。

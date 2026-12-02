@@ -1,6 +1,6 @@
 # 第 05 章：访问控制与权限 · 分镜
 
-全片约 10.6 分钟（634.5 秒，不含段间间隔），6 个工程：seg1、seg2、seg3、seg4、seg5a、seg5b（都在 `hf/ep05/` 下）。讲稿 `script.json`，逐句时间见各段 `timing.json`。统一视觉、颜色语义、字号、运动、段首段尾规则见 `../PIPELINE.md` 第 0、4 节和 `../ep29/BRIEF-FULL.md` 第 2、3、5 节，这里不重抄。
+全片约 10.6 分钟（634.5 秒，不含段间间隔），6 个工程：seg1、seg2、seg3、seg4、seg5a、seg5b（都在 `hf/ep05/` 下）。讲稿 `script.json`，逐句时间见各段 `timing.json`。统一视觉、颜色语义、字号、运动、段首段尾规则见 `../PIPELINE.md` 第 0、4 节和 `../ep33/BRIEF-FULL.md` 第 2、3、5 节，这里不重抄。
 
 胶囊（`sections`）：① 没人初始化 ② 门没装锁 ③ 借出的权限 ④ 账户层权限 ⑤ 慢升级快暂停。seg5b 属于 ⑤ 的后半段，用小标签"今天能做什么"过渡，不出大标题卡。
 
@@ -66,7 +66,7 @@
 
 已有物件即可覆盖的不再新补：多签（kit `safe` + 三个 `person`）、时间锁排队（ep02 `conveyor` 上放 kit `doc`，带尾装 ep01 `timeLock`）、中继者注册（kit `checkpoint` + 投币）、L2 桥（ep01 `bridge`）。
 
-## 3. 代码卡（每张只放关键 3–6 行，JetBrains Mono，白底墨字（kit 代码卡样式，与 ep29 相同），红色虚线从某一行连到场景物件）
+## 3. 代码卡（每张只放关键 3–6 行，JetBrains Mono，白底墨字（kit 代码卡样式，与 ep33 相同），红色虚线从某一行连到场景物件）
 
 - **卡 A**（seg2 L11–L13）：
   ```

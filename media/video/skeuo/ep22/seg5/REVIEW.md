@@ -1,23 +1,19 @@
-start: homeE
-end: acctD
+start: CAMS.cdnC (= seg4 end preset, BRIEF section 2)
+end: CAMS.toolF (static, = seg6 start)
 
-# ep22 seg5 自审
+# ep22 seg5 review
 
-- 起始镜头 `homeE` = seg4 结束镜头（BRIEF 第 2 节），无需改 cam0；E 区物件（门牌、海报、窗、书桌、暗号手机、持币人、家属、随身设备、多签金库、时间锁、算力机、扳手）开场即在。结束静止在 `acctD`（= seg6 cam0），文件头写了 `ends static on CAMS.acctD`。
-- 镜头：homeE（L0–L5）→ safeE（L6）→ remoteF（L7 关键画面）→ safeE（L8）→ homeE（L9）→ safeE（L10–L11）→ acctD（L12–L13）→ counterC（L14）→ acctD（L15–L20）。grid / box 沿用起稿值，覆盖以上所有镜头。
-- 术语卡 report：`术语卡 5 张：数据经纪@30.65s×3.6s，多签@38.9s×3.6s，时间锁@53.19s×3.6s，硬件安全密钥@69.2s×3.6s，号码转移锁@77.15s×3.6s`（无推迟、无偏短）。
-- `hyperframes check`：通过（0 error）。剩余 warning：一个 attr tween 在 0–0.01s 重叠（kit 内部）、文件行数偏多、旁白比槽短 0.08s、标题卡副标题停留 1.53s（segbase 标题卡固定时长）。
-- `layout_lint`：版面检查通过。
-- 看图：2 张拼图 + 1 张单帧，共 3 张。
+- termCards: 冷钱包@7.05s×3.6s，Docker@20.66s×3.6s，会话令牌@26.74s×3s，S3@29.89s×3.6s，DELEGATECALL@42.26s×3.6s，实现合约@51.44s×3.6s；注意：S3 推迟 0.79s
+- `npx hyperframes check`: passed, 0 errors. Remaining warnings: composition_file_too_large, and line_unread on the segbase title subtitle (it is on screen 1.54 s, which is the standard title-card length).
+- `layout_lint`: passed (sampled every 0.5 s up to 117.5 s).
+- Images viewed: 4 contact sheets.
 
-## 与 BRIEF 的偏差
+## Camera path
+cdnC → (L0, pans through D/E) msigF → (L3) devA → (L6) hostC → (L7) signF → (L11) coreF → (L12) msigF → (L17) oneF* → (L20) toolF2* → (end of L23) toolF.
+\* These are segment-local cameras: `oneF` frames the shared front with all five signers; `toolF2` is toolF shifted left so code card B and the hash-comparison inset fit on the right.
 
-- L5「B 区目标档案远景变灰」改成屏幕层卡片「目标档案 · 申请删除」（三行变灰 + "已删除" chip）：B 区在 u=2000，离 E 区约 9000 u，一句话里来回平移不现实。
-- L17–L18：关键人员板在 acctD 下很小，门卡铭牌读不清，所以另加屏幕卡「关键人员」四行；签名人那行 L18 变红底 + "不公开" chip，同时挂板上的签名人卡被取下，板下标"签名人名单不公开 · 只公开机构"。没有做"翻成空白背面"的动画。
-- L19：「官方 X 账号旁两把钥匙挂到两个人手里」改成屏幕卡「官方账号交接」三行（MFA 保持开启 / 发帖 → 运营 / 恢复 → 管理员）：POST 在 postD，不在 acctD 画面内。
-- L14 额外让攻击者红卡 `KIT.broke`（换卡被锁挡住）。
-
-## 未解决
-
-- remoteF 是全景式取景，F 区门槛表和异地签名人偏小（预设镜头，未改 layout）。
-- L13 "短信"行只用红底 + "关闭" chip 表示，没画删除线。
+## Notes / unresolved
+- Continuity: seg4 had not been built when this segment was written. The C-zone objects use default states (bucket, 3 rpc, CDN sign, brass API Key, hourglass, magnifier, hash log), so seg4's last frame could differ in details: key colour, a beacon, or the hourglass being visible. Check this when seg4 is done.
+- The "small window C" in L12/L15/L22–L23 is a screen-layer inset card (a bucket SVG plus a red/teal JS file), not a camera cut. The three magnifiers in front of edge nodes in L23 are also drawn inside the inset.
+- L17's "the rest of the frame dims" is not implemented. A camera push to oneF replaces it.
+- Bystander browsers (L8) and the researcher (L13) are check cards, not world objects.

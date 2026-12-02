@@ -1,19 +1,27 @@
-start: CAMS.formalC
-end: CAMS.chainD
+start: CAMS.counterC
+end: CAMS.courtD (static, last action 129.4s)
 
-# seg4 review
+# ep27 seg4「④ 最后手段」自审
 
-- Camera path: formalC (cam0, same as the end of seg3) → L0 auditD → L8 deployD → L13 chainD, then holds still to the end.
-- First frame: the C belt, gate ⑤ (arm up), the proof card, the 数学库 machine, the small engineer and the version card (dots ①–⑤ lit) are all placed, with the labels 形式化验证 / 证明 / 数学库 already showing. So the title card does not sit over an empty grid.
-- termCards: 术语卡 3 张：提交哈希@8.56s×3.6s，多签@65.07s×3.6s，主网分叉@107.08s×3.6s
-- `hyperframes check`: 0 errors. Three warnings, all left as they are:
-  - composition_file_too_large
-  - clip_media_fit: 0.06 s gap between the audio and the slot
-  - line_unread: the title-card subtitle is on screen 1.54 s; this comes from the segbase default and was not touched here
-- layout_lint: passed, with 0 findings.
-- Images viewed: 1 contact sheet, with frames at 1 / 24 / 42 / 58 / 69 / 92 / 110 s.
+## 做了什么
+- 镜头：counterC（L0）→ chainD（L1 至 L9）→ talkD（L10 至 L15）→ courtD（L16 至 L20），静止结束在 courtD。
+- 开场 counterC 摆上 C 区物件（柜台 ×1、关卡 ③④、风控名单、场外交易摊、劫匪），所以标题卡下面不是空网格。L0 右侧弹出三块牌：链级冻结、谈判、法院。
+- 本段范围 u 6000–14600 自己画了石板路和红色资金管（E01 pipe flow 红）。
+- D 链级：Sui 链 + 验证者转台（n 8）+ 三方共管多签 + 安全委员会门卡 + 3 名工程师。22 点：6 红点沿资金管滚出，16 点变绿后挂锁，再飞进多签。另有投票条（约 90.9%）、红问号、两块"保留"灰牌。**关键画面 L8**：攻击者区块上一把实心红锁，其余区块各有一个淡红虚线锁影，红标"可以干预任意地址 + 解读"。
+- D 谈判：喊话塔信号弧闪烁；61 点青蓝逐点变绿，配归还签；Euler 20 红点变绿；赏金信封 + 两枚币；"悬赏 100 万美元 · 征集线索"；L15 两个灰"?"，红虚线框住"谈判"牌，配"不是预案主线"。
+- D 法院：天平；钥匙从云存储桶升起，挂锁淡出，配"解密"；95 金点，"没收"盖章，"2016 年从 Bitfinex 被盗"；实物返还申请出现，天平来回摆，配"仍有争议"；沙漏流沙，屏幕时间线 2016 → 2022 → 2025。
+- 事件卡和来源卡放在 ZONE.event，每张错开 2 px，避免 check 报同位置。
 
-## Open / for the coordinator
-- auditD and deployD come from shared/layout.mjs and are wide (scale ≈ 0.59 / 0.51). The D objects therefore look small: auditors, key, laptop. The labels counter-scale and stay readable, but the L12 key-into-safe moment is small on screen. If it needs to read better, this is a layout.mjs camera change (for example, fitting deployD to the safe, deployer and timeLock).
-- I could not see the exact last frame of seg3. This segment assumes that at the end of seg3 the version card is just past gate ⑤ (belt u 7700) and the ⑤ arm is up. If seg3 ends differently, adjust `VC0` and `armUp` on gate5.
-- The ice-frozen 提交哈希 card reads mostly as an ice block at this zoom. The cyan label 冻结 · 提交哈希 carries the meaning.
+## termCards report
+术语卡 4 张：验证者@22.62s×3.6s，多签@34.91s×3.6s，白帽@61.01s×3.6s，闪电贷@73.28s×3.6s
+
+## 检查结果
+- `npx hyperframes check`：0 error。剩下的警告：composition_file_too_large；6 条 dead_stretch，都在 3.0–5.1 s 之间。这几处是世界层小动作（点阵、钥匙、盖章），craft 检测似乎没算进去。
+- `layout_lint`：版面检查通过（每 0.5s 一次，共检查到 131.7s）。
+- 看图 3 张：contact-sheet-1、contact-sheet-2，再加一张 129s 单帧（用来核对修过的时间线）。
+
+## 未解决 / 留意
+- chainD 镜头缩放只有 0.562，链、转台、点阵在画面里偏小；镜头来自 shared/layout.mjs，没有改。
+- E07 returnTag 的 ok 卡面印着"true"，近看会读到；上方配了"归还"标签，远景下不显眼。
+- 石板路和资金管是本段自己画的，颜色可能和别段不完全一致（别段起稿时还没画路）。
+- courtD 画面左下仍能看到谈判区的点阵和归还签（世界物件常驻），属正常。

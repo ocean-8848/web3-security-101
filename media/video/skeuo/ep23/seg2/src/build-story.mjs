@@ -1,271 +1,241 @@
-// ep23/seg2「② 两张面孔」— 画面生成脚本（kit/segbase.mjs）。运行：node src/build-story.mjs
-// 读 kit/SEGBASE.md。起始镜头 CAMS.delegB（BRIEF）。
+// ep23/seg2「② 先攻破人」— 画面生成脚本（kit/segbase.mjs）。运行：node src/build-story.mjs
+// 读 kit/SEGBASE.md。起始镜头 CAMS.laptopC（BRIEF）。
 // 可用镜头（shared/layout.mjs 的 CAMS）：
-//   intakeA      A 区块链 + 充值地址 ×3 + 扫描放大镜 + 台秤 + 真 / 假代币 + returnTag + Omni 交易（seg3 L0–L17）
-//   checksA      A 四道入账检查 ①–④ + 确认数信号 + 两个节点 + 台秤（seg3 L18–L25 终点；seg4 起点）
-//   vaultB       B 冷 / 温 / 热三层金库 + 水位表 + 管道（seg2 L12–L15）
-//   hotB         B 三只热钱包 + 熔断闸刀 + 暂停闸 + 告警灯 + 时钟 + 点阵（seg1 起点 L0–L9；seg4 L16；seg6 L9）
-//   delegB       B ETH 热钱包 + 地址立柱 + 委托挂牌 + 攻击者合约，题卡在右侧（seg1 L10–L14 终点；seg2 起点；seg4 L15；seg6 L0–L6）
-//   signC        C 账本 → 风控 → 签名服务 + HSM + 容器 + 提现单 + 三条防线牌（seg4 L0–L6、L20–L24 终点；seg5 起点；seg6 L10）
-//   devC         C 三个工位 + 工程师 + 部署令牌 + AI 工具 + 攻击者 + 签名服务 / 容器（seg4 L7–L14、L17–L19）
-//   gateD        D 四道合规关卡 + 风险表 + 护照 + 另一家服务商 + 三类攻击者 + 门槛牌（seg5 L0–L14）
-//   freezeD      D 冻结锁 + 两行点阵 + 原生币 + 代价天平 + 认罪协议 + 误冻的普通用户（seg5 L15–L23 终点；seg6 起点）
-//   userE        E 用户柜台：手机 + 地址簿 + 冷却期时间锁 + 提币白名单 + 用户（seg6 L11–L14）
-//   flowAC       A 充值扫描 → C 签名服务 → 回到 B 热钱包的整条流水线（seg2 L16–L24 终点；seg3 起点）
-//   airport      A–D 中景，五块机场指示牌都在画内（seg2 L0–L11）
+//   inviteA      A 招聘者 + 手机邀约 + 作业包裹 + 高薪牌（seg1 起点 L0–L3；seg3 L0–L2、L16–L17）
+//   laptopC      C 工作电脑特写，右侧留题卡位（x > 1300）（seg1 L9–L11 终点；seg2 起点；seg3 L3；seg6 L8–L10）
+//   deskC        C 三张工位 + 工作电脑 + 部署系统机柜 + 部署令牌 + 员工（seg1 L4–L8；seg2 L0–L2；seg3 L8–L14；seg6 L11–L13）
+//   isoC         C 隔离环境集装箱 + 三类设备（硬件密钥 / 工作电脑 / 工位）+ 包裹（seg5 L1–L4）
+//   signD        D 签名人 + 笔记本 + 多签前端 + 硬件钱包 + 门槛表（seg2 L3–L5、L10；seg3 L18–L21 终点；seg4 起点）
+//   vaultD       D 金库三门比喻：金库 + 三名签名人 + 三把钥匙 + 三封信（seg2 L6–L9）
+//   flowD        D 支票四角色 + 电话 + 公章 + 签名人（seg5 L5–L10）
+//   meetE        E 会议桌 + 笔记本弹窗 + 高管 + 热钱包 + GrassCall（seg4 L0–L9）
+//   gateB        B 门禁 + 权限板 + 匿名报告 + 离职清单 + 访问日志（seg5 L11、L13–L19 终点；seg6 起点）
+//   hireB        B 护照核验 + 放大镜 + 门禁 + 攻击者（+ 点阵）（seg4 L10–L14；seg5 L12）
+//   counterF     F 客服柜台 + 用户数据 + 攻击者 + 运营电脑 + 运营钱包 + 告警灯（seg4 L15–L20 终点；seg5 起点）
+//   homeG        G 用户家（seg6 L0–L7）
 //   A            各区全景（pans pass through them）
 //   B            
 //   C            
 //   D            
-//   E            
-//   wide         整座机场全景：A → E（seg6 L15–L16 结束卡）
+//   wide         园区全景：A → G 全部（seg2 L11–L18 终点；seg3 起点；seg6 L14–L15 结束卡）
 import { segInit, codeCard, codeRowY, ck, kw, evt, gtag, at, Wp, f } from "../../../kit/segbase.mjs";
 import * as O from "../../../kit/objects.mjs";
 import * as E1 from "../../../ep01/kit-ext/objects-ext.mjs";
-import * as E2 from "../../../ep02/kit-ext/objects-ext.mjs";
+import * as E4 from "../../../ep04/kit-ext/objects-ext.mjs";
 import * as E5 from "../../../ep05/kit-ext/objects-ext.mjs";
 import * as E7 from "../../../ep07/kit-ext/objects-ext.mjs";
-import * as E15 from "../../../ep15/kit-ext/objects-ext.mjs";
-import { G } from "../../../kit/iso.mjs";
+import * as E13 from "../../../ep13/kit-ext/objects-ext.mjs";
 import * as L from "../../shared/layout.mjs";
+// starts on CAMS.laptopC (= seg1 end) · ends static on CAMS.wide
 
-// ends static on CAMS.flowAC
-// 段内镜头：L13 归集（A 充值地址 → B 热钱包）
-const R = L.world.rects;
-const collectAB = L.fit([...R.addrA, ...R.hot, R.meter, R.chain], [100, 280, 1820, 860], 1.4);
-const S = segInit(import.meta.url, { cams: { ...L.CAMS, collectAB }, ext: [E1, E2, E5, E7, E15] });
+const S = segInit(import.meta.url, { cams: L.CAMS, ext: [E1, E5] });
 const { A, put, add, lb, pin, up, LS, LE, w, we } = S;
-
-// ---------------------------------------------------------------- 包层缩放助手（常见坑 1）
-const isPt = (p) => Array.isArray(p) && p.length === 2 && typeof p[0] === "number";
-/** put + 绕地面点缩放 o.scale（wrap: true 的物件），anchors 一并换算；outer = 外层 <g id> 用于整体移动 / 隐藏 */
-function putW(key, o, r, { dy = 0, grow = false, outer = null, k = o.scale ?? 1 } = {}) {
-  const [gx, gy] = at(o), sc = (p) => [gx + (p[0] - gx) * k, gy + (p[1] - gy) * k];
-  const wrap = (svg) => {
-    const s = k === 1 ? svg : `<g transform="translate(${gx},${gy}) scale(${k}) translate(${-gx},${-gy})">${svg}</g>`;
-    return outer ? `<g id="${outer}"${outer.endsWith("-h") ? ' opacity="0"' : ""}>${s}</g>` : s;
-  };
-  put(key, o, r, dy, { wrap, grow });
-  if (k !== 1) for (const n of Object.keys(A[key] || {})) {
-    const v = A[key][n];
-    if (isPt(v)) A[key][n] = sc(v); else if (Array.isArray(v) && v.every(isPt)) A[key][n] = v.map(sc);
-  }
+const FT = `font-family="Inter, 'Noto Sans SC', sans-serif"`;
+const pts = (arr) => arr.map((p) => p.map((v) => f(v)).join(",")).join(" ");
+// 不支持 scale 的物件：绕地面点包一层，并换算 anchors
+function putW(key, o, r, k = o.scale, dy = 0, hidId) {
+  const [gx, gy] = at(o);
+  put(key, o, r, dy, { wrap: (svg) => { const g = `<g transform="translate(${gx},${gy}) scale(${k}) translate(${-gx},${-gy})">${svg}</g>`; return hidId ? S.hid(hidId, g) : g; } });
+  for (const n of Object.keys(A[key])) { const p = A[key][n]; if (Array.isArray(p) && p.length === 2 && typeof p[0] === "number") A[key][n] = [gx + (p[0] - gx) * k, gy + (p[1] - gy) * k]; }
 }
-const ZA = L.ZONE_ANCHOR;
-const zp = (z, X, Y, extra = {}) => { const q = G(ZA[z][0] + X, ZA[z][1] + Y); return { u: Math.round(q.u), v: Math.round(q.v), ...extra }; };
+const ring = (gid, p, r, col = "#e0453a") => S.hid(gid, `<circle cx="${f(p[0])}" cy="${f(p[1])}" r="${r}" fill="${col}" fill-opacity="0.13" stroke="${col}" stroke-width="30"/>`);
+const dashBox = (gid, R, pad = 16, col = "#e0453a", sw = 6) => S.hid(gid, `<rect x="${f(R[0] - pad)}" y="${f(R[1] - pad)}" width="${f(R[2] - R[0] + 2 * pad)}" height="${f(R[3] - R[1] + 2 * pad)}" rx="16" fill="none" stroke="${col}" stroke-width="${sw}" stroke-dasharray="18 12"/>`);
 
-// ---------------------------------------------------------------- 世界物件
-// 五块机场指示牌（L6 长出）
-const SIGNS = [["sga", L.SIGN_A, "入境口 · 充值"], ["sgb", L.SIGN_B, "金库 · 冷钱包"], ["sgc", L.SIGN_C, "登机口 · 提币"], ["sgd", L.SIGN_D, "安检 · 边检"], ["sge", L.SIGN_E, "用户柜台"]];
-for (const [id, o, text] of SIGNS) put(id, o, E1.signBoard(o, { id, style: "plate", text, size: 40 }), 0, { grow: true });
+// ---------------------------------------------------------------- 石板路
+{ const R = L.ROAD, q = [[R.u0, R.v0], [R.u1, R.v0], [R.u1, R.v1], [R.u0, R.v1]].map(([u, v]) => Wp(u, v, 0));
+  add({ u: 0, v: 0 }, `<polygon points="${pts(q)}" fill="#dcd8d0" stroke="#cbc5ba" stroke-width="3"/>`, -100000); }
 
-// A 入境口
-putW("chain", L.CHAIN, O.chain(L.CHAIN, { id: "chain", n: 4 }));
-putW("mag", L.MAG, O.magnifier(L.MAG, { id: "mag" }), { outer: "magmv" });
-L.ADDR_A.forEach((o, i) => putW("addr" + i, o, E2.addrPlate(o, { id: "addr" + i, text: `充值地址 ${i + 1}` })));
-// 归集管：三根充值地址 → 沿 v=330 → B 区 XRP 热钱包左侧
-const a0 = L.ADDR_A[0], h0 = L.HOT[0], dU = 2780 - a0.u, dV = 330 - a0.v, eU = h0.u - 72 - a0.u, eV = h0.v - a0.v;
-put("cp", a0, E1.pipe(a0, { id: "cp", r: 9, pts: [[0, 0, 30], [0, dV, 30], [dU, dV, 30], [dU, eV, 30], [eU, eV, 30]] }), 2);
-L.ADDR_A.slice(1).forEach((o, i) => put("cps" + i, o, E1.pipe(o, { id: "cps" + i, r: 9, pts: [[0, 0, 30], [0, 330 - o.v, 30]] }), 2));
+// ---------------------------------------------------------------- A 招聘角
+put("rec", L.RECRUITER, O.person(L.RECRUITER, { id: "rec", role: "attacker", scale: 0.55 }));
+{ const o = S.rel(L.RECRUITER, 6, 34); put("kcA", o, E5.keycard(o, { id: "kcA", scale: 0.35, z: 62, text: "HR", color: "#1d93ba" }), 2); }
+put("phA", L.PHONE_A, O.phone(L.PHONE_A, { id: "phA" }));
+put("hire", L.HIRE_SIGN, E1.signBoard(L.HIRE_SIGN, { id: "hire", style: "wood", text: "高薪岗位", size: 34 }));
+put("pcA", L.PARCEL_A, E7.parcel(L.PARCEL_A, { id: "pcA", scale: 0.7 }), 0, { grow: true });
 
-// B 金库
-put("cold", L.COLD, O.safe(L.COLD, { id: "cold", plate: "冷钱包", gold: true }));
-putW("warm", L.WARM, O.safe(L.WARM, { id: "warm", plate: "温钱包" }));
-putW("meter", L.METER, E5.thresholdMeter(L.METER, { id: "meter", max: 5, th: 3, level: 2, thText: "水位" }));
-["XRP", "BTC", "ETH"].forEach((n, i) => putW("hot" + i, L.HOT[i], O.safe(L.HOT[i], { id: "hot" + i, variant: "hot", plate: `${n} 热钱包` })));
-L.KNIFE.forEach((o, i) => putW("kn" + i, o, O.knifeSwitch(o, { id: "kn" + i, on: true })));
-put("xp", L.TOLL, E1.pipe(L.TOLL, { id: "xp", r: 9, pts: [[-190, 0, 40], [260, 0, 40]] }), -1);
-put("toll", L.TOLL, E7.tollClip(L.TOLL, { id: "toll", scale: L.TOLL.scale, z: 40 }));
-put("addrb", L.ADDR_B, E2.addrPlate(L.ADDR_B, { id: "addrb", text: "热钱包地址" }));
-put("tag", L.TAG_B.o, E15.delegateTag(L.TAG_B.o, { id: "tag", ...L.TAG_B.opts, state: "attacker", target: "攻击者合约" }));
-put("avm", L.MINIVEND, E1.miniVend(L.MINIVEND, { id: "avm", kind: "attacker", scale: L.MINIVEND.scale }));
-// L4 流出的转账（红信封）
-const LOUT = at(L.LETTER_OUT);
-for (let i = 0; i < 3; i++) put("lt" + i, L.HOT_ETH, E1.letter(L.HOT_ETH, { id: "lt" + i, state: "attacker", w: 150, h: 98, z: 60 }), 30, { wrap: (s) => S.hid("lth" + i, s) });
+// ---------------------------------------------------------------- B 门禁与人事
+put("gate", L.GATE, O.checkpoint(L.GATE, { id: "gate", n: "入" }));
+putW("rb", L.ROLEBOARD, E5.roleBoard(L.ROLEBOARD, { id: "rb" }));
+put("leave", L.LEAVE, O.doc(L.LEAVE, { id: "leave", title: "离职清单", standing: true }));
+put("logb", L.LOGBOOK, O.ledgerBook(L.LOGBOOK, { id: "logb", scale: 0.6 }));
+put("rep", L.REPORT, E1.signBoard(L.REPORT, { id: "rep", style: "plate", text: "匿名报告", size: 32 }));
+put("psB", L.PASS_B, E13.passport(L.PASS_B, { id: "psB", scale: 0.8, title: "护照" }));
+put("atkB", L.ATK_B, O.person(L.ATK_B, { id: "atkB", role: "attacker", scale: 0.5 }), 0, { grow: true });
 
-// C 签名间
-putW("ledger", L.LEDGER, O.dbLedger(L.LEDGER, { id: "ledger", tag: "内部账本" }));
-putW("shield", L.SHIELD, O.shield(L.SHIELD, { id: "shield" }));
-putW("rack", L.RACK, O.rack(L.RACK, { id: "rack", tag: "签名服务" }));
-putW("hsm", L.HSM, O.hsm(L.HSM, { id: "hsm" }));
-const WD = { ...L.WD_DOC, scale: 0.8 };
-putW("wd", WD, O.doc(WD, { id: "wd", title: "提现单", standing: true }), { outer: "wdmv-h" });
+// ---------------------------------------------------------------- C 工程师工位（上段终点：工作电脑正常代码屏，作业包裹在旁，无攻击者）
+const codeScr = (W, H, fs) => `<rect width="${W}" height="${H}" fill="#1c1c1c"/>${[0, 1, 2, 3].map((i) => `<rect x="${W * 0.08 + (i % 2) * W * 0.06}" y="${H * 0.2 + i * H * 0.15}" width="${W * (0.5 - (i % 3) * 0.1)}" height="${H * 0.06}" rx="2" fill="#4f8fa3"/>`).join("")}<text x="${W * 0.92}" y="${H * 0.9}" text-anchor="end" ${FT} font-size="${fs}" font-weight="900" fill="#9fd3e5">代码</text>`;
+const redScr = (W, H, fs) => `<rect width="${W}" height="${H}" fill="#e0453a"/><text x="${W / 2}" y="${H * 0.62}" text-anchor="middle" ${FT} font-size="${fs}" font-weight="900" fill="#ffffff">已被控制</text>`;
+put("lapC", L.LAPTOP, O.laptop(L.LAPTOP, { id: "lapC", screen: codeScr(222, 146, 26), screen2: redScr(222, 146, 34) }));
+L.ENGS.forEach((q, i) => put(`eng${i}`, q, O.person(q, { id: `eng${i}`, role: "engineer", scale: 0.5 })));
+L.DESKS.forEach((q, i) => putW(`dk${i}`, q, O.desk(q, { id: `dk${i}`, screen: codeScr(148, 88, 20), screen2: redScr(148, 88, 24) })));
+putW("rack", L.RACK, O.rack(L.RACK, { id: "rack", tag: "部署系统" }));
+put("tok", L.TOKEN, O.key(L.TOKEN, { id: "tok" }));
+put("pcC", L.PARCEL_C, E7.parcel(L.PARCEL_C, { id: "pcC", scale: 0.7 }));
+// 员工胸前门卡（L2 出现）
+{ const o = S.rel(L.ENGS[0], 6, 30); put("kcC", o, E5.keycard(o, { id: "kcC", scale: 0.35, z: 56, text: "员工", color: "#1f9d55" }), 2, { wrap: (s) => S.hid("kcCw", s) }); }
+// 员工 → 工作电脑（"自己动手"）
+{ const a = A.eng0.center, b = A.lapC.keyboard;
+  add(L.LAPTOP, S.hid("hand", `<line x1="${f(a[0] + 20)}" y1="${f(a[1])}" x2="${f(b[0] - 40)}" y2="${f(b[1] + 6)}" stroke="#e0453a" stroke-width="7" stroke-dasharray="14 10" stroke-linecap="round"/><circle cx="${f(b[0] - 40)}" cy="${f(b[1] + 6)}" r="10" fill="#e0453a"/>`), 300); }
 
-// D 合规检查站
-L.CKPT_D.forEach((o, i) => putW("ckd" + i, o, O.checkpoint(o, { id: "ckd" + i, n: "①②③④"[i] })));
-const ATK = { ...L.ATK_D[0], scale: 1.0 };
-put("atk", ATK, O.person(ATK, { id: "atk", role: "attacker", scale: 1.0 }), 0, { wrap: (s) => `<g id="atkmv-h" opacity="0">${s}</g>` });
-const LAW = zp("D", 560, 220);
-put("law", LAW, O.doc(LAW, { id: "law", title: "法律责任", standing: true, stamp: true }), 0, { wrap: (s) => S.hid("lawh", s) });
-const TRV = zp("D", 760, 120);
-put("trv", TRV, O.person(TRV, { id: "trv", color: "#a39d92", scale: 1.0 }), 0, { wrap: (s) => `<g id="trvmv-h" opacity="0">${s}</g>` });
+// ---------------------------------------------------------------- D 签名室
+put("vault", L.VAULT, O.safe(L.VAULT, { id: "vault", plate: "多签金库" }));
+put("tm", L.METER, E5.thresholdMeter(L.METER, { id: "tm", max: 3, th: 2, thText: "2 / 3" }));
+L.SIGNERS.forEach((q, i) => put(`sg${i}`, q, O.person(q, { id: `sg${i}`, role: "signer", scale: 0.5 })));
+L.HWS_D.forEach((q, i) => put(`hwd${i}`, q, O.hwWallet(q, { id: `hwd${i}` })));
+const sigScr = O.laptopDefaultScreen({ title: "Safe{Wallet}", line: "转账 10 ETH" });
+const sigScrR = `<rect width="222" height="146" fill="#f6b9b2"/>` + sigScr.replace(/fill="#ddd6c9"/g, 'fill="#e0453a"') + `<rect x="2" y="2" width="218" height="142" fill="none" stroke="#e0453a" stroke-width="5"/>`;
+L.LAPTOPS_D.forEach((q, i) => putW(`lpd${i}`, q, O.laptop(q, { id: `lpd${i}`, screen: sigScr, screen2: sigScrR })));
+const feR = `<rect x="0" y="0" width="380" height="300" fill="#fde6e3"/><text x="28" y="92" ${FT} font-size="26" font-weight="900" fill="#c3352b">新交易</text>
+  <rect x="28" y="124" width="300" height="12" rx="6" fill="#f2a59d"/><rect x="28" y="152" width="230" height="12" rx="6" fill="#f2a59d"/><rect x="190" y="230" width="160" height="46" rx="10" fill="#e0453a"/><text x="270" y="262" text-anchor="middle" ${FT} font-size="22" font-weight="900" fill="#ffffff">确认</text>`;
+putW("fe", L.FRONTEND, O.browserWin(L.FRONTEND, { id: "fe", title: "多签前端", page2: feR }));
+// 共用前端：三台笔记本 → 前端 虚线
+add(L.FRONTEND, S.hid("feln", L.LAPTOPS_D.map((_, i) => { const a = A[`lpd${i}`].top, b = A.fe.ground;
+  return `<line x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0] - 40 + i * 40)}" y2="${f(b[1])}" stroke="#2aa3c9" stroke-width="6" stroke-dasharray="14 10" stroke-linecap="round"/>`; }).join("")), 2000);
+add(L.LAPTOPS_D[0], dashBox("lpdbox", L.rect(L.LAPTOPS_D[0], "laptop")), 400);
+// 飞进笔记本的文件（L4）
+const DOCOFF = [-520, -360];
+{ const [sx, sy] = A.lpd0.screen, x = sx + DOCOFF[0], y = sy + DOCOFF[1];
+  add(L.LAPTOPS_D[0], S.hid("fdoc", `<g id="fdocm"><path d="M${f(x - 34)} ${f(y - 44)}h48l20 20v68h-68z" fill="#ffffff" stroke="#1c1c1c" stroke-width="3.5"/><path d="M${f(x + 14)} ${f(y - 44)}v20h20" fill="none" stroke="#1c1c1c" stroke-width="3"/>
+    ${[0, 1, 2].map((i) => `<rect x="${f(x - 24)}" y="${f(y - 10 + i * 14)}" width="${36 - i * 6}" height="6" rx="3" fill="#ddd6c9"/>`).join("")}</g>`), 3000); }
+// 金库三道门（比喻，native）
+const DOORS = [-170, 0, 170].map((du) => S.rel(L.VAULT, du, 210));
+const doorSvg = (q, col, dash) => { const P = [[-62, 0], [62, 0], [62, 230], [-62, 230]].map(([a, z]) => Wp(q.u + a, q.v, z));
+  return `<polygon points="${pts(P)}" fill="${dash ? "none" : "#e8dcc8"}" fill-opacity="0.92" stroke="${col}" stroke-width="${dash ? 9 : 6}" ${dash ? 'stroke-dasharray="18 12"' : ""}/>`; };
+DOORS.forEach((q, i) => { add(q, S.hid(`door${i}`, doorSvg(q, "#1c1c1c", false)), 0); add(q, S.hid(`doorR${i}`, doorSvg(q, "#e0453a", true)), 1);
+  A[`door${i}`] = { top: Wp(q.u, q.v, 250), mid: Wp(q.u, q.v, 110) }; });
+L.KEYS_D.forEach((q, i) => put(`kd${i}`, q, O.key(q, { id: `kd${i}` }), 0, { wrap: (s) => S.hid(`kdw${i}`, `<g id="kdm${i}">${s}</g>`) }));
+L.LETTERS.forEach((q, i) => put(`lt${i}`, q, E1.letter(q, { id: `lt${i}`, w: 52, h: 36 }), 0, { wrap: (s) => S.hid(`ltw${i}`, s) }));
+const KEYTO = (i) => { const s = at(S.rel(L.SIGNERS[i], 40, 40)), k = at(L.KEYS_D[i]); return [s[0] - k[0], s[1] - k[1] - 40]; };
+const WRONG = [2, 0, 1];                                   // 读过信的人记错的门
+const KEYDOOR = (i) => { const d = A[`door${WRONG[i]}`].mid, k = at(L.KEYS_D[i]); return [d[0] - k[0] + (i - 1) * 16, d[1] - k[1]]; };
 
-// 内部人（L24，A–B 之间的路中央）
-const INS = zp("A", 1500, -330);
-put("ins", INS, O.person(INS, { id: "ins", role: "signer", scale: 1.6 }), 0, { grow: true });
+// ---------------------------------------------------------------- E 会议室
+put("mdesk", L.MDESK, O.desk(L.MDESK, { id: "mdesk" }));
+const callScr = `<rect width="222" height="146" fill="#2f3237"/><rect x="8" y="10" width="100" height="126" rx="6" fill="#4a5058"/><rect x="114" y="10" width="100" height="126" rx="6" fill="#4a5058"/>
+  <circle cx="58" cy="58" r="18" fill="#9aa0a8"/><path d="M28 120q30-44 60 0z" fill="#9aa0a8"/><circle cx="164" cy="58" r="18" fill="#f2a59d"/><path d="M134 120q30-44 60 0z" fill="#f2a59d"/>`;
+put("mlap", L.MLAPTOP, O.laptop(L.MLAPTOP, { id: "mlap", screen: callScr }));
+put("exec", L.EXEC, O.person(L.EXEC, { id: "exec", role: "signer", scale: 0.55 }));
+putW("hsE", L.HOTSAFE_E, O.safe(L.HOTSAFE_E, { id: "hsE", variant: "hot" }));
+
+// ---------------------------------------------------------------- F 客服柜台
+put("tc", L.TELLER, E4.tellerCounter(L.TELLER, { id: "tc", scale: 0.7 }));
+putW("db", L.DB, O.dbLedger(L.DB, { id: "db", tag: "用户数据" }));
+put("atkF", L.ATK_F, O.person(L.ATK_F, { id: "atkF", role: "attacker", scale: 0.5 }));
+putW("ops", L.OPSDESK, O.desk(L.OPSDESK, { id: "ops" }));
+putW("opsS", L.OPSSAFE, O.safe(L.OPSSAFE, { id: "opsS", variant: "hot" }));
+put("bcF", L.BEACON_F, O.beacon(L.BEACON_F, { id: "bcF" }));
+
+// ---------------------------------------------------------------- G 用户家
+putW("hlap", L.HLAPTOP, O.laptop(L.HLAPTOP, { id: "hlap" }));
+put("user", L.USER, O.person(L.USER, { id: "user", role: "signer", scale: 0.6 }));
+put("hph", L.HPHONE, O.phone(L.HPHONE, { id: "hph" }));
+put("hhw", L.HHW, O.hwWallet(L.HHW, { id: "hhw" }));
+put("app", L.APPSIGN, E1.signBoard(L.APPSIGN, { id: "app", style: "plate", text: "官方 App", size: 32 }));
+
+// ---------------------------------------------------------------- 全景五样：红圈（世界层，全景 0.155 倍下约 60 px）
+const FIVE = [
+  ["A", "rec", "假身份"], ["A", "pcA", "任务"], ["E", "mlap", "会议"], ["F", "tc", "一笔钱"], ["B", "psB", "被雇用的身份"],
+];
+FIVE.forEach(([z, k], i) => { const c = A[k].center; add({ u: 0, v: 0 }, ring(`ring${i}`, i === 4 ? [(c[0] + A.atkB.center[0]) / 2, (c[1] + A.atkB.center[1]) / 2] : c, 420), 50000); });
 
 // ---------------------------------------------------------------- 世界标签（默认隐藏，用 pop 出现）
-SIGNS.forEach(([id], i) => {
-  lb("lbg-" + id, up(A[id].top, 14), SIGNS[i][2], "lab-g");
-  lb("lbc-" + id, up(A[id].top, 14), SIGNS[i][2], "lab-cs");
-});
-lb("lb-d2", up(A.sgd.top, 14), "安检 · 边检", "lab-cs");
-lb("lb-keep", up(A.hot1.top, 300), "保管者", "lab-ink");
-lb("lb-gate", up(A.ckd1.top, 260), "检查站", "lab-ink");
-lb("lb-cust", A.cold.ground, "托管 · 私钥和资产", "lab-gs lab-sm", "t");
-lb("lb-fiat", [at(L.CKPT_D[3])[0] + 260, at(L.CKPT_D[3])[1] - 120], "⇄ 法币世界", "lab-cs lab-sm", "l");
-lb("lb-lose", [LOUT[0] - 200, LOUT[1] - 120], "用户丢钱", "lab-rs lab-sm");
-lb("lb-law", up(A.law.top, 10), "赃款洗白 · 交易所担责", "lab-rs lab-sm");
-lb("lb-aml", [at(L.CKPT_D[1])[0], at(L.CKPT_D[1])[1] + 60], "安检 = 反洗钱 · 边检 = 制裁筛查", "lab-cs lab-sm", "t");
-lb("lb-trv", up(A.trv.top, 10), "走了就走了", "lab-g lab-sm");
-lb("lb-pub", A.chain.ground, "永久公开 · 可回查", "lab-cs lab-sm", "t");
-// vaultB
-lb("lb-col", [at(L.HOT[0])[0] - 400, at(L.HOT[0])[1] + 120], "归集", "lab-cs lab-sm");
-lb("lb-wl", up(A.meter.top, 10), "水位", "lab-cs lab-sm");
-lb("lb-back", up(A.cold.top, 10), "超出水位 → 回冷钱包", "lab-cs lab-sm");
-lb("lb-sup", A.warm.ground, "冷 → 温 → 热 补充", "lab-cs lab-sm", "t");
+lb("lb-bub", up(A.eng0.top, 14), "💬 高薪岗位 · 先做个测试", "lab-r lab-sm");
+lb("lb-self", [A.lapC.top[0] + 60, A.lapC.top[1] - 10], "自己动手", "lab-rs");
+lb("lb-perm", [A.kcC.top[0] - 30, A.kcC.top[1] - 4], "合法权限", "lab-gs lab-sm", "r");
+lb("lb-intent", [A.kcC.top[0] - 30, A.kcC.top[1] + 90], "有意 / 无意", "lab-g lab-sm", "r");
+lb("lb-vok", up(A.vault.top, 8), "多签合约 ✓", "lab-gs lab-sm");
+lb("lb-pc", up(A.lpd0.top, 60), "员工电脑", "lab-rs lab-sm");
+lb("lb-same", up(A.lpd0.top, 60), "字一样 · 页面是假的", "lab-rs lab-sm");
+DOORS.forEach((_, i) => lb(`lb-d${i}`, up(A[`door${i}`].top, 4), `${i + 1}`, "lab-ink lab-sm"));
+L.SIGNERS.forEach((_, i) => lb(`lb-s${i}`, up(A[`sg${i}`].top, 8), `管 ${i + 1} 号门`, "lab-cs lab-sm"));
+L.SIGNERS.forEach((_, i) => lb(`lb-w${i}`, up(A[`sg${i}`].top, 8), `开 ${WRONG[i] + 1} 号门？`, "lab-rs lab-sm"));
+lb("lb-ltr", [at(L.LETTERS[1])[0], at(L.LETTERS[1])[1] - 80], "老同事的来信", "lab-cs lab-sm");
+lb("lb-fe", up(A.fe.top, 6), "同一个前端", "lab-cs lab-sm");
+lb("lb-th", [A.tm.top[0], A.tm.top[1] - 6], "凑够门槛", "lab-rs");
+FIVE.forEach(([z, k], i) => { const c = A[k].top; const dx = i === 0 ? -260 : i === 1 ? 260 : 0; lb(`n${i}`, up([(i === 4 ? A.atkB.top : c)[0] + dx, (i === 4 ? A.atkB.top : c)[1]], 70), `${i + 1}`, "lab-rs"); });
 
-// ---------------------------------------------------------------- 屏幕层（flowAC 静止 L16–L24）
-const sc = (p, cam = "flowAC") => S.scr(cam, p).map((v) => Math.round(v));
-const P = { mag: sc(A.mag.center), led: sc(A.ledger.center), sh: sc(A.shield.center), rack: sc(A.rack.center), hot: sc(A.hot2.center), ins: sc(A.ins.top) };
-const BX = [
-  { id: "bx0", c: P.mag, w: 110, h: 100, t: "假充值", below: true },
-  { id: "bx1", c: P.led, w: 92, h: 96, t: "账号被盗", below: false },
-  { id: "bx2", c: P.rack, w: 104, h: 128, t: "伪造请求", below: true },
-  { id: "bx3", c: P.hot, w: 96, h: 104, t: "私钥泄露", below: true },
-];
-let html = "";
-for (const b of BX) {
-  const x = b.c[0] - b.w / 2, y = b.c[1] - b.h / 2;
-  html += `<div class="bx" id="${b.id}" style="left:${x}px;top:${y}px;width:${b.w}px;height:${b.h}px">
-    <svg width="${b.w}" height="${b.h}" viewBox="0 0 ${b.w} ${b.h}"><rect x="3" y="3" width="${b.w - 6}" height="${b.h - 6}" rx="8" fill="none" stroke="#e0453a" stroke-width="4" stroke-dasharray="10 7"/>
-    <g id="${b.id}-x" opacity="0"><path d="M${b.w * 0.25} ${b.h * 0.25}L${b.w * 0.75} ${b.h * 0.75}M${b.w * 0.75} ${b.h * 0.25}L${b.w * 0.25} ${b.h * 0.75}" stroke="#e0453a" stroke-width="7" stroke-linecap="round"/></g></svg></div>
-  <div class="lab lab-rs lab-sm bl" id="${b.id}-l" style="left:${b.c[0]}px;top:${b.below ? y + b.h + 8 : y - 52}px">${b.t}</div>`;
-}
-html += kw("kw-acc", "准确表述 · 两个角色", { x: 700, y: 112, size: 34, accent: "#2aa3c9" });
-html += kw("kw-met", `交易所 ≈ 一座<b>机场</b>${gtag("比喻")}`, { x: 690, y: 116, size: 34, accent: "#1d93ba" });
-html += kw("kw-no", `比喻<b>不成立</b>：链上流向永久公开`, { x: 640, y: 120, size: 34, accent: "#e0453a" });
-html += `<div class="lab lab-ink bl" id="lb-ins" style="left:${P.ins[0]}px;top:${P.ins[1] - 64}px">内部人</div>`;
-
-// 屏幕层曲线
-const sb = (p) => S.scr("airport", p);
-S.curve("cv-pub", sb(A.chain.top), sb(A.ckd3.top), { color: "#2aa3c9" });
-const sv = (p) => S.scr("vaultB", p);
-S.curve("cv-hc", sv(A.hot0.top), sv(A.cold.center), { color: "#2aa3c9" });
-S.curve("cv-cw", sv(A.cold.center), sv(A.warm.center), { color: "#1f9d55" });
-S.curve("cv-wh", sv(A.warm.center), sv(A.hot0.center), { color: "#1f9d55" });
-S.curve("cv-scan", P.mag, P.led, { color: "#2aa3c9" });
-S.curve("cv-back", P.rack, P.hot, { color: "#2aa3c9" });
-BX.forEach((b, i) => S.curve("cv-in" + i, P.ins, b.c, { color: "#e0453a" }));
-
+// ---------------------------------------------------------------- 屏幕层卡片
+const SL = { x: 640, y: 110, w: 236, gap: 14 };
+const slots = `<div id="slots" class="hide">${FIVE.map(([, , txt], i) => `<div class="slot" style="left:${SL.x + i * (SL.w + SL.gap)}px"><span class="sn">${i + 1}</span><span id="sf${i}" class="sf hide">${txt}</span></div>`).join("")}</div>
+  <div id="hand-ln" class="hide"></div><div id="hand-tx" class="hide">防的是手法</div>`;
+const html = slots
+  + evt("ev-meta", `比喻 ${gtag("解读")}`, { color: "#7d776b" })
+  + evt("ev-no", `比喻 · 不成立处 ${gtag("解读")}`, { color: "#7d776b", top: 123 })
+  + evt("ev-src", `${gtag("公开通报")} 朝鲜相关组织最活跃`, { color: "#e0453a", top: 600 });
 const css = `
-  .bx { position: absolute; opacity: 0; }
-  .bx svg { display: block; }
-  .bl { position: absolute; transform: translateX(-50%); opacity: 0; }
-`;
+  .slot { position: absolute; top: ${SL.y}px; width: ${SL.w}px; height: 74px; border: 4px dashed #cfc7b8; border-radius: 14px; background: rgba(255,255,255,0.75);
+    display: flex; align-items: center; gap: 10px; padding: 0 12px; box-sizing: border-box; font-family: "Noto Sans SC", sans-serif; }
+  .sn { flex: none; width: 40px; height: 40px; border-radius: 20px; background: #e0453a; color: #fff; font-size: 28px; font-weight: 900; text-align: center; line-height: 40px; }
+  .sf { font-size: 28px; font-weight: 900; color: #1c1c1c; white-space: nowrap; }
+  #hand-ln { position: absolute; left: ${SL.x}px; top: ${SL.y + 88}px; width: ${5 * SL.w + 4 * SL.gap}px; height: 8px; border-radius: 4px; background: #2aa3c9; }
+  #hand-tx { position: absolute; left: ${SL.x + 2 * (SL.w + SL.gap) + 10}px; top: ${SL.y + 104}px; padding: 4px 18px 6px; border-radius: 12px; background: #1d93ba; color: #fff;
+    font-family: "Noto Sans SC", sans-serif; font-size: 34px; font-weight: 900; }`;
 
 // ---------------------------------------------------------------- 词语时刻（w("词语", 句号)）
 const TM = {
-  cust: w("托管", 2), fiat: w("法币", 3), law: w("法律责任", 5), vault: w("金库", 7),
-  gate: w("登机口", 8), entry: w("入境口", 8), sec: w("安检", 9), bord: w("边检", 9),
-  pub: w("永久公开", 11), col: w("归集", 13), wl: w("水位", 14), back: w("转回", 14),
-  wc: w("温钱包", 15), wh: w("再补充", 15), ledg: w("内部账本", 17),
-  risk: w("风控引擎", 18), sign: w("签名服务", 18), hot: w("热钱包", 18),
+  self: w("自己动手", 1), perm: w("合法权限", 2), intent: w("有意", 2), pc: w("员工的电脑", 3), file: w("文件", 4), fake: w("假的", 5),
+  doors: w("三道门", 6), keys: w("钥匙", 6), letter: w("来信", 7), forget: w("记错", 8), no: w("不成立", 9), three: w("三个人", 9),
+  fe: w("同一个前端", 10), hack: w("攻破", 10), tamper: w("篡改前端", 10), th: w("门槛", 10),
+  five: w("五样", 11), f: [w("假身份", 12), w("任务", 13), w("会议", 14), w("一笔钱", 15), w("被雇用", 16)],
+  src: w("公开通报", 17), reuse: w("复用", 18),
 };
 const t = (x) => f(x);
-// 提现单在世界里移动的位移（世界画布 px）
-const d0 = at(L.WD_DOC), dS = at(L.SHIELD), dR = at(L.RACK);
-const mv = (p) => `{ x: ${f(p[0] - d0[0])}, y: ${f(p[1] - d0[1] + 40)} }`;
-const ckA = at(L.ATK_D[0]), ck3 = at(L.CKPT_D[3]);
 
 S.build({
-  cam0: "delegB", sub: "保管者丢钱，检查站惹祸",
-  grid: { u0: -4100, u1: 15900, v0: -11400, v1: 9100 }, box: [-2700, -6200, 13800, 8000],   // 盖住上段终点 delegB + airport / vaultB / flowAC
+  cam0: "laptopC", sub: "不撬门，先骗掌钥人",
+  grid: { u0: -3000, u1: 15900, v0: -9700, v1: 9700 }, box: [-1100, -5500, 12900, 7500],   // 盖住上段终点 laptopC + deskC / signD / vaultD / wide
   shown: [], css, html,
   terms: [
-    { id: "t0", t: "归集", d: "把各充值地址的钱集中到热钱包", at: w("归集", 13) },
-    { id: "t1", t: "水位", d: "热钱包允许的余额区间", at: w("水位", 14) },
-    { id: "t2", t: "签名服务", d: "按请求用私钥签出交易的内部系统", at: w("签名服务", 18) },
+    { id: "t0", t: "多签", d: "多人签名凑够门槛才能动资金", at: w("多签", 4) },
+    { id: "t1", t: "前端", d: "浏览器里的网页和它加载的脚本", at: w("前端", 10) },
   ],
   // end: 只有全集最后一段才有结束卡
   js: `
       // SHOTS ———— 只写这里。可用：tl CAMS KIT X<NN> $ fadeIn out pop grow draw cam bump flash hot
-      // ===== L0 先给准确的说法。 delegB → airport
-      cam(${t(LS[0])}, "airport", 2.0); pop("#kw-acc", ${t(LS[0] + 0.3)});
-      // ===== L1 交易所同时扮演两个角色。
-      pop("#lb-keep", ${t(LS[1] + 0.3)}); pop("#lb-gate", ${t(LS[1] + 0.9)});
-      // ===== L2 一个是保管者，替用户保管私钥和资产，这叫托管。
-      out("#kw-acc", ${t(LS[2] - 0.2)}); fadeIn("#cold-glow", ${t(LS[2] + 0.3)}, 0.5); bump("#lb-keep", ${t(LS[2] + 0.2)}, 1.12, 1); pop("#lb-cust", ${t(TM.cust)});
-      // ===== L3 另一个是检查站，链上的资金，从这里进出法币世界。
-      bump("#lb-gate", ${t(LS[3] + 0.2)}, 1.12, 1);
-      [0, 1, 2, 3].forEach((i) => { KIT.arm(tl, "ckd" + i, ${t(LS[3] + 0.6)} + i * 0.35, true, 0.5); KIT.arm(tl, "ckd" + i, ${t(LS[3] + 2.6)} + i * 0.2, false, 0.5); });
-      pop("#lb-fiat", ${t(TM.fiat)});
-      // ===== L4 保管者失误，用户丢钱。
-      out("#lb-cust, #lb-fiat", ${t(LS[4] - 0.2)});
-      KIT.door(tl, "hot2", ${t(LS[4] + 0.1)}, 105, 0.6);
-      [0, 1, 2].forEach((i) => { fadeIn("#lth" + i, ${t(LS[4] + 0.5)} + i * 0.4, 0.15); X1.walk(tl, "lt" + i, ${t(LS[4] + 0.5)} + i * 0.4, 1.4, [[${f(LOUT[0])}, ${f(LOUT[1])}]], "power1.in"); out("#lth" + i, ${t(LS[4] + 1.8)} + i * 0.4, 0.2); });
-      pop("#lb-lose", ${t(LS[4] + 1.0)});
-      // ===== L5 检查站失误，赃款被洗白，交易所自己也要承担法律责任。
-      out("#lb-lose", ${t(LS[5] - 0.2)}); KIT.door(tl, "hot2", ${t(LS[5])}, 0, 0.5);
-      fadeIn("#atkmv-h", ${t(LS[5] + 0.2)}, 0.3);
-      [0, 1, 2, 3].forEach((i) => { KIT.arm(tl, "ckd" + i, ${t(LS[5] + 0.4)}, true, 0.4); KIT.arm(tl, "ckd" + i, ${t(LS[5] + 3.6)}, false, 0.4); });
-      tl.to("#atkmv-h", { x: ${f(ck3[0] - ckA[0] + 160)}, y: ${f(ck3[1] - ckA[1] + 20)}, duration: 2.6, ease: "none" }, ${t(LS[5] + 0.6)});
-      fadeIn("#lawh", ${t(TM.law - 0.2)}, 0.3); pop("#lb-law", ${t(TM.law)});
-      // ===== L6 打个比方，交易所像一座机场。 五块指示牌长出（灰）
-      out("#lb-keep, #lb-gate, #lb-law, #lawh, #atkmv-h, #cold-glow", ${t(LS[6] - 0.2)});
-      ["sga", "sgb", "sgc", "sgd", "sge"].forEach((id, i) => { grow(id, ${t(LS[6] + 0.3)} + i * 0.18); tl.set("#" + id, { opacity: 0.45 }, ${t(LS[6] + 0.3)}); pop("#lbg-" + id, ${t(LS[6] + 0.6)} + i * 0.18); });
-      pop("#kw-met", ${t(LS[6] + 0.4)});
-      // ===== L7 金库是冷钱包，要防盗。
-      tl.to("#sgb", { opacity: 1, duration: 0.3 }, ${t(TM.vault)}); out("#lbg-sgb", ${t(TM.vault)}); pop("#lbc-sgb", ${t(TM.vault)});
-      // ===== L8 登机口是提币，要验票，入境口是充值，要验真伪。
-      tl.to("#sgc", { opacity: 1, duration: 0.3 }, ${t(TM.gate)}); out("#lbg-sgc", ${t(TM.gate)}); pop("#lbc-sgc", ${t(TM.gate)});
-      tl.to("#sga", { opacity: 1, duration: 0.3 }, ${t(TM.entry)}); out("#lbg-sga", ${t(TM.entry)}); pop("#lbc-sga", ${t(TM.entry)});
-      // ===== L9 安检是反洗钱，边检是制裁筛查，拦住名单上的人。
-      tl.to("#sgd", { opacity: 1, duration: 0.3 }, ${t(TM.sec)}); out("#lbg-sgd", ${t(TM.sec)}); pop("#lbc-sgd", ${t(TM.sec)}); pop("#lb-aml", ${t(TM.bord)});
-      // ===== L10 比喻在这里不成立，机场的旅客，走了就走了。
-      out("#kw-met, #lb-aml", ${t(LS[10] - 0.2)}); pop("#kw-no", ${t(LS[10] + 0.2)});
-      fadeIn("#trvmv-h", ${t(LS[10] + 0.4)}, 0.3); pop("#lb-trv", ${t(LS[10] + 0.6)});
-      tl.to("#trvmv-h", { x: 520, y: -180, duration: 2.6, ease: "none" }, ${t(LS[10] + 0.8)}); out("#trvmv-h, #lb-trv", ${t(LE[10] - 0.4)}, 0.4);
-      // ===== L11 链上的资金流向永久公开，执法机构几年以后，还能回头追查每一笔。
-      flash("#chain", ${t(TM.pub)}, 2, 0.4); pop("#lb-pub", ${t(TM.pub)}); draw("cv-pub", ${t(TM.pub + 0.4)}, 1.6);
-      // ===== L12 先看保管者这一面，钱在交易所里怎么流动。 airport → vaultB
-      out("#kw-no, #lb-pub, #cv-pub, #sge, .lab[id^=lbc-], .lab[id^=lbg-]", ${t(LS[12] - 0.2)});
-      cam(${t(LS[12])}, "vaultB", 1.8);
-      // ===== L13 每个用户有自己的充值地址，钱到了，被归集到热钱包。
-      cam(${t(LS[13])}, "collectAB", 1.4);
-      fadeIn("#cp-flow, #cps0-flow, #cps1-flow", ${t(TM.col - 0.6)}, 0.3); X1.dash(tl, ["cp-flow", "cps0-flow", "cps1-flow"], ${t(TM.col - 0.6)}, 4.0, -260);
-      pop("#lb-col", ${t(TM.col)});
-      // ===== L14 热钱包负责日常提币，余额超出水位，多出来的转回冷钱包。
-      out("#lb-col", ${t(LS[14] - 0.2)}); cam(${t(LS[14])}, "vaultB", 1.2);
-      X5.fill(tl, "meter", ${t(TM.wl)}, 4, 1.0); pop("#lb-wl", ${t(TM.wl)});
-      draw("cv-hc", ${t(TM.back)}, 1.0); pop("#lb-back", ${t(TM.back + 0.4)}); X5.fill(tl, "meter", ${t(TM.back + 1.0)}, 3, 0.8);
-      // ===== L15 冷钱包补充温钱包，温钱包再补充热钱包。
-      out("#lb-back, #lb-wl, #cv-hc", ${t(LS[15] - 0.2)});
-      draw("cv-cw", ${t(TM.wc - 0.4)}, 0.9); draw("cv-wh", ${t(TM.wh)}, 0.9); pop("#lb-sup", ${t(TM.wh + 0.5)});
-      // ===== L16 链下还有一条流水线。 vaultB → flowAC
-      out("#lb-sup, #cv-cw, #cv-wh", ${t(LS[16] - 0.2)});
-      cam(${t(LS[16])}, "flowAC", 1.6); draw("cv-scan", ${t(LS[16] + 1.2)}, 1.0);
-      // ===== L17 充值扫描服务读取链上数据，记进内部账本。
-      tl.to("#magmv", { x: 110, duration: 0.6, ease: "sine.inOut", yoyo: true, repeat: 3 }, ${t(LS[17] + 0.2)});
-      bump("#ledger", ${t(TM.ledg)}, 1.12, 2);
-      // ===== L18 提币请求从账本出发，经过风控引擎，再到签名服务，最后从热钱包发出。
-      fadeIn("#wdmv-h", ${t(LS[18] + 0.2)}, 0.3);
-      tl.to("#wdmv-h", { ...${mv(dS)}, duration: 0.8, ease: "power1.inOut" }, ${t(TM.risk)});
-      tl.to("#wdmv-h", { ...${mv(dR)}, duration: 0.8, ease: "power1.inOut" }, ${t(TM.sign)});
-      draw("cv-back", ${t(TM.hot - 0.3)}, 1.0); out("#wdmv-h", ${t(LE[18] - 0.3)}, 0.3);
-      // ===== L19 攻击打在四个点上。 轨道变灰，四个空框
-      tl.to("#cv-scan, #cv-back", { opacity: 0.3, duration: 0.4 }, ${t(LS[19])});
-      [0, 1, 2, 3].forEach((i) => pop("#bx" + i, ${t(LS[19] + 0.3)} + i * 0.18, 0.25));
-      // ===== L20 充值扫描，被假充值骗过。
-      pop("#bx0-x", ${t(LS[20] + 0.3)}, 0.25); pop("#bx0-l", ${t(LS[20] + 0.4)});
-      // ===== L21 账本，被盗来的用户账号拿去提币。
-      pop("#bx1-x", ${t(LS[21] + 0.3)}, 0.25); pop("#bx1-l", ${t(LS[21] + 0.4)});
-      // ===== L22 签名服务，被伪造的上游请求驱动。
-      pop("#bx2-x", ${t(LS[22] + 0.3)}, 0.25); pop("#bx2-l", ${t(LS[22] + 0.4)});
-      // ===== L23 热钱包，私钥泄露。
-      pop("#bx3-x", ${t(LS[23] + 0.3)}, 0.25); pop("#bx3-l", ${t(LS[23] + 0.4)});
-      // ===== L24 图里没画的还有内部人，他可以同时出现在这四个点上。
-      grow("ins", ${t(LS[24] + 0.3)}); pop("#lb-ins", ${t(LS[24] + 0.8)});
-      [0, 1, 2, 3].forEach((i) => draw("cv-in" + i, ${t(LS[24] + 1.8)}, 1.0));
+      // ===== L0 先给准确的说法。laptopC → deskC（上段终点：工作电脑正常代码屏 + 作业包裹）
+      cam(${t(LS[0])}, "deskC", 1.4);
+      // ===== L1 社会工程：员工头顶对话气泡，手伸向电脑
+      pop("#lb-bub", ${t(LS[1] + 0.3)}, 0.3); fadeIn("#hand", ${t(TM.self - 0.3)}, 0.4); pop("#lb-self", ${t(TM.self)}, 0.3);
+      // ===== L2 内部人风险：胸前门卡亮起"合法权限"
+      out("#lb-bub, #lb-self, #hand", ${t(LS[2] - 0.2)}, 0.2);
+      fadeIn("#kcCw", ${t(TM.perm - 0.3)}, 0.3); pop("#lb-perm", ${t(TM.perm)}, 0.3); pop("#lb-intent", ${t(TM.intent)}, 0.3);
+      // ===== L3 最贵的漏洞在员工电脑上：右移到 signD
+      out("#lb-perm, #lb-intent", ${t(LS[3] - 0.2)}, 0.2); cam(${t(LS[3])}, "signD", 1.8);
+      pop("#lb-vok", ${t(LS[3] + 1.6)}, 0.3); fadeIn("#lpdbox", ${t(TM.pc)}, 0.4); pop("#lb-pc", ${t(TM.pc + 0.1)}, 0.3);
+      // ===== L4 让签名人打开一个文件：文件飞进笔记本
+      out("#lb-pc", ${t(LS[4] - 0.2)}, 0.2);
+      fadeIn("#fdoc", ${t(TM.file - 0.9)}, 0.3); X5.fly(tl, "fdocm", ${t(TM.file - 0.6)}, ${f(-DOCOFF[0])}, ${f(-DOCOFF[1])}, 0.9, 80);
+      tl.to("#fdocm", { scale: 0.3, transformOrigin: "50% 50%", duration: 0.3 }, ${t(TM.file + 0.2)}); out("#fdoc", ${t(TM.file + 0.4)}, 0.2);
+      // ===== L5 显示的一切都可能是假的：屏幕翻红，字一样
+      fadeIn("#lpd0-scr2", ${t(LS[5] + 0.4)}, 0.4); pop("#lb-same", ${t(TM.fake - 0.2)}, 0.3);
+      // ===== L6 比喻：金库三道门，三人各管一把钥匙
+      out("#lb-same, #lb-vok, #lpdbox", ${t(LS[6] - 0.2)}, 0.2); cam(${t(LS[6])}, "vaultD", 1.3); pop("#ev-meta", ${t(LS[6] + 0.2)}, 0.3);
+      [0, 1, 2].forEach((i) => { fadeIn("#door" + i, ${t(TM.doors - 0.3)} + i * 0.15, 0.3); pop("#lb-d" + i, ${t(TM.doors)} + i * 0.15, 0.25); });
+      ${[0, 1, 2].map((i) => `fadeIn("#kdw${i}", ${t(TM.keys - 0.4 + i * 0.15)}, 0.25); X5.fly(tl, "kdm${i}", ${t(TM.keys - 0.2 + i * 0.15)}, ${KEYTO(i).map(f).join(", ")}, 0.8, 40); pop("#lb-s${i}", ${t(TM.keys + 0.6 + i * 0.15)}, 0.25);`).join("\n      ")}
+      // ===== L7 三封老同事的来信依次走到三人身边
+      ${[0, 1, 2].map((i) => { const [x, y] = at(S.rel(L.SIGNERS[i], 70, 60)); return `fadeIn("#ltw${i}", ${t(LS[7] + 0.2 + i * 0.5)}, 0.25); X1.walk(tl, "lt${i}", ${t(TM.letter - 1.0 + i * 0.5)}, 1.1, [[${f(x)}, ${f(y)}]]);`; }).join("\n      ")}
+      pop("#lb-ltr", ${t(TM.letter)}, 0.3);
+      // ===== L8 关键画面：记错门号，钥匙插向错门，门框红虚线
+      out("#lb-ltr", ${t(LS[8] - 0.2)}, 0.2);
+      ${[0, 1, 2].map((i) => `out("#lb-s${i}", ${t(TM.forget - 0.1 + i * 0.35)}, 0.15); pop("#lb-w${i}", ${t(TM.forget + i * 0.35)}, 0.3); X5.fly(tl, "kdm${i}", ${t(TM.forget + 0.4 + i * 0.35)}, ${KEYDOOR(i).map(f).join(", ")}, 0.9, 30); fadeIn("#doorR${WRONG[i]}", ${t(TM.forget + 1.2 + i * 0.35)}, 0.3);`).join("\n      ")}
+      // ===== L9 比喻不成立：不需要同时骗三个人，两封信淡出
+      out("#ev-meta", ${t(LS[9] - 0.1)}, 0.15); pop("#ev-no", ${t(LS[9])}, 0.3);
+      out("#ltw1, #ltw2, #lb-w1, #lb-w2, #kdw1, #kdw2, #doorR${WRONG[1]}, #doorR${WRONG[2]}", ${t(TM.three)}, 0.5);
+      // ===== L10 共用同一个前端，攻破几台 + 篡改前端 → 凑够门槛
+      out("#ev-no, #ltw0, #lb-w0, #kdw0, #doorR${WRONG[0]}, #door0, #door1, #door2, #lb-d0, #lb-d1, #lb-d2", ${t(LS[10] - 0.2)}, 0.2);
+      cam(${t(LS[10])}, "signD", 1.3);
+      fadeIn("#feln", ${t(TM.fe)}, 0.5); pop("#lb-fe", ${t(TM.fe + 0.2)}, 0.3);
+      fadeIn("#lpd1-scr2", ${t(TM.hack + 0.3)}, 0.3);
+      out("#lb-fe", ${t(TM.tamper - 0.1)}, 0.15); fadeIn("#fe-page2", ${t(TM.tamper)}, 0.4);
+      X5.fill(tl, "tm", ${t(TM.th - 0.6)}, 2, 0.8); pop("#lb-th", ${t(TM.th + 0.2)}, 0.3);
+      // ===== L11 五样东西：拉到全景，上方五个空槽
+      out("#lb-th, #feln", ${t(LS[11] - 0.2)}, 0.2); cam(${t(LS[11])}, "wide", 2.0);
+      fadeIn("#slots", ${t(TM.five)}, 0.4);
+      // ===== L12–L16 逐一点亮：红圈 + 编号 + 填槽
+      grow("pcA", ${t(TM.f[1] - 0.4)}, 0.4); grow("atkB", ${t(TM.f[4] - 0.4)}, 0.4);
+      ${TM.f.map((x, i) => `fadeIn("#ring${i}", ${t(x)}, 0.3); pop("#n${i}", ${t(x + 0.1)}, 0.25); pop("#sf${i}", ${t(x + 0.2)}, 0.3);`).join("\n      ")}
+      // ===== L17 公开通报：朝鲜相关组织最活跃
+      pop("#ev-src", ${t(TM.src)}, 0.3);
+      // ===== L18 手法被复用：槽下青蓝横线"防的是手法"
+      fadeIn("#hand-ln", ${t(TM.reuse)}, 0.4); pop("#hand-tx", ${t(TM.reuse + 0.3)}, 0.3);
 `,
 });

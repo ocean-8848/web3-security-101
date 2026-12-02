@@ -1,6 +1,6 @@
 # EP08 预言机与闪电贷：一笔交易就能改写的价格，能信吗（脚本与分镜）
 
-> 来源：《Web3 安全学习手册》第 08 章 [handbook/chapters/08-oracle-flashloan.md](../../08-oracle-flashloan.md)。
+> 来源：《Web3 安全学习手册》第 08 章 [handbook/chapters/08-oracle-flashloan.md](../../../../handbook/chapters/08-oracle-flashloan.md)。
 > 风格：3Blue1Brown 式，深色背景，画面上只放当前要讲的对象，一次引入一个新对象。旁白：微软云希 `zh-CN-YunxiNeural`（edge-tts，语速 +5%，音调 +3Hz）。
 > 成片：`../output/EP08-oracle-flashloan.mp4`（1920×1080，30 fps，6 分 43 秒）＋ `.srt` 字幕。旁白原文在 [narration.json](narration.json)，镜头时间由配音长度决定，见 [cues.json](cues.json)。
 

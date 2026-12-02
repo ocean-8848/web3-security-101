@@ -6,9 +6,9 @@
 > 视角：以交易所 / 项目方安全团队为主；每章另有一节"用户侧防护"。
 > 姊妹篇：[《CEX 交易所学习手册》](../CEX/README.md) ｜ [《Web3 合约与项目学习手册》](../Contract/README.md) ｜ 事故详解：[《Web3 行业安全资损 101》](../web3-loss-101/index.html)
 
-> 💡 注意：本手册由《合约安全学习手册》升级而来，全书已重新编号。原 01–13 章现在是 01、03–12、27、28 章。旧链接会自动跳转到新章节。主线 01–33 章与链专题 C00–C08 均已完成。
+> 💡 注意：本手册由《合约安全学习手册》升级而来，全书已重新编号。原 01–13 章现在是 01、03–12、31、32 章。旧链接会自动跳转到新章节。主线 01–33 章与链专题 C00–C08 均已完成。
 
-> 🆕 **新增「Web3 安全架构与运营」**（X00–X48，4 组）：教你把防御建成体系并持续运营，覆盖通用底座、交易所、公链与项目方、钱包 / 托管 / 支付 / 做市 / AI Agent / NFT / 预测市场 / 再质押 / DAO / 隐私等场景；配套 5 份模板（T08–T12）、3 个交互实验和训练营 L3 赛道（靶场 MiniEx）。见第 2 节「安全架构与运营」，或直接从 [X01 安全体系怎么搭](architecture/X01-security-program-controls.md) 开始。
+> 🆕 **「Web3 安全架构与运营」**（X00–X39，4 大组 40 章）：教你把防御建成体系并持续运营，覆盖通用底座（含研发环境与 AI 编程、TEE/HSM 密钥仪式、漏洞披露）、交易所（CEX 闭环与 DEX 现货/永续）、公链与项目方、生态服务与垂直赛道；配套 5 份模板（T08–T12）、3 个交互实验和训练营 L3 赛道（靶场 MiniEx）。见第 2 节「安全架构与运营」，或直接从 [X01 安全体系怎么搭](architecture/X01-security-program-controls.md) 开始。
 
 > 🧭 不知道从哪里开始？打开[学习路径导航](interactive/learning-paths.html)，回答 4 个问题，得到适合你的路径。
 
@@ -50,28 +50,28 @@ flowchart TD
     subgraph P5["第五篇 · 链与基础设施"]
         S16["16 共识层与链级安全"]
         S17["17 节点、RPC 与验证者"]
-        S30["30 企业级与许可链安全"]
-        S31["31 模块化、DA、MEV 与中间件"]
+        S18["18 企业级与许可链安全"]
+        S19["19 模块化、DA、MEV 与中间件"]
     end
     subgraph P6["第六篇 · 钱包、用户与运营"]
-        S18["18 钱包与密钥"]
-        S19["19 用户侧诈骗"]
-        S20["20 前端与供应链"]
-        S21["21 社工与内部人"]
-        S22["22 人身与账号安全"]
-        S23["23 托管与交易所运营"]
-        S24["24 数据与隐私"]
-        S25["25 资金追踪与处置"]
-        S32["32 连接层、编译器与硬件底层"]
+        S20["20 钱包与密钥"]
+        S21["21 用户侧诈骗"]
+        S22["22 前端与供应链"]
+        S23["23 社工与内部人"]
+        S24["24 人身与账号安全"]
+        S25["25 托管与交易所运营"]
+        S26["26 数据与隐私"]
+        S27["27 资金追踪与处置"]
+        S28["28 连接层、编译器与硬件底层"]
     end
     subgraph P7["第七篇 · AI 与前沿"]
-        S26["26 AI × Web3 安全"]
-        S33["33 FHE、zkML、DePIN、RWA 与 Memecoin"]
+        S29["29 AI × Web3 安全"]
+        S30["30 FHE、zkML、DePIN、RWA 与 Memecoin"]
     end
     subgraph P8["第八篇 · 工程与复盘"]
-        S27["27 审计、测试与流程"]
-        S28["28 事故案例库"]
-        S29["29 2026 签名路径与签名架构"]
+        S31["31 审计、测试与流程"]
+        S32["32 事故案例库"]
+        S33["33 2026 签名路径与签名架构"]
     end
     P1 --> P2 --> P3 --> P4
     P1 --> P5 --> P6 --> P7
@@ -85,7 +85,7 @@ flowchart TD
 - 第二到第四篇讲**链上**：合约代码、DeFi 协议、非 EVM 链和新的账户模型。
 - 第五到第七篇讲**链下**：链本身、基础设施、钱包、人和组织。近年最大的损失大多发生在这里。
 - 第八篇把两条线汇合：怎样把安全写进流程，怎样从事故中学习。
-- 局限：章节按主题划分，真实事故通常跨越多个章节。例如 Bybit 事故同时涉及 09（签名）、18（多签运营）、20（前端供应链）和 21（社工）。
+- 局限：章节按主题划分，真实事故通常跨越多个章节。例如 Bybit 事故同时涉及 09（签名）、20（多签运营）、22（前端供应链）和 23（社工）。
 
 ## 2. 章节目录
 
@@ -151,111 +151,103 @@ flowchart TD
 |---|---|---|---|
 | 16 | [共识层与链级安全](chapters/16-consensus-chain-security.md) | 链停摆、终局性丢失、客户端多样性、L2 排序器；PoW 小链 51% 案例；确认与停摆策略；女巫、51% 与双花、自私挖矿、长程攻击与弱主观性、贿赂、活性停摆；按"攻击者控制了什么"分类 | — |
 | 17 | [节点、RPC 与验证者基础设施](chapters/17-node-rpc-infrastructure.md) | RPC 数据可信度、BGP 劫持、日蚀攻击与 P2P 层、节点加固；罚没与防罚没、远程签名、MEV relay 漏洞与集中度 | — |
-| 30 | [企业级与许可链安全](chapters/30-enterprise-blockchain-security.md) | 许可链威胁模型；Hyperledger Fabric；联盟治理与密钥管理；Corda 公证人与 Denial of State；Quorum/Besu 隐私与准入；软件退役 | — |
-| 31 | [模块化栈、数据可用性、现代 MEV 与去中心化中间件](chapters/31-modular-da-mev-middleware.md) | DA 数据扣留与 EIP-4844 Blob；DAS 与 DAC；OFA/MEV-Share、ePBS/FOCIL、预确认与跨链 MEV；ENS/IPFS 网关与 Subgraph 索引投毒 | [RPC 多源仲裁实验](interactive/rpc-quorum-lab.html) |
+| 18 | [企业级与许可链安全](chapters/18-enterprise-blockchain-security.md) | 许可链威胁模型；Hyperledger Fabric；联盟治理与密钥管理；Corda 公证人与 Denial of State；Quorum/Besu 隐私与准入；软件退役 | — |
+| 19 | [模块化栈、数据可用性、现代 MEV 与去中心化中间件](chapters/19-modular-da-mev-middleware.md) | DA 数据扣留与 EIP-4844 Blob；DAS 与 DAC；OFA/MEV-Share、ePBS/FOCIL、预确认与跨链 MEV；ENS/IPFS 网关与 Subgraph 索引投毒 | [RPC 多源仲裁实验](interactive/rpc-quorum-lab.html) |
 
 ### 第六篇 · 钱包、用户与运营
 
 | # | 章节 | 你会学到 | 交互实验 |
 |---|---|---|---|
-| 18 | [钱包与密钥管理](chapters/18-wallet-key-management.md) | 五种密钥方案对比、密钥生命周期、多签独立解码、交易所三层钱包 | [钱包方案对比器](interactive/wallet-scheme-lab.html) |
-| 19 | [用户侧诈骗](chapters/19-user-scams.md) | 五类危险签名、Drainer 即服务、地址投毒、代币骗局识别 | [钓鱼签名识别](interactive/phishing-signature-lab.html)、[地址投毒比对](interactive/address-poisoning-lab.html) |
-| 20 | [前端、DNS 与供应链](chapters/20-frontend-dns-supply-chain.md) | 域名劫持、npm 投毒、CDN 边缘脚本、精准篡改多签前端（Bybit） | [钓鱼签名识别](interactive/phishing-signature-lab.html) |
-| 21 | [社工与内部人](chapters/21-social-engineering-insiders.md) | 假招聘与假面试、恶意文件、假会议软件、冒名受雇、离职权限回收 | [T07 防社工清单](templates/T07-staff-anti-social-engineering.md) |
-| 22 | [人身与账号安全](chapters/22-physical-account-security.md) | 扳手攻击趋势、SIM 卡劫持、社交账号劫持、关键人员防护 | — |
-| 23 | [托管、充提与合规安全](chapters/23-custody-exchange-ops.md) | 托管攻击面、六类假充值、签名服务独立校验、热钱包被盗案例；制裁筛查、Travel Rule / 欧盟 TFR、AML 监控；Tornado Cash 案件与交易所 AML 执法 | [地址投毒比对](interactive/address-poisoning-lab.html) |
-| 24 | [数据与隐私](chapters/24-data-privacy.md) | KYC 与客服数据泄露、第三方风险、链上去匿名化、数据访问控制 | — |
-| 25 | [资金追踪、冻结与事后处置](chapters/25-fund-tracing-response.md) | 被盗资金流向、五条追回路径、前 6 小时、安全港；链上监控与威胁情报 | [事故浏览器](interactive/incident-explorer.html) |
-| 32 | [dApp 连接层、编译器工具链与硬件钱包底层安全](chapters/32-dapp-connector-compiler-hardware.md) | WalletConnect v2 与 EIP-6963、浏览器扩展劫持、Blinks/Frames；Vyper/solc `--via-ir` 编译器漏洞；硬件侧信道/故障注入与 ERC-7730 清晰签名 | [钓鱼签名识别](interactive/phishing-signature-lab.html) |
+| 20 | [钱包与密钥管理](chapters/20-wallet-key-management.md) | 五种密钥方案对比、密钥生命周期、多签独立解码、交易所三层钱包 | [钱包方案对比器](interactive/wallet-scheme-lab.html) |
+| 21 | [用户侧诈骗](chapters/21-user-scams.md) | 五类危险签名、Drainer 即服务、地址投毒、代币骗局识别 | [钓鱼签名识别](interactive/phishing-signature-lab.html)、[地址投毒比对](interactive/address-poisoning-lab.html) |
+| 22 | [前端、DNS 与供应链](chapters/22-frontend-dns-supply-chain.md) | 域名劫持、npm 投毒、CDN 边缘脚本、精准篡改多签前端（Bybit） | [钓鱼签名识别](interactive/phishing-signature-lab.html) |
+| 23 | [社工与内部人](chapters/23-social-engineering-insiders.md) | 假招聘与假面试、恶意文件、假会议软件、冒名受雇、离职权限回收 | [T07 防社工清单](templates/T07-staff-anti-social-engineering.md) |
+| 24 | [人身与账号安全](chapters/24-physical-account-security.md) | 扳手攻击趋势、SIM 卡劫持、社交账号劫持、关键人员防护 | — |
+| 25 | [托管、充提与合规安全](chapters/25-custody-exchange-ops.md) | 托管攻击面、六类假充值、签名服务独立校验、热钱包被盗案例；制裁筛查、Travel Rule / 欧盟 TFR、AML 监控；Tornado Cash 案件与交易所 AML 执法 | [地址投毒比对](interactive/address-poisoning-lab.html) |
+| 26 | [数据与隐私](chapters/26-data-privacy.md) | KYC 与客服数据泄露、第三方风险、链上去匿名化、数据访问控制 | — |
+| 27 | [资金追踪、冻结与事后处置](chapters/27-fund-tracing-response.md) | 被盗资金流向、五条追回路径、前 6 小时、安全港；链上监控与威胁情报 | [事故浏览器](interactive/incident-explorer.html) |
+| 28 | [dApp 连接层、编译器工具链与硬件钱包底层安全](chapters/28-dapp-connector-compiler-hardware.md) | WalletConnect v2 与 EIP-6963、浏览器扩展劫持、Blinks/Frames；Vyper/solc `--via-ir` 编译器漏洞；硬件侧信道/故障注入与 ERC-7730 清晰签名 | [钓鱼签名识别](interactive/phishing-signature-lab.html) |
 
 ### 第七篇 · AI 与前沿
 
 | # | 章节 | 你会学到 | 交互实验 |
 |---|---|---|---|
-| 26 | [AI × Web3 安全](chapters/26-ai-web3-security.md) | 智能体钱包的提示注入与记忆注入、MCP 工具投毒、深度伪造、AI 找漏洞与 AI 审计的能力边界 | [钓鱼签名识别](interactive/phishing-signature-lab.html) |
-| 33 | [前沿赛道安全：FHE、可验证计算、DePIN、RWA 标准与 Memecoin 发射](chapters/33-frontier-fhe-depin-rwa-memecoin.md) | FHE/fhEVM 密文 ACL 与 KMS；协处理器与 zkML/opML；DePIN 物理证明与女巫；ERC-3643 合规代币冲突；Memecoin 联合曲线与 LP 迁移抢注 | [上币尽调评分卡](interactive/listing-scorecard.html) |
+| 29 | [AI × Web3 安全](chapters/29-ai-web3-security.md) | 智能体钱包的提示注入与记忆注入、MCP 工具投毒、深度伪造、AI 找漏洞与 AI 审计的能力边界 | [钓鱼签名识别](interactive/phishing-signature-lab.html) |
+| 30 | [前沿赛道安全：FHE、可验证计算、DePIN、RWA 标准与 Memecoin 发射](chapters/30-frontier-fhe-depin-rwa-memecoin.md) | FHE/fhEVM 密文 ACL 与 KMS；协处理器与 zkML/opML；DePIN 物理证明与女巫；ERC-3643 合规代币冲突；Memecoin 联合曲线与 LP 迁移抢注 | [上币尽调评分卡](interactive/listing-scorecard.html) |
 
 ### 第八篇 · 工程与复盘
 
 | # | 章节 | 你会学到 | 交互实验 |
 |---|---|---|---|
-| 27 | [审计、测试与开发流程](chapters/27-audit-testing-workflow.md) | 8 个安全关口、Foundry 模糊 / 不变量测试、链特定测试项 | [链迁移检查](interactive/chain-porting-lab.html) |
-| 28 | [事故案例库](chapters/28-incident-casebook.md) | 60+ 起事故分链分类总表（含链下、NFT 与 GameFi）、8 种反复出现的模式、复盘模板 | [事故浏览器](interactive/incident-explorer.html) |
-| 29 | [2026 专题：控制签名路径与签名服务架构](chapters/29-signing-path-2026.md) | 用 Binance、Bitget、Drift、KelpDAO 串起同一种攻击形态；请求来源、账本绑定签名、策略引擎、分链熔断、MPC 紧急撤销；SIG 检查项 | [多签复核](interactive/multisig-review-lab.html)、[应急沙盘](interactive/incident-response-sim.html) |
+| 31 | [审计、测试与开发流程](chapters/31-audit-testing-workflow.md) | 8 个安全关口、Foundry 模糊 / 不变量测试、链特定测试项 | [链迁移检查](interactive/chain-porting-lab.html) |
+| 32 | [事故案例库](chapters/32-incident-casebook.md) | 60+ 起事故分链分类总表（含链下、NFT 与 GameFi）、8 种反复出现的模式、复盘模板 | [事故浏览器](interactive/incident-explorer.html) |
+| 33 | [2026 专题：控制签名路径与签名服务架构](chapters/33-signing-path-2026.md) | 用 Binance、Bitget、Drift、KelpDAO 串起同一种攻击形态；请求来源、账本绑定签名、策略引擎、分链熔断、MPC 紧急撤销；SIG 检查项 | [多签复核](interactive/multisig-review-lab.html)、[应急沙盘](interactive/incident-response-sim.html) |
 
-### 安全架构与运营（[arch/](architecture/X01-security-program-controls.md)）：把防御建成体系
+### 安全架构与运营（[architecture/](architecture/X00-coverage-map.md)）：把防御建成体系
 
-前八篇讲攻击怎样发生、怎样防；这一部分讲**一个机构怎样把防御建成体系并持续运营**。每章都有信任边界图、带优先级的控制清单、最小可行 / 标准 / 成熟三档落地、可直接改写的配置与检测规则、真实失效案例、评估检查点和"第一周 / 第一月 / 第一季度"的上手路径。配套模板见 [T08–T12](templates/T08-control-matrix-risk-register.md)，练习在训练营 [L3 赛道](bootcamp/B70-offchain-l3-guide.md)。
+前八篇讲攻击怎样发生、怎样防；这一部分讲**一个机构怎样把防御建成体系并持续运营**。全篇采用「4 大组平铺 40 章（`X00`–`X39`）」与「单点主讲 + 单章闭环（设计 × P0 验收门禁 × 恢复与运营）」结构：通用底座能力只在一个主讲章写透，其余业务章按需引用不重复展开。配套模板见 [T08–T12](templates/T08-control-matrix-risk-register.md)，练习在训练营 [L3 赛道](bootcamp/B70-offchain-l3-guide.md)。
 
-**A 组 · 通用底座**（任何机构都用得上）
+**01 · 通用底座**（14 篇，`X00`–`X13` — 全库通用能力的唯一主讲区）
 
-| # | 章节 | 你会学到 | 配套 |
+| # | 章节 | 核心内容 | 配套 |
 |---|---|---|---|
-| X01 | [安全体系怎么搭](architecture/X01-security-program-controls.md) | 资产分级、威胁到控制矩阵、六类控制、组织与 RACI、首年路线图 | [T08](templates/T08-control-matrix-risk-register.md)、[控制矩阵覆盖率](interactive/control-matrix-lab.html) |
-| X02 | [标准与合规对照](architecture/X02-standards-compliance-map.md) | CCSS、ISO 27001、SOC 2、NIST CSF 与监管安全要求的一套矩阵多处映射；审计证据 | [T08](templates/T08-control-matrix-risk-register.md) |
-| X03 | [生产基础设施安全](architecture/X03-production-infra-security.md) | 云与 K8s 加固、零信任与特权访问、机密管理、签名系统隔离 | [T12](templates/T12-security-architecture-review.md) |
-| X04 | [软件交付与供应链安全](architecture/X04-delivery-supply-chain.md) | CI/CD 加固、制品签名与来源证明、依赖治理、合约与前端发布门禁 | [T04](templates/T04-go-live-gate.md) |
-| X05 | [检测与响应工程](architecture/X05-detection-response-engineering.md) | 日志源、SIEM、检测工程方法、链上加链下规则、SOAR 边界、值班 | [T09](templates/T09-incident-runbook-oncall.md) |
-| X06 | [韧性与验证](architecture/X06-resilience-validation.md) | 灾备与暂停开关、红蓝对抗、三份桌面推演剧本、安全度量与复盘 | [T10](templates/T10-tabletop-script-scorecard.md) |
-| X07 | [威胁情报与链上情报运营](architecture/X07-threat-intel-ops.md) | 采集、研判、共享与落地 | — |
-| X08 | [人员安全](architecture/X08-people-security.md) | 意识、背景核查、内部威胁与离职 | — |
-| X09 | [安全团队建设](architecture/X09-security-team-management.md) | 组织、预算、招聘、汇报与职业路径 | — |
+| X00 | [架构与运营全景地图](architecture/X00-coverage-map.md) | 全库知识矩阵、单点主讲索引、角色阅读路径与自查方法 | [B70](bootcamp/B70-offchain-l3-guide.md) |
+| X01 | [安全治理与控制矩阵](architecture/X01-security-program-controls.md) | 资产分级、威胁—控制矩阵、六类控制与 90 天落地路径 | [T08](templates/T08-control-matrix-risk-register.md)、[控制矩阵覆盖率](interactive/control-matrix-lab.html) |
+| X02 | [标准与合规对照](architecture/X02-standards-compliance-map.md) | CCSS / ISO 27001 / SOC 2 / NIST CSF / MiCA / VASP 映射 | [T08](templates/T08-control-matrix-risk-register.md) |
+| X03 | [生产基础设施安全](architecture/X03-production-infra-security.md) | 云、网络、K8s 加固、零信任与签名隔离（基础设施唯一主讲） | [T12](templates/T12-security-architecture-review.md) |
+| X04 | [软件交付与供应链安全](architecture/X04-delivery-supply-chain.md) | CI/CD、依赖混淆、SLSA v1.2、SCA+VEX 与发布门禁（唯一主讲） | [T04](templates/T04-go-live-gate.md)、B75 |
+| X05 | [研发环境与 AI 编程安全](architecture/X05-dev-env-ai-coding-security.md) | 研发终端防钓鱼中毒、假面试/IDE 投毒、AI Coding Agent/MCP/Rules 防护与数据防泄漏 | [T07](templates/T07-staff-anti-social-engineering.md) |
+| X06 | [移动端与客户端 App 安全工程](architecture/X06-mobile-client-security.md) | iOS/Android 运行时加固、签名校验、证书绑定与端侧防篡改 | [T12](templates/T12-security-architecture-review.md) |
+| X07 | [检测与响应工程](architecture/X07-detection-response-engineering.md) | SIEM、链上+链下规则、SOAR 与 AI 边界、NIST 800-61r3（唯一主讲） | [T09](templates/T09-incident-runbook-oncall.md)、B73 |
+| X08 | [韧性与验证](architecture/X08-resilience-validation.md) | 灾备演练、红蓝对抗、桌面推演与持续度量（唯一主讲） | [T10](templates/T10-tabletop-script-scorecard.md)、B76 |
+| X09 | [威胁情报与链上情报运营](architecture/X09-threat-intel-ops.md) | 情报采集、研判、黑灰地址库与规则落地 | [T09](templates/T09-incident-runbook-oncall.md) |
+| X10 | [人员安全](architecture/X10-people-security.md) | 意识训练、背景核查、内部威胁、权限回收与离职流程（唯一主讲） | [T07](templates/T07-staff-anti-social-engineering.md) |
+| X11 | [安全团队建设](architecture/X11-security-team-management.md) | 组织汇报、预算、招聘、考核与安全工程师职业路径 | — |
+| X12 | [TEE、HSM 与密钥仪式](architecture/X12-tee-hsm-key-ceremony.md) | HSM/TEE 选型、FIPS 140-3、FROST Refresh 局限、气隙 QR 冷签与密钥仪式（唯一主讲） | [T12](templates/T12-security-architecture-review.md) |
+| X13 | [漏洞披露、赏金与安全社区协作](architecture/X13-disclosure-bounty-ops.md) | VDP、Immunefi 赏金设计、安全响应邮箱与 SEAL 战情室协作（唯一主讲） | [A07](assessment/A07-external-audit-bounty.md) |
 
-**B 组 · 交易所**（从总览到六个保护域，再到各域的工程验收与运营恢复）
+**02 · 交易所（CEX 与 DEX）**（12 篇，`X14`–`X25` — 每章含设计、P0 验收门禁与恢复运营完整闭环）
 
-| # | 章节 | 你会学到 | 配套 |
+| # | 章节 | 核心内容 | 配套 |
 |---|---|---|---|
-| X10 | [交易所安全架构总览](architecture/X10-cex-architecture-overview.md) | 系统分区、信任边界与数据流、六个保护域、成熟度模型 | [T12](templates/T12-security-architecture-review.md) |
-| X11 | [客户身份、账户与访问](architecture/X11-cex-identity-account-access.md) | 认证与账户找回、账户接管对策、API Key 管理、机构权限与客服工具 | [风控规则调参](interactive/risk-rule-tuning-lab.html) |
-| X12 | [资产与市场准入](architecture/X12-cex-asset-listing-market-access.md) | 上币全周期、信息保护与内幕检测、分级准入与持续监控、下架 | [A05](assessment/A05-listing-due-diligence.md) |
-| X13 | [交易、结算与信用](architecture/X13-cex-trading-settlement-credit.md) | 价格保护、账务一致与对账、抵押授信与强平、市场操纵检测、参数变更控制 | [风控规则调参](interactive/risk-rule-tuning-lab.html) |
-| X14 | [钱包、财资与支付渠道](architecture/X14-cex-wallet-treasury-payment.md) | 钱包分层、签名服务架构、资金调拨、链上权限监控、法币渠道隔离 | [签名请求独立校验](interactive/signing-policy-lab.html) |
-| X15 | [交易所生产环境与数据](architecture/X15-cex-production-data.md) | 核心系统分区、数据分级、可信日志与证据、备份恢复、第三方与数据泄露应对 | [T12](templates/T12-security-architecture-review.md) |
-| X16 | [反欺诈、合规与安全运营](architecture/X16-cex-fraud-compliance-secops.md) | 欺诈监测、合规落点、处置权限矩阵、调查取证、分阶段恢复 | [T09](templates/T09-incident-runbook-oncall.md) |
-| X17 | [客户身份与访问·工程验收](architecture/X17-cex-identity-verification.md) | 撤权、越权与找回流程怎么证明有效 | — |
-| X18 | [客户身份与访问·运营与恢复](architecture/X18-cex-identity-recovery-ops.md) | 接管事件、批量重置与账户恢复 | — |
-| X19 | [资产与市场准入·工程验收](architecture/X19-cex-listing-verification.md) | 准入开关、参数核对与下架演练 | — |
-| X20 | [资产与市场准入·运营与恢复](architecture/X20-cex-listing-recovery-ops.md) | 异常资产处置、分叉迁移与复牌 | — |
-| X21 | [交易、结算与信用·工程验收](architecture/X21-cex-trading-verification.md) | 回放撤单与异常价格，核订单、成交、分录与估值 | — |
-| X22 | [交易、结算与信用·运营与恢复](architecture/X22-cex-trading-recovery-ops.md) | 过载保撮合、切主验停写、复市与恢复授信 | — |
-| X23 | [钱包、财资与支付·工程验收](architecture/X23-cex-treasury-verification.md) | 越权签名、假回执、拒签与额度占用 | — |
-| X24 | [钱包、财资与支付·运营与恢复](architecture/X24-cex-treasury-recovery-ops.md) | 复付、迁移、轮换与渠道恢复 | — |
-| X25 | [生产环境与数据·工程验收](architecture/X25-cex-production-verification.md) | 权限、证据与备份怎么证明可信 | — |
-| X26 | [生产环境与数据·运营与恢复](architecture/X26-cex-production-recovery-ops.md) | 证据保全、数据恢复与可用性演练 | — |
-| X27 | [反欺诈、合规与安全运营·工程验收](architecture/X27-cex-fraud-verification.md) | 规则回放、处置授权与限制落地 | — |
-| X28 | [反欺诈、合规与安全运营·运营与恢复](architecture/X28-cex-fraud-recovery-ops.md) | 调查取证、执行复核与解除限制 | — |
-| X29 | [域间交接](architecture/X29-cex-ledger-wallet-handoff.md) | 原单、预留、批准、实收、实付与未决状态 | — |
-| X30 | [储备与偿付能力](architecture/X30-cex-reserves-solvency.md) | 负债、储备、对账与证明 | — |
+| X14 | [交易所安全架构总览](architecture/X14-exchange-architecture-overview.md) | CEX 与 DEX 核心资金流、控制平面分层与全周期闭环索引 | [T12](templates/T12-security-architecture-review.md) |
+| X15 | [CEX 客户身份、账户与访问](architecture/X15-cex-identity-account-access.md) | Argon2id、FIDO2/Passkey、BOLA、RFC 7009/7662/8705、P0 验收与凭据恢复 | [风控规则调参](interactive/risk-rule-tuning-lab.html) |
+| X16 | [CEX 资产与市场准入](architecture/X16-cex-asset-listing-market-access.md) | 合约尽调、ERC-1967/Beacon、下架/迁移门禁与回滚恢复 | [A05](assessment/A05-listing-due-diligence.md) |
+| X17 | [CEX 交易、结算与信用](architecture/X17-cex-trading-settlement-credit.md) | 撮合引擎、杠杆强平、IOSCO/PFMI、回放验证与安全复市 | [风控规则调参](interactive/risk-rule-tuning-lab.html)、B79、B80 |
+| X18 | [CEX 钱包与链上托管](architecture/X18-cex-wallet-custody.md) | 热温冷分层、BIP 32/`callTracer`/`mempoolfullrbf`、签名策略验收与复付恢复 | [签名请求独立校验](interactive/signing-policy-lab.html)、[X12](architecture/X12-tee-hsm-key-ceremony.md)、[X32](architecture/X32-custodian-security.md)、B81 |
+| X19 | [CEX 财资与法币支付](architecture/X19-cex-treasury-fiat-payment.md) | 银行直连、ISO 20022/Fedwire OC6、PSP 净额结算、Swift CSP/PCI DSS、OTC 交割与复付 | [T11](templates/T11-vendor-custodian-assessment.md) |
+| X20 | [CEX 生产数据与账本隔离](architecture/X20-cex-production-data.md) | 账本写边界、高敏表隔离、密文与脱敏验收、数据灾难恢复（基础加固见 X03–X05） | [X03](architecture/X03-production-infra-security.md)、[X04](architecture/X04-delivery-supply-chain.md) |
+| X21 | [CEX 反欺诈、合规与安全运营](architecture/X21-cex-fraud-compliance-secops.md) | 提币风控规则、Travel Rule/KYT、水位线回补验收与冻结解冻工单（SIEM/推演见 X07/X08） | [T09](templates/T09-incident-runbook-oncall.md)、B83 |
+| X22 | [CEX 资金交接与未决对账](architecture/X22-cex-funds-handoff.md) | 账务↔钱包/支付交接、原单/预留/批准/实收/实付状态机与未决对账 | B81 |
+| X23 | [CEX 储备与偿付能力](architecture/X23-cex-reserves-solvency.md) | 资产与负债快照、Merkle/ZK 储备证明与偿付能力持续审计 | B82 |
+| X24 | [DEX 现货与 Intent 路由](architecture/X24-dex-spot-amm-intent-ops.md) | AMM/CLAMM/V4 Hooks、Intent/Solver 竞价、前端路由防劫持、LP 迁移、MEV/OFA 与应急熔断 | [AMM 工作台](interactive/audit-amm.html)、[A04](assessment/A04-defi-protocol-review.md) |
+| X25 | [DEX 永续与订单簿](architecture/X25-dex-perp-clob-ops.md) | 混合架构 CLOB/AppChain、排序器与 LP Vault 风险、清算/保险基金/ADL 与充提桥熔断 | [永续合约计算器](interactive/perp-lab.html)、[A04](assessment/A04-defi-protocol-review.md) |
 
-**C 组 · 公链与项目方**
+**03 · 公链与项目方**（5 篇，`X26`–`X30`）
 
-| # | 章节 | 你会学到 | 配套 |
+| # | 章节 | 核心内容 | 配套 |
 |---|---|---|---|
-| X31 | [公链基金会与客户端团队](architecture/X31-chain-foundation-client-ops.md) | 漏洞披露与协调、客户端发布、链级紧急响应、治理权限、生态通知 | [T09](templates/T09-incident-runbook-oncall.md) |
-| X32 | [L2、跨链桥与预言机运营方](architecture/X32-l2-bridge-oracle-ops.md) | 升级密钥与安全委员会、排序器、桥限额与暂停、预言机偏离与停更 | [T12](templates/T12-security-architecture-review.md) |
-| X33 | [DeFi 项目方安全运营](architecture/X33-defi-project-ops.md) | 上线就绪、多签与时间锁运营、暂停守护者、监控、金库与参数变更 | [T04](templates/T04-go-live-gate.md)、[多签签前复核](interactive/multisig-review-lab.html) |
-| X34 | [稳定币与 RWA 发行方](architecture/X34-stablecoin-rwa-issuer-ops.md) | 铸销控制、储备与对账、赎回与脱锚预案、冻结权限、RWA 链下链上绑定 | [T11](templates/T11-vendor-custodian-assessment.md) |
-| X35 | [质押、节点与验证者运营](architecture/X35-staking-validator-ops.md) | 验证者密钥分层、防罚没与故障转移、监控、Pectra 之后的运营变化 | [T09](templates/T09-incident-runbook-oncall.md) |
-| X36 | [漏洞披露、赏金与安全社区协作](architecture/X36-disclosure-bounty-ops.md) | 披露政策与 security.txt、赏金计划、分诊 SLA、SEAL 协调、公告与复盘 | [A07](assessment/A07-external-audit-bounty.md) |
+| X26 | [公链基金会与客户端团队](architecture/X26-chain-foundation-client-ops.md) | 客户端发布、共识漏洞私下协调、分叉与链级应急 | [T09](templates/T09-incident-runbook-oncall.md)、[X13](architecture/X13-disclosure-bounty-ops.md) |
+| X27 | [L2、跨链桥与预言机运营方](architecture/X27-l2-bridge-oracle-ops.md) | 安全委员会、排序器与桥限额熔断、预言机喂价监控 | [T12](templates/T12-security-architecture-review.md) |
+| X28 | [DeFi 项目方安全运营](architecture/X28-defi-project-ops.md) | 上线就绪、多签时间锁、暂停守护者与参数治理（DEX 专题见 X24/X25） | [T04](templates/T04-go-live-gate.md)、[多签签前复核](interactive/multisig-review-lab.html) |
+| X29 | [稳定币与 RWA 发行方](architecture/X29-stablecoin-rwa-issuer-ops.md) | 铸销权限、储备托管、合规冻结与挤兑赎回预案 | [T11](templates/T11-vendor-custodian-assessment.md) |
+| X30 | [质押、节点与验证者运营](architecture/X30-staking-validator-ops.md) | 验证者密钥分层、签名器防双签罚没与节点高可用 | [X12](architecture/X12-tee-hsm-key-ceremony.md) |
 
-**D 组 · 其他应用场景**
+**04 · 生态服务与垂直赛道**（9 篇，`X31`–`X39`）
 
-| # | 章节 | 你会学到 | 配套 |
+| # | 章节 | 核心内容 | 配套 |
 |---|---|---|---|
-| X37 | [钱包厂商安全](architecture/X37-wallet-vendor-security.md) | 钱包产品威胁模型、签名界面护栏、发布路径与商店风险、MPC 服务运营 | [T12](templates/T12-security-architecture-review.md) |
-| X38 | [托管机构安全](architecture/X38-custodian-security.md) | 客户资产隔离、密钥仪式、独立审计与保险、机构客户评估托管商 | [T11](templates/T11-vendor-custodian-assessment.md) |
-| X39 | [移动端与客户端 App 安全工程](architecture/X39-mobile-client-security.md) | 加固、发布与运行时防护 | — |
-| X40 | [TEE、HSM 与密钥仪式](architecture/X40-tee-hsm-key-ceremony.md) | 从选型到落地与审计 | — |
-| X41 | [支付、OTC 与法币出入金安全](architecture/X41-payment-otc-fiat-security.md) | 付款验证与 BEC、OTC 放行、卡入金风险、渠道隔离与对账 | [T11](templates/T11-vendor-custodian-assessment.md) |
-| X42 | [做市与量化团队安全](architecture/X42-market-maker-security.md) | API Key 台账、交易系统与资金划转控制、内部人风险、与交易所的安全协作 | [T08](templates/T08-control-matrix-risk-register.md) |
-| X43 | [AI Agent 平台安全](architecture/X43-agent-platform-security.md) | 权限与预算、策略引擎运营、工具调用审计、Session Key 与暂停撤销 | [T12](templates/T12-security-architecture-review.md) |
-| X44 | [NFT、GameFi 与元宇宙项目](architecture/X44-nft-gamefi-ops.md) | 铸造、市场、游戏经济与运营安全 | — |
-| X45 | [预测市场与链上衍生品协议](architecture/X45-prediction-derivatives-ops.md) | 结算、预言机、争议与运营安全 | — |
-| X46 | [再质押、流动性质押与 AVS](architecture/X46-restaking-lst-ops.md) | 罚没、委托与运营安全 | — |
-| X47 | [DAO 与治理运营](architecture/X47-dao-governance-ops.md) | 提案、投票、金库与应急权限 | — |
-| X48 | [隐私协议与混币器](architecture/X48-privacy-protocol-ops.md) | 合规、检测与运营安全 | — |
+| X31 | [钱包厂商安全](architecture/X31-wallet-vendor-security.md) | 签名界面护栏、交易模拟、扩展/App 发布面与热更新防护 | [X06](architecture/X06-mobile-client-security.md)、[T12](templates/T12-security-architecture-review.md) |
+| X32 | [托管机构安全](architecture/X32-custodian-security.md) | 第三方机构托管视角：客户资产隔离、MPC/HSM 策略、保险与 SOC 2 审计 | [T11](templates/T11-vendor-custodian-assessment.md)、[X12](architecture/X12-tee-hsm-key-ceremony.md) |
+| X33 | [做市与量化团队安全](architecture/X33-market-maker-security.md) | API Key 台账与权限隔离、跨所资金划转与策略熔断 | [T08](templates/T08-control-matrix-risk-register.md) |
+| X34 | [AI Agent 平台安全](architecture/X34-agent-platform-security.md) | 运行时策略引擎、权限与预算上限、工具调用审计与 Session Key 撤销 | [T12](templates/T12-security-architecture-review.md)、[X05](architecture/X05-dev-env-ai-coding-security.md) |
+| X35 | [NFT、GameFi 与元宇宙项目](architecture/X35-nft-gamefi-ops.md) | 铸造权限、元数据托管、游戏内经济与防工作室刷利 | — |
+| X36 | [预测市场安全运营](architecture/X36-prediction-markets-ops.md) | 事件定义、乐观预言机争议结算、恶意提案防护与流动性清算 | — |
+| X37 | [再质押、流动性质押与 AVS](architecture/X37-restaking-lst-ops.md) | 运营商准入、联动罚没敞口、提款队列与脱锚熔断 | — |
+| X38 | [DAO 与治理运营](architecture/X38-dao-governance-ops.md) | 提案生命周期、闪电贷投票防劫持、金库预算与应急否决 | — |
+| X39 | [隐私协议与混币器](architecture/X39-privacy-protocol-ops.md) | 零知识电路可信设置、关联性保护、合规筛查与隐私池边界 | — |
 
-覆盖度地图见 [X00 覆盖度地图](architecture/X00-coverage-map.md)：领域 × 层次 × 角色的对照与自查方法。
+覆盖度地图与单点主讲索引见 [X00 架构与运营全景地图](architecture/X00-coverage-map.md)。
 
 **训练营 L3 · 动手练习**：[B70 导读](bootcamp/B70-offchain-l3-guide.md) → B71–B77，再到纵深验收 B79–B83，用一个虚构的小型交易所靶场 MiniEx（数据全部合成、只用 Python 标准库），亲手建控制矩阵、写并调风控规则、写检测规则并回放、做签名策略校验、审发布流水线、做桌面推演，最后交付一份带 90 天路线图的安全架构评估。
 
@@ -309,11 +301,11 @@ flowchart TD
 
 | 你的角色 | 推荐路线 | 重点 |
 |---|---|---|
-| 合约开发者 | 01 → 03 → 04–07 → 10 → 15 → 27 → C00 → 目标链专题 | 写出安全的代码；知道部署到哪条链要改什么 |
-| 审计 / 安全研究 | 01 → 02 → 03 → 04–14 全部 → 27 → 28 → C00–C03；动手主线走[审计训练营](bootcamp/B00-roadmap.md) | 漏洞模式识别；跨生态的复盘能力 |
-| 交易所 / 钱包 / 产品 | 01 → 07 → 09 → 12 → 15 → 18–25 → 28 → C02 → C03 | 集成风险、签名界面、托管运营、用户诈骗、事后处置 |
-| 安全评估负责人 | 01 → 04–12 通读 → 18 → 20 → 21 → A01 → A02 → 按对象选 A03 / A04 / A05 → A06 → A07 → A08 → A09 → 25 | 方法论、评级、门禁、尽调、应急 |
-| 安全工程师（架构与运营） | 01 → X01 → X02 → X03–X09（通用底座）→ 按所在机构选 X10–X30（交易所）/ X31–X36（公链与项目方）/ X37–X48（其他）→ 训练营 L3（B70–B77）→ T08–T12 | 建体系、写规则、做演练、能交付安全架构评估 |
+| 合约开发者 | 01 → 03 → 04–07 → 10 → 15 → 31 → C00 → 目标链专题 | 写出安全的代码；知道部署到哪条链要改什么 |
+| 审计 / 安全研究 | 01 → 02 → 03 → 04–14 全部 → 28 → 31 → 32 → C00–C08；动手主线走[审计训练营](bootcamp/B00-roadmap.md) | 漏洞模式识别；跨生态的复盘能力 |
+| 交易所 / 钱包 / 产品 | 01 → 07 → 09 → 12 → 15 → 20–27 → 32 → 33 → C02 → C03 | 集成风险、签名界面、托管运营、用户诈骗、事后处置 |
+| 安全评估负责人 | 01 → 04–12 通读 → 20 → 22 → 23 → A01 → A02 → 按对象选 A03 / A04 / A05 → A06 → A07 → A08 → A09 → 27 | 方法论、评级、门禁、尽调、应急 |
+| 安全工程师（架构与运营） | 01 → X01 → X02 → X03–X13（通用底座）→ 按所在机构选 X14–X25（交易所 CEX/DEX）/ X26–X30（公链与项目方）/ X31–X39（生态服务与垂直赛道）→ 训练营 L3（B70–B77、B79–B83）→ T08–T12 | 建体系、写规则、做演练、能交付安全架构评估 |
 
 ## 4. 怎么用交互实验和示例合约
 

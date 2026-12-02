@@ -56,6 +56,8 @@ flowchart LR
 | 泛型安全 | 无原生泛型，靠地址区分代币 | 原生泛型 `Pool<CoinA, CoinB>` | 未校验泛型类型导致用假币 `FakeCoin` 冒充真币还款 | 校验 `TypeName`、绑定池子 `ID` 并拒绝未注册币种 |
 | 升级与包不可变性 | Proxy 代理模式 | Sui `UpgradeCap` / Aptos 包升级策略 | `UpgradeCap` 泄露导致恶意升级，或升级破坏旧对象兼容性 | 多签 + 时间锁托管 `UpgradeCap`，兼容旧版本函数入口 |
 
+> 🧪 动手验证：打开[Sui Move 靶场](../../code/non-evm/sui-move-lending/README.md)，对比热土豆跨池还款与 `<<` 左移静默截断溢出的漏洞版与修复版代码，再结合[链迁移风险检查器](../interactive/chain-porting-lab.html)记录两项 Move 独有的不变量校验。
+
 ## 4. 核心漏洞模式与案例深潜
 
 ### 4.1 位左移（`<<`）静默截断与自定义数学库风险

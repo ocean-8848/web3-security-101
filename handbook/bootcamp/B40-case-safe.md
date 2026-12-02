@@ -1,9 +1,9 @@
 # B40 Safe 多签：合约没有漏洞，流程也要审计
 
 > 对象：Safe（原 Gnosis Safe）智能账户：项目方金库、协议管理员、交易所冷钱包常用。  
-> 前置章节：[03 delegatecall](../chapters/03-evm-solidity-basics.md)、[10 代理](../chapters/10-upgradeable-proxy.md)、[20 前端与供应链](../chapters/20-frontend-dns-supply-chain.md)  
+> 前置章节：[03 delegatecall](../chapters/03-evm-solidity-basics.md)、[10 代理](../chapters/10-upgradeable-proxy.md)、[22 前端与供应链](../chapters/22-frontend-dns-supply-chain.md)  
 
-> 🔗 关联：主线 [05 章](../chapters/05-access-control.md)、[10 章](../chapters/10-upgradeable-proxy.md)、[18 章](../chapters/18-wallet-key-management.md)、[21 章](../chapters/21-social-engineering-insiders.md) ｜ 实验 [多签复核](../interactive/audit-safetx.html) ｜ 评估 [A03](../assessment/A03-exchange-contracts-wallets.md)、[A06](../assessment/A06-operational-key-security.md) ｜ 衔接 [B50](B50-solana-audit.md)
+> 🔗 关联：主线 [05 章](../chapters/05-access-control.md)、[10 章](../chapters/10-upgradeable-proxy.md)、[20 章](../chapters/20-wallet-key-management.md)、[23 章](../chapters/23-social-engineering-insiders.md) ｜ 实验 [多签复核](../interactive/audit-safetx.html) ｜ 评估 [A03](../assessment/A03-exchange-contracts-wallets.md)、[A06](../assessment/A06-operational-key-security.md) ｜ 衔接 [B50](B50-solana-audit.md)
 
 ## 1. 一句话理解
 

@@ -270,7 +270,7 @@ spec checked_shlw {
 
 ### 5.1 Cetus（2025 年 5 月，Sui）
 
-- 2025 年 5 月 22 日，Cetus 损失约 2.23 亿美元（事发时估值）。根因是 `integer-mate` 中 `checked_shlw` 的 mask 写错，机制见本章 3.4 节。案例摘要见 [13 章 5.3 节](../chapters/13-non-evm-ecosystems.md)，链级冻结见 [25 章 5.2 节](../chapters/25-fund-tracing-response.md)。
+- 2025 年 5 月 22 日，Cetus 损失约 2.23 亿美元（事发时估值）。根因是 `integer-mate` 中 `checked_shlw` 的 mask 写错，机制见本章 3.4 节。案例摘要见 [13 章 5.3 节](../chapters/13-non-evm-ecosystems.md)，链级冻结见 [27 章 5.2 节](../chapters/27-fund-tracing-response.md)。
 - 教训：审计范围要包括数学库；移位要有显式边界检查。
 
 ### 5.2 公开审计中的 Move 缺陷模式

@@ -1,21 +1,18 @@
-start: CAMS.flowAC (= seg2 end)
-end: CAMS.checksA (static, = seg4 cam0)
+start: CAMS.wide
+end: CAMS.signD
 
-# seg3 ③ 假充值 · review
+# ep23 seg3 自审
 
-- 术语卡 report: `术语卡 2 张：部分支付@39.42s×3.6s，确认数@75.06s×3.6s`（无推迟、无偏短）
-- `npx hyperframes check`: passed, 0 errors. Warnings: composition_file_too_large (generated), title subtitle line_unread (segbase title card), 3 × dead_stretch (3.4–7.2 s during the letter walk; 52.4–59.0 s around the L11 key frame, which already has label bumps).
-- `layout_lint`: 版面检查通过.
-- Images viewed: 2 contact sheets (10 frames: 0.5, 6, 18.5, 34, 57.5, 66, 78, 85, 92, 112.8 s).
+- 术语卡 report：术语卡 4 张：后门@21.52s×3.6s，SSH 密钥@26.35s×3.6s(左下)，多因素认证@35.68s×3.6s，交易模拟@110.33s×3.6s
+- hyperframes check：0 error。警告只有这些：composition 文件太大、旁白比槽位短 0.08 s、标题卡副标题停留 1.53 s（segbase 默认时序）、5 处 3.0–3.4 s 的 dead_stretch（22.8、31.6、58.0、76.0、98.4 s）
+- layout_lint：版面检查通过
+- 看过的图：2 张 contact sheet（1、9、20、34、47、60、72、86、94、106、113、119 s）
 
-Camera path: flowAC → L0 intakeA → L8 scaleA (local, scale close-up) → L13 intakeA → L15 A (zone wide, so the finality signal is in frame for 回滚) → L18 checksR (local: checks on the right, code card A on the left) → L24–L25 checksA.
+## 镜头
+wide（开场，A–G 各区主要物件都摆上了，所以标题卡下面不是空网格）→ L0 inviteA → L3 laptopC → L4 stealC（段内自定义：浏览器 + 工作电脑 + 机柜 + 硬件密钥）→ L8 deskC → L13 C → L15 cardC（段内自定义：C 区整体右移，给左侧代码卡 A 留位）→ L16 inviteA → L18（"3 名"）signD，最后静止在 signD。
 
-First frame: B/C key objects from flowAC (signs, cold/warm/3 hot safes, ledger, shield, rack, HSM) are placed so the title card is not over an empty grid. seg2's end-state overlays (red attack boxes) are not reproduced; the crossfade and title card cover that.
-
-Deviations from BRIEF:
-- L14 "grey machine silhouette" for the forged event is omitted; shown as a label swap over the magnifier (来源 ? → 没查来源合约).
-- L25 "new chain silhouette beside `chain`" → chain isn't in checksA, so it's two keyword cards (新链 · 按它的交易模型从头设计 / struck-through 照搬以太坊的逻辑).
-- XRP readings are shown in world labels beside the scale LCD (the LCD is unreadable at this size); the diff bar goes red at L11 and green at L12.
-- Code card row 3 (实际到账) curve points to the scale diff anchor instead of checkpoint ③ (③ still lifts).
-
-Unresolved: none blocking.
+## 未解决 / 注意
+- 开场全景的各区状态是按 layout.mjs 的主物件推断的，没读 seg2。seg2 结尾"五样东西点亮"的高亮状态可能和这里对不上，统筹拼接时请核对 seg2 末帧和本段首帧。
+- 工作电脑在 L3 变红后，本段一直保持红色（表示已被攻破）。
+- D 区三名签名人缩放 0.5 后在 signD 里显得很小。
+- 剩下 5 处 dead_stretch 警告还没处理。

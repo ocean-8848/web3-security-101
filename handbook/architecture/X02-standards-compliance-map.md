@@ -6,7 +6,7 @@
 > 3. 区分渗透测试、红队和外部审计，并为一家机构选出认证路线（SOC 2、ISO 27001、CCSS）。
 >
 > 适用角色：交易所、托管机构、钱包厂商、项目方的安全负责人、GRC（治理、风险与合规）工程师、合规官。
-> 前置章节：[X01 安全体系怎么搭](X01-security-program-controls.md)（控制矩阵与风险登记）、[23 托管、充提与合规安全](../chapters/23-custody-exchange-ops.md)
+> 前置章节：[X01 安全体系怎么搭](X01-security-program-controls.md)（控制矩阵与风险登记）、[25 托管、充提与合规安全](../chapters/25-custody-exchange-ops.md)
 > 交互实验 / 模板：[T06 运营安全自查表](../templates/T06-ops-security-self-check.md)
 > 最后核对：2026-11-23
 
@@ -420,7 +420,7 @@ sequenceDiagram
 5. 报告格式：能否给机构客户使用？是否可分享摘要？
 6. 修复验证（retest）是否包含在报价里？
 
-合约与代码审计的方法见 [27 审计、测试与工作流](../chapters/27-audit-testing-workflow.md) 和 [A07 外部审计与赏金](../assessment/A07-external-audit-bounty.md)。
+合约与代码审计的方法见 [31 审计、测试与工作流](../chapters/31-audit-testing-workflow.md) 和 [A07 外部审计与赏金](../assessment/A07-external-audit-bounty.md)。
 
 ### 7.5 认证路线：先 SOC 2 Type I 还是直接 Type II，ISO 27001 还是 CCSS
 
@@ -505,9 +505,9 @@ stateDiagram-v2
 - **来源类型：** 美国联邦调查局（FBI）公告（2025-02-26）；取证公司 Sygnia 的公开调查文章；Safe 官方声明的转述。
 - **事实：** FBI 将约 15 亿美元的虚拟资产被盗归因于朝鲜的 TraderTraitor，被盗时间约为 2025-02-21。Sygnia 的调查文章称：Safe{Wallet} 一名开发者的 macOS 工作站在 2025-02-04 被攻破，可能通过社会工程；攻击者没有注册新的 MFA 设备，而是用被劫持的 AWS 会话令牌，绕过 12 小时的 MFA 重新认证要求；承载 Safe{Wallet} 网页应用的 S3 存储桶里的 JavaScript 被注入恶意代码，代码只对 Bybit 的特定冷钱包生效；恶意交易后约 2 分钟，代码被移除。Sygnia 的文章没有指出 Bybit 自有环境被攻破。各来源对注入的具体日期并不一致，本章不采用具体日期。
 - **绕过的控制：** STD-C09（第三方保证）、STD-C03（范围不含供应商）、STD-C11（测试范围）。
-- **教训：** 你的审计范围到你的系统为止，攻击者的路径不会。要在控制清单里问：我们依赖的每个服务，谁在审计它的发布路径？这一类攻击的机制见 [20 前端、DNS 与供应链安全](../chapters/20-frontend-dns-supply-chain.md) 和 [29 签名路径 2026](../chapters/29-signing-path-2026.md)。
+- **教训：** 你的审计范围到你的系统为止，攻击者的路径不会。要在控制清单里问：我们依赖的每个服务，谁在审计它的发布路径？这一类攻击的机制见 [22 前端、DNS 与供应链安全](../chapters/22-frontend-dns-supply-chain.md) 和 [33 签名路径 2026](../chapters/33-signing-path-2026.md)。
 
-> 💡 注意：本章没有查到这四家机构在事发时各自持有哪些认证的可靠公开信息，所以不写"某机构有证书仍被攻破"这样的结论。上面的教训来自监管文件和事实披露本身。更多事故见 [28 事故案例库](../chapters/28-incident-casebook.md)。
+> 💡 注意：本章没有查到这四家机构在事发时各自持有哪些认证的可靠公开信息，所以不写"某机构有证书仍被攻破"这样的结论。上面的教训来自监管文件和事实披露本身。更多事故见 [32 事故案例库](../chapters/32-incident-casebook.md)。
 
 ---
 

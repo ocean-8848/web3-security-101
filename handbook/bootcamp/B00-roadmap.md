@@ -26,7 +26,7 @@
 
 审计员的工作是：在攻击者之前，找到代码里"能让钱流向错误地址"的路径。合约部署后通常不能修改。合约直接持有资金。代码中的一个错误，就可能变成一张公开的提款单。
 
-合约只是 Web3 安全的一半。很多重大损失并不出在合约代码里，而是出在私钥、签名、前端、节点、内部人员和运营流程上（见 [01 安全全景](../chapters/01-security-landscape.md)、[28 事故案例集](../chapters/28-incident-casebook.md)）。所以训练营有两条线：合约审计主线（阶段 0–7），和链下赛道（L1、L2）。
+合约只是 Web3 安全的一半。很多重大损失并不出在合约代码里，而是出在私钥、签名、前端、节点、内部人员和运营流程上（见 [01 安全全景](../chapters/01-security-landscape.md)、[32 事故案例集](../chapters/32-incident-casebook.md)）。所以训练营有两条线：合约审计主线（阶段 0–7），和链下赛道（L1、L2）。
 
 小白和专家的差别不是天赋。差别是做过多少次"读代码、提假设、写测试、写报告"的循环。本训练营把这个循环拆成 8 个阶段，再加 2 段链下赛道。每个阶段有自己要掌握的主题和一道过关门槛。
 
@@ -51,7 +51,7 @@
 - **路线 A（零基础）**：按阶段 0 → 1 → 2 → 3 的顺序走。每个阶段先读导读，按导读的章节顺序学。
 - **路线 B（Web2 开发或安全工程师）**：阶段 0 快速过 → 主线 [03](../chapters/03-evm-solidity-basics.md)–[09](../chapters/09-mev-signatures.md) → 阶段 1 → 阶段 2 → 阶段 3。
 - **路线 C（有 Solidity 经验，准备求职）**：主线 [04](../chapters/04-reentrancy.md)–[09](../chapters/09-mev-signatures.md) 快速复习 → [B09](B09-reading-code-mindset.md) → 阶段 2 → 阶段 3 → 阶段 4 → 阶段 5 → 阶段 7 的 [B53](B53-contests-and-habits.md)、[B54](B54-expert.md)、[B55](B55-interview.md)。阶段 6 按岗位需要补。
-- **路线 D（链下与运营安全）**：[B03](B03-blockchain-basics.md) → [B04](B04-setup.md)（只装 Foundry 和 Node.js）→ L1 → L2 → L3（要把防御建成体系并持续运营时，配合手册 [X01–X09](../architecture/X01-security-program-controls.md)）。需要看懂合约风险时，再补 [B08](B08-tokens-and-vault.md)、[B09](B09-reading-code-mindset.md)、[B14](B14-writing-findings.md)。
+- **路线 D（链下与运营安全）**：[B03](B03-blockchain-basics.md) → [B04](B04-setup.md)（只装 Foundry 和 Node.js）→ L1 → L2 → L3（要把防御建成体系并持续运营时，配合手册 [X01–X11](../architecture/X01-security-program-controls.md)）。需要看懂合约风险时，再补 [B08](B08-tokens-and-vault.md)、[B09](B09-reading-code-mindset.md)、[B14](B14-writing-findings.md)。
 
 > 💡 注意：路线 B 和路线 C 是快速通道。跳过的章节不是不重要。如果某个靶场卡住，回到被跳过的章节补课。
 
@@ -142,13 +142,13 @@ flowchart LR
 | 想系统学一类漏洞 | 主线 [04 重入](../chapters/04-reentrancy.md)、[05 权限](../chapters/05-access-control.md)、[06 算术](../chapters/06-arithmetic-precision.md)、[07 外部调用与代币](../chapters/07-external-calls-tokens.md)、[08 预言机](../chapters/08-oracle-flashloan.md)、[09 MEV 与签名](../chapters/09-mev-signatures.md)、[10 代理](../chapters/10-upgradeable-proxy.md)、[11 DeFi 经济](../chapters/11-defi-economic-security.md)、[12 跨链](../chapters/12-cross-chain-bridges.md) |
 | 补 Solidity 和 EVM 基础 | 主线 [03 EVM 与 Solidity](../chapters/03-evm-solidity-basics.md)，深入见阶段 6 |
 | 审非 EVM 链 | 主线 [13 非 EVM 生态](../chapters/13-non-evm-ecosystems.md)，实战见阶段 7 |
-| 想了解行业全貌 | [01 安全全景](../chapters/01-security-landscape.md)、[27 审计与测试工作流](../chapters/27-audit-testing-workflow.md)、[28 事故案例集](../chapters/28-incident-casebook.md)、[29 签名路径 2026](../chapters/29-signing-path-2026.md) |
-| 想了解链级安全 | [16 链级安全与共识攻击](../chapters/16-consensus-chain-security.md)、[17 节点、RPC 与验证者](../chapters/17-node-rpc-infrastructure.md)、[30 企业链](../chapters/30-enterprise-blockchain-security.md)、[A11 系统测试](../assessment/A11-blockchain-system-testing.md) |
+| 想了解行业全貌 | [01 安全全景](../chapters/01-security-landscape.md)、[31 审计与测试工作流](../chapters/31-audit-testing-workflow.md)、[32 事故案例集](../chapters/32-incident-casebook.md)、[33 签名路径 2026](../chapters/33-signing-path-2026.md) |
+| 想了解链级安全 | [16 链级安全与共识攻击](../chapters/16-consensus-chain-security.md)、[17 节点、RPC 与验证者](../chapters/17-node-rpc-infrastructure.md)、[18 企业链](../chapters/18-enterprise-blockchain-security.md)、[A11 系统测试](../assessment/A11-blockchain-system-testing.md) |
 | 需要定级和报告标准 | [A02 风险分级与报告](../assessment/A02-risk-rating-reporting.md)、[T03 发现模板](../templates/T03-finding-report.md) |
 | 处理正在发生的事故 | [A09 应急响应](../assessment/A09-incident-response.md) |
 | 结业前自测 | [综合自测与结业任务](../interactive/certification-mock-exam.html) |
 
-主线 01–30 讲漏洞原理，A 系列是安全评估方法，T 系列是模板。训练营是"动手主线"，它们是"参考书"。
+主线 01–33 讲漏洞原理，A 系列是安全评估方法，T 系列是模板。训练营是"动手主线"，它们是"参考书"。
 
 ## 6. 如果出错
 

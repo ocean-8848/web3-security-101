@@ -5,7 +5,7 @@
 > 2. 解释 EIP-7702 委托带来的新攻击面，以及"EOA 不再是 EOA"对旧代码的影响。
 > 3. 评估 Passkey、Session Key、意图 / Solver、Permit2 各自的授权风险。
 >
-> 前置章节：[09 MEV 与签名安全](09-mev-signatures.md)、[19 用户侧诈骗](19-user-scams.md)
+> 前置章节：[09 MEV 与签名安全](09-mev-signatures.md)、[21 用户侧诈骗](21-user-scams.md)
 > 交互实验：[phishing-signature-lab.html](../interactive/phishing-signature-lab.html)（第 4 题 Permit2、第 5 题 7702）、[signature-replay-lab.html](../interactive/signature-replay-lab.html)
 >
 > 最后核对：2026-11-09
@@ -129,7 +129,7 @@ Session Key：主密钥授权的一把临时密钥，只能在限定范围内签
 
 ### 3.6 Permit2：一次授权，长期签名
 
-Permit2 是 Uniswap 部署的统一授权合约，有两种模式：带额度和过期时间的 AllowanceTransfer，以及一次性的 SignatureTransfer。用户只要曾经把某个代币无限授权给 Permit2，之后签一个链下签名就能转走该代币。钓鱼利用方式见 [19 章](19-user-scams.md)。
+Permit2 是 Uniswap 部署的统一授权合约，有两种模式：带额度和过期时间的 AllowanceTransfer，以及一次性的 SignatureTransfer。用户只要曾经把某个代币无限授权给 Permit2，之后签一个链下签名就能转走该代币。钓鱼利用方式见 [21 章](21-user-scams.md)。
 
 ---
 
@@ -162,7 +162,7 @@ Permit2 是 Uniswap 部署的统一授权合约，有两种模式：带额度和
 
 - Pectra 于 2025 年 5 月 7 日上线主网。Wintermute 统计显示，绝大部分 7702 委托指向同一类复制粘贴的扫币合约，用于自动扫走私钥已泄露地址收到的 ETH。来源：[Cointelegraph（引用 Wintermute）](https://cointelegraph.com/news/wintermute-crimeenjoyor-flags-malicious-ethereum-contracts)。
 - 2025 年 5 月，一名用户在钱包中批准了一个批量执行，委托合约本身是合法的，但批量内容转走了代币，约 14.6 万美元（GoPlus 归因于 Inferno Drainer）。来源：[GoPlus](https://goplussecurity.medium.com/understanding-eip-7702-phishing-attacks-a-comprehensive-guide-to-protection-strategies-for-wallets-8e8372e3d5ea)、[The Block](https://www.theblock.co/post/356481)。
-- 2025 年 8 月，ScamSniffer 记录到两起利用 7702 批量执行的大额钓鱼，约 100 万和 154 万美元（见 [19 章](19-user-scams.md) 5.3 节）。
+- 2025 年 8 月，ScamSniffer 记录到两起利用 7702 批量执行的大额钓鱼，约 100 万和 154 万美元（见 [21 章](21-user-scams.md) 5.3 节）。
 - 教训：主要风险不在"恶意委托合约"，而在"对合法委托合约发出的恶意批量调用"。钱包必须逐项解码批量内容。
 - 规范来源：[EIP-7702](https://eips.ethereum.org/EIPS/eip-7702)、[Pectra 主网公告](https://blog.ethereum.org/2025/04/23/pectra-mainnet)
 
@@ -187,7 +187,7 @@ Permit2 是 Uniswap 部署的统一授权合约，有两种模式：带额度和
 
 ### 5.6 EIP-7702 进入机构热钱包的攻击路径（2026 年 10 月，Binance）
 
-- 攻击者控制 Binance 内部签名服务后，给一个以太坊热钱包设置了 EIP-7702 委托，目标是攻击者的合约。关闭提现服务后，委托仍然有效，约 3 小时 50 分后才被清零。完整时间线见 [23 章 5.2 节](23-custody-exchange-ops.md)；"50 个连续 nonce 授权"的两种说法见 [29 章 4.8 节](29-signing-path-2026.md)。
+- 攻击者控制 Binance 内部签名服务后，给一个以太坊热钱包设置了 EIP-7702 委托，目标是攻击者的合约。关闭提现服务后，委托仍然有效，约 3 小时 50 分后才被清零。完整时间线见 [25 章 5.2 节](25-custody-exchange-ops.md)；"50 个连续 nonce 授权"的两种说法见 [33 章 4.8 节](33-signing-path-2026.md)。
 - 教训：
   - 委托是持久的链上状态，停掉链下服务不能撤销它。
   - 托管方的签名策略必须识别 type 4 交易和授权元组。不需要 7702 的热钱包应一律拒签。

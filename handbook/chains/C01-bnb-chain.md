@@ -220,11 +220,11 @@ BSC 上大量农场和 DEX 分叉自 SushiSwap / PancakeSwap，常见的高危�
 
 | 风险 | BNB Chain 上的形态 | 代表事件 | 详细章节 |
 |---|---|---|---|
-| 官方社交账号 | 被盗账号发布假空投和钱包连接链接 | 2025 年 10 月 BNB Chain 官方 X 账号被盗，链接被关联到 Inferno Drainer，约 8,000 美元，官方承诺赔偿 | [22](../chapters/22-physical-account-security.md) |
-| 发射平台 | meme 币发射平台在"迁移到 DEX"这一步被抢跑或夹击 | 2025 年 2 月、3 月 four.meme 两次被攻击，约 18.3 万和 12 万美元 | [09](../chapters/09-mev-signatures.md)、[19](../chapters/19-user-scams.md) |
+| 官方社交账号 | 被盗账号发布假空投和钱包连接链接 | 2025 年 10 月 BNB Chain 官方 X 账号被盗，链接被关联到 Inferno Drainer，约 8,000 美元，官方承诺赔偿 | [24](../chapters/24-physical-account-security.md) |
+| 发射平台 | meme 币发射平台在"迁移到 DEX"这一步被抢跑或夹击 | 2025 年 2 月、3 月 four.meme 两次被攻击，约 18.3 万和 12 万美元 | [09](../chapters/09-mev-signatures.md)、[21](../chapters/21-user-scams.md) |
 | 验证者集中 | 少数验证者可以协调停链和冻结 | 2022 年 10 月 Token Hub 事件后停链（第 4.5 节） | [16](../chapters/16-consensus-chain-security.md) |
-| 精度与假币 | BSC 上的 USDT 是 18 位；同名假币 | 交易所入账按合约地址和精度校验 | [23](../chapters/23-custody-exchange-ops.md) |
-| 社工入口 | 多签签名人终端被控 | Radiant Capital（2024，Arbitrum 和 BSC） | [21](../chapters/21-social-engineering-insiders.md) |
+| 精度与假币 | BSC 上的 USDT 是 18 位；同名假币 | 交易所入账按合约地址和精度校验 | [25](../chapters/25-custody-exchange-ops.md) |
+| 社工入口 | 多签签名人终端被控 | Radiant Capital（2024，Arbitrum 和 BSC） | [23](../chapters/23-social-engineering-insiders.md) |
 
 - 来源：[Cointelegraph（X 账号）](https://cointelegraph.com/news/bnb-chain-x-account-hacked-inferno-links)、[Decrypt（X 账号）](https://decrypt.co/342364/bnb-chain-x-account-compromised-binance-founder)、[Cointelegraph（four.meme）](https://cointelegraph.com/news/bnb-chain-memecoin-fourmeme-hacked-183k)、[Decrypt（four.meme）](https://decrypt.co/310388/meme-coin-launchpad-four-meme-falls-victim-to-another-exploit)
 

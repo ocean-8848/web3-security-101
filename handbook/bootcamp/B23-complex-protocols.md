@@ -3,7 +3,7 @@
 > 学习目标：对一个从没见过的协议完成系统建模；写出不变量并用模糊测试寻找反例。  
 > 前置章节：[B22 经济模型风险](B22-economics-governance.md)、[B19 MiniSwap](B19-audit-3-miniswap.md)（模糊测试与不变量）；[B35 底稿方法](B35-case-method.md) 可选（阶段 5 学）  
 
-> 🔗 关联：主线 [27 章](../chapters/27-audit-testing-workflow.md)、[11 章](../chapters/11-defi-economic-security.md) ｜ 实验 [模糊测试](../interactive/audit-fuzz.html) ｜ 评估 [A01](../assessment/A01-methodology.md)、[A04](../assessment/A04-defi-protocol-review.md) ｜ 衔接 [B31](B31-automation-tools.md)、[B35](B35-case-method.md)
+> 🔗 关联：主线 [31 章](../chapters/31-audit-testing-workflow.md)、[11 章](../chapters/11-defi-economic-security.md) ｜ 实验 [模糊测试](../interactive/audit-fuzz.html) ｜ 评估 [A01](../assessment/A01-methodology.md)、[A04](../assessment/A04-defi-protocol-review.md) ｜ 衔接 [B31](B31-automation-tools.md)、[B35](B35-case-method.md)
 
 ## 1. 一句话理解
 

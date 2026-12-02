@@ -5,7 +5,7 @@
 > 2. 区分三类评估对象（交易所自有合约与钱包、DeFi 协议、上币与合作项目）在深度、时长和交付物上的差异。
 > 3. 估算一次评估需要的人力和时间，并识别"范围不清"的早期信号。
 >
-> 前置章节：[01 安全全景](../chapters/01-security-landscape.md)、[27 审计与开发流程](../chapters/27-audit-testing-workflow.md)
+> 前置章节：[01 安全全景](../chapters/01-security-landscape.md)、[31 审计与开发流程](../chapters/31-audit-testing-workflow.md)
 > 模板：[T01 资料清单](../templates/T01-intake-checklist.md)、[T02 威胁模型](../templates/T02-threat-model.md)、[T04 上线门禁](../templates/T04-go-live-gate.md)
 
 ---
@@ -242,11 +242,11 @@ STRIDE 六类威胁：仿冒（Spoofing）、篡改（Tampering）、否认（Re
 
 | 元素 | 类型 | 类别 | 威胁 | 缓解 | 章节 |
 |---|---|---|---|---|---|
-| 用户 | 外部实体 | S | 攻击者盗用账号发起提币 | 多因素认证、新地址冷却期 | [22](../chapters/22-physical-account-security.md) |
-| F5 待签交易 | 数据流 | T | 内网攻击者改动收款地址 | 请求签名；签名服务重新校验 | [18](../chapters/18-wallet-key-management.md) |
-| 风控引擎 | 处理过程 | E | 管理接口绕过限额 | 权限分离、双人审批 | [23](../chapters/23-custody-exchange-ops.md) |
-| 审计日志 | 数据存储 | R（日志） | 内部人员删除操作记录 | 追加写入、异地保存 | [21](../chapters/21-social-engineering-insiders.md) |
-| HSM 密钥 | 数据存储 | I | 密钥被导出 | 不可导出策略、访问审计 | [18](../chapters/18-wallet-key-management.md) |
+| 用户 | 外部实体 | S | 攻击者盗用账号发起提币 | 多因素认证、新地址冷却期 | [24](../chapters/24-physical-account-security.md) |
+| F5 待签交易 | 数据流 | T | 内网攻击者改动收款地址 | 请求签名；签名服务重新校验 | [20](../chapters/20-wallet-key-management.md) |
+| 风控引擎 | 处理过程 | E | 管理接口绕过限额 | 权限分离、双人审批 | [25](../chapters/25-custody-exchange-ops.md) |
+| 审计日志 | 数据存储 | R（日志） | 内部人员删除操作记录 | 追加写入、异地保存 | [23](../chapters/23-social-engineering-insiders.md) |
+| HSM 密钥 | 数据存储 | I | 密钥被导出 | 不可导出策略、访问审计 | [20](../chapters/20-wallet-key-management.md) |
 | 自建 RPC 节点 | 外部实体 | S | 伪造节点返回虚假入账 | 多源比对、确认深度 | [17](../chapters/17-node-rpc-infrastructure.md) |
 
 **跨链桥（锁定—铸造模型）**
@@ -257,7 +257,7 @@ STRIDE 六类威胁：仿冒（Spoofing）、篡改（Tampering）、否认（Re
 | 跨链消息 | 数据流 | T | 改动金额、接收人或链 ID | 签名覆盖全部字段和域分隔符 | [12](../chapters/12-cross-chain-bridges.md) |
 | 目标链铸造合约 | 处理过程 | E | 消息校验缺陷导致任意铸造 | 不变量测试、速率限制 | [12](../chapters/12-cross-chain-bridges.md) |
 | 已处理消息集合 | 数据存储 | T | 重放同一消息 | 消息 ID 只能使用一次 | [09](../chapters/09-mev-signatures.md) |
-| 验证者签名密钥 | 数据存储 | I | 多把密钥被同一攻击者获取 | 独立运营方、独立基础设施 | [18](../chapters/18-wallet-key-management.md) |
+| 验证者签名密钥 | 数据存储 | I | 多把密钥被同一攻击者获取 | 独立运营方、独立基础设施 | [20](../chapters/20-wallet-key-management.md) |
 | 源链确认监听 | 处理过程 | D | 重组或节点故障造成错误或停滞 | 最终性规则、多客户端 | [16](../chapters/16-consensus-chain-security.md) |
 
 **验证者节点（以太坊 PoS）**

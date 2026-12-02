@@ -31,70 +31,65 @@ const NAV = [
   ['p2', '第二篇 · 合约代码层', ['04', '05', '06', '07']],
   ['p3', '第三篇 · DeFi 与协议层', ['08', '09', '10', '11', '12']],
   ['p4', '第四篇 · 非 EVM 与新范式', ['13', '14', '15']],
-  ['p5', '第五篇 · 链与基础设施', ['16', '17', '30', '31']],
-  ['p6', '第六篇 · 钱包、用户与运营', ['18', '19', '20', '21', '22', '23', '24', '25', '32']],
-  ['p7', '第七篇 · AI 与前沿', ['26', '33']],
-  ['p8', '第八篇 · 工程与复盘', ['27', '28', '29']],
+  ['p5', '第五篇 · 链与基础设施', ['16', '17', '18', '19']],
+  ['p6', '第六篇 · 钱包、用户与运营', ['20', '21', '22', '23', '24', '25', '26', '27', '28']],
+  ['p7', '第七篇 · AI 与前沿', ['29', '30']],
+  ['p8', '第八篇 · 工程与复盘', ['31', '32', '33']],
   ['chain', '链专题 · 主流公链与 Rollup', 'chains'],
   ['asm', '评估篇 · 交易所 / DeFi / 上币尽调', 'assessment'],
   ['tpl', '评估模板', 'templates'],
   ['code', '示例合约', ['code/README.md']],
-  ['xa', '01 · 通用底座', ['architecture/X00-coverage-map.md', 'architecture/X01-security-program-controls.md', 'architecture/X02-standards-compliance-map.md', 'architecture/X03-production-infra-security.md', 'architecture/X04-delivery-supply-chain.md', 'architecture/X05-detection-response-engineering.md', 'architecture/X06-resilience-validation.md', 'architecture/X07-threat-intel-ops.md', 'architecture/X08-people-security.md', 'architecture/X09-security-team-management.md']],
-  ['xb', '02 · 交易所', ['architecture/X10-cex-architecture-overview.md', 'architecture/X11-cex-identity-account-access.md', 'architecture/X12-cex-asset-listing-market-access.md', 'architecture/X13-cex-trading-settlement-credit.md', 'architecture/X14-cex-wallet-treasury-payment.md', 'architecture/X15-cex-production-data.md', 'architecture/X16-cex-fraud-compliance-secops.md', 'architecture/X17-cex-identity-verification.md', 'architecture/X18-cex-identity-recovery-ops.md', 'architecture/X19-cex-listing-verification.md', 'architecture/X20-cex-listing-recovery-ops.md', 'architecture/X21-cex-trading-verification.md', 'architecture/X22-cex-trading-recovery-ops.md', 'architecture/X23-cex-treasury-verification.md', 'architecture/X24-cex-treasury-recovery-ops.md', 'architecture/X25-cex-production-verification.md', 'architecture/X26-cex-production-recovery-ops.md', 'architecture/X27-cex-fraud-verification.md', 'architecture/X28-cex-fraud-recovery-ops.md', 'architecture/X29-cex-ledger-wallet-handoff.md', 'architecture/X30-cex-reserves-solvency.md']],
-  ['xc', '03 · 公链与项目方', ['architecture/X31-chain-foundation-client-ops.md', 'architecture/X32-l2-bridge-oracle-ops.md', 'architecture/X33-defi-project-ops.md', 'architecture/X34-stablecoin-rwa-issuer-ops.md', 'architecture/X35-staking-validator-ops.md', 'architecture/X36-disclosure-bounty-ops.md']],
-  ['xd', '04 · 其他应用场景', ['architecture/X37-wallet-vendor-security.md', 'architecture/X38-custodian-security.md', 'architecture/X39-mobile-client-security.md', 'architecture/X40-tee-hsm-key-ceremony.md', 'architecture/X41-payment-otc-fiat-security.md', 'architecture/X42-market-maker-security.md', 'architecture/X43-agent-platform-security.md', 'architecture/X44-nft-gamefi-ops.md', 'architecture/X45-prediction-derivatives-ops.md', 'architecture/X46-restaking-lst-ops.md', 'architecture/X47-dao-governance-ops.md', 'architecture/X48-privacy-protocol-ops.md']],
+  ['xa', '01 · 通用底座', [
+    'architecture/X00-coverage-map.md', 'architecture/X01-security-program-controls.md', 'architecture/X02-standards-compliance-map.md',
+    'architecture/X03-production-infra-security.md', 'architecture/X04-delivery-supply-chain.md', 'architecture/X05-dev-env-ai-coding-security.md',
+    'architecture/X06-mobile-client-security.md', 'architecture/X07-detection-response-engineering.md', 'architecture/X08-resilience-validation.md',
+    'architecture/X09-threat-intel-ops.md', 'architecture/X10-people-security.md', 'architecture/X11-security-team-management.md',
+    'architecture/X12-tee-hsm-key-ceremony.md', 'architecture/X13-disclosure-bounty-ops.md',
+  ]],
+  ['xb', '02 · 交易所（CEX 与 DEX）', [
+    'architecture/X14-exchange-architecture-overview.md', 'architecture/X15-cex-identity-account-access.md', 'architecture/X16-cex-asset-listing-market-access.md',
+    'architecture/X17-cex-trading-settlement-credit.md', 'architecture/X18-cex-wallet-custody.md', 'architecture/X19-cex-treasury-fiat-payment.md',
+    'architecture/X20-cex-production-data.md', 'architecture/X21-cex-fraud-compliance-secops.md', 'architecture/X22-cex-funds-handoff.md',
+    'architecture/X23-cex-reserves-solvency.md', 'architecture/X24-dex-spot-amm-intent-ops.md', 'architecture/X25-dex-perp-clob-ops.md',
+  ]],
+  ['xc', '03 · 公链与项目方', [
+    'architecture/X26-chain-foundation-client-ops.md', 'architecture/X27-l2-bridge-oracle-ops.md', 'architecture/X28-defi-project-ops.md',
+    'architecture/X29-stablecoin-rwa-issuer-ops.md', 'architecture/X30-staking-validator-ops.md',
+  ]],
+  ['xd', '04 · 生态服务与垂直赛道', [
+    'architecture/X31-wallet-vendor-security.md', 'architecture/X32-custodian-security.md', 'architecture/X33-market-maker-security.md',
+    'architecture/X34-agent-platform-security.md', 'architecture/X35-nft-gamefi-ops.md', 'architecture/X36-prediction-markets-ops.md',
+    'architecture/X37-restaking-lst-ops.md', 'architecture/X38-dao-governance-ops.md', 'architecture/X39-privacy-protocol-ops.md',
+  ]],
 ];
 // Old 合约安全学习手册 anchors -> new ids (old links keep working).
 // Old anchors -> current ids (c..: 合约手册; r..: 第九篇, folded 2026-11-10; b..: bootcamp before sequential renumbering 2026-11-11). Targets must never be alias keys.
-const ALIASES = { c01: 's01', c02: 's03', c03: 's04', c04: 's05', c05: 's06', c06: 's07', c07: 's08', c08: 's09', c09: 's10', c10: 's11', c11: 's12', c12: 's27', c13: 's28', r00: 'w00', r01: 'w00', r02: 'w03', r03: 'w06', r04: 'w14', r05: 'w10', r06: 'w17', r07: 'w18', r08: 'w20', r09: 'w17', r10: 'w36', r11: 'w10', r12: 'w46', r13: 'w49', r14: 'w22', r15: 'w23', r16: 'w55', r17: 'w28', r18: 'w32', r19: 'w36', r20: 'w37', r21: 'w39', r22: 'w40', r23: 'w41', r24: 'w42', r25: 'w25', r26: 'w56', r27: 'w57', r28: 'w75', r29: 'w52', r30: 'w53', r31: 'w54', b00: 'w00', b70: 'w01', b00b: 'w02', b24: 'w03', b01: 'w04', b02: 'w05', b03: 'w06', b71: 'w07', b04: 'w08', b05x: 'w09', b25: 'w10', b72: 'w11', b03b: 'w12', b07: 'w13', b06: 'w14', b08: 'w15', b73: 'w16', b26: 'w17', b27: 'w18', b09: 'w19', b28: 'w20', b10: 'w21', b30: 'w22', b31: 'w23', b25b: 'w24', b32: 'w25', b32b: 'w25', b74: 'w27', b05: 'w28', b20: 'w29', b21: 'w30', b23: 'w31', b33: 'w32', b11: 'w33', b12: 'w34', b75: 'w35', b34: 'w36', b35: 'w37', b19: 'w38', b36: 'w39', b37: 'w40', b38: 'w41', b39: 'w42', b17: 'w43', b18: 'w44', b76: 'w45', b13: 'w46', b13b: 'w46', b22: 'w48', b40: 'w49', b14: 'w50', b77: 'w51', b42: 'w52', b43: 'w53', b44: 'w54', b15: 'w55', b16: 'w56', b41: 'w57', b78: 'w58', b46: 'w59', b47: 'w60', b47b: 'w60', b50: 'w62', b50b: 'w63', b79: 'w64', b48: 'w65', b48b: 'w65', b49: 'w67', b49b: 'w67', b51: 'w69', b51b: 'w70', b52: 'w71', b52b: 'w72', b53: 'w73', b53b: 'w74', b45: 'w75', b05b: 'w09', b29: 'w17', s16b: 's16', s17b: 's17', s23b: 's23', s29b: 's29', s30b: 's30', k00b: 'k00', w26: 'w25', w47: 'w46', w61: 'w60', w66: 'w65', w68: 'w67' , x07: 'y10', x08: 'y11', x09: 'y12', x10: 'y13', x11: 'y14', x12: 'y15', x13: 'y16', x14: 'y17', x15: 'y18', x16: 'y19', x17: 'y20', x18: 'y21', x19: 'y22', x20: 'y23', x21: 'y24', x22: 'y25', x23: 'y26', x24: 'y27', x25: 'y28', x26: 'y29', x27: 'y30', x28: 'y31', x29: 'y32', x30: 'y33', x31: 'y34', x32: 'y35', x33: 'y36', x34: 'y37', x35: 'y38', x36: 'y41', x37: 'y42', x38: 'y43', x39: 'y44', x40: 'y45', x41: 'y46', x42: 'y47', x43: 'y48', x44: 'y39', x45: 'y40', x46: 'y07', x47: 'y08', x48: 'y09' };
+const ALIASES = { c01: 'n01', c02: 'n03', c03: 'n04', c04: 'n05', c05: 'n06', c06: 'n07', c07: 'n08', c08: 'n09', c09: 'n10', c10: 'n11', c11: 'n12', c12: 'n31', c13: 'n32', r00: 'w00', r01: 'w00', r02: 'w03', r03: 'w06', r04: 'w14', r05: 'w10', r06: 'w17', r07: 'w18', r08: 'w20', r09: 'w17', r10: 'w36', r11: 'w10', r12: 'w46', r13: 'w49', r14: 'w22', r15: 'w23', r16: 'w55', r17: 'w28', r18: 'w32', r19: 'w36', r20: 'w37', r21: 'w39', r22: 'w40', r23: 'w41', r24: 'w42', r25: 'w25', r26: 'w56', r27: 'w57', r28: 'w75', r29: 'w52', r30: 'w53', r31: 'w54', b00: 'w00', b70: 'w01', b00b: 'w02', b24: 'w03', b01: 'w04', b02: 'w05', b03: 'w06', b71: 'w07', b04: 'w08', b05x: 'w09', b25: 'w10', b72: 'w11', b03b: 'w12', b07: 'w13', b06: 'w14', b08: 'w15', b73: 'w16', b26: 'w17', b27: 'w18', b09: 'w19', b28: 'w20', b10: 'w21', b30: 'w22', b31: 'w23', b25b: 'w24', b32: 'w25', b32b: 'w25', b74: 'w27', b05: 'w28', b20: 'w29', b21: 'w30', b23: 'w31', b33: 'w32', b11: 'w33', b12: 'w34', b75: 'w35', b34: 'w36', b35: 'w37', b19: 'w38', b36: 'w39', b37: 'w40', b38: 'w41', b39: 'w42', b17: 'w43', b18: 'w44', b76: 'w45', b13: 'w46', b13b: 'w46', b22: 'w48', b40: 'w49', b14: 'w50', b77: 'w51', b42: 'w52', b43: 'w53', b44: 'w54', b15: 'w55', b16: 'w56', b41: 'w57', b78: 'w58', b46: 'w59', b47: 'w60', b47b: 'w60', b50: 'w62', b50b: 'w63', b79: 'w64', b48: 'w65', b48b: 'w65', b49: 'w67', b49b: 'w67', b51: 'w69', b51b: 'w70', b52: 'w71', b52b: 'w72', b53: 'w73', b53b: 'w74', b45: 'w75', b05b: 'w09', b29: 'w17', s16b: 'n16', s17b: 'n17', s23b: 'n25', s29b: 'n33', s30b: 'n18', k00b: 'k00', w26: 'w25', w47: 'w46', w61: 'w60', w66: 'w65', w68: 'w67',
+  // 知识正文改用 n 前缀（2026-11-25 按侧栏篇序重新编号 01–33）：旧 sNN 经此跳到新章节，学习进度同时迁移（learn.js remapIds）
+  s01: 'n01', s02: 'n02', s03: 'n03', s04: 'n04', s05: 'n05', s06: 'n06', s07: 'n07', s08: 'n08', s09: 'n09', s10: 'n10', s11: 'n11', s12: 'n12', s13: 'n13', s14: 'n14', s15: 'n15', s16: 'n16', s17: 'n17', s18: 'n20', s19: 'n21', s20: 'n22', s21: 'n23', s22: 'n24', s23: 'n25', s24: 'n26', s25: 'n27', s26: 'n29', s27: 'n31', s28: 'n32', s29: 'n33', s30: 'n18', s31: 'n19', s32: 'n28', s33: 'n30' };
 // Bootcamp ids are stable per file slug, so display numbers (B00, B01...) can be renumbered without moving progress. New chapters: add slug -> new unused id.
 const BOOT_IDS = { 'trading-replay-practice': 'w84', 'resumption-recovery-practice': 'w85', 'wallet-channel-recon-practice': 'w86', 'reserves-solvency-practice': 'w87', 'fraud-rules-casework-practice': 'w88', 'offchain-l3-guide': 'w76', 'control-matrix-practice': 'w77', 'withdrawal-risk-rules-practice': 'w78', 'detection-engineering-practice': 'w79', 'signing-policy-practice': 'w80', 'release-gate-practice': 'w81', 'tabletop-postmortem-practice': 'w82', 'security-architecture-capstone': 'w83', 'account-access-security': 'w63', 'incident-response-practice': 'w70', 'privacy-compliance-practice': 'w72', 'zk-bridge-practice': 'w74', 'roadmap': 'w00', 'stage0-guide': 'w01', 'study-method': 'w02', 'blockchain-basics': 'w03', 'setup': 'w04', 'first-contract': 'w05', 'foundry-basics': 'w06', 'stage1-guide': 'w07', 'tokens-and-vault': 'w08', 'reading-code-mindset': 'w09', 'ctf-practice': 'w10', 'stage2-guide': 'w11', 'foundry-advanced': 'w12', 'audit-1-notebox': 'w13', 'writing-findings': 'w14', 'audit-2-luckypot': 'w15', 'stage3-guide': 'w16', 'defi-basics': 'w17', 'dex-amm': 'w18', 'audit-3-miniswap': 'w19', 'lending-cdp': 'w20', 'audit-4-flashdesk': 'w21', 'economics-governance': 'w22', 'complex-protocols': 'w23', 'defi-ctf': 'w24', 'capstone-minilend': 'w25', 'stage4-guide': 'w27', 'what-is-audit': 'w28', 'bug-patterns': 'w29', 'why-audits-miss': 'w30', 'think-aloud': 'w31', 'automation-tools': 'w32', 'audit-5-echobridge': 'w33', 'audit-6-guardvault': 'w34', 'stage5-guide': 'w35', 'case-method': 'w36', 'case-uniswap-v2': 'w37', 'clamm-v4': 'w38', 'case-aave-v3': 'w39', 'case-lido': 'w40', 'case-safe': 'w41', 'case-erc4626': 'w42', 'perps': 'w43', 'audit-7-perplite': 'w44', 'stage6-guide': 'w45', 'yul-opcodes': 'w46', 'calldata-memory': 'w48', 'gas': 'w49', 'formal-verification': 'w50', 'stage7-guide': 'w51', 'solana-audit': 'w52', 'move-audit': 'w53', 'ai-assisted-audit': 'w54', 'contests-and-habits': 'w55', 'expert': 'w56', 'interview': 'w57', 'offchain-l1-guide': 'w58', 'wallet-key-practice': 'w59', 'signing-phishing-practice': 'w60', 'social-engineering-practice': 'w62', 'offchain-l2-guide': 'w64', 'frontend-supply-chain-practice': 'w65', 'node-rpc-practice': 'w67', 'custody-ops-ir-practice': 'w69', 'tracing-privacy-practice': 'w71', 'crypto-zk-bridge-practice': 'w73', 'glossary-resources': 'w75' };
 const OLD_FILES = {
-  'chapters/02-evm-solidity-basics.md': 's03', 'chapters/03-reentrancy.md': 's04', 'chapters/04-access-control.md': 's05', 'chapters/05-arithmetic-precision.md': 's06',
-  'chapters/06-external-calls-tokens.md': 's07', 'chapters/07-oracle-flashloan.md': 's08', 'chapters/08-mev-signatures.md': 's09', 'chapters/09-upgradeable-proxy.md': 's10',
-  'chapters/10-defi-economic-security.md': 's11', 'chapters/11-cross-chain-bridges.md': 's12', 'chapters/12-audit-testing-workflow.md': 's27', 'chapters/13-incident-casebook.md': 's28',
-  'architecture/X07-cex-architecture-overview.md': 'y10',
-  'architecture/X08-cex-identity-account-access.md': 'y11',
-  'architecture/X09-cex-asset-listing-market-access.md': 'y12',
-  'architecture/X10-cex-trading-settlement-credit.md': 'y13',
-  'architecture/X11-cex-wallet-treasury-payment.md': 'y14',
-  'architecture/X12-cex-production-data.md': 'y15',
-  'architecture/X13-cex-fraud-compliance-secops.md': 'y16',
-  'architecture/X14-cex-identity-verification.md': 'y17',
-  'architecture/X15-cex-identity-recovery-ops.md': 'y18',
-  'architecture/X16-cex-listing-verification.md': 'y19',
-  'architecture/X17-cex-listing-recovery-ops.md': 'y20',
-  'architecture/X18-cex-trading-verification.md': 'y21',
-  'architecture/X19-cex-trading-recovery-ops.md': 'y22',
-  'architecture/X20-cex-treasury-verification.md': 'y23',
-  'architecture/X21-cex-treasury-recovery-ops.md': 'y24',
-  'architecture/X22-cex-production-verification.md': 'y25',
-  'architecture/X23-cex-production-recovery-ops.md': 'y26',
-  'architecture/X24-cex-fraud-verification.md': 'y27',
-  'architecture/X25-cex-fraud-recovery-ops.md': 'y28',
-  'architecture/X26-cex-ledger-wallet-handoff.md': 'y29',
-  'architecture/X27-cex-reserves-solvency.md': 'y30',
-  'architecture/X28-chain-foundation-client-ops.md': 'y31',
-  'architecture/X29-l2-bridge-oracle-ops.md': 'y32',
-  'architecture/X30-defi-project-ops.md': 'y33',
-  'architecture/X31-stablecoin-rwa-issuer-ops.md': 'y34',
-  'architecture/X32-staking-validator-ops.md': 'y35',
-  'architecture/X33-disclosure-bounty-ops.md': 'y36',
-  'architecture/X34-wallet-vendor-security.md': 'y37',
-  'architecture/X35-custodian-security.md': 'y38',
-  'architecture/X36-payment-otc-fiat-security.md': 'y41',
-  'architecture/X37-market-maker-security.md': 'y42',
-  'architecture/X38-agent-platform-security.md': 'y43',
-  'architecture/X39-nft-gamefi-ops.md': 'y44',
-  'architecture/X40-prediction-derivatives-ops.md': 'y45',
-  'architecture/X41-restaking-lst-ops.md': 'y46',
-  'architecture/X42-dao-governance-ops.md': 'y47',
-  'architecture/X43-privacy-protocol-ops.md': 'y48',
-  'architecture/X44-mobile-client-security.md': 'y39',
-  'architecture/X45-tee-hsm-key-ceremony.md': 'y40',
-  'architecture/X46-threat-intel-ops.md': 'y07',
-  'architecture/X47-people-security.md': 'y08',
-  'architecture/X48-security-team-management.md': 'y09',
+  'chapters/02-evm-solidity-basics.md': 'n03', 'chapters/03-reentrancy.md': 'n04', 'chapters/04-access-control.md': 'n05', 'chapters/05-arithmetic-precision.md': 'n06',
+  'chapters/06-external-calls-tokens.md': 'n07', 'chapters/07-oracle-flashloan.md': 'n08', 'chapters/08-mev-signatures.md': 'n09', 'chapters/09-upgradeable-proxy.md': 'n10',
+  'chapters/10-defi-economic-security.md': 'n11', 'chapters/11-cross-chain-bridges.md': 'n12', 'chapters/12-audit-testing-workflow.md': 'n31', 'chapters/13-incident-casebook.md': 'n32',
+  // 2026-11-25 按篇序重新编号前的知识正文文件名
+  'chapters/18-wallet-key-management.md': 'n20',
+  'chapters/19-user-scams.md': 'n21',
+  'chapters/20-frontend-dns-supply-chain.md': 'n22',
+  'chapters/21-social-engineering-insiders.md': 'n23',
+  'chapters/22-physical-account-security.md': 'n24',
+  'chapters/23-custody-exchange-ops.md': 'n25',
+  'chapters/24-data-privacy.md': 'n26',
+  'chapters/25-fund-tracing-response.md': 'n27',
+  'chapters/26-ai-web3-security.md': 'n29',
+  'chapters/27-audit-testing-workflow.md': 'n31',
+  'chapters/28-incident-casebook.md': 'n32',
+  'chapters/29-signing-path-2026.md': 'n33',
+  'chapters/30-enterprise-blockchain-security.md': 'n18',
+  'chapters/31-modular-da-mev-middleware.md': 'n19',
+  'chapters/32-dapp-connector-compiler-hardware.md': 'n28',
+  'chapters/33-frontier-fhe-depin-rwa-memecoin.md': 'n30',
 };
 const LABS = [
   ['storage-proxy-lab', '存储布局与 delegatecall'], ['reentrancy-lab', '重入攻击单步模拟器'], ['vault-inflation-lab', '金库通胀攻击'],
@@ -112,10 +107,10 @@ const idOf = file => {
   if (file === 'docs/WRITING-GUIDE.md') return 'guide';
   if (file === 'code/README.md') return 'examples';
   let m;
-  if ((m = file.match(/^chapters\/(\d\d[a-z]?)-/))) return 's' + m[1];
+  if ((m = file.match(/^chapters\/(\d\d[a-z]?)-/))) return 'n' + m[1];
   if ((m = file.match(/^audit\/R(\d\d)-/))) return 'r' + m[1];
   if ((m = file.match(/^bootcamp\/B\d\d-(.+)\.md$/))) { if (!BOOT_IDS[m[1]]) throw new Error('add ' + m[1] + ' to BOOT_IDS'); return BOOT_IDS[m[1]]; }
-  if ((m = file.match(/^architecture\/X(\d\d)-/))) return (+m[1] <= 6 ? 'x' : 'y') + m[1];
+  if ((m = file.match(/^architecture\/X(\d\d)-/))) return 'x' + m[1];
   if ((m = file.match(/^chains\/C(\d\d[a-z]?)-/))) return 'k' + m[1];
   if ((m = file.match(/^assessment\/A(\d\d)-/))) return 'a' + m[1];
   if ((m = file.match(/^templates\/T(\d\d)-/))) return 't' + m[1];
@@ -126,13 +121,14 @@ const filesFor = spec => typeof spec === 'string'
   ? fs.readdirSync(path.join(ROOT, spec)).filter(f => f.endsWith('.md')).sort().map(f => spec + '/' + f)
   : spec.map(x => /^\d\d[a-z]?$/.test(x) ? top.find(f => f.startsWith('chapters/' + x + '-')) : x).map(f => { if (!f) throw new Error('missing chapter in ' + spec); return f; });
 
-// 目录的两个父分类
+// 目录的父分类（所有篇统一为「父分类 → 分组 → 章节」两级平铺结构）
 const NAV_PARTS = { camp: 'Web3 安全训练营', know: 'Web3 安全知识', arch: 'Web3 安全架构与运营' };
 const nav = [], order = [];
 for (const [key, name, spec] of NAV) {
   const files = filesFor(spec);
-  const part = key === 'start' ? null : /^(bcr|bc\d|bl\d|bax)$/.test(key) ? 'camp' : /^x[a-e]$/.test(key) ? 'arch' : 'know';
-  nav.push({ key, name, part, full: part ? NAV_PARTS[part] + (name ? ' · ' + name : '') : name, items: files.map(idOf) });
+  const part = key === 'start' ? null : /^(bcr|bc\d|bl\d|bax)$/.test(key) ? 'camp' : /^x/.test(key) ? 'arch' : 'know';
+  const full = part ? (name ? `${NAV_PARTS[part]} · ${name}` : NAV_PARTS[part]) : name;
+  nav.push({ key, name, part, full, items: files.map(idOf) });
   for (const f of files) order.push([f, key]);
 }
 const mdMap = {};
@@ -182,23 +178,48 @@ if (fs.existsSync(path.join(ROOT, 'tools/topics.json'))) {
 }
 // 知识讲解幻灯：media/decks/skeuo/chNN/（拟物化）和 media/decks/3b1b/chNN.html（3b1b 风格）由视频工程生成
 // （media/video/{skeuo,3b1b}/tools/make_deck.py）。顶栏右上角「▶ Slides」打开全屏幻灯播放器（shell-tail.html 的 slides），
-// 两套风格用标签切换。旧的独立页 vNN / dNN 经 ALIASES 跳回章节并打开播放器。
+// 两套风格用标签切换。旧的独立页 vNN / dNN（NN 为重新编号前的章号）经 ALIASES 跳回章节并打开播放器。
 const DECKS = [];
 {
+  const OLD_NUM = Object.fromEntries(Object.entries(ALIASES).filter(([k]) => /^s\d\d$/.test(k)).map(([k, v]) => [v.slice(1), k.slice(1)]));
   const skeuo = fs.existsSync(path.join(MEDIA, 'decks/skeuo')) ? fs.readdirSync(path.join(MEDIA, 'decks/skeuo')).filter(d => /^ch\d\d$/.test(d)).map(d => d.slice(2)) : [];
   const b3 = fs.existsSync(path.join(MEDIA, 'decks/3b1b')) ? fs.readdirSync(path.join(MEDIA, 'decks/3b1b')).filter(f => /^ch\d\d\.html$/.test(f)).map(f => f.slice(2, 4)) : [];
   for (const n of [...new Set([...skeuo, ...b3])].sort()) {
-    const sid = 's' + n, ch = docs[sid];
+    const sid = 'n' + n, ch = docs[sid];
     if (!ch) throw new Error('deck ch' + n + ' has no chapter ' + sid);
-    const d = { id: sid };
-    if (skeuo.includes(n)) { d.skeuo = `decks/skeuo/ch${n}/index.html`; ALIASES['v' + n] = sid; }
-    if (b3.includes(n)) { d['3b1b'] = `decks/3b1b/ch${n}.html`; ALIASES['d' + n] = sid; }
+    const d = { id: sid }, o = OLD_NUM[n] || n;  // 旧链接 vNN / dNN 沿用重新编号前的章号
+    if (skeuo.includes(n)) { d.skeuo = `decks/skeuo/ch${n}/index.html`; ALIASES['v' + o] = sid; }
+    if (b3.includes(n)) { d['3b1b'] = `decks/3b1b/ch${n}.html`; ALIASES['d' + o] = sid; }
     DECKS.push(d);
+  }
+}
+// Parse interactive/index.html so #labs inside the SPA stays 100% in sync with index.html (groups, chapter badges, descriptions, tags).
+const LAB_META = new Map();
+{
+  const idxPath = path.join(ROOT, 'interactive/index.html');
+  if (fs.existsSync(idxPath)) {
+    const html = fs.readFileSync(idxPath, 'utf8');
+    const strip = s => s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+    for (const sm of html.matchAll(/<section class="layer">([\s\S]*?)<\/section>/g)) {
+      const sec = sm[1];
+      const hm = sec.match(/<h2>([\s\S]*?)<\/h2>/);
+      const subM = hm && hm[1].match(/<small>([\s\S]*?)<\/small>/);
+      const group = hm ? strip(hm[1].replace(/<small>[\s\S]*?<\/small>/, '')) : '其他实验';
+      const groupSub = subM ? strip(subM[1]) : '';
+      for (const cm of sec.matchAll(/<a class="card lab" href="([^"]+\.html)">([\s\S]*?)<\/a>/g)) {
+        const key = cm[1].replace(/\.html$/, '');
+        const body = cm[2];
+        const num = (body.match(/<span class="num">([\s\S]*?)<\/span>/) || [])[1];
+        const desc = (body.match(/<span class="d">([\s\S]*?)<\/span>/) || [])[1];
+        const tags = [...body.matchAll(/<span class="pill[^"]*">([\s\S]*?)<\/span>/g)].map(m => strip(m[1]));
+        LAB_META.set(key, { group, groupSub, num: num ? strip(num) : '', desc: desc ? strip(desc) : '', tags });
+      }
+    }
   }
 }
 const DATA = { parts: NAV_PARTS,
   docs, nav,
-  labs: LABS.map(([f, title]) => ({ id: 'lab-' + f, file: f + '.html', title })),
+  labs: LABS.map(([f, title]) => ({ id: 'lab-' + f, file: f + '.html', title, ...(LAB_META.get(f) || { group: '其他实验', groupSub: '', num: '', desc: '', tags: [] }) })),
   mdMap: Object.fromEntries(Object.entries(mdMap).map(([k, v]) => ['../' + k, v])),
   aliases: ALIASES,
   decks: DECKS,

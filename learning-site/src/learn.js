@@ -592,7 +592,7 @@ function bind() {
   let noteT = {};
   document.addEventListener('input', ev => {
     const t = ev.target;
-    if (t.matches('[data-ll-note]') && curId) { const id = curId; clearTimeout(noteT.n); noteT.n = setTimeout(() => { const n = note(id); n.text = t.value; n.title = titleOf(id); n.up = Date.now(); touch(id); updOpenBtn(); const s = $('.ll-strip'); if (s) { s.innerHTML = stripHtml(id); chip(); } }, 700); }
+    if (t.matches('[data-ll-note]') && curId) { const id = curId; clearTimeout(noteT.n); noteT.n = setTimeout(() => { const n = note(id); n.text = t.value; n.title = titleOf(id); n.up = Date.now(); touch(id); updOpenBtn(); const s = $('.ll-strip'); if (s) { s.innerHTML = stripHtml(id); chip(); syncHooks.forEach(fn => { try { fn(); } catch (e) {} }); } }, 700); }
     if (t.matches('[data-ll-ans]') && curId) { const id = curId, k = t.dataset.llAns; clearTimeout(noteT['a' + k]); noteT['a' + k] = setTimeout(() => { const n = note(id); n.ans[k] = t.value; n.title = titleOf(id); n.up = Date.now(); touch(id); t.closest('.ll-ans').classList.toggle('filled', !!t.value.trim()); }, 700); }
   });
   document.addEventListener('selectionchange', () => { clearTimeout(noteT.sel); noteT.sel = setTimeout(onSelect, 250); });

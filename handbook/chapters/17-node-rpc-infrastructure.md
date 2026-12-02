@@ -7,7 +7,7 @@
 > 4. 说出 MEV relay 与区块构建者的信任假设，以及它们的集中度。
 >
 > 前置章节：[16 共识层与链级安全](16-consensus-chain-security.md)
-> 相关：[20 前端、DNS 与供应链](20-frontend-dns-supply-chain.md)、[23 托管与充提安全](23-custody-exchange-ops.md)、[09 MEV 与签名安全](09-mev-signatures.md)
+> 相关：[22 前端、DNS 与供应链](22-frontend-dns-supply-chain.md)、[25 托管与充提安全](25-custody-exchange-ops.md)、[09 MEV 与签名安全](09-mev-signatures.md)
 > 交互实验：[rpc-quorum-lab.html](../interactive/rpc-quorum-lab.html)
 
 > 最后核对：2026-11-10
@@ -74,7 +74,7 @@ flowchart LR
 | 节点客户端 | 返回错误分叉上的数据 | 客户端版本过旧，遇到已修复的共识 bug |
 | RPC 服务 | 宕机、限流、返回过期数据 | 单一服务商故障；负载过高 |
 | 网络路由（BGP / DNS） | 把流量导向攻击者的服务器 | 路由劫持；DNS 劫持 |
-| 前端引用的脚本或配置 | 下发错误的合约地址或恶意脚本 | 被劫持的 CDN 或 SDK 域名，见 [20 章](20-frontend-dns-supply-chain.md) |
+| 前端引用的脚本或配置 | 下发错误的合约地址或恶意脚本 | 被劫持的 CDN 或 SDK 域名，见 [22 章](22-frontend-dns-supply-chain.md) |
 | 索引器 | 余额或历史解释错误 | 版本不一致；元协议规则分歧，见 [13 章](13-non-evm-ecosystems.md) |
 
 ### 2.2 验证者与 MEV：谁信任谁
@@ -314,7 +314,7 @@ flowchart LR
 | 2022-02 | KLAYswap | BGP 劫持 Kakao SDK 的下载域名，下发恶意 JS | 190 万美元 | [S2W 事后分析](https://medium.com/s2wblog/post-mortem-of-klayswap-incident-through-bgp-hijacking-en-3ed7e33de600) |
 | 2022-08 | Celer cBridge | BGP 劫持为前端提供合约地址的子域 | 24 万美元 | [Coinbase 分析](https://www.coinbase.com/blog/celer-bridge-incident-analysis)、[Kentik](https://www.kentik.com/blog/bgp-hijacks-targeting-cryptocurrency-services/) |
 
-- 教训：DNS 和 SDK 域名受网络层攻击影响。前端加载外部脚本要有完整性校验，见 [20 章](20-frontend-dns-supply-chain.md)。
+- 教训：DNS 和 SDK 域名受网络层攻击影响。前端加载外部脚本要有完整性校验，见 [22 章](22-frontend-dns-supply-chain.md)。
 
 ### 5.2.1 RPC 节点被替换：KelpDAO（2026 年 4 月）
 
@@ -386,7 +386,7 @@ flowchart LR
 |---|---|---|---|
 | NOD-1、NOD-9 | 数据源清单（按运营方）；故障切换配置；伪造数据演练结果 | Critical / High（影响入账或桥放行时） | [RPC 多源仲裁实验](../interactive/rpc-quorum-lab.html) |
 | NOD-2、NOD-3 | 客户端版本、高度差告警、硬分叉升级记录 | Medium | [16 章](16-consensus-chain-security.md)、[C00 以太坊](../chains/C00-ethereum.md) |
-| NOD-4 | DNSSEC、RPKI 状态；路由告警配置 | Medium / High | [20 章](20-frontend-dns-supply-chain.md) |
+| NOD-4 | DNSSEC、RPKI 状态；路由告警配置 | Medium / High | [22 章](22-frontend-dns-supply-chain.md) |
 | NOD-10、NOD-16 | 对等节点的网络分布；链头比对告警；启动列表变更记录 | High（节点用于入账时） | [RPC 多源仲裁实验](../interactive/rpc-quorum-lab.html) |
 | NOD-11、NOD-12、NOD-13 | 外部端口扫描结果；RPC 与 Engine API 配置；JWT 文件权限；防火墙规则 | Critical / High（可远程调用时） | [A06 运营与密钥安全](../assessment/A06-operational-key-security.md) |
 | NOD-14 | 节点机器的密钥清单和进程权限 | Critical（发现提币私钥时） | [A06](../assessment/A06-operational-key-security.md) |
@@ -445,4 +445,4 @@ flowchart LR
 3. 运维在凌晨发现一台验证者主机失去响应。按本章第 4.3 节，他在启动备用实例前必须确认哪三件事？
 4. 如果某个 relay 拒绝转发包含受制裁地址的交易，这对普通用户和交易所各有什么影响？
 
-下一章：[18 钱包与密钥管理](18-wallet-key-management.md) —— 钥匙放在哪里。
+下一章：[18 企业级与许可链安全](18-enterprise-blockchain-security.md) —— 门禁挡住的只是外人。

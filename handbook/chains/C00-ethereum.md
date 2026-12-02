@@ -149,6 +149,8 @@ Fusaka 的 EIP-7935 把客户端默认 gas 上限提高到 6,000 万。2026 年 
 
 ---
 
+> 🧪 动手验证：打开[重入攻击单步模拟器](../interactive/reentrancy-lab.html)对照下方 Fei Rari 与 Penpie 的回调路径，再打开[事故浏览器](../interactive/incident-explorer.html)按链筛选“以太坊”，记录前 5 大损失事件中合约层与运营层各占几起。
+
 ## 4. 案例深潜
 
 2022 年 4 月 1 日，Rari 加强了 Fuse 池的重入保护。4 月 30 日，Fuse 池仍被重入，损失约 8,000 万美元。那把锁没有覆盖 `exitMarket()`。本节的 9 起以太坊主网事故都是这样：模式在主线章节里早有记录，只是换了外衣。
@@ -379,7 +381,7 @@ flowchart LR
 
 - 时间锁保护用户免受**恶意**升级；但当升级本身有 bug 时，同一把时间锁也阻止了**快速修复**。
 - 设计上要把两类权限分开：可以快速执行、只能"停"的守护者权限；必须经过时间锁、可以"改"的升级权限（[05 章](../chapters/05-access-control.md) 4.1 节）。
-- 升级前应在主网分叉环境中跑奖励分发的不变量测试："每个用户累计领取 ≤ 按份额应得"（[27 章](../chapters/27-audit-testing-workflow.md)）。
+- 升级前应在主网分叉环境中跑奖励分发的不变量测试："每个用户累计领取 ≤ 按份额应得"（[31 章](../chapters/31-audit-testing-workflow.md)）。
 
 ### 4.9 WazirX：又一起多签签名界面事故（2024 年 7 月）
 
@@ -422,10 +424,10 @@ flowchart LR
 
 | 风险 | 以太坊上的典型形态 | 代表事件 | 详细章节 |
 |---|---|---|---|
-| 多签签名界面 | Safe 多签前端被篡改或签名人终端被控 | Bybit（2025）、WazirX（2024）、Radiant（2024，Arbitrum/BSC） | [18](../chapters/18-wallet-key-management.md)、[20](../chapters/20-frontend-dns-supply-chain.md)、[21](../chapters/21-social-engineering-insiders.md) |
-| 钓鱼签名 | Permit、Permit2、`setApprovalForAll`、7702 批量调用 | 2024 年 5,500 万美元 DAI 金库 owner 被改 | [19](../chapters/19-user-scams.md)、[15](../chapters/15-account-abstraction-wallets.md) |
-| 地址投毒 | 零额 `transferFrom` 与同名假币 | 2024 年 1,155 WBTC、2025 年约 5,000 万美元 USDT | [19](../chapters/19-user-scams.md) |
-| 前端与 DNS | 注册商被入侵、CDN 边缘脚本注入、npm 投毒 | Curve（2022、2025）、BadgerDAO（2021）、Ledger Connect Kit（2023） | [20](../chapters/20-frontend-dns-supply-chain.md) |
+| 多签签名界面 | Safe 多签前端被篡改或签名人终端被控 | Bybit（2025）、WazirX（2024）、Radiant（2024，Arbitrum/BSC） | [20](../chapters/20-wallet-key-management.md)、[22](../chapters/22-frontend-dns-supply-chain.md)、[23](../chapters/23-social-engineering-insiders.md) |
+| 钓鱼签名 | Permit、Permit2、`setApprovalForAll`、7702 批量调用 | 2024 年 5,500 万美元 DAI 金库 owner 被改 | [21](../chapters/21-user-scams.md)、[15](../chapters/15-account-abstraction-wallets.md) |
+| 地址投毒 | 零额 `transferFrom` 与同名假币 | 2024 年 1,155 WBTC、2025 年约 5,000 万美元 USDT | [21](../chapters/21-user-scams.md) |
+| 前端与 DNS | 注册商被入侵、CDN 边缘脚本注入、npm 投毒 | Curve（2022、2025）、BadgerDAO（2021）、Ledger Connect Kit（2023） | [22](../chapters/22-frontend-dns-supply-chain.md) |
 | 节点与客户端 | 单一 RPC、执行层客户端份额过高 | Infura（2020）、2023 年终局性丢失 | [16](../chapters/16-consensus-chain-security.md)、[17](../chapters/17-node-rpc-infrastructure.md) |
 | MEV 基础设施 | relay、构建者高度集中 | 2023 年 MEV-Boost relay 漏洞 | [17](../chapters/17-node-rpc-infrastructure.md) |
 

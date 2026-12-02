@@ -57,7 +57,7 @@
 - 合约的攻击者不需要本金。闪电贷（Flash Loan）可以在一笔交易内借出上亿美元（见 [08 章](08-oracle-flashloan.md)）。
 - 合约的修复能力和攻击面是一回事：能升级，就意味着升级密钥可能被盗（见 [10 章](10-upgradeable-proxy.md)）。
 
-> ⚠️ 警告：CEX 的用户资产最终也依赖合约安全。交易所的冷钱包可能是多签合约（例如 Safe）。开场的 Bybit 事故就是一例，详见 [28 章](28-incident-casebook.md)。
+> ⚠️ 警告：CEX 的用户资产最终也依赖合约安全。交易所的冷钱包可能是多签合约（例如 Safe）。开场的 Bybit 事故就是一例，详见 [32 章](32-incident-casebook.md)。
 
 ---
 
@@ -96,7 +96,7 @@ flowchart LR
 | ③ 数学 | 数字算错了 | 溢出、精度损失、舍入方向、金库通胀 | [06](06-arithmetic-precision.md) |
 | ④ 数据可信度 | 合约相信了可被操纵的数据 | 现货价预言机、闪电贷、签名重放 | [08](08-oracle-flashloan.md)、[09](09-mev-signatures.md) |
 | ⑤ 经济设计 | 代码按规格执行，但规格本身可被套利 | 治理攻击、清算漏洞、坏账 | [11](11-defi-economic-security.md) |
-| ⑥ 系统与运营 | 代码之外的环节失守 | 跨链验证、多签私钥、前端篡改、社工、编译器 bug | [12](12-cross-chain-bridges.md)、[18](18-wallet-key-management.md)–[25](25-fund-tracing-response.md)、[27](27-audit-testing-workflow.md) |
+| ⑥ 系统与运营 | 代码之外的环节失守 | 跨链验证、多签私钥、前端篡改、社工、编译器 bug | [12](12-cross-chain-bridges.md)、[20](20-wallet-key-management.md)–[27](27-fund-tracing-response.md)、[31](31-audit-testing-workflow.md) |
 
 > 💡 注意：真实事故通常是**多类叠加**。例如 2023 年 Euler 事故 = 业务逻辑缺陷（⑤）+ 闪电贷放大（④）。审计时不能只按清单逐项打勾。
 
@@ -126,8 +126,8 @@ flowchart LR
 **读图要点：**
 
 - 左边是"链本身和你读链的方式"，右边是"人、设备和流程"。
-- 社工常常是入口，私钥或前端是落点。所以 18、20、21 章要一起读。
-- 局限：AI 同时出现在攻防两边，它不是独立的攻击面，而是放大器，见 [26 章](26-ai-web3-security.md)。
+- 社工常常是入口，私钥或前端是落点。所以 20、22、23 章要一起读。
+- 局限：AI 同时出现在攻防两边，它不是独立的攻击面，而是放大器，见 [29 章](29-ai-web3-security.md)。
 
 ---
 
@@ -177,7 +177,7 @@ flowchart TD
   D -- "外部数据" --> F["数据可信度风险<br/>08 / 09 章"]
   D -- "特权角色" --> G["权限风险<br/>05 / 10 章"]
   D -- "数学运算" --> H["精度风险<br/>06 章"]
-  E & F & G & H --> I["测试：模糊测试 + 不变量测试<br/>27 章"]
+  E & F & G & H --> I["测试：模糊测试 + 不变量测试<br/>31 章"]
 ```
 
 **读图要点：**
@@ -213,7 +213,7 @@ flowchart TD
 **读表要点：**
 
 - 早期事故集中在**代码漏洞**（重入、溢出）。编译器和库成熟后，这类漏洞减少。
-- 近年最大损失转向**跨链桥**和**运营安全**（私钥、多签、前端、社工、内部人）。代码审计覆盖不到这些环节，见第六篇 18–25 章。2026 年 10 月 Binance 一起事件的损失，超过此前任何单起事故的 4 倍（见 [23 章](23-custody-exchange-ops.md) 5.2 节）。
+- 近年最大损失转向**跨链桥**和**运营安全**（私钥、多签、前端、社工、内部人）。代码审计覆盖不到这些环节，见第六篇 20–28 章。2026 年 10 月 Binance 一起事件的损失，超过此前任何单起事故的 4 倍（见 [25 章](25-custody-exchange-ops.md) 5.2 节）。
 - 数学精度类漏洞没有消失。2025 年 Balancer 事故说明，成熟协议也会在舍入方向上出错。
 
 全部案例的筛选和对比，打开 [incident-explorer.html](../interactive/incident-explorer.html)。
@@ -245,7 +245,7 @@ flowchart TD
 | 链专题 | 以太坊、BNB Chain、TRON、Mantle 的差异和案例 | [C00](../chains/C00-ethereum.md) | 部署或接入这些链的人 |
 | 评估篇 | 方法、定级、报告、尽调、复现、应急 | [A01](../assessment/A01-methodology.md)–[A11](../assessment/A11-blockchain-system-testing.md)，模板 [T01](../templates/T01-intake-checklist.md)–[T07](../templates/T07-staff-anti-social-engineering.md) | 要做评估并交付结论的人 |
 | Web3 安全训练营 | 从零基础走到能独立交付审计报告：主线 8 个阶段（整装待发、初窥门径、小试牛刀、渐入佳境、独当一面、庖丁解牛、追本溯源、登堂入室），链下赛道 L1 守好家门、L2 固若金汤；每个阶段有导读，列出要掌握的主题 | [B00 路线](../bootcamp/B00-roadmap.md)–[B78 附录](../bootcamp/B78-glossary-resources.md) | 准备做智能合约审计的人，包括没写过合约的新手 |
-| 2026 专题 | 2026 年的签名路径与签名服务架构 | [29](29-signing-path-2026.md) | 负责签名系统、托管和钱包的人 |
+| 2026 专题 | 2026 年的签名路径与签名服务架构 | [33](33-signing-path-2026.md) | 负责签名系统、托管和钱包的人 |
 
 **读表要点：**
 

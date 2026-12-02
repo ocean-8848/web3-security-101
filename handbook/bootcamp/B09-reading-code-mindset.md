@@ -258,9 +258,9 @@ LunchPool 只有 62 行，一遍逐函数阅读就能找到大部分问题。几
 
 ## 5. 常见攻击向量
 
-常见攻击向量的学习地图见 [27 章第 5 节一页审计速查表](../chapters/27-audit-testing-workflow.md)。表中每一类都有关键问题和对应章节。后面的靶场按这张表逐类展开。
+常见攻击向量的学习地图见 [31 章第 5 节一页审计速查表](../chapters/31-audit-testing-workflow.md)。表中每一类都有关键问题和对应章节。后面的靶场按这张表逐类展开。
 
-本训练营的检查项用前缀区分类别：重入 REN、访问控制 ACC、算术与精度 ARI、外部调用与代币 EXT、预言机与闪电贷 ORA、MEV 与签名 MEV、代理升级 UPG、经济逻辑 DFI、跨链桥 BRG。密钥与签名流程属于运营风险，见主线 [18](../chapters/18-wallet-key-management.md) 和 [23](../chapters/23-custody-exchange-ops.md)。
+本训练营的检查项用前缀区分类别：重入 REN、访问控制 ACC、算术与精度 ARI、外部调用与代币 EXT、预言机与闪电贷 ORA、MEV 与签名 MEV、代理升级 UPG、经济逻辑 DFI、跨链桥 BRG。密钥与签名流程属于运营风险，见主线 [20](../chapters/20-wallet-key-management.md) 和 [25](../chapters/25-custody-exchange-ops.md)。
 
 ---
 
@@ -299,7 +299,7 @@ LunchPool 只有 62 行，一遍逐函数阅读就能找到大部分问题。几
 
 ## 9. 相关章节
 
-- [27 审计与测试](../chapters/27-audit-testing-workflow.md)
+- [31 审计与测试](../chapters/31-audit-testing-workflow.md)
 - [B02 学习心法](B02-study-method.md)、[B13 第 1 次审计：NoteBox](B13-audit-1-notebox.md)、[B14 写好一个发现](B14-writing-findings.md)
 - 交互实验：[审计自查清单](../interactive/audit-checklist.html)
 - 下一章：[B10 CTF 入门关卡](B10-ctf-practice.md)

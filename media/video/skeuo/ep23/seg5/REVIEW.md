@@ -1,17 +1,22 @@
-start: CAMS.signC (= seg4 end; C-zone objects placed: sign, dbLedger, shield, rack, hsm, container, 提现单, three defence plaques)
-end: CAMS.freezeD (static, = seg6 cam0)
+start: CAMS.counterF
+end: CAMS.gateB
 
-# ep23 seg5 ⑤ 检查站 — review
+# ep23 seg5 自审
 
-- termCards: 术语卡 2 张：OFAC@37.18s×3.6s，混币器@46.21s×3.6s
-- hyperframes check: 0 errors. Warnings: composition_file_too_large (generated file), line_unread on the segbase title-card subtitle (default title timing), dead_stretch 73.15–77.01 s (L14 tail; flash/bump on passport gap added, the checker still flags it).
-- layout_lint: 版面检查通过
-- Snapshots viewed: 2 contact sheets (12 frames).
+- 术语卡 report：术语卡 4 张：独立解码@12.31s×3.6s，一次性环境@28.11s×3.6s(左下)，带外确认@43.32s×3.6s，npm@75.41s×3.6s
+- hyperframes check：0 error。警告：文件过大、旁白比时长短 0.06s、标题卡副标题停留 1.53s（segbase 默认）、几处小字低于 28px（lab-sm、小窗标题）
+- layout_lint：版面检查通过
+- 看图：2 张拼图（12 帧）
 
-Camera: signC → gateD (L0) → freezeD (L15) → gateD (L22, OFAC row struck, gauge still high; L23 gray coin through ②/④) → freezeD at LS23+3.1 (ends ~127.3 s, before the 1 s hold).
+## 镜头
+counterF →(L0) isoC →(L5) flowD →(L9) chequeD（段内）→(L10) flowD →(L11) gateB →(L12) hireB →(L13) boardB（段内）→(L16) gateB，末尾静止
 
-Notes / unresolved
-- freezeD (shared preset) frames objects quite small; dot matrices and review boxes read small. Not changed (layout.mjs is shared, seg6 starts there).
-- seg4 is not built yet: the C-zone first frame is reconstructed from layout positions; seg4's event board (EVENT_C / DOTS_C) is not placed here.
-- Gas gauge keeps its E/F dial; "风险" label only (no scale2 swap to 低/高).
-- Back "围墙" is native SVG (green strip with one gap + red dashed box) behind the four checkpoints.
+## 段内补充
+- 段内镜头 chequeD、boardB；段内位置：办公电脑旁私钥、签名专用小笔记本、外部项目包裹、放大的支票（scale 1.4）、L9 四个角色（第四名签名人在本段补）+ 第五个人、沙漏、D 区告警灯、权限板边缘四张小卡
+- 开场 F 区放了柜台、用户数据、攻击者、运营电脑、运营钱包、告警灯；E 区放了会议桌、笔记本、高管、热钱包（镜头路过）
+
+## 未解决
+- seg4 还没写完，F 区开场状态（现金是否递出、点阵是否还在）没法和 seg4 末帧逐项对齐，需统筹拼接时核对
+- hireB 里护照偏小，三行核验主要靠右侧勾选卡表达
+- chequeD 画面里公章、电话挨着支票，略挤；红叉落在"审计"格
+- 权限板边缘小卡（scale 0.4）很小，靠标签识别

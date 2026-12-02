@@ -1,17 +1,18 @@
-start: CAMS.panelB
-end: CAMS.kycC
+start: CAMS.weakC (= seg3 end; C stalls, docs, phone, SIM, bucket, letters, magnifier placed from layout.mjs under the title card)
+end: CAMS.courtD (static from L23, = seg5 cam0)
 
-# ep26 seg4 自审
+# ep26 seg4 review
 
-- 镜头：panelB（开场 B 区运维面板角物件已放：funcPanel、攻击者、3 封回复信、55.5 ETH 币、台秤、3 枚代币 + "运维面板""钱包状态"标签）→ L0 meetC → L4 段内镜头 meetLap（笔记本 + 员工 + 扩展包裹）→ L7 kycC，静止到段尾。
-- 术语卡 report：`术语卡 3 张：归因@39.56s×3.6s，KYC@47.51s×3s，活体检测@50.66s×3.6s；注意：活体检测 推迟 2.65s`
-- `hyperframes check`：0 error。warning：标题卡副标题 line_unread（segbase 标题卡固定时长）、5 处 dead_stretch（10.9–14.2、14.7–18.3、63.6–67.3、69.9–73.5、74.0–77.4s；加了 bump 后数字没变，未再追）、文件过大、音频长度差 0.06s。
-- `layout_lint`：版面检查通过。
-- 看图：2 张 contact sheet（11 帧）。
+- termCards: 术语卡 5 张：去匿名化@5.51s×3.6s，ENS@44.45s×3.6s，启发式规则@49.82s×3.6s，CoinJoin@62.04s×3.6s，混币器@74.64s×3.6s (none deferred or short)
+- hyperframes check: passed, 0 errors. Warnings: overlapping tween on a `rect` at 0 s (from kit runtime), file size, narration 0.08 s shorter than the slot, 3 dead_stretch hints (11–14 s while the magnifier sweeps, 89–92 s, 104–107 s; the sweep was confirmed visually, so these are detector noise or short holds)
+- layout_lint: 版面检查通过
+- Images viewed: 3 contact sheets
 
-## 偏离 BRIEF / 未解决
+## Local additions
+- Camera `plazaL` = plazaD refit into [100,290,1400,860] so the right column holds the "五种方法" list card (L3–L10). It also covers the grey "真人" figure and the L4 tx node.
+- Native SVG: tx nodes, dashed links and rings, red X, the "源代码" folder. Extra positions are REAL, TX1, PAY, REAL2, UC and SRC (zone-D-local, in build-story).
 
-- 六封钓鱼信的语种合成一个标签"中 / EN / 日 / 한 / ES / FR"（分开放会互相重叠）。
-- L17"拒绝"章：会议室的红包裹不在 kycC 画内，所以在开户台旁另放了一只小红包裹（0.6），上面弹绿色"拒绝"。
-- seg3 写这段时还没完成，开场 B 区物件的状态（台秤读数、标签）按默认画，未必和 seg3 末帧完全一致；标题卡和交叉淡化会盖住这个切换。
-- kycC 是全区镜头，相机、护照、点阵在 1080p 下偏小，但都认得出；没有改 shared 镜头。
+## Known / unresolved
+- The CoinJoin people (black) stay visible at the bottom-left edge of courtD. The red overlays fade out at L15.
+- The "Bitcoin Fog" label stays on until the end. This is intentional because it names the mixer.
+- The amounts on the mixer in L8 are written as "等额进 / 等额出", not as numbers.

@@ -40,6 +40,6 @@
 - ep04：seg2、seg4、seg5b
 - ep05：seg2、seg3、seg5a、seg5b
 - ep06：seg2、seg5a、seg5b
-- ep29：seg5a、seg5b（流程特殊，见专门说明）
+- ep33：seg5a、seg5b（流程特殊，见专门说明）
 
 只改本集目录。不改 kit/ 和其他集，不提交 git。

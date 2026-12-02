@@ -1,18 +1,17 @@
-start: CAMS.laptopC (= seg1 end; work laptop on a normal code screen, 作业 parcel beside it, no attacker)
-end: CAMS.wide (static; = seg3 cam0)
+start: CAMS.quizA (= seg1 end; L0 pans left to signB)
+end: CAMS.delegB (static; seg3 cam0 should be delegB, then move right to shopC at L0)
 
 # ep21 seg2 review
 
-- termCards report: 术语卡 2 张：多签@21.75s×3.6s，前端@54.97s×3.6s
-- hyperframes check: 0 errors. Warnings: file size, narration 0.08 s shorter than the slot, and the title-card subtitle under its read floor. All three come from the segbase template.
-- layout_lint: 版面检查通过
-- Images viewed: 1 contact sheet (2, 14, 30, 46, 51, 58, 98 s)
+- termCards: 授权@5.47s×3.6s，Gas@39.27s×3.6s，链下签名@44.39s×3.6s，NFT@53.36s×3s，Permit2@56.52s×3.6s，EIP-7702@61.57s×3.6s，owner@91.95s×3.6s
+- hyperframes check: 0 errors. The warnings left are line_unread on the default title-card subtitle (segbase), composition_file_too_large, clip_media_fit (narration 124.48 s vs slot 124.54 s), and dead_stretch (kit SVG animation).
+- layout_lint: passes (checked every 0.5 s up to 124.5 s).
+- Images viewed: 2 contact sheets (9 frames + 4 frames).
 
-## Shot path
-laptopC → L0 deskC → L3 signD → L6 vaultD (metaphor: three doors, keys, letters; key frame L8 at about 44–47 s) → L10 signD (shared frontend, threshold) → L11 wide (five slots, red rings A/A/E/F/B, 防的是手法).
-
-## Notes / unresolved
-- The world is drawn for all zones so the wide end frame is populated. Left out: PASS_A, ENV_A, GRASS, LEAVE-adjacent extras, ISO, SHIELD_C, BROWSER_C, HWKEY_C, CHEQUE, PHONE_D and SEAL. Seg3 may add some of them, which would make a small difference at the wide start.
-- Added in this segment and present at the end: a second parcel in A (L13 "任务", since seg1 moved its parcel to C), ATK_B attacker grown at L16, the B passport (PASS_B, normal) and the attacker at F. The rings, slots and number labels are screen or overlay elements, so they won't carry over into seg3's first frame.
-- Opening state matches seg1's written end: normal screens, no attacker, nothing fades back at L0. seg1's shrunken question card (top-right) is screen-layer and not carried here.
-- At wide (0.155) the objects are tiny. The rings carry the L12–L16 beats.
+## Notes / deviations
+- Continuity: the A objects visible at the end of seg1 (dispatchDesk, both addrPlates, attacker, clock) are rebuilt statically. Labels 真实收款方 / 投毒地址 / "?" start shown and fade out at L0. The seg1 quiz card is not reproduced; the title card covers 0–1.6 s.
+- L4: the doc has no flip helper, so the flip is a GSAP scaleX 0→1 pulse plus a red world label "背面：同意交出房门钥匙". The key flies to a red "持单人" label beside the parcel.
+- L11: "the attacker submits it on chain" is shown as a copy of the permit cheque sliding onto the chain end, labelled "别人代为提交". The attacker person does not walk over.
+- L25: on delegB the phone is out of frame, so the "可信设备" is a kit hwWallet next to the delegate tag. Its screen switches from hex to the spender / 额度 / 期限 fields, and a magnifier slides in.
+- L17 key frame uses a segment-only camera, loginB (phone + approve/permit cheques + chain + gas pump).
+- In vaultB (L20) the owner→攻击者 label and the 5547 万 dot legend nearly touch. Lint passes.

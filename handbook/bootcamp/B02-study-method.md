@@ -173,7 +173,7 @@ sequenceDiagram
 | 寻门而入 / 倚门而歌 | 入门 CTF、进阶 CTF | [B10](B10-ctf-practice.md)（入门）、[B24](B24-defi-ctf.md)（DeFi） |
 | 倚门而歌 | DeFi 基础、AMM、借贷、其他头部协议 | [B17](B17-defi-basics.md)、[B18](B18-dex-amm.md)、[B20](B20-lending-cdp.md)、主线 [08](../chapters/08-oracle-flashloan.md) |
 | 倚门而歌 | 读源码 | [B09](B09-reading-code-mindset.md)、[B35](B35-case-method.md) |
-| 倚门而歌 | DeFi 风险与事件 | 主线 [11](../chapters/11-defi-economic-security.md)、[28](../chapters/28-incident-casebook.md) |
+| 倚门而歌 | DeFi 风险与事件 | 主线 [11](../chapters/11-defi-economic-security.md)、[32](../chapters/32-incident-casebook.md) |
 | 倚门而歌 | 审计报告 | [B14](B14-writing-findings.md)、[A02](../assessment/A02-risk-rating-reporting.md) |
 | 融会贯通 | EVM 深入、Gas 优化 | [B45](B45-yul-opcodes.md)、[B46](B46-calldata-memory.md)、[B47](B47-gas.md) |
 | 融会贯通 | 经济模型、拆解复杂协议 | [B22](B22-economics-governance.md)、[B23](B23-complex-protocols.md) |

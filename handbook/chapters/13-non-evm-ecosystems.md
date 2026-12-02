@@ -124,11 +124,13 @@ flowchart LR
 
 </details>
 
+> 🧪 动手验证：打开[链迁移风险检查器](../interactive/chain-porting-lab.html)，勾选默认以太坊假设并对比跨链风险清单；再对照[Solana 靶场](../../code/non-evm/solana-vault/README.md)与[Sui Move 靶场](../../code/non-evm/sui-move-lending/README.md)，记录非 EVM 链新增的两项必查点。
+
 ## 4. 防御方法：交易所接入新链的检查清单
 
 | 类别 | 检查项 |
 |---|---|
-| 交易模型 | 失败交易会不会上链？交易结果字段叫什么？实际到账金额怎么读？（见 [23 章](23-custody-exchange-ops.md) 3.2 节） |
+| 交易模型 | 失败交易会不会上链？交易结果字段叫什么？实际到账金额怎么读？（见 [25 章](25-custody-exchange-ops.md) 3.2 节） |
 | 资产识别 | 代币由什么唯一标识：合约地址、mint 地址、对象类型、denom？是否有同名假币？ |
 | 账户模型 | 充值地址是否需要预先创建（例如 Solana 的关联代币账户）？是否需要租金或最低余额？ |
 | 最终性 | 多少个区块或多长时间后不可回滚？历史上是否发生过停链或回滚？ |
@@ -174,7 +176,7 @@ flowchart LR
 
 - 2025 年 5 月 22 日，Cetus 被攻击。漏洞不在 Cetus 的业务代码，而在它依赖的开源数学库。
 - "Move 是安全语言"的假设在这里失效：位移溢出不会自动中止。
-- Sui 验证者冻结了约 1.62 亿美元，治理投票后转入共管多签用于赔付。链级冻结的争议见 [25 章](25-fund-tracing-response.md) 5.2 节。
+- Sui 验证者冻结了约 1.62 亿美元，治理投票后转入共管多签用于赔付。链级冻结的争议见 [27 章](27-fund-tracing-response.md) 5.2 节。
 - 教训：审计范围必须覆盖数学依赖库。
 - 来源：[Dedaub](https://dedaub.com/blog/the-cetus-amm-200m-hack-how-a-flawed-overflow-check-led-to-catastrophic-loss/)、[The Block](https://www.theblock.co/post/355795/sui-dex-cetus-open-source-library-flaw-smart-contract-223-million-usd-exploit)、[Cyfrin](https://www.cyfrin.io/blog/inside-the-223m-cetus-exploit-root-cause-and-impact-analysis)、[资损 101](../../web3-loss-101/index.html#c-cetus)
 
@@ -223,7 +225,7 @@ flowchart LR
 ### 5.7 SDK 供应链：@solana/web3.js（2024 年 12 月）
 
 - npm 维护者被钓鱼，两个恶意版本被植入私钥外传代码，约 5 小时后撤下。只影响直接在代码里处理私钥的后端和机器人，损失约 16 万美元。
-- 教训：链官方 SDK 也是供应链。签名服务不应与业务代码共用依赖，见 [20 章](20-frontend-dns-supply-chain.md)。
+- 教训：链官方 SDK 也是供应链。签名服务不应与业务代码共用依赖，见 [22 章](22-frontend-dns-supply-chain.md)。
 - 来源：[The Register](https://www.theregister.com/2024/12/05/solana_javascript_sdk_compromised/)、[GitLab 漏洞库](https://advisories.gitlab.com/npm/@solana/web3.js/CVE-2024-54134/)
 
 ---

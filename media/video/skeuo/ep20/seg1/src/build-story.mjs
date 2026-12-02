@@ -1,174 +1,159 @@
-// ep20/seg1「① 地址栏是对的」— 画面生成脚本（kit/segbase.mjs）。运行：node src/build-story.mjs
-// 读 kit/SEGBASE.md。起始镜头 CAMS.userE（BRIEF）。
+// ep20/seg1「① 钥匙都在」— 画面生成脚本（kit/segbase.mjs）。运行：node src/build-story.mjs
+// 读 kit/SEGBASE.md。起始镜头 CAMS.vaultA（BRIEF）。ends static on CAMS.walletsA
 // 可用镜头（shared/layout.mjs 的 CAMS）：
-//   devA         A 开发者工位：桌 + 开发者 + Docker + 代码仓库 + 会话令牌（seg5 L3–L5）
-//   depsB        B 依赖传送带 + npm 牌 + 锁 + 维护者 / 攻击者 / 钓鱼邮件（seg4 L0–L5, L21）
-//   buildB       B CI 机柜 + 离职清单 + 传送带（seg4 L6–L13）
-//   hostC        C S3 桶（+ 第一台边缘节点、放大镜）（seg5 L6）
-//   cdnC         C 边缘节点 ×3 + CDN 牌 + API Key + 5 小时沙漏 + 哈希日志（seg4 L14–L24 终点；seg5 起点）
-//   dnsD         D 路牌 + 两台机柜（+ 两张证书）（seg3 L0–L8）
-//   regD         D 注册商柜台 + 牌 + 攻击者 + 迁移时钟（seg3 L9–L16）
-//   guardD       D 两把锁 + 硬件密钥 + 告警灯 + 备用域名牌 + 路牌（seg3 L17–L21 终点；seg4 起点）
-//   userE        E 用户 + 浏览器 + 支票 + 钱包（+ 点阵）（seg1 起点 L0–L5；seg6 L0）
-//   barE         E 地址栏 + 锁特写，右侧留题卡位（seg1 L9–L11 终点；seg6 L8）
-//   contractE    E 用户 + 浏览器 + 合约（seg1 L6–L8；seg2 起点 L0–L5）
-//   bankE        E 银行柜台比喻：柜台 + 金库 + 账本 + 三封汇款（seg2 L6–L10）
-//   E            E 全区（seg6 L5–L7、L11 拉开）
-//   msigF        F 多签全景（seg5 L0–L2）
-//   signF        F 签名人 + 硬件钱包 + Safe 前端 + Bybit 牌（seg5 L7–L10, L17–L19）
-//   coreF        F 保险柜 + 实现合约 + 门槛表（seg5 L11–L16）
-//   toolF        F 独立工具 + 盾牌 + 关卡（+ 第三台硬件钱包，比哈希）（seg5 L20–L23 终点；seg6 起点）
-//   A            各区全景（zone framings; seg5 L0 / L7 pans pass through them）
+//   wide         全景：钥匙街五个区（seg6 L13–L14 → 结束卡）
+//   A            A 冷钱包金库中景：金库 + 门槛表 + 六个签名人（区全景）
+//   vaultA       近景：金库 + 门槛表 + 牌子 + 点阵（seg1 起点 L0–L2；seg4 L0–L1；seg6 L9–L12）
+//   signersA     A 六个签名人 + 钥匙 + 硬件钱包 + 签名界面（seg1 L3–L7）
+//   walletsA     A 六台硬件钱包特写，右上留题卡位（seg1 L8–L11 终点；seg2 起点前）
+//   schemesB     B 五个展柜全景（seg2 L0–L4）
 //   B            
+//   softB        B 软件钱包 + 硬件钱包展柜 + 助记词板 + 密码转盘（seg2 L5–L8；seg6 L5–L8）
+//   multiB       B 多签 + MPC 展柜 + 拼图（seg2 L9–L12）
+//   hsmB         B HSM 展柜 + 盲签表头（seg2 L13–L17）
+//   keyB         B 比喻钥匙（原钥匙 + 红钥匙）+ 多签展柜（seg2 L18–L24 终点；seg3 起点前）
+//   lineC        C 流水线全景（seg3 L0–L1）
 //   C            
-//   D            
-//   F            
-//   wide         发布街全景：A → F 全部（seg2 L11–L15 终点；seg3 起点；seg6 L12 结束卡）
+//   genC         C 生成站（seg3 L2–L10）
+//   storeC       C 存储站（seg3 L11–L15）
+//   releaseC     C 发布站（seg3 L16–L20）
+//   backupC      C 备份站：MPC 节点 + 云账户框 + CEO（seg3 L21–L27 终点）
+//   D            D 签名台全景
+//   uiD          D 签名界面 vs 实际交易 + 恶意合约（seg4 L2–L10）
+//   checkD       D 哈希漏斗 + 大号硬件钱包 + 放大镜 + 自己的设备 / 时钟 / 电话（seg4 L11–L17）
+//   desksD       D 三个工位 + 两块来源牌（seg4 L18–L19 终点；seg5 起点前）
+//   tiersE       E 三层全景：冷 / 温 / 热 + 水位 + 限额 + 用户（seg5 L0–L7）
+//   E            
+//   hsmE         E HSM + 签名服务器 + 风控盾牌 + 热钱包（seg5 L8–L15）
+//   flowE        E 提现单 + 审批记录 + 风控链（seg5 L16–L20 终点）
+//   rolesE       E 角色板（seg6 L0–L4）
 import { segInit, codeCard, codeRowY, ck, kw, evt, gtag, at, Wp, f } from "../../../kit/segbase.mjs";
 import * as O from "../../../kit/objects.mjs";
-import * as X from "../../kit-ext/objects-ext.mjs";
 import * as E1 from "../../../ep01/kit-ext/objects-ext.mjs";
-import * as E9 from "../../../ep09/kit-ext/objects-ext.mjs";
+import * as E2 from "../../../ep02/kit-ext/objects-ext.mjs";
+import * as E5 from "../../../ep05/kit-ext/objects-ext.mjs";
+import { G } from "../../../kit/iso.mjs";
 import * as L from "../../shared/layout.mjs";
-// ends static on CAMS.barE
 
-const S = segInit(import.meta.url, { cams: L.CAMS, ext: [X, E1, E9] });
+const S = segInit(import.meta.url, { cams: L.CAMS, ext: [E1, E2, E5] });
 const { A, put, add, lb, pin, up, LS, LE, w, we } = S;
 
-// ---------------------------------------------------------------- 世界物件（put(key, 位置, 物件(位置, { id: key }))）
-// street: road strip + pipe (continuity with the other segments)
-{
-  const R = L.ROAD, q = [[R.u0, R.v0], [R.u1, R.v0], [R.u1, R.v1], [R.u0, R.v1]].map(([u, v]) => Wp(u, v).map(f).join(",")).join(" ");
-  add(L.BROWSER, `<polygon points="${q}" fill="#dcd7cc" stroke="#c9c2b4" stroke-width="2"/>`, -200000);
-}
-put("pipe", L.PIPE.o, E1.pipe(L.PIPE.o, { id: "pipe", pts: L.PIPE.pts, r: 7 }), -100000);
+// 不支持 scale 的物件：绕地面点包一层并换算 anchors（SEGBASE 常见坑 1）
+const putK = (key, o, r, k, dy = 0, extra = {}) => {
+  const [gx, gy] = at(o), sc = (p) => [gx + (p[0] - gx) * k, gy + (p[1] - gy) * k];
+  put(key, o, r, dy, { ...extra, wrap: (svg) => `<g transform="translate(${gx},${gy}) scale(${k}) translate(${-gx},${-gy})">${svg}</g>` });
+  for (const n of Object.keys(A[key])) if (Array.isArray(A[key][n]) && typeof A[key][n][0] === "number") A[key][n] = sc(A[key][n]);
+};
+const loc = (X, Y) => { const q = G(X, Y); return { u: Math.round(q.u), v: Math.round(q.v) }; };
+const LONE = loc(-330, 40);            // 段内：L1 单独靠近金库的那把钥匙
+const DIAL = loc(640, -60);            // 段内：L7 小号密码转盘（金库右侧，门槛表外）
+const SEALP = loc(330, 600);           // 段内：L4 签名界面旁的公章
 
-// hero browser: address bar typed by hand (title ""), green lock overlay, page = Curve page, page2 = clone (same bar + lock, red 授权)
-const DOM = "curve.fi", CW = 10.4, AX = 114;
-const lockG = `<rect x="90" y="11" width="20" height="20" fill="#ffffff"/><path d="M96 17v-2a4 4 0 0 1 8 0v2M94 17h12v9h-12z" fill="#e3f4ea" stroke="#1f9d55" stroke-width="2.4"/>`;
-const letters = (typed) => [...DOM].map((ch, i) => `<text ${typed ? "" : `id="brw-ch${i}" opacity="0" `}x="${f(AX + i * CW)}" y="27" font-family="JetBrains Mono, Menlo, monospace" font-size="17" font-weight="700" fill="#1c1c1c">${ch}</text>`).join("");
-const ticks = [...DOM].map((_, i) => `<path id="brw-tk${i}" opacity="0" d="M${f(AX + i * CW + 1)} 36.5l2.4 2.4l4.4-4.6" fill="none" stroke="#1f9d55" stroke-width="2" stroke-linecap="round"/>`).join("");
-const body = (btn) => `<rect x="12" y="54" width="356" height="234" rx="8" fill="#f2f8fb"/>
-  <circle cx="44" cy="86" r="16" fill="none" stroke="#1d93ba" stroke-width="5"/><circle cx="44" cy="86" r="7" fill="#1d93ba"/>
-  <text x="70" y="96" font-family="Inter, sans-serif" font-size="28" font-weight="900" fill="#1c1c1c">Curve</text>
-  <rect x="28" y="120" width="320" height="64" rx="10" fill="#ffffff" stroke="#ddd6c9" stroke-width="2"/>
-  <rect x="44" y="136" width="150" height="11" rx="5.5" fill="#ddd6c9"/><rect x="44" y="158" width="210" height="11" rx="5.5" fill="#ddd6c9"/>${btn}`;
-const btnSvg = (gid, fill, text, hidden) => `<g id="${gid}"${hidden ? ' opacity="0"' : ""}><rect x="28" y="204" width="320" height="64" rx="12" fill="${fill}"/>
-  <text x="188" y="247" text-anchor="middle" font-family="Inter, sans-serif" font-size="28" font-weight="900" fill="#ffffff">${text}</text></g>`;
-const page = body(btnSvg("brw-b1", "#1d93ba", "连接钱包") + btnSvg("brw-b2", "#1d93ba", "授权", true)) + letters(false) + ticks + `<g id="brw-lk" opacity="0">${lockG}</g>`;
-const page2 = body(btnSvg("brw-b3", "#e0453a", "授权")) + letters(true) + lockG;
-put("brw", L.BROWSER, O.browserWin(L.BROWSER, { id: "brw", title: "", page, page2 }));
-put("usr", L.USER, O.person(L.USER, { id: "usr", role: "signer", scale: 0.6 }));
-const scr1 = `<rect x="0" y="0" width="76" height="26" fill="#ece7dd"/><text x="38" y="18" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#5f5a50">钱包</text>
-  <text x="38" y="52" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#5f5a50">余额</text>
-  ${[0, 1, 2].map((i) => `<ellipse cx="38" cy="${96 - i * 12}" rx="20" ry="7" fill="#e8b84a" stroke="#a9792a" stroke-width="1.6"/>`).join("")}`;
-const scr2 = `<rect x="0" y="0" width="76" height="150" fill="#fdeae7"/><text x="38" y="52" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#c3352b">余额</text>
-  <text x="38" y="104" text-anchor="middle" font-family="Inter, sans-serif" font-size="44" font-weight="900" fill="#e0453a">0</text>`;
-put("ph", L.PHONE, O.phone(L.PHONE, { id: "ph", screen: scr1, screen2: scr2 }));
-put("chq", L.CHEQUE, E9.cheque(L.CHEQUE, { id: "chq", scale: 0.9, title: "授权", amount: "额度", signed: false, labels: ["spender", "额度", "代币", "截止", "用途"] }), 0, { grow: true });
-put("vm", L.VEND, E1.vending(L.VEND, { id: "vm", scale: 0.7, sign: "已审计", glow: true }));
-// red dashed frame around the hero browser (L7–L8)
-{
-  const [x0, y0, x1, y1] = L.world.rects.browser;
-  add(L.BROWSER, S.hid("brwfr", `<rect x="${f(x0 - 14)}" y="${f(y0 - 14)}" width="${f(x1 - x0 + 28)}" height="${f(y1 - y0 + 28)}" rx="18" fill="none" stroke="#e0453a" stroke-width="6" stroke-dasharray="18 12"/>`), 5000);
-}
-// 57 red dots (1 dot ≈ 1 万美元), on screen-facing grid at DOTS_E
-const [dx, dy] = at(L.DOTS_E);
-const DOTS = []; for (let i = 0; i < 57; i++) DOTS.push(`<circle class="dot57" cx="${f(dx + 14 + (i % 15) * 26)}" cy="${f(dy + 14 + Math.floor(i / 15) * 26)}" r="9" fill="#e0453a"/>`);
-add(L.DOTS_E, S.hid("dots", DOTS.join("")), 400);
-// red coins drifting away from the user (L4)
-const [ux, uy] = A.usr.center;
-const COINS = [0, 1, 2, 3, 4, 5].map((i) => `<g id="coin${i}"><circle cx="${f(ux + 30 + (i % 3) * 18)}" cy="${f(uy - 10 + Math.floor(i / 3) * 22)}" r="11" fill="#f2b8b2" stroke="#e0453a" stroke-width="3"/></g>`);
-add(L.USER, S.hid("coins", COINS.join("")), 300);
+// ---------------------------------------------------------------- 世界物件（put(key, 位置, 物件(位置, { id: key }))）
+put("safe", L.SAFE_A, O.safe(L.SAFE_A, { id: "safe", gold: false, plate: "WazirX 冷钱包" }));
+put("meter", L.METER_A, E5.thresholdMeter(L.METER_A, { id: "meter", max: 6, th: 4, thText: "6 选 4", level: 0 }));
+put("board", L.BOARD_A, E1.signBoard(L.BOARD_A, { id: "board", style: "plate", text: "冷钱包 · 大部分资产", size: 34 }), 0, { grow: true });
+L.SIGNERS_A.forEach((q, i) => put("sg" + i, q, O.person(q, { id: "sg" + i, role: "signer", scale: q.scale }), 0, { grow: true }));
+L.KEYS_A.forEach((q, i) => {
+  add(q, S.hid("glow" + i, `<ellipse cx="${at(q)[0]}" cy="${at(q)[1]}" rx="70" ry="30" fill="#1f9d55" opacity="0.35"/>`), -2);
+  putK("ky" + i, q, O.key(q, { id: "ky" + i }), q.scale, 0, { grow: true });
+});
+L.WALLETS_A.forEach((q, i) => put("hw" + i, q, O.hwWallet(q, { id: "hw" + i, screenText: "确认?" }), 0, { grow: true }));
+putK("lone", LONE, O.key(LONE, { id: "lone" }), 0.6, 0, { grow: true });
+putK("ui", L.UIWIN_A, O.browserWin(L.UIWIN_A, { id: "ui", title: "签名界面", heading: "新交易" }), L.UIWIN_A.scale, 0, { grow: true });
+putK("stp", SEALP, O.seal(SEALP, { id: "stp", stamped: false, text: "签名", markText: "核准" }), 0.5, 0, { grow: true });
+put("atk", L.ATK_A, O.person(L.ATK_A, { id: "atk", state: "attacker", scale: L.ATK_A.scale }), 0, { grow: true });
+putK("dial", DIAL, E2.comboDial(DIAL, { id: "dial", rings: 8 }), 0.55, 0, { grow: true });
+// 红信封：从签名界面后方滑进金库
+add(L.UIWIN_A, S.hid("ltrH", E1.letter(L.UIWIN_A, { id: "ltr", state: "attacker" }).svg), -10);
+// 23 点红点阵（每点约 1000 万美元）
+const [dx0, dy0] = at(L.DOTS_A), dots = [];
+for (let i = 0; i < 23; i++) dots.push(`<circle cx="${dx0 + 16 + (i % 8) * 32}" cy="${dy0 + 16 + Math.floor(i / 8) * 32}" r="11" fill="#e0453a" stroke="#b8322a" stroke-width="1.5"/>`);
+add(L.DOTS_A, S.hid("dotsA", dots.join("")), 300);
 
 // ---------------------------------------------------------------- 世界标签（默认隐藏，用 pop 出现）
-lb("lb-usr", up(A.usr.top, 6), "用户", "lab-cs lab-sm");
-lb("lb-warn", up(A.brw.top, 6), "✓ 浏览器无警告", "lab-gs lab-sm");
-lb("lb-amt", [dx + 210, dy - 6], "约 57 万美元", "lab-rs");
-lb("lb-dot", [dx + 210, dy + 124], "每点约 1 万美元", "lab-r lab-sm", "t");
-lb("lb-vm", [A.vm.ground[0], A.vm.ground[1] + 12], "合约 · 已审计 ✓ 没变", "lab-gs lab-sm", "t");
-lb("lb-page", [A.brw.top[0] - 120, A.brw.top[1] + 4], "变的是页面", "lab-rs");
+lb("lb-dots", [dx0 + 130, dy0 + 112], "每点约 1000 万美元", "lab-rs lab-sm", "t");
+lb("lb-one", up(A.meter.top, 10), "一把不够", "lab-rs lab-sm");
+L.KEYS_A.forEach((q, i) => lb("tk" + i, up(A["ky" + i].top, 4), "✓", "lab-gs lab-sm"));
+L.WALLETS_A.forEach((q, i) => lb("hwk" + i, up(A["hw" + i].top, 6), "✓ 未泄露", "lab-gs lab-sm"));
+lb("lb-atk", up(A.atk.top, 8), "攻击者 · 没碰钥匙", "lab-rs lab-sm");
+lb("lb-ui", up(A.ui.top, 6), "签名界面", "lab-cs lab-sm");
+lb("lb-dial", up(A.dial.top, 6), `没被破解 ✓${gtag("解读")}`, "lab-gs lab-sm");
 
 // ---------------------------------------------------------------- 屏幕层卡片
-// picture-in-picture of zone D's signpost (L8): this street puts D left of E, so it is an inset, not a camera move
-const SPo = { u: 0, v: 0 }, sp = X.dnsSignpost(SPo, { id: "dnsP", domain: DOM });
-const [sgx, sgy] = at(SPo), [tx, ty] = sp.anchors.tip, [fx, fy] = sp.anchors.tipFlip;
-const inset = `<div id="pip" class="pip hide"><div class="pip-h">域名路口 · DNS</div>
-  <svg viewBox="${f(sgx - 200)} ${f(sgy - 270)} 400 300" width="320" height="240">${sp.svg}
-    <text x="${f(tx + 6)}" y="${f(ty - 22)}" text-anchor="middle" font-family="Inter, sans-serif" font-size="28" font-weight="900" fill="#1f9d55">真服务器</text>
-    <text x="${f(fx - 6)}" y="${f(fy - 22)}" text-anchor="middle" font-family="Inter, sans-serif" font-size="28" font-weight="900" fill="#e0453a">克隆站</text></svg>
-  <div class="pip-f">${gtag("项目方称")} 很可能是 DNS 服务商被黑</div></div>`;
-const quiz = `<div id="qz" class="qz hide"><div class="qz-h">先猜</div>
-  <div id="qz-b" class="qz-b hide"><span class="qz-q">?</span><div>域名对 + 锁也在<br>= 页面是真的？</div></div></div>`;
-const html = evt("ev", `<b>Curve 域名劫持</b> · 2022 年 8 月`, { color: "#e0453a" })
-  + evt("src1", `${gtag("公开报道")} The Block 报道`, { top: 214 })
-  + evt("src2", `${gtag("公开报道")} The Block、ForkLog 报道`, { top: 217 })
-  + inset + quiz;
-const css = `
-  .pip { position: absolute; right: 48px; top: 120px; width: 360px; background: #ffffff; border-radius: 16px; padding: 12px 20px 14px; box-shadow: 0 6px 20px rgba(0,0,0,.12); border-left: 6px solid #e0453a; }
-  .pip-h { font-size: 26px; font-weight: 900; color: #1c1c1c; }
-  .pip svg { display: block; margin: 0 auto; }
-  .pip-f { font-size: 28px; font-weight: 700; color: #3a3832; }
-  .qz { position: absolute; left: 1352px; top: 360px; width: 500px; background: #ffffff; border-radius: 18px; padding: 18px 26px 22px; box-shadow: 0 6px 20px rgba(0,0,0,.12); border-left: 8px solid #2aa3c9; transform-origin: 100% 0%; }
-  .qz-h { font-size: 44px; font-weight: 900; color: #1d93ba; }
-  .qz-b { display: flex; align-items: center; gap: 22px; margin-top: 10px; font-size: 38px; font-weight: 900; line-height: 1.35; color: #1c1c1c; }
-  .qz-q { font-size: 120px; line-height: 1; color: #e0453a; }`;
+const html =
+  evt("ev", "<b>WazirX</b> · 2024 年 7 月 · 约 2.3 亿美元") +
+  evt("src1", "来源 · Halborn 分析", { top: 206 }) +
+  evt("src2", "来源 · 公开材料：未说私钥被导出", { top: 210 }) +
+  kw("kw-gone", "钥匙都在 · <b>钱没了</b>", { x: 560, y: 124, accent: "#e0453a" }) +
+  kw("kw-guess", "<b>先猜</b>", { x: 1440, y: 130, size: 44, accent: "#1d93ba" }) +
+  kw("kw-q", "私钥都没泄露<br>能<b>转走资金</b>吗？", { x: 1440, y: 220, size: 40, accent: "#e0453a" });
+const css = "#kw-q { white-space: normal; line-height: 1.3; }";
 
 // ---------------------------------------------------------------- 词语时刻（w("词语", 句号)）
 const TM = {
-  dom: w("域名", 1), lock: w("锁", 2), warn: w("警告", 2), ask: w("授权", 3), sign: w("签了名", 3),
-  gone: w("转走", 4), loss: w("损失", 5), same: w("一样", 6), page: w("页面", 7), clone: w("克隆", 8), parse: w("解析", 8),
-  noTouch: w("没碰合约", 8), q: w("页面", 10),
+  board: w("冷钱包", 1), one: w("一把钥匙", 1), six: w("六把钥匙", 2), four: w("四把", 2),
+  none: w("没有说", 3), sign: w("一个一个", 4), atk: w("攻击者", 5), signFor: w("替他签了字", 5),
+  keys: w("钥匙都在", 6), gone: w("钱没了", 6), dial: w("数学破解", 7), guess: w("先猜", 8),
+  hw: w("硬件钱包", 9), leak: w("没有泄露", 9), q: w("转走", 10),
 };
+const SIGN = [0, 1, 2, 3].map((k) => TM.sign + k * Math.max(0.35, (LE[4] - TM.sign - 0.5) / 4));
+const ltrFrom = at(L.UIWIN_A), ltrTo = A.safe.ground;
 const t = (x) => f(x);
-const TYPE = (TM.dom + 0.1), STEP = Math.min(0.22, (LE[1] - 0.4 - TYPE) / DOM.length);
 
 S.build({
-  cam0: "userE", sub: "域名对，锁也在，钱没了",
-  grid: { u0: 5400, u1: 9700, v0: -2300, v1: 2100 }, box: [4800, -3000, 2700, 1600],   // 盖住 userE / contractE / barE
+  cam0: "vaultA", sub: "钥匙都在，钱没了",
+  grid: { u0: -2900, u1: 3000, v0: -2900, v1: 3200 }, box: [-1800, -1100, 3800, 2300],   // 盖住 vaultA / signersA / walletsA / A
   shown: [], css, html,
   terms: [
-    { id: "t0", t: "HTTPS", d: "浏览器和网站之间的加密连接", at: w("HTTPS", 2) },
-    { id: "t1", t: "授权", d: "允许别人转走你的代币", at: w("授权", 3) },
-    { id: "t2", t: "解析", d: "把域名换成服务器的地址", at: w("解析", 8) },
+    { id: "t0", t: "多签", d: "需要若干个私钥签名才能执行的链上钱包", at: w("多签", 0) },
+    { id: "t1", t: "冷钱包", d: "放大部分资产、审批最严的钱包", at: w("冷钱包", 1) },
+    { id: "t2", t: "硬件钱包", d: "私钥存在独立芯片里、不离开设备的钱包", at: w("硬件钱包", 9) },
   ],
   // end: 只有全集最后一段才有结束卡
   js: `
       // SHOTS ———— 只写这里。可用：tl CAMS KIT X<NN> $ fadeIn out pop grow draw cam bump flash hot
-      tl.set("#brw-lk", { transformOrigin: "50% 50%" }, 0);
-      // ===== L0 2022 年 8 月，一名用户打开 Curve 的官网。
-      pop("#lb-usr", ${t(LS[0] + 0.2)}); pop("#ev", ${t(LS[0] + 0.3)}); pop("#src1", ${t(LS[0] + 0.9)});
-      // ===== L1 他输入的域名，一个字母都没错。
-      ${JSON.stringify([...DOM])}.forEach((_, i) => { fadeIn("#brw-ch" + i, ${t(TYPE)} + i * ${t(STEP)}, 0.08); fadeIn("#brw-tk" + i, ${t(TYPE + 0.08)} + i * ${t(STEP)}, 0.12); });
-      // ===== L2 地址栏旁边，HTTPS 的锁标志也在，浏览器没有任何警告。
-      pop("#brw-lk", ${t(TM.lock)}); bump("#brw-lk", ${t(TM.lock + 0.35)}, 1.5, 1); pop("#lb-warn", ${t(TM.warn)});
-      // ===== L3 页面请他授权，他签了名。
-      out("#lb-warn", ${t(LS[3] - 0.2)}); out("[id^=brw-tk]", ${t(LS[3] - 0.2)});
-      out("#brw-b1", ${t(TM.ask)}, 0.15); fadeIn("#brw-b2", ${t(TM.ask)}, 0.15); bump("#brw-b2", ${t(TM.ask + 0.2)}, 1.08, 1);
-      grow("chq", ${t(TM.ask + 0.3)}); X9.sign(tl, "chq", ${t(TM.sign)}, 0.8);
-      // ===== L4 签完之后，他的代币被转走。
-      fadeIn("#ph-scr2", ${t(TM.gone)}, 0.3); out("#ph-scr", ${t(TM.gone)}, 0.3);
-      fadeIn("#coins", ${t(TM.gone - 0.1)}, 0.15);
-      [0, 1, 2, 3, 4, 5].forEach((i) => tl.to("#coin" + i, { x: 520 + i * 60, y: -260 - (i % 3) * 70, opacity: 0, duration: 1.6, ease: "power1.in" }, ${t(TM.gone)} + i * 0.12));
-      // ===== L5 这一次，用户合计损失约 57 万美元。
-      fadeIn("#dots", ${t(TM.loss - 0.05)}, 0.05); tl.from(".dot57", { opacity: 0, duration: 0.12, stagger: 0.02, immediateRender: false }, ${t(TM.loss)});
-      pop("#lb-amt", ${t(TM.loss + 0.4)}); pop("#lb-dot", ${t(TM.loss + 0.9)});
-      out("#src1", ${t(TM.loss + 0.6)}); pop("#src2", ${t(TM.loss + 0.8)});
-      // ===== L6 Curve 的合约没有任何变化，审计过的代码也没出错，链上的一切都和昨天一样。
-      out("#ev, #src2, #dots, #lb-amt, #lb-dot, #lb-usr", ${t(LS[6] - 0.2)});
-      cam(${t(LS[6])}, "contractE", 1.2); pop("#lb-vm", ${t(LS[6] + 1.2)}); bump("#lb-vm", ${t(TM.same)}, 1.1, 1);
-      // ===== L7 变的是页面。
-      fadeIn("#brwfr", ${t(TM.page)}, 0.15); flash("#brwfr", ${t(TM.page + 0.15)}, 2, 0.2); pop("#lb-page", ${t(TM.page + 0.2)});
-      // ===== L8 那天，这个域名被解析到一个克隆的前端，攻击者没碰合约，他换掉的是页面。
-      pop("#pip", ${t(LS[8] + 0.1)}); X20.hijack(tl, "dnsP", ${t(TM.parse)}, 0.9);
-      fadeIn("#brw-page2", ${t(TM.clone)}, 0.35); out("#brw-page", ${t(TM.clone)}, 0.35);
-      bump("#lb-vm", ${t(TM.noTouch)}, 1.12, 1);
-      // ===== L9 先猜一道题。
-      out("#pip, #brwfr, #lb-page, #lb-vm", ${t(LS[9] - 0.2)});
-      cam(${t(LS[9])}, "barE", 1.2); pop("#qz", ${t(LS[9] + 0.5)});
-      // ===== L10 域名是对的，锁标志也在，这能证明，你看到的页面是真的吗？
-      fadeIn("#qz-b", ${t(LS[10] + 0.1)}, 0.3); bump("#brw-lk", ${t(LS[10] + 1.6)}, 1.4, 1); bump(".qz-q", ${t(TM.q)}, 1.2, 1);
+      // ===== L0 2024 年 7 月，交易所 WazirX 的多签冷钱包，损失约 2.3 亿美元。
+      pop("#ev", ${t(LS[0] + 0.3)}); pop("#src1", ${t(LS[0] + 0.7)});
+      fadeIn("#dotsA", ${t(w("2.3", 0) - 0.3)}, 0.6); tl.fromTo("#dotsA", { y: 50 }, { y: 0, duration: 1.2, ease: "power2.out", immediateRender: false }, ${t(w("2.3", 0) - 0.3)});
+      pop("#lb-dots", ${t(w("2.3", 0) + 0.5)});
+      // ===== L1 冷钱包放的是大部分资产，多签就是为了不让一把钥匙说了算。
+      out("#dotsA, #lb-dots", ${t(LS[1] - 0.1)}); grow("board", ${t(TM.board)});
+      grow("lone", ${t(TM.one - 0.3)}); X5.fly(tl, "lone", ${t(TM.one + 0.2)}, 280, -110, 0.9);
+      tl.to("#meter-lamp", { attr: { fill: "#e0453a" }, duration: 0.15 }, ${t(TM.one + 1.1)}); pop("#lb-one", ${t(TM.one + 1.1)});
+      // ===== L2 这个钱包有六把钥匙，转账要其中四把签名。
+      out("#lone, #lb-one", ${t(LS[2] - 0.2)}); tl.set("#meter-lamp", { attr: { fill: KIT.LEDC.off } }, ${t(LS[2] - 0.2)});
+      cam(${t(LS[2])}, "signersA", 1.3);
+      [0, 1, 2, 3, 4, 5].forEach((i) => { grow("sg" + i, ${t(LS[2] + 0.4)} + i * 0.12); grow("ky" + i, ${t(TM.six)} + i * 0.12); });
+      // ===== L3 公开材料没有说，任何一把私钥被导出。
+      out("#src1", ${t(LS[3] - 0.1)}); pop("#src2", ${t(TM.none)});
+      [0, 1, 2, 3, 4, 5].forEach((i) => pop("#tk" + i, ${t(TM.none + 0.4)} + i * 0.1, 0.25));
+      // ===== L4 签名人按流程，一个一个签了名。
+      grow("ui", ${t(LS[4] - 0.1)}); pop("#lb-ui", ${t(LS[4] + 0.3)}); grow("stp", ${t(LS[4] + 0.2)});
+      ${JSON.stringify(SIGN.map((x) => +x.toFixed(2)))}.forEach((s, k) => { bump("#sg" + k, s, 1.12, 1); X5.fill(tl, "meter", s + 0.1, k + 1, 0.3); });
+      KIT.stamp(tl, "stp", ${t(SIGN[3] - 0.3)});
+      // ===== L5 攻击者没有偷走钥匙，却让这些钥匙替他签了字。
+      cam(${t(LS[5] - 0.1)}, "A", 1.2); grow("atk", ${t(TM.atk)}); pop("#lb-atk", ${t(TM.atk + 0.4)});
+      fadeIn("#ltrH", ${t(TM.signFor - 0.2)}, 0.3);
+      X1.walk(tl, "ltr", ${t(TM.signFor)}, 1.3, [[${ltrFrom[0]}, ${ltrFrom[1]}], [${ltrTo[0]}, ${ltrTo[1]}]]);
+      out("#ltrH", ${t(TM.signFor + 1.4)}, 0.3);
+      // ===== L6 钥匙都在，钱没了。
+      out("#lb-ui, #lb-atk", ${t(LS[6] - 0.2)});
+      [0, 1, 2, 3, 4, 5].forEach((i) => fadeIn("#glow" + i, ${t(TM.keys)}, 0.4));
+      KIT.door(tl, "safe", ${t(TM.gone - 0.1)}, 105, 1.0); pop("#kw-gone", ${t(TM.gone)});
+      // ===== L7 多数大额事故，都不是私钥被数学破解。
+      grow("dial", ${t(LS[7])}); pop("#lb-dial", ${t(TM.dial)});
+      // ===== L8 先猜一道题。
+      out("#kw-gone, #ev, #src2, #lb-dial", ${t(LS[8] - 0.2)});
+      [0, 1, 2, 3, 4, 5].forEach((i) => out("#tk" + i, ${t(LS[8] - 0.2)}));
+      cam(${t(LS[8])}, "walletsA", 1.2); pop("#kw-guess", ${t(TM.guess)});
+      // ===== L9 六把私钥都存在硬件钱包里，一把也没有泄露。
+      [0, 1, 2, 3, 4, 5].forEach((i) => grow("hw" + i, ${t(TM.hw - 0.2)} + i * 0.1));
+      [0, 1, 2, 3, 4, 5].forEach((i) => pop("#hwk" + i, ${t(TM.leak)} + i * 0.08, 0.25));
+      // ===== L10 攻击者能转走多签里的资金吗？
+      pop("#kw-q", ${t(LS[10])});
       // ===== L11 先记住这个问题。
-      tl.to("#qz", { y: -240, scale: 0.7, duration: 0.6, ease: "power2.inOut" }, ${t(LS[11])});
+      out("#kw-guess", ${t(LS[11])});
+      tl.to("#kw-q", { x: 40, y: -100, scale: 0.8, transformOrigin: "100% 0%", duration: 0.6, ease: "power2.inOut" }, ${t(LS[11])});
 `,
 });

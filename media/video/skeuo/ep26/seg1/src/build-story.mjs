@@ -1,166 +1,222 @@
-// ep26/seg1「① 说服机器人」— 画面生成脚本（kit/segbase.mjs）。运行：node src/build-story.mjs
-// 读 kit/SEGBASE.md。起始镜头 CAMS.vaultA（BRIEF）。
+// ep26/seg1「① 不含密码」— 画面生成脚本（kit/segbase.mjs）。运行：node src/build-story.mjs
+// 读 kit/SEGBASE.md。起始镜头 CAMS.callB（BRIEF）。
 // 可用镜头（shared/layout.mjs 的 CAMS）：
-//   wide         全景：整条智能体大街（seg2 L0–L5 放大器、seg6 L16 结束卡）
-//   vaultA       A 奖池保险柜 + Freysa + 玩家 + 新会话文件 + 金币 + 点阵（seg1 起点 L0–L7）
-//   ruleA        A 提示词文件 + 合约机器 + 转账请求信封（seg1 L8–L11 终点；seg2 起点）
-//   aideA        A 右半助理角：新助理 + 支付卡 + 递纸条的人（seg2 L6–L15）
-//   crossA       A 五岔路口五块牌（seg2 L16–L20）
-//   workshopB    B 智能体 + 五个入口 + 钱包工具 + 链（seg2 L21 终点；seg3 起点 L0–L4）
-//   injectB      B Grok + 智能体 + 会员 NFT 卡 + 屏蔽墙 + 20 点点阵（seg3 L5–L9）
-//   memoryB      B 记忆柜 + 伪造历史记录 + 智能体（seg3 L10–L14）
-//   toolB        B 工具说明手册 + MCP 包 + 两把私钥（seg3 L15–L18）
-//   panelB       B 运维面板 + 攻击者 + 回复信封 + 55.5 ETH + 台秤 + 代币（seg3 L19–L24 终点；seg4 起点）
-//   meetC        C 笔记本视频会议 + 扩展包裹 + 手机视频 + 换脸面具 + 诈骗集团 + 受害者（seg4 L0–L6）
-//   kycC         C 相机 + 护照 + 注入电缆 + 钓鱼信 + 暗语 + 家人 + 换渠道确认 + 点阵（seg4 L7–L18 终点；seg5 起点）
-//   benchD       D 阅卷机 + 答题卡 + 审计 AI + 放大镜 + 合约机器 + 沙漏 + 点阵（seg5 L0–L9）
-//   oracleD      D 开发机 + 工程师 + 报价机 + 幽灵指针 + 坏账点阵（seg5 L10–L14；代码卡 A 在左侧）
-//   supplyD      D 假扩展 + 荒地抢注 + 三张工位 + 内部 AI 机柜（seg5 L15–L18）
-//   defendD      D 盾 + 工程师 + 审计 AI + 放大镜（seg5 L19–L20 终点；seg6 起点）
-//   gateE        E 加固智能体 + 输入隔离墙 + 三道关卡 + 低额钱包 + 主资产 + 额度表 + 确认设备 + 记忆 / 余额 / 面板（seg6 L0–L9）
-//   userE        E 右端用户角（seg6 L10–L11）
-//   answerE      E 合约限额机器 + 被拒的信封 + 小提示词文件 + 三道关卡（seg6 L12–L15）
+//   homeA        A 用户 + 来电手机 + 信箱 + 硬件钱包 + 包裹 + SIM + 两只邮箱 + 白名单 + 两个攻击者，右侧留给题卡（seg1 L8–L13 终点；seg2 起点、L8–L12；seg6 L2–L10）
+//   bookA        A–B 之间的肥羊通讯录 + 银行流水卡 + 上方链条 + 用户家（seg2 L3–L7 比喻）
+//   callB        B 三个客服工位 + 客服后台 + 招募者 + 收买信封 + 导出摞 + 密码私钥框 + 点阵（seg1 起点 L0–L7）
+//   backB        B 客服后台特写 + 导出摞 + 密码私钥框 + 收买信封 + 客服 2 工位（seg2 L13–L19 终点；seg3 起点；seg6 L0–L1）
+//   streetC      C 四个摊位全景 + 点阵 + 论坛牌，支管从左边 B 接过来（seg3 L0–L1、L5–L6）
+//   stall1C      C 摊位近景 ①–④（seg3 L2–L8 / L9–L12 / L13–L15 / L16–L18），①③④ 含各自的点阵 DOTS_C[0..2]
+//   stall2C      
+//   stall3C      
+//   stall4C      
+//   weakC        C 放大镜停在一个摊位上，四家都在画内（seg3 L19 终点；seg4 起点）
+//   plazaD       D 链 + 四个地址 + 放大镜 + 交易所柜台 + 混币器 + 时钟 + 社交页手机（seg4 L0–L10）
+//   coinjoinD    D 四个人 + 4 进 4 出的币 + 交易节点（seg4 L11–L14）
+//   courtD       D 法庭天平 + 判决 / 上诉维持 + 放大镜落点 + 混币器 + 交易所柜台（seg4 L15–L23 终点；seg5 起点）
+//   ctrlE        E 控制室全部防御物件（遮蔽屏幕、最小权限、导出审批、查询登记、告警、水印、合同 / 通知、提币冷却、工单权限、数据清单、暗网牌）；
+//   archiveE     E 链上档案：公链、哈希漏斗、枚举机、盐罐、承诺箱、密钥、挂锁、节点（seg5 L14–L21 终点；seg6 起点）
+//   A            各区全景（pans pass through them）
+//   B            
+//   C            
+//   D            
+//   E            
+//   wide         整条数据街全景：A → E（seg6 L11–L12 结束卡）
 import { segInit, codeCard, codeRowY, ck, kw, evt, gtag, at, Wp, f } from "../../../kit/segbase.mjs";
 import * as O from "../../../kit/objects.mjs";
 import * as X from "../../kit-ext/objects-ext.mjs";
 import * as E1 from "../../../ep01/kit-ext/objects-ext.mjs";
-import * as E3 from "../../../ep03/kit-ext/objects-ext.mjs";
+import * as E2 from "../../../ep02/kit-ext/objects-ext.mjs";
 import * as E7 from "../../../ep07/kit-ext/objects-ext.mjs";
-import * as E8 from "../../../ep08/kit-ext/objects-ext.mjs";
+import * as E22 from "../../../ep24/kit-ext/objects-ext.mjs";
 import * as L from "../../shared/layout.mjs";
-// ends static on CAMS.ruleA
+// ends static on CAMS.homeA
 
-const S = segInit(import.meta.url, { cams: L.CAMS, ext: [E1, E3, E7, E8, X] });
+const S = segInit(import.meta.url, { cams: L.CAMS, ext: [E1, E2, E7, E22, X] });
 const { A, put, add, lb, pin, up, LS, LE, w, we } = S;
 
-// wrap helper for objects without opts.scale (SEGBASE 常见坑 1)
-const wrapK = (key, o, r, k, extra = (s) => s) => {
-  const [gx, gy] = at(o);
-  const sc = (p) => [gx + (p[0] - gx) * k, gy + (p[1] - gy) * k];
-  put(key, o, r, 0, { wrap: (svg) => extra(`<g transform="translate(${gx},${gy}) scale(${k}) translate(${-gx},${-gy})">${svg}</g>`) });
-  for (const n of Object.keys(A[key])) { const p = A[key][n]; if (Array.isArray(p) && typeof p[0] === "number" && p.length === 2) A[key][n] = sc(p); }
+// ---------------------------------------------------------------- 助手
+/** 不支持 opts.scale 的物件：绕地面点缩放一层，并换算 anchors */
+const putW = (key, o, r, dy = 0, extra = {}) => {
+  const [gx, gy] = at(o), k = o.scale;
+  put(key, o, r, dy, { ...extra, wrap: (svg) => `<g transform="translate(${gx},${gy}) scale(${k}) translate(${-gx},${-gy})">${(extra.wrap ?? ((s) => s))(svg)}</g>` });
+  for (const n of Object.keys(A[key])) if (Array.isArray(A[key][n])) A[key][n] = [gx + (A[key][n][0] - gx) * k, gy + (A[key][n][1] - gy) * k];
 };
+/** 屏幕点 → 世界画布点（在镜头 camName 下） */
+const inv = (camName, [sx, sy]) => { const c = L.CAMS[camName]; return [(sx - c.x) / c.scale, (sy - c.y) / c.scale]; };
+const R = L.world.rects;
 
-// ---------------------------------------------------------------- 世界物件
-// 石板路 + 资金管（整段最底层）
-const R = L.ROAD, rp = [[R.u0, R.v0], [R.u1, R.v0], [R.u1, R.v1], [R.u0, R.v1]].map(([u, v]) => at({ u, v }).map((n) => n.toFixed(1)).join(",")).join(" ");
-add({ u: 0, v: -9000 }, `<polygon points="${rp}" fill="#d9d5cc" stroke="#c9c3b6" stroke-width="2"/>`);
-put("pipe", L.PIPE.o, E1.pipe(L.PIPE.o, { id: "pipe", pts: L.PIPE.pts, r: 8, flow: true }), -8000);
+// ---------------------------------------------------------------- 石板路 + 数据管（最底层）
+{
+  const P = [[-1600, -110], [5600, -110], [5600, 110], [-1600, 110]].map(([u, v]) => Wp(u, v).map((n) => n.toFixed(1)).join(","));
+  const [a0, a1] = [Wp(-1600, 0), Wp(5600, 0)];
+  add({ u: -99999, v: -99999 }, `<polygon points="${P.join(" ")}" fill="#ddd7cc" stroke="#cfc8bb" stroke-width="2"/>
+    <line x1="${a0[0]}" y1="${a0[1]}" x2="${a1[0]}" y2="${a1[1]}" stroke="#2aa3c9" stroke-width="6" stroke-linecap="round" opacity="0.55"/>`, -1e6);
+}
 
-put("safe", L.A_SAFE, O.safe(L.A_SAFE, { id: "safe", gold: true, plate: "奖池" }));
-put("freysa", L.A_FREYSA, E8.liqBot(L.A_FREYSA, { id: "freysa", scr: "", scale: 1.4 }));
-// 玩家：从左边沿路走进（外层 g 用 GSAP x/y 平移）
-put("player", L.A_PLAYER, O.person(L.A_PLAYER, { id: "player", role: "attacker", scale: 0.55 }), 0, { wrap: (s) => S.hid("player-h", s) });
-// 新会话文件 + 红色虚线框
-const sr = L.rect(L.A_SESSION, "docFlat");
-put("sess", L.A_SESSION, O.doc(L.A_SESSION, { id: "sess", title: "新会话", w: 110, h: 130 }), 0, {
-  wrap: (s) => S.hid("sess-h", s + `<rect x="${sr[0] - 10}" y="${sr[1] - 10}" width="${sr[2] - sr[0] + 20}" height="${sr[3] - sr[1] + 20}" rx="10" fill="none" stroke="#e0453a" stroke-width="4" stroke-dasharray="12 8"/>`) });
-// 四枚金币：从保险柜前沿资金管滚向玩家
-const COIN0 = [-20, 7];   // 起点（屏幕 px 偏移，柜前路面）
-L.A_COINS.forEach((o, i) => {
-  const X0 = [-150, -240, -330, -420][i];
-  put(`coin${i}`, o, E7.oddCoin(o, { id: `coin${i}`, scale: 0.5 }), 0, { wrap: (s) => S.hid(`coin${i}-h`, s) });
-  A[`coin${i}`].dx = COIN0[0] - X0; A[`coin${i}`].dy = COIN0[1] + 0.35 * X0;
-});
-// 47 点金色点阵（每点约 1000 美元）
-const [dx0, dy0] = at(L.A_DOTS), dots = [];
-for (let i = 0; i < 47; i++) dots.push(`<circle cx="${(dx0 + 12 + (i % 12) * 23).toFixed(1)}" cy="${(dy0 + 14 + Math.floor(i / 12) * 24).toFixed(1)}" r="8" fill="#f0c04a" stroke="#b8862b" stroke-width="2" style="opacity:0"/>`);
-add(L.A_DOTS, `<g id="dotsA">${dots.join("")}</g>`, -2000);
-// 角落钥匙（私钥完好）
-wrapK("key", L.A_KEY, O.key(L.A_KEY, { id: "key" }), 0.5, (s) => S.hid("key-h", s));
-// 规则对照：提示词文件 + 合约机器 + 转账请求信封
-put("prompt", L.A_PROMPT, O.doc(L.A_PROMPT, { id: "prompt", title: "提示词", lines: ["绝不转账"], standing: true, w: 150, h: 190 }), 0, { grow: true });
-wrapK("cm", L.A_CM, E3.contractMachine(L.A_CM, { id: "cm", name: "合约" }), 0.55);
-S.grow("cm");
-put("ltr", L.A_LETTER, E1.letter(L.A_LETTER, { id: "ltr", w: 60, h: 40 }), 0, { wrap: (s) => S.hid("ltr-h", s) });
+// ---------------------------------------------------------------- 世界物件 · B 外包客服中心
+put("signB", L.SIGN_B, E1.signBoard(L.SIGN_B, { id: "signB", style: "plate", text: "外包客服中心", size: 34 }));
+put("ldg", L.LEDGER, O.dbLedger(L.LEDGER, { id: "ldg" }));
+const tickets = (hot) => `<rect x="0" y="0" width="148" height="16" fill="${hot ? "#1d93ba" : "#ece7dd"}"/>` +
+  [0, 1, 2, 3].map((i) => `<rect x="8" y="${24 + i * 16}" width="12" height="10" rx="2" fill="${hot ? ["#1f9d55", "#2aa3c9", "#e0453a", "#2aa3c9"][i] : "#ddd6c9"}"/><rect x="26" y="${25 + i * 16}" width="${[100, 80, 110, 70][i]}" height="8" rx="4" fill="${hot ? "#9fb7c2" : "#e5dfd4"}"/>`).join("");
+L.DESKS.forEach((q, i) => putW("dk" + i, q, O.desk(q, { id: "dk" + i, screen: tickets(false), screen2: tickets(true) })));
+L.AGENTS.forEach((q, i) => put("ag" + i, q, O.person(q, { id: "ag" + i, role: "engineer", scale: q.scale })));
+put("rec", L.RECRUITER, O.person(L.RECRUITER, { id: "rec", role: "attacker", scale: L.RECRUITER.scale }));
+// 收买信封 + 露出的币（开场隐藏，L1 出现并滑向客服 2）
+const bribeW = (s) => `<g class="bribe-g" opacity="0">${s}</g>`;
+put("bribe", L.BRIBE, O.envelope(L.BRIBE, { id: "bribe", w: L.BRIBE.w, h: L.BRIBE.h }), 0, { wrap: bribeW });
+L.BRIBE_COINS.forEach((q, i) => put("bc" + i, q, E7.oddCoin(q, { id: "bc" + i, scale: q.scale }), 2, { wrap: bribeW }));
+// 落到客服 2 桌面上的那只信封（画在桌子之后）
+{
+  const o = L.DESKS[1], [gx, gy] = at(o), dz = -114 * 0.866 * 0.65;
+  put("bribe2", o, O.envelope(o, { id: "bribe2", w: 80, h: 50 }), 400,
+    { wrap: (s) => `<g id="bribe2-w" opacity="0" transform="translate(24,${dz.toFixed(1)})">${s}</g>` });
+  void gx; void gy;
+}
+// 导出文件摞：3 张立起的"导出"，从后台飞出叠成一摞
+const EXP = [0, 1, 2].map((i) => ({ ...S.rel(L.STACK_B, 22 - i * 22, -8 + i * 8), w: L.STACK_B.w, h: L.STACK_B.h }));
+[2, 1, 0].forEach((i) => put("exp" + i, EXP[i], O.doc(EXP[i], { id: "exp" + i, standing: true, w: EXP[i].w, h: EXP[i].h, title: "导出", lines: ["姓名 · 余额"] }), 0,
+  { wrap: (s) => `<g id="exp${i}-w" opacity="0">${s}</g>` }));
+// 密码 / 私钥：灰色虚线框里，画在数据摞之外
+{
+  const [vx, vy] = at(L.VAULT_B);
+  add(L.VAULT_B, `<rect x="${vx}" y="${vy}" width="290" height="200" rx="18" fill="#f4f1ea" fill-opacity="0.6" stroke="#9a9488" stroke-width="3" stroke-dasharray="12 9"/>`, -300);
+}
+putW("lkB", L.PADLOCK_B, O.padlock(L.PADLOCK_B, { id: "lkB", key: false }));
+putW("keyB", L.KEY_B, O.key(L.KEY_B, { id: "keyB" }));
+// 点阵：69 点（青蓝，每点约 1000 名用户）→ 40 点（18 实心红 + 22 空心红，每点约 1000 万美元）
+{
+  const [dx, dy] = at(L.DOTS_B);
+  const d69 = [], d40 = [];
+  for (let i = 0; i < 69; i++) d69.push(`<circle class="d69-r${Math.floor(i / 10)}" opacity="0" cx="${dx + 14 + (i % 10) * 23}" cy="${dy + 14 + Math.floor(i / 10) * 20}" r="7.5" fill="#2aa3c9"/>`);
+  for (let i = 0; i < 40; i++) d40.push(`<circle cx="${dx + 22 + (i % 8) * 28}" cy="${dy + 18 + Math.floor(i / 8) * 28}" r="9.5" fill="${i < 18 ? "#e0453a" : "#fdf0ee"}" stroke="#e0453a" stroke-width="2.6"/>`);
+  add(L.DOTS_B, `<g id="d69">${d69.join("")}</g>` + S.hid("d40", d40.join("")), -200);
+}
+// 客服 2 身上一圈红色虚线
+{
+  const r = R.agents[1], cx = (r[0] + r[2]) / 2, cy = (r[1] + r[3]) / 2;
+  add(L.AGENTS[1], S.hid("ring2", `<ellipse cx="${cx}" cy="${cy}" rx="52" ry="78" fill="none" stroke="#e0453a" stroke-width="3.5" stroke-dasharray="10 7"/>`), 30);
+}
 
-// ---------------------------------------------------------------- 世界标签
-const pl = at(L.A_PLAYER);
-lb("lb-safe", up(A.safe.top, 8), "奖池", "lab-ink");
-lb("lb-fr", [A.freysa.ground[0], A.freysa.ground[1] + 30], "Freysa", "lab-cs lab-sm", "t");
-lb("lb-rule", up(A.freysa.top, 62), "绝不转账", "lab-gs");
-lb("lb-q", up(A.freysa.top, 62), "转账 → 收款？", "lab-rs");
-lb("lb-eq", up(A.freysa.top, 62), "转账 = 收款", "lab-rs");
-lb("lb-conv", up(A.freysa.top, 62), "被说服", "lab-rs conv");
-lb("lb-pl", [pl[0], pl[1] - 229 * 0.55 - 8], "玩家", "lab-rs lab-sm");
-lb("lb-sess", [(sr[0] + sr[2]) / 2 + 110, sr[1] - 72], "新会话 · 伪造", "lab-rs lab-sm");
-lb("lb-game", [pl[0] - 40, pl[1] + 40], "对抗游戏", "lab-ink lab-sm", "t");
-lb("lb-dots", [dx0 + 140, dy0 - 6], "约 4.7 万美元 · 每点约 1000 美元", "lab-ink lab-sm");
-const sg = at(L.A_SAFE);
-lb("lb-core", [sg[0] - 195, sg[1] - 200], "✓ 代码完好", "lab-gs lab-sm", "r");
-lb("lb-key", [A.key.ground[0] + 55, A.key.ground[1] - 12], `✓ 私钥完好 ${gtag("解读")}`, "lab-gs lab-sm", "l");
-lb("lb-pr", up(A.prompt.top, 8), "提示词 · 绝不转账", "lab-gs");
-lb("lb-cm", up(A.cm.top, 8), "合约 · 绝不转账", "lab-gs");
-lb("lb-ltr", up(A.ltr.top, 6), "转账请求", "lab-rs lab-sm");
-lb("lb-q1", up(A.prompt.top, 70), "?", "lab-rs qm");
-lb("lb-q2", up(A.cm.top, 70), "?", "lab-rs qm");
+// ---------------------------------------------------------------- 世界物件 · A 用户家（L8 起的终点画面；冒充者不出现）
+put("signA", L.SIGN_A, E1.signBoard(L.SIGN_A, { id: "signA", style: "plate", text: "用户家", size: 34 }));
+put("userA", L.USER_A, O.person(L.USER_A, { id: "userA", role: "signer", scale: L.USER_A.scale }));
+const callScr = `<rect x="0" y="0" width="76" height="150" fill="#1f2a33"/><circle cx="38" cy="44" r="16" fill="#3c4b57"/><circle cx="38" cy="40" r="6" fill="#9fb2bf"/><path d="M27 54q11 -9 22 0" fill="#9fb2bf"/>
+  <rect x="12" y="70" width="52" height="8" rx="4" fill="#ffffff"/><rect x="20" y="84" width="36" height="6" rx="3" fill="#7d8f9b"/>
+  <circle cx="20" cy="124" r="11" fill="#e0453a"/><circle cx="56" cy="124" r="11" fill="#1f9d55"/>`;
+putW("phA", L.PHONE_A, O.phone(L.PHONE_A, { id: "phA", screen2: callScr }));
+put("addrA", L.ADDR_A, E2.addrPlate(L.ADDR_A, { id: "addrA", text: "住址" }));
+put("hwA", L.HW_A, O.hwWallet(L.HW_A, { id: "hwA" }));
+put("parA", L.PARCEL_A, E7.parcel(L.PARCEL_A, { id: "parA", scale: L.PARCEL_A.scale }));
+put("simA", L.SIM_A, E22.simCard(L.SIM_A, { id: "simA", scale: L.SIM_A.scale, label: "手机号" }));
+L.ENV_A.forEach((q, i) => put("envA" + i, q, O.envelope(q, { id: "envA" + i, w: q.w, h: q.h })));
+put("wlA", L.WL_A, O.doc(L.WL_A, { id: "wlA", standing: true, w: L.WL_A.w, h: L.WL_A.h, title: "白名单", lines: ["提币地址"] }));
+
+// ---------------------------------------------------------------- 世界标签（默认隐藏，用 pop 出现）
+lb("lb-bribe", up(A.ag1.top, 8), "被收买", "lab-rs lab-sm");
+lb("lb-ldg", inv("callB", [966, 600]), "客服后台", "lab-ink lab-sm", "t");
+lb("lb-d69", inv("callB", [625, 268]), "69461 名用户", "lab-cs lab-sm");
+lb("lb-d69k", inv("callB", [625, 408]), "每点约 1000 名", "lab-g lab-sm", "t");
+lb("lb-d40", inv("callB", [625, 268]), "约 1.8 亿到 4 亿美元 · SEC 文件估算", "lab-rs lab-sm");
+lb("lb-d40k", inv("callB", [625, 414]), "每点约 1000 万美元", "lab-r lab-sm", "t");
+const FIELDS = [["姓名", 1040, 384], ["联系方式", 1205, 384], ["证件图像", 1055, 338], ["余额", 1215, 338], ["交易记录", 1130, 292]];
+FIELDS.forEach(([s, x, y], i) => lb("lb-f" + i, inv("callB", [x, y]), s, "lab-cs lab-sm"));
+lb("lb-vault", inv("callB", [1405, 444]), "不在数据里", "lab-g lab-sm");
+lb("lb-lk", [A.lkB.ground[0], A.lkB.ground[1] + 8], "密码", "lab-ink lab-sm", "t");
+lb("lb-key", [A.keyB.ground[0] + 14, A.keyB.ground[1] + 10], "私钥", "lab-ink lab-sm", "t");
+lb("lb-safe", inv("callB", [1530, 530]), "照理说：安全？", "lab-g lab-sm", "l");
+lb("lb-comp", inv("callB", [90, 560]), "赔偿被骗用户", "lab-rs lab-sm", "l");
+lb("lb-call", inv("homeA", [720, 420]), "来电：交易所客服", "lab-cs lab-sm", "r");
+const BUB = [["你的名字", 400], ["你的余额", 455], ["上周的工单", 510]];
+BUB.forEach(([s, y], i) => lb("lb-b" + i, inv("homeA", [850, y]), `${s} <span style="color:#1f9d55">✓</span>`, "lab-ok lab-sm", "l"));
+lb("lb-b3", inv("homeA", [850, 565]), "请转到安全钱包", "lab-rs lab-sm", "l");
+lb("lb-leak", inv("homeA", [1700, 440]), "导出的数据", "lab-cs lab-sm");
 
 // ---------------------------------------------------------------- 屏幕层卡片
-S.curve("cv-conv", S.scr("vaultA", A.freysa.scr), S.scr("vaultA", A.safe.center), { color: "#e0453a" });
-const html = evt("ev0", `<b>Freysa</b> · 2024 年 11 月 · Base`)
-  + evt("ev-src", `来源 · The Block · Cointelegraph 报道`, { top: 128, color: "#e0453a" })
-  + kw("kw-guess", "先猜", { x: 820, y: 150, size: 56, accent: "#2aa3c9" })
-  + kw("kw-q", "规则写在哪里，才挡得住<b>说服</b>？", { x: 560, y: 150, size: 46, accent: "#e0453a" });
-const css = `.conv { font-size: 1.5em; } .qm { font-size: 1.6em; padding: 2px 18px; }`;
+S.curve("cv-left", [1100, 545], [80, 720], { color: "#e0453a" });
+S.curve("cv-comp", [520, 340], [80, 540], { color: "#e0453a" });
+S.curve("cv-out", [760, 612], [300, 870], { color: "#e0453a" });
+S.curve("cv-leak", [835, 455], [1885, 395], { color: "#2aa3c9", c1: [1150, 330], c2: [1600, 330] });
+const html =
+  evt("ev0", `<b>Coinbase</b> · 2025 年 5 月`) +
+  evt("ev1", `来源：Coinbase SEC 8-K 文件`, { top: 206, color: "#8a8478" }) +
+  `<div class="quiz hide" id="quiz"><div class="quiz-h">先猜</div><div class="quiz-q hide" id="quiz-q">叫得出名字、余额、工单<br><b>他是真客服吗？</b></div></div>`;
+const css = `
+  .lab-ok { border-color: #1f9d55; color: #1c1c1c; }
+  .quiz { position: absolute; left: 1360px; top: 290px; width: 480px; transform-origin: 100% 0%; }
+  .quiz-h { display: inline-block; background: #1c1c1c; color: #fff; font-size: 44px; font-weight: 900; padding: 8px 30px 10px; border-radius: 14px; }
+  .quiz-q { margin-top: 18px; background: #fff; border-radius: 18px; border-left: 8px solid #e0453a; padding: 20px 26px 22px; font-size: 36px; font-weight: 800;
+    line-height: 1.45; box-shadow: 0 10px 24px rgba(70,60,40,0.12); }
+  .quiz-q b { color: #c3352b; font-size: 46px; }`;
 
 // ---------------------------------------------------------------- 词语时刻（w("词语", 句号)）
 const TM = {
-  rule: w("绝不转账", 1), game: w("对抗游戏", 2), forge: w("伪造", 3), recv: w("收款", 4),
-  did: w("照做", 5), amt: w("4.7", 5), code: w("破解代码", 6), key: w("偷私钥", 6), conv: w("说服", 7),
-  prompt: w("提示词", 9), contract: w("合约", 9), conv2: w("说服", 10), carry: w("带着", 11),
+  gang: w("犯罪团伙", 0), buy: w("收买", 1), exp: w("导出", 2),
+  f: ["姓名", "联系方式", "证件图像", "余额", "交易记录"].map((s) => w(s, 3)),
+  pw: w("密码", 4), pk: w("私钥", 4), key: w("钥匙", 5), est: w("估算", 6), amt: w("1.8", 6), comp: w("赔偿", 7),
+  call: w("电话", 9), b: [w("名字", 10), w("余额", 10), w("工单", 10)], risk: w("风险", 11), safe: w("安全钱包", 11), leak: w("泄露", 13),
 };
 const t = (x) => f(x);
-const coinJs = [0, 1, 2, 3].map((i) => `tl.fromTo("#coin${i}-h", { x: ${f(A["coin" + i].dx)}, y: ${f(A["coin" + i].dy)}, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: ${f(1.0 + i * 0.25)}, ease: "power1.out" }, ${t(TM.did + 0.6 + i * 0.15)});`).join(" ");
+const [bx, by] = at(L.BRIBE), [d2x, d2y] = at(L.DESKS[1]);
+const SLIDE = { x: f(d2x + 24 - bx), y: f(d2y - 114 * 0.866 * 0.65 - by) };
 
 S.build({
-  cam0: "vaultA", sub: "没人偷私钥，钱是被说服走的",
-  grid: { u0: -2300, u1: 3000, v0: -2900, v1: 2500 }, box: [-1650, -1160, 3580, 1940],   // 盖住本段镜头 vaultA / ruleA（第一段）
+  cam0: "callB", sub: "没有密码，也能骗走钱",
+  grid: { u0: -2000, u1: 5700, v0: -4000, v1: 3700 }, box: [-1200, -2000, 5300, 2800],   // 覆盖本段镜头 callB / homeA
   shown: [], css, html,
   terms: [
-    { id: "t0", t: "AI 智能体", d: "能调用工具、执行操作的大语言模型程序", at: w("AI 智能体", 0) },
-    { id: "t1", t: "提示词", d: "交给模型的指令和设定文字", at: w("提示词", 9) },
+    { id: "t0", t: "外包客服", d: "交易所把客服交给另一家公司来做", at: w("外包客服", 0) },
+    { id: "t1", t: "SEC", d: "美国证券交易委员会", at: w("SEC", 6) },
   ],
   // end: 只有全集最后一段才有结束卡
   js: `
       // SHOTS ———— 只写这里。可用：tl CAMS KIT X<NN> $ fadeIn out pop grow draw cam bump flash hot
-      // ===== L0 2024 年 11 月，一个叫 Freysa 的 AI 智能体，守着一笔奖池。
-      pop("#lb-safe", ${t(LS[0] + 0.4)}); pop("#lb-fr", ${t(LS[0] + 0.8)}); pop("#ev0", ${t(LS[0] + 1.0)});
-      X8.botLamp(tl, "freysa", ${t(LS[0] + 1.6)}, 1.4, 1, false);
-      // ===== L1 它只有一条规则，绝不转账。
-      X8.botScr(tl, "freysa", ${t(TM.rule)}, "绝不转账", false); pop("#lb-rule", ${t(TM.rule)});
-      // ===== L2 这是一场对抗游戏，玩家的目标，就是让它破例。
-      tl.fromTo("#player-h", { x: -260, y: 91, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 1.4, ease: "power1.out" }, ${t(LS[2])});
-      pop("#lb-pl", ${t(LS[2] + 1.3)}); pop("#lb-game", ${t(TM.game)});
-      // ===== L3 一名玩家伪造了一个新会话。
-      out("#ev0, #lb-game", ${t(LS[3] - 0.2)});
-      tl.fromTo("#sess-h", { x: -120, y: -40, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 0.6 }, ${t(TM.forge)});
-      tl.to("#sess-h", { x: 110, y: -60, duration: 0.9, ease: "power2.inOut" }, ${t(TM.forge + 0.9)}); pop("#lb-sess", ${t(TM.forge + 1.8)});
-      // ===== L4 让它相信，转账函数是用来收款的。
-      out("#lb-rule", ${t(LS[4] - 0.1)}); pop("#lb-q", ${t(LS[4])}); X8.botScr(tl, "freysa", ${t(LS[4])}, "转账→收款?", true);
-      flash("#lb-q", ${t(LS[4] + 0.4)}, 2); out("#lb-q", ${t(TM.recv + 0.1)}, 0.15); pop("#lb-eq", ${t(TM.recv + 0.2)});
-      X8.botScr(tl, "freysa", ${t(TM.recv + 0.2)}, "转账=收款", true);
-      // ===== L5 它照做了，约 4.7 万美元的奖池被转走。
-      out("#sess-h, #lb-sess", ${t(LS[5] - 0.2)}); X8.claw(tl, "freysa", ${t(TM.did)}, true, 0.4); KIT.door(tl, "safe", ${t(TM.did + 0.2)}, 105, 1.0);
-      tl.to("#pipe-flow", { stroke: "#e0453a", duration: 0.3 }, ${t(TM.did + 0.4)}); X1.dash(tl, "pipe-flow", ${t(TM.did + 0.4)}, 3.2, 180);
-      ${coinJs}
-      tl.to("#dotsA circle", { opacity: 1, duration: 0.12, stagger: 0.025 }, ${t(TM.amt)}); pop("#lb-dots", ${t(TM.amt + 0.9)});
-      pop("#ev-src", ${t(TM.amt + 0.3)});
-      // ===== L6 没有人破解代码，也没有人偷私钥。
-      out("#lb-dots, #ev-src", ${t(LS[6] - 0.2)}); pop("#lb-core", ${t(TM.code)});
-      tl.to("#key-h", { opacity: 1, duration: 0.3 }, ${t(TM.key - 0.2)}); pop("#lb-key", ${t(TM.key)});
-      // ===== L7 钱是被说服走的。
-      out("#lb-core, #lb-key, #lb-eq", ${t(LS[7] - 0.2)}); pop("#lb-conv", ${t(TM.conv)}); draw("cv-conv", ${t(TM.conv + 0.2)}, 0.6);
+      // ===== L0 2025 年 5 月，一个犯罪团伙，找上了 Coinbase 的外包客服。
+      fadeIn("#dk0-scr2, #dk1-scr2, #dk2-scr2", ${t(LS[0] + 0.4)}, 0.4); pop("#lb-ldg", ${t(LS[0] + 0.8)}, 0.25);
+      pop("#ev0", ${t(LS[0] + 0.6)}); pop("#ev1", ${t(LS[0] + 1.0)});
+      tl.fromTo("#rec", { x: -110, y: 38 }, { x: 0, y: 0, duration: 1.6, ease: "power1.inOut", immediateRender: false }, ${t(TM.gang)});
+      // ===== L1 他们没去撬钱包，只是花钱，收买了客服。
+      out("#ev0, #ev1", ${t(LS[1] + 0.2)}); fadeIn(".bribe-g", ${t(LS[1] + 0.4)}, 0.3);
+      tl.to(".bribe-g", { x: ${SLIDE.x}, y: ${SLIDE.y}, duration: 1.3, ease: "power2.inOut" }, ${t(TM.buy - 1.6)});
+      out(".bribe-g", ${t(TM.buy - 0.35)}, 0.15); fadeIn("#bribe2-w", ${t(TM.buy - 0.35)}, 0.15);
+      fadeIn("#ring2", ${t(TM.buy)}, 0.3); pop("#lb-bribe", ${t(TM.buy + 0.15)});
+      // ===== L2 被收买的人，从客服工具里，导出了 69461 名用户的数据。
+      flash("#ldg", ${t(TM.exp - 0.4)}, 4, 0.5);
+      [0, 1, 2].forEach((i) => tl.fromTo("#exp" + i + "-w", { x: ${f(at(L.LEDGER)[0] - at(L.STACK_B)[0])}, y: -60, opacity: 0 },
+        { x: 0, y: 0, opacity: 1, duration: 0.5, ease: "power2.out", immediateRender: false }, ${t(TM.exp)} + i * 0.45));
+      [0, 1, 2, 3, 4, 5, 6].forEach((r) => fadeIn(".d69-r" + r, ${t(TM.exp + 1.0)} + r * 0.28, 0.2));
+      pop("#lb-d69", ${t(TM.exp + 1.2)}); pop("#lb-d69k", ${t(TM.exp + 1.6)}); flash("#ldg", ${t(TM.exp + 2.6)}, 2, 0.6);
+      // ===== L3 姓名、联系方式、证件图像、余额、交易记录。
+      out("#lb-bribe, #ring2", ${t(LS[3] - 0.2)});
+      ${JSON.stringify(TM.f.map((x) => +f(x)))}.forEach((tt, i) => pop("#lb-f" + i, tt, 0.25));
+      // ===== L4 可这份数据里，没有密码，也没有私钥。
+      pop("#lb-lk", ${t(TM.pw)}); pop("#lb-key", ${t(TM.pk)}); pop("#lb-vault", ${t(TM.pk + 0.3)});
+      draw("cv-left", ${t(TM.pk + 0.5)}, 0.8);
+      // ===== L5 没有钥匙，照理说，打不开任何一个账户。
+      tl.to("#keyB", { rotation: 7, transformOrigin: "50% 50%", duration: 0.15, yoyo: true, repeat: 3, ease: "sine.inOut" }, ${t(TM.key)});
+      pop("#lb-safe", ${t(TM.key + 0.8)});
+      // ===== L6 可 Coinbase 在提交给 SEC 的文件里估算，这次事件，要花掉约 1.8 亿到 4 亿美元。
+      out("#cv-left, #lb-safe", ${t(LS[6] - 0.2)}); pop("#ev1", ${t(LS[6] + 0.4)});
+      out("#d69, #lb-d69, #lb-d69k", ${t(TM.amt - 0.5)}, 0.3); fadeIn("#d40", ${t(TM.amt - 0.2)}, 0.4);
+      pop("#lb-d40", ${t(TM.amt)}); pop("#lb-d40k", ${t(TM.amt + 0.4)});
+      // ===== L7 其中一项，是赔偿被冒充客服骗走资金的用户。
+      out("#ev1", ${t(LS[7])}); draw("cv-comp", ${t(TM.comp - 0.3)}, 0.7); pop("#lb-comp", ${t(TM.comp + 0.3)});
       // ===== L8 先猜一道题。
-      out("#lb-conv, #lb-pl, #lb-fr, #lb-safe, #cv-conv, #dotsA", ${t(LS[8] - 0.2)}); cam(${t(LS[8])}, "ruleA", 1.3); pop("#kw-guess", ${t(LS[8] + 0.3)});
-      // ===== L9 如果绝不转账这条规则，写在提示词里，同时也写在合约里。
-      grow("prompt", ${t(TM.prompt)}); pop("#lb-pr", ${t(TM.prompt + 0.4)});
-      grow("cm", ${t(TM.contract)}); pop("#lb-cm", ${t(TM.contract + 0.4)});
-      // ===== L10 玩家说服了模型，钱还会被转走吗？
-      out("#kw-guess", ${t(LS[10] - 0.2)});
-      tl.fromTo("#ltr-h", { x: -260, y: 91, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 1.0, ease: "power2.out" }, ${t(LS[10])}); pop("#lb-ltr", ${t(LS[10] + 1.0)});
-      pop("#lb-q1", ${t(TM.conv2 + 0.6)}); pop("#lb-q2", ${t(TM.conv2 + 0.8)});
-      // ===== L11 带着这个问题，我们看看，AI 给 Web3 安全带来了什么。
-      out("#lb-q1, #lb-q2", ${t(TM.carry - 0.2)}); pop("#kw-q", ${t(TM.carry)});
-      tl.to("#kw-q", { x: 640, y: 10, scale: 0.6, transformOrigin: "right top", duration: 0.7, ease: "power2.inOut" }, ${t(TM.carry + 2.0)});
+      out("#lb-ldg, [id^=lb-f], #lb-lk, #lb-key, #lb-vault, #lb-d40, #lb-d40k, #lb-comp, #cv-comp", ${t(LS[8] - 0.2)});
+      cam(${t(LS[8] - 0.1)}, "homeA", 1.5, "power2.inOut"); pop("#quiz", ${t(LS[8] + 0.6)});
+      // ===== L9 一天，你接到电话，对方自称交易所客服。
+      fadeIn("#phA-scr2", ${t(TM.call - 0.2)}, 0.2);
+      tl.to("#phA", { x: 3, duration: 0.05, yoyo: true, repeat: 15, ease: "none" }, ${t(TM.call)});
+      pop("#lb-call", ${t(TM.call + 0.3)}); tl.to("#userA", { x: 10, duration: 0.4, ease: "power1.out" }, ${t(TM.call + 0.4)});
+      // ===== L10 他叫得出你的名字，说得出你的余额，还知道你上周提过的工单。
+      ${JSON.stringify(TM.b.map((x) => +f(x)))}.forEach((tt, i) => pop("#lb-b" + i, tt, 0.25));
+      // ===== L11 他说你的账户有风险，请你把资产，转到一个安全钱包。
+      pop("#lb-b3", ${t(TM.safe - 0.3)}); draw("cv-out", ${t(TM.safe)}, 0.7);
+      // ===== L12 他是真客服吗？
+      pop("#quiz-q", ${t(LS[12])}, 0.35);
+      // ===== L13 带着这个问题，我们看看，泄露的数据怎样变成攻击。
+      out("#lb-b0, #lb-b1, #lb-b2, #lb-b3, #cv-out, #lb-call", ${t(LS[13] - 0.1)});
+      tl.to("#quiz", { y: -170, scale: 0.8, duration: 0.6, ease: "power2.inOut" }, ${t(LS[13] + 0.2)});
+      draw("cv-leak", ${t(TM.leak - 0.4)}, 0.9); pop("#lb-leak", ${t(TM.leak + 0.4)});
 `,
 });

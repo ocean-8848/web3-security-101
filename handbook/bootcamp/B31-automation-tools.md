@@ -5,7 +5,7 @@
 > 交互实验：[不变量模糊测试器](../interactive/audit-fuzz.html)  
 > 最后核对：2026-11-09
 
-> 🔗 关联：主线 [26 章](../chapters/26-ai-web3-security.md)、[27 章](../chapters/27-audit-testing-workflow.md) ｜ 实验 [模糊测试](../interactive/audit-fuzz.html) ｜ 评估 [A08](../assessment/A08-reproduce-attacks.md) ｜ 衔接 [B27](B27-what-is-audit.md)、[B52](B52-ai-assisted-audit.md)
+> 🔗 关联：主线 [29 章](../chapters/29-ai-web3-security.md)、[31 章](../chapters/31-audit-testing-workflow.md) ｜ 实验 [模糊测试](../interactive/audit-fuzz.html) ｜ 评估 [A08](../assessment/A08-reproduce-attacks.md) ｜ 衔接 [B27](B27-what-is-audit.md)、[B52](B52-ai-assisted-audit.md)
 
 ## 开场：同样的扫描，第 10 次还靠手工
 

@@ -1,6 +1,6 @@
 <template>
   <style>
-/* kit.css — ep29 统一 HTML 组件样式（沿用 s7-vivid 规格）
+/* kit.css — ep33 统一 HTML 组件样式（沿用 s7-vivid 规格）
  * 用法：在 composition 的 template 内 style 块里内联（iso.kitCss()），再写本场景自己的 #root 样式。
  * 字体：Noto Sans SC（index.html 里 @font-face）、JetBrains Mono（HyperFrames 内置）。
  * 颜色语义：绿 #1f9d55 正常/通过；红 #e0453a 失败/攻击者；青蓝 #2aa3c9（实底 #1d93ba）中性；墨 #1c1c1c。没有黄色。
@@ -467,11 +467,11 @@
       <div class="term" id="tm-t0"><div class="tm-t">区块浏览器</div><div class="tm-d">用网页查询链上交易和余额的服务</div></div>
       <div class="k-pills" id="pills"><div class="k-pill is-num" id="pills-1">①</div><div class="k-pill is-num" id="pills-2">②</div><div class="k-pill is-num" id="pills-3">③</div><div class="k-pill is-num" id="pills-4">④</div><div class="k-pill is-num" id="pills-5">⑤</div><div class="k-pill is-on" id="pills-6">⑥ 今天做一件事</div></div>
       <div class="k-title" id="ttl-card"><div class="t-main">⑥ 今天做一件事</div><div class="t-sub">按角色，各做一件事</div></div>
-      <div id="endveil"></div><div id="endcard"><div class="e-main">节点、RPC 与验证者基础设施</div><div class="e-rule"></div><div class="e-note" id="e-note">先问几家独立的节点，再签名，再入账</div><div class="e-next" id="e-next">下一集 · 钱包与密钥管理的安全</div></div>
+      <div id="endveil"></div><div id="endcard"><div class="e-main">节点、RPC 与验证者基础设施</div><div class="e-rule"></div><div class="e-note" id="e-note">先问几家独立的节点，再签名，再入账</div><div class="e-next" id="e-next">下一集 · 企业级与许可链安全</div></div>
     </div>
   </div>
   <script>
-/* ep29 kit runtime — browser side helpers for objects built with objects.mjs.
+/* ep33 kit runtime — browser side helpers for objects built with objects.mjs.
  * Inline once per composition (iso.runtimeJs()) before the scene script.
  * Every helper schedules tweens on a GSAP timeline `tl` at time `t`; all motion is a
  * function of timeline time (seek-safe, no timers, no repeat:-1).
@@ -1873,7 +1873,7 @@
       
       tl.set("#lb-q0, #lb-q1", { opacity: 1 }, 0);
       
-      [["#tm-t0",26.87,30.47]].forEach(function (x) {
+      [["#tm-t0",29.07,32.67]].forEach(function (x) {
         KIT.pop(tl, x[0], x[1], 0.3);
         tl.to(x[0], { opacity: 0, duration: 0.2, ease: "power2.in" }, x[2] - 0.2);
       });
@@ -1888,42 +1888,42 @@
       out("#lb-q0, #lb-q1", 1.4); cam(1.6, "rolesE", 1.4);
       [0, 1, 2, 3].forEach((i) => X5.hang(tl, "rb", i, 2.6 + i * 0.25, true)); pop("#lb-ph", 3.2);
       // ===== L1 交易所和跨链桥：数据源清单，两行同一运营方被圈起，剩 2 个
-      flash("#rb-card-0", 3.9, 2); pop("#rc1", 4.2);
+      flash("#rb-card-0", 4.5, 2); pop("#rc1", 4.8);
       tl.to("#rc1-g", { borderColor: "#e0453a", duration: 0.3 }, 8.9); pop("#rc1-res", 9.4);
       // ===== L2 节点运维：RPC / Engine API 不上公网
-      out("#rc1", 12); flash("#rb-card-1", 12.2, 2); pop("#rc2", 12.4); flash("#rc2 svg", 16, 2);
+      out("#rc1", 12.1); flash("#rb-card-1", 12.3, 2); pop("#rc2", 12.5); flash("#rc2 svg", 16.5, 2);
       // ===== L3 验证者团队：人工确认，原实例停止后才启动备用
-      out("#rc2", 16.6); flash("#rb-card-2", 16.8, 2); pop("#rc3", 17);
+      out("#rc2", 17.7); flash("#rb-card-2", 17.9, 2); pop("#rc3", 18.1);
       // ===== L4 普通用户：换一个 RPC 交叉确认，手机屏幕切换
-      out("#rc3", 22.8); flash("#rb-card-3", 23, 2); pop("#rc4", 23.2);
-      out("#ph-scr", 25.9); fadeIn("#ph-scr2", 25.9, 0.3);
+      out("#rc3", 25); flash("#rb-card-3", 25.2, 2); pop("#rc4", 25.4);
+      out("#ph-scr", 27.7); fadeIn("#ph-scr2", 27.7, 0.3);
       // ===== L5 自定义 RPC 只添加官方文档列出的地址
-      pop("#ck5", 29.2);
+      pop("#ck5", 31.9);
       // ===== L6 回到开头的问题：镜头回 A 监控工位，题卡
-      out("#rc4, #ck5, #lb-ph", 32.8); cam(33, "monitorA", 1.4);
-      pop("#qc", 33.9); pop("#lb-dk", 34.2); pop("#lb-fk", 34.3);
+      out("#rc4, #ck5, #lb-ph", 36.1); cam(36.3, "monitorA", 1.4);
+      pop("#qc", 37.2); pop("#lb-dk", 37.5); pop("#lb-fk", 37.6);
       // ===== L7 监控查同一个节点，看到真实数据：青蓝虚线打灰叉，答案"不能"（关键画面）
-      draw("cvM", 34.6); pop("#xm", 37.9); pop("#qc-a", 38.7);
+      draw("cvM", 38.8); pop("#xm", 41.6); pop("#qc-a", 42.5);
       // ===== L8 拿验证者实际收到的结果和不同运营方比对：绿虚线 → 右侧小框，逐行绿勾（关键画面）
-      pop("#lb-bth", 42.5); draw("cvG", 42.9, 1.2); pop("#ins", 43.1);
-      [0, 1, 2].forEach((i) => pop("#ins-ok" + i, 44.4 + i * 0.2, 0.2)); pop("#ins-c", 45.9);
+      pop("#lb-bth", 46.8); draw("cvG", 47.2, 1.2); pop("#ins", 47.4);
+      [0, 1, 2].forEach((i) => pop("#ins-ok" + i, 48.4 + i * 0.2, 0.2)); pop("#ins-c", 49.6);
       // ===== L9 成立条件：来源真正独立
-      out("#qc", 46.6); pop("#kw9", 47.8);
+      out("#qc", 50.9); pop("#kw9", 52);
       // ===== L10 拉到读链大街全景，A → E 依次亮起
-      out("#cvG, #cvM, #xm, #lb-bth, #lb-dk, #lb-fk", 49.4); out("#kw9, #ins", 50.1); cam(49.6, "wide", 2.0);
-      pop("#kw10", 50.2);
-      ["A", "B", "C", "D", "E"].forEach((z, i) => { fadeIn("#zp-" + z, 51.6 + i * 0.5, 0.4); pop("#lb-z" + z, 51.6 + i * 0.5, 0.25); });
+      out("#cvG, #cvM, #xm, #lb-bth, #lb-dk, #lb-fk", 54.2); out("#kw9, #ins", 54.9); cam(54.4, "wide", 2.0);
+      pop("#kw10", 55);
+      ["A", "B", "C", "D", "E"].forEach((z, i) => { fadeIn("#zp-" + z, 56.4 + i * 0.5, 0.4); pop("#lb-z" + z, 56.4 + i * 0.5, 0.25); });
       // ===== L11 结束卡（静止于 CAMS.wide）
-      out("#kw10, #lb-zA, #lb-zB, #lb-zC, #lb-zD, #lb-zE", 55.7);
+      out("#kw10, #lb-zA, #lb-zB, #lb-zC, #lb-zD, #lb-zE", 61.5);
 
       // ===== 结束
       
-      tl.to("#endveil", { opacity: 0.85, duration: 0.5, ease: "power1.out" }, 55.94);
-      tl.fromTo("#endcard", { opacity: 0, scale: 0.94, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.55, ease: "power3.out", immediateRender: false }, 56.04);
+      tl.to("#endveil", { opacity: 0.85, duration: 0.5, ease: "power1.out" }, 61.67);
+      tl.fromTo("#endcard", { opacity: 0, scale: 0.94, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.55, ease: "power3.out", immediateRender: false }, 61.77);
       tl.set("#e-note, #e-next", { opacity: 0 }, 0);
-      tl.to("#e-note", { opacity: 1, duration: 0.3 }, 56.39);
-      tl.to("#e-next", { opacity: 1, duration: 0.3 }, 56.84);
-      tl.set({}, {}, 60.34);
+      tl.to("#e-note", { opacity: 1, duration: 0.3 }, 62.12);
+      tl.to("#e-next", { opacity: 1, duration: 0.3 }, 62.57);
+      tl.set({}, {}, 66.11);
       window.__timelines = window.__timelines || {};
       window.__timelines["story"] = tl;
     })();

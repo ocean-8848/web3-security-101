@@ -7,7 +7,7 @@
 > 前置知识：完成阶段 0–1（[阶段 1 导读](B07-stage1-guide.md)），建议先完成链下赛道 L1（[L1 导读](B56-offchain-l1-guide.md)）；会用 `anvil` 和 `cast`（[B06](B06-foundry-basics.md)）；读过 [B59](B59-social-engineering-practice.md) 更好。
 > 预计用时：约 1.5–2 小时。
 > 交互实验：[多签签前复核](../interactive/multisig-review-lab.html)
-> 关联章节：[23 托管与充提安全](../chapters/23-custody-exchange-ops.md)｜[29 2026 签名路径专题](../chapters/29-signing-path-2026.md)｜[18 钱包与密钥管理](../chapters/18-wallet-key-management.md)｜[A06 运营与密钥安全](../assessment/A06-operational-key-security.md)｜[A09 应急响应](../assessment/A09-incident-response.md)｜[T06 运营安全自查](../templates/T06-ops-security-self-check.md)｜[B40 Safe 多签](B40-case-safe.md)
+> 关联章节：[25 托管与充提安全](../chapters/25-custody-exchange-ops.md)｜[33 2026 签名路径专题](../chapters/33-signing-path-2026.md)｜[20 钱包与密钥管理](../chapters/20-wallet-key-management.md)｜[A06 运营与密钥安全](../assessment/A06-operational-key-security.md)｜[A09 应急响应](../assessment/A09-incident-response.md)｜[T06 运营安全自查](../templates/T06-ops-security-self-check.md)｜[B40 Safe 多签](B40-case-safe.md)
 > 最后核对：2026-11-10（anvil / cast 1.5.1、node v26.12.1 在本机运行过；下文命令输出来自真实运行；应急演练的三组结果和多签实验 #42 的哈希在本机浏览器中跑过）
 
 > ⚠️ 警告：法律与道德边界。本章只在本机的 Anvil 链和浏览器实验页上操作。文中的私钥是 Anvil 公开的默认测试私钥，只能用于本地，任何人都知道它，绝不能往对应地址转真实资产。不要对任何真实交易所或钱包做提现测试、签名测试或"应急演练"。真实的应急演练只在你所在组织的授权范围内进行。
@@ -16,13 +16,13 @@
 
 ## 开场：一张账本里没有的提现单
 
-2026 年，Bitget 和 Binance 的热钱包事件都是"签名服务被伪造的请求驱动"（[23 章 5.2 节](../chapters/23-custody-exchange-ops.md)）。冷钱包一侧也有同样的问题：Bybit 的那笔多签交易，函数名是 `transfer`，但 `operation = 1`，目标不在白名单。
+2026 年，Bitget 和 Binance 的热钱包事件都是"签名服务被伪造的请求驱动"（[25 章 5.2 节](../chapters/25-custody-exchange-ops.md)）。冷钱包一侧也有同样的问题：Bybit 的那笔多签交易，函数名是 `transfer`，但 `operation = 1`，目标不在白名单。
 
 本篇在资金离开之前设三道关：水位限制热钱包一次失守的损失，风控拦下账本里没有的提现单，签前复核拦下字段被改过的多签交易。
 
 ## 1. 本章怎么练
 
-原理不在这里重讲。三层钱包和充提攻击面见 [23 章 §3–4](../chapters/23-custody-exchange-ops.md) 和 [18 章 §4.2](../chapters/18-wallet-key-management.md)；签名服务参考架构见 [29 章 §4](../chapters/29-signing-path-2026.md)。本章沿一笔提现的路径，在 3 个事前控制点各做一个练习。事中响应放在下一篇 [B65](B65-incident-response-practice.md)。
+原理不在这里重讲。三层钱包和充提攻击面见 [25 章 §3–4](../chapters/25-custody-exchange-ops.md) 和 [20 章 §4.2](../chapters/20-wallet-key-management.md)；签名服务参考架构见 [33 章 §4](../chapters/33-signing-path-2026.md)。本章沿一笔提现的路径，在 3 个事前控制点各做一个练习。事中响应放在下一篇 [B65](B65-incident-response-practice.md)。
 
 ```mermaid
 flowchart LR
@@ -76,7 +76,7 @@ warm cap = 60.0
 
 ## 3. 第 2 步：写一个最小提现风控
 
-这一步把 [23 章 §4.1](../chapters/23-custody-exchange-ops.md) 的四条控制写成代码：账本绑定、地址投毒识别、白名单冷却期、分链熔断。
+这一步把 [25 章 §4.1](../chapters/25-custody-exchange-ops.md) 的四条控制写成代码：账本绑定、地址投毒识别、白名单冷却期、分链熔断。
 
 1. 新建练习目录：
 
@@ -149,7 +149,7 @@ X-0001  BLOCK R1 账本里没有这张提现单
 
 <details class="predict"><summary>🤔 先猜再看：X-0001 的目标地址在白名单里，金额也很小。为什么 R1 要排在最前面，而且直接 BLOCK？</summary>
 
-账本里没有这张单，说明请求不是来自正常的用户提现。它可能是攻击者伪造的上游请求。这正是开场所说的形态。这种请求不应该进入任何后续判断，也不应该"待人工复核"后放行。对应 [29 章](../chapters/29-signing-path-2026.md) 的 SIG-2。
+账本里没有这张单，说明请求不是来自正常的用户提现。它可能是攻击者伪造的上游请求。这正是开场所说的形态。这种请求不应该进入任何后续判断，也不应该"待人工复核"后放行。对应 [33 章](../chapters/33-signing-path-2026.md) 的 SIG-2。
 
 </details>
 
@@ -161,7 +161,7 @@ X-0001  BLOCK R1 账本里没有这张提现单
 
 ## 4. 第 3 步：多签签前复核
 
-冷钱包补充热钱包，通常是一笔多签交易。原理见 [18 章 §3.3](../chapters/18-wallet-key-management.md) 和 [B40](B40-case-safe.md)。
+冷钱包补充热钱包，通常是一笔多签交易。原理见 [20 章 §3.3](../chapters/20-wallet-key-management.md) 和 [B40](B40-case-safe.md)。
 
 > 🧪 动手验证：打开[多签签前复核](../interactive/multisig-review-lab.html)。队列里有 6 笔交易（#42–#47）。每笔先点"运行独立解码"，再批准或拒绝。记录你批准了几笔，再看复盘。
 

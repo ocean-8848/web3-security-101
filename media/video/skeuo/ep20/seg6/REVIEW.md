@@ -1,22 +1,18 @@
-起始镜头：CAMS.toolF（= seg5 段尾）
-结束镜头：CAMS.wide（静止，结束卡）
+start: CAMS.rolesE
+end: CAMS.world (= CAMS.wide, static under the end card)
 
-# seg6 ⑥ 页面之外 · 自审
+# ep20 seg6 自审
 
-## 做了什么
-- 世界：发布街石板路 + 管道；A/B/C/D 各放主物件（全景用）；E 主角 browserWin（自绘页面：绿锁 curve.fi、书签星、"广告 curve-fi.app"、按钮"连接钱包"）、用户、钱包手机（scr 十六进制 → scr2 解码三格）、支票（锯齿裂口切成两半，L3 撕开）、售货机"已审计"、硬件钱包；F 签名台照 seg5 段尾摆好。
-- 段内专用位置与镜头（只在本段）：E 区 SRV 机柜（wrap 0.7）、OWN 主人（engineer → attacker）、小号 dnsSignpost、S3 桶 + 时钟（L6）、HWE 硬件钱包；镜头 `userL`（右侧留清单）、`keyE`（浏览器 + 此刻指向的服务器）。
-- 镜头：toolF → L0 userL → L5 E → L7 F → L8 barE → L10 keyE（关键画面：锁→路牌→机柜青蓝虚线，主人换成 attacker，"锁不管"+解读）→ L11 E → L12 wide + 结束卡。
-- 屏幕卡：用户侧四条勾选卡（L1–L4）、角色卡（前端负责人 / 多签签名人）、题卡"？"→"不能"、关键词卡（解读）。
-- 结束卡：标题"前端、DNS 与供应链安全"，收束"审计管得住合约，管不住页面"，"下一集 · 社会工程与内部人"。
+- 术语卡 report：`术语卡 2 张：多因素认证@16.91s×3.6s，轮换密钥@22.18s×3.6s`
+- `npx hyperframes check`：通过，0 error。剩余 warning：composition 文件过大（segbase 通病）；标题卡副标题 1.53 s 偏短（segbase 标题卡固定 0–1.6 s）；dead_stretch 两处（约 11.9–15.2 s、58.3–61.7 s，已加动作仍报，未再追）。
+- `layout_lint`：版面检查通过。
+- 看图：1 张 contact sheet（9 / 16.5 / 34 / 45 / 56.5 / 63 / 70.2 / 77 s）。
 
-## 结果
-- termCards report：`术语卡 1 张：撤销@18.44s×3.6s`
-- hyperframes check：0 error（warning：文件行数过大；标题卡副标题 line_unread 1.53s，属 segbase 标题卡固定时长）
-- layout_lint：版面检查通过（每 0.5s 一次，共检查到 63.6s）
-- 看图：2 张（contact-sheet-1、contact-sheet-2）
+镜头：rolesE (L0) → rolesP（段内：角色板 + 右侧道具台，L1–L4）→ softB (L5–L8) → vaultA (L9–L10) → A2（段内：A 全区偏右，左侧代码卡 A，L11–L13）→ world (L14–L15 结束卡)。
+结束卡：标题"钱包与密钥管理"，收束"钥匙放好，更要看清签了什么"，下一集 · 用户侧诈骗。
 
-## 未解决 / 备注
-- 首帧 F 区按 seg5 段尾的常规状态摆放（盾牌、关卡、独立工具），没有复刻 seg5 段尾的标签与红色实现合约等状态；标题卡 0–1.6s 盖住大部分，统筹衔接检查时留意。
-- BRIEF 的"E 和 F 之间立 signBoard、三张卡翻开"改为屏幕层角色卡；L6 的 C 区小窗改为 E 区本地 S3 桶 + 时钟（同一镜头内讲完）。
-- 手机解码屏字小，缩略图上不易辨认，靠旁边标签"解码：给谁 · 多少"承担信息。
+未解决 / 备注：
+- BRIEF L11–L12 写的是签名人各坐 `desk`；A 区没有工位位置，改为签名人 + 各自硬件钱包 + 放大镜（屏幕变红"合约升级"、"停"标签、金库门关回）。
+- softB 从 E 一路摇到 B（约 1.2 万画布 px，1.8 s），再摇回 A；镜头会快速掠过中间各区。
+- softB 画面右缘带到 MPC / 多签展柜和拼图的局部（世界连续，未裁）。
+- A2 镜头较远，签名人和硬件钱包偏小。

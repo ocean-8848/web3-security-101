@@ -33,7 +33,7 @@
     <a class="back" href="index.html">← 交互实验目录</a>
     <h1>热钱包应急演练</h1>
   </header>
-  <p class="lead">这是一次分支决策演练，结构模仿 Binance 2026 年 10 月 29 日热钱包事件。你按时间做决策，模型根据决策计算损失敞口。结束后，本页把你的结果与公开时间线对比。配套章节：<a href="../chapters/23-custody-exchange-ops.md">23 托管与交易所运营</a>、<a href="../chapters/29-signing-path-2026.md">29 2026 专题</a>、<a href="../chapters/25-fund-tracing-response.md">25 资金追踪</a>。</p>
+  <p class="lead">这是一次分支决策演练，结构模仿 Binance 2026 年 10 月 29 日热钱包事件。你按时间做决策，模型根据决策计算损失敞口。结束后，本页把你的结果与公开时间线对比。配套章节：<a href="../chapters/25-custody-exchange-ops.md">25 托管与交易所运营</a>、<a href="../chapters/33-signing-path-2026.md">33 2026 专题</a>、<a href="../chapters/27-fund-tracing-response.md">27 资金追踪</a>。</p>
 
   <div class="callout warn small"><strong>模型声明：</strong>页面中的金额、比率和处置时长都是<strong>本手册的示例数字（模型）</strong>，不是历史数据，也不代表 Binance 的实际余额或实际决策。只有"公开时间线对比"一节使用公开事实，并逐项标出来源。</div>
 
@@ -105,7 +105,7 @@
 
     <h2>公开时间线对比</h2>
     <div class="card">
-      <p class="small">下表的"公开事实"来自 <a href="../chapters/23-custody-exchange-ops.md">23 章 5.2 节</a>。Binance 的报告是初步报告，时间点随后续调查可能变化。T+ 从第一笔 XRP 转出（20:05 UTC）开始计算。</p>
+      <p class="small">下表的"公开事实"来自 <a href="../chapters/25-custody-exchange-ops.md">25 章 5.2 节</a>。Binance 的报告是初步报告，时间点随后续调查可能变化。T+ 从第一笔 XRP 转出（20:05 UTC）开始计算。</p>
       <div class="table-wrap"><table>
         <thead><tr><th>节点</th><th>公开事实（UTC）</th><th>公开 T+</th><th>你的演练</th><th>来源</th></tr></thead>
         <tbody id="pubBody"></tbody>
@@ -345,11 +345,11 @@
     const c = (ok, txt, link) => '<div class="chk">' + (ok ? '✅ ' : '❌ ') + txt + (link ? ' <a href="' + link + '">相关章节</a>' : '') + '</div>';
     const ck = [
       c(S.detect === 'p0', '告警后立即按事故处理，核实与响应并行。'),
-      c(S.firstStopAt !== null && S.picks.contain === 'stop', '第一项遏制动作是切断签名路径。', '../chapters/29-signing-path-2026.md'),
+      c(S.firstStopAt !== null && S.picks.contain === 'stop', '第一项遏制动作是切断签名路径。', '../chapters/33-signing-path-2026.md'),
       c(S.prep.policy || S.revokedAt !== null, '委托被清零（或策略让它根本没有发生）。<strong>暂停提现不能撤销委托。</strong>', '../chapters/15-account-abstraction-wallets.md'),
       c(!S.revokeFailed, '撤销之前先切断签名路径，撤销没有被攻击者覆盖。'),
-      c(S.breaker === 'all', '全部链熔断，没有留下未覆盖的链。', '../chapters/23-custody-exchange-ops.md'),
-      c(S.issuer === 'par', '向多家发行方并行发送地址清单。', '../chapters/25-fund-tracing-response.md'),
+      c(S.breaker === 'all', '全部链熔断，没有留下未覆盖的链。', '../chapters/25-custody-exchange-ops.md'),
+      c(S.issuer === 'par', '向多家发行方并行发送地址清单。', '../chapters/27-fund-tracing-response.md'),
       c(S.comms === 'fact', '对外只说已确认的事实，并给出下次更新时间。'),
       c(S.evidence === 'pres', '恢复之前完成证据保全，再吊销凭证。', '../assessment/A09-incident-response.md'),
       c(S.recover === 'phased', '确认委托清零后分批恢复。')

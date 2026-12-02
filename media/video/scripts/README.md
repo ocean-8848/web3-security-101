@@ -25,8 +25,8 @@
 | EP10 | [可升级合约与代理：维修门的两面](EP10-upgradeable-proxy.md) | 13 | 3210 | 11.1 分钟 |
 | EP11 | [DeFi 经济安全：代码没错，规则错了](EP11-defi-economic-security.md) | 12 | 2822 | 9.7 分钟 |
 | EP12 | [跨链桥安全：两条链之间的那条缝](EP12-cross-chain-bridges.md) | 10 | 2659 | 9.2 分钟 |
-| EP27 | [审计、测试与开发流程：把安全写进流水线](EP27-audit-testing-workflow.md) | 14 | 3233 | 11.1 分钟 |
-| EP28 | [事故案例库：同样的错误，换个名字再来一次](EP28-incident-casebook.md) | 10 | 2993 | 10.3 分钟 |
+| EP31 | [审计、测试与开发流程：把安全写进流水线](EP31-audit-testing-workflow.md) | 14 | 3233 | 11.1 分钟 |
+| EP32 | [事故案例库：同样的错误，换个名字再来一次](EP32-incident-casebook.md) | 10 | 2993 | 10.3 分钟 |
 | C00 | [以太坊专题：合约案例深潜](C00-ethereum.md) | 12 | 4310 | 14.9 分钟 |
 | C01 | [BNB Chain 专题：我以为一样的地方](C01-bnb-chain.md) | 10 | 3283 | 11.3 分钟 |
 | C02 | [TRON 专题：能跑 Solidity，但 TVM 不是 EVM](C02-tron.md) | 9 | 3467 | 12.0 分钟 |

@@ -53,6 +53,8 @@ flowchart LR
 | 零确认交易 | 几乎不依赖零确认 | 存在 RBF（按费用替换）与双花 | 接受 0-conf 充值被攻击者用更高费率替换覆盖 | 强制等待足够区块确认（小额 ≥ 1–3，大额 ≥ 6） |
 | 二层退出 | Rollup 合约验证状态根 | Lightning 通道惩罚 / BitVM 挑战期 | 离线未广播惩罚交易导致旧状态生效（被盗资金） | 部署独立 Watchtower 与动态费率提升（CPFP / RBF） |
 
+> 🧪 动手验证：打开[确认深度实验](../interactive/confirmation-depth-lab.html)，在攻击者算力占比分别为 10%、25%、40% 时调整确认数，记录将双花成功概率压到 0.1% 以下各自需要的最小区块确认数。
+
 ## 4. 核心攻击路径与案例深潜
 
 ### 4.1 PSBT 钓鱼与 `SIGHASH_SINGLE | ANYONECANPAY` 陷阱

@@ -22,7 +22,7 @@
 |---|---|---|
 | Solana 程序审计 | [B50](B50-solana-audit.md)、主线 [13](../chapters/13-non-evm-ecosystems.md) | 你能审查一条 Solana 指令的 signer、owner、PDA、CPI 和重复初始化，并说出每个 Anchor 约束不能替你检查什么。 |
 | Move 审计 | [B51](B51-move-audit.md)、主线 [13](../chapters/13-non-evm-ecosystems.md) | 你能说明 Sui 和 Aptos 的对象与能力模型差异，并找出泛型类型混淆和算术位移溢出。 |
-| AI 辅助审计 | [B52](B52-ai-assisted-audit.md)、主线 [26](../chapters/26-ai-web3-security.md) | 你能用公开基准说明 AI 擅长和不擅长什么，你的工作流规定每条 AI 输出都要有证据才进入报告。 |
+| AI 辅助审计 | [B52](B52-ai-assisted-audit.md)、主线 [29](../chapters/29-ai-web3-security.md) | 你能用公开基准说明 AI 擅长和不擅长什么，你的工作流规定每条 AI 输出都要有证据才进入报告。 |
 | 竞赛与赏金提交 | [B53 第 1–6 节](B53-contests-and-habits.md)、[A02](../assessment/A02-risk-rating-reporting.md) | 你完成 1 次 First Flight 或 AI First Flight，至少提交 1 条带 PoC 的发现，并能引用当期规则解释判定结果。 |
 | 刻意练习与事故复现 | [B53 第 7–9 节](B53-contests-and-habits.md) | 你连续 14 天完成 Solodit 训练，并用玩具合约复现 1 个历史事故，测试包含修复验证。 |
 | 职业路径与个人方法 | [B54](B54-expert.md) | 你给技能矩阵每一项打了等级并附证据链接，写下了专精方向和个人方法文档。 |

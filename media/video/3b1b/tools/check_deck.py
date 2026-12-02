@@ -30,7 +30,7 @@ def check(ep):
         errs.append(f"{len(sl)} slides (need 15-20)")
     if len(spec.get("quiz", [])) != 3:
         errs.append(f"{len(spec.get('quiz', []))} quiz questions (need 3)")
-    if spec["chapter"] != "s" + ep[2:4]:
+    if spec["chapter"] != "n" + ep[2:4]:  # handbook nav id: EPNN = chapter NN = "nNN"
         errs.append(f"chapter {spec['chapter']} does not match {ep}")
     for sid in scenes:
         if sid not in spec["sections"]:

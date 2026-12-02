@@ -1,274 +1,261 @@
-// ep27/seg2「② 八道关口」— 画面生成脚本（kit/segbase.mjs）。运行：node src/build-story.mjs
-// 读 kit/SEGBASE.md。起始镜头 CAMS.versionA（BRIEF）。ends static on CAMS.gatesB
+// ep27/seg2「② 以小时计」— 画面生成脚本（kit/segbase.mjs）。运行：node src/build-story.mjs
+// 读 kit/SEGBASE.md。起始镜头 CAMS.mintB（BRIEF）。
 // 可用镜头（shared/layout.mjs 的 CAMS）：
-//   wide         全景：A 展台 + B–E 整条流水线，八道关口都在画内（seg2 L0–L3、L13–L17、L21；seg6 L1、L11 结束卡）
-//   incidentA    A 售货机 + 攻击者 + 流出的币 + 点阵（seg1 起点 L0–L5）
-//   versionA     A 两张版本卡 + 审计报告 + 公章 + 题卡 + 售货机（seg1 L6–L11 终点；seg2 起点）
-//   planeB       B 比喻角：模型飞机 + 图纸 + 风洞 + 公章 + 黑匣子 + 塔 + 扳手 + 焊死投递箱（seg2 L4–L12）
-//   gatesB       B 关口 ①②③ + 传送带 + 放大镜 + 告警灯（seg2 L18–L23 终点；seg3 起点）
-//   specB        B 规格台 + 规格文件 + 天平 + 角色板 + 编码规范（seg3 L0–L3）
-//   unitC        C 阅卷机 + 答题卡 + 关口 ④（seg3 L4–L5）
-//   fuzzC        C 摇奖机 + 金库份额机 + 份额 + 台秤 + 取整刀（seg3 L6–L10；代码卡 A 在左侧）
-//   invC         C 银行柜台 + 回调臂 + 顺序条 + 天平 + 按钮面板 + 不变量清单（seg3 L11–L21；代码卡 B 在右侧）
-//   formalC      C 证明卡 + 数学库机器 + 小工程师 + 关口 ⑤（seg3 L22–L24 终点；seg4 起点）
-//   auditD       D 冰封版本卡 + 规格文件 + 两名审计 + 竞赛小人 + 竞赛牌 + 修复单 + 编译器手册 + 关口 ⑥（seg4 L0–L7）
-//   deployD      D 笔记本 + 链 + 浏览器 + 部署账户 + 钥匙 + 多签保险柜 + 时间锁 + 关口 ⑦（seg4 L8–L12）
-//   chainD       D 三块链牌 + 刻度尺 + 时钟 + 回执签 + 两枚币 + 分叉扳道器（seg4 L13–L19 终点；seg5 起点）
-//   monitorE     E 关口 ⑧ + 合约 + 监控墙 + 赏金（seg5 L0–L7）
-//   warE         E 值班 + 闸刀 + 作战室 + 安全地址 + 冻结 + 公告，带上合约和告警灯（seg5 L8–L14）
-//   methE        E mETH 售货机 + 沙漏 + 闸刀 + 塔 + cmETH 币（seg5 L15–L19 终点；seg6 起点 L0）
-//   checkE       E 核对台：审计版本卡 + 线上字节码 + 放大镜 + 证明卡 + 改动小卡（seg6 L2–L10）
+//   wide         全景：整座追赃城（seg2 L2–L6、L15–L20；seg6 L7–L13 结束卡）
+//   heistA       A 被盗现场：热钱包 + 五枚币 + 攻击者 + 暂停闸 + 时间锁 + mETH 机器 + cmETH 份额（seg1 起点 L0–L1；seg3 L1–L4）
+//   mintB        B 发行方：两台铸币机 + 攻击者地址牌 + 冻结锁 + 37 分钟钟 + AMM 池 + 点阵（seg1 L2–L12 终点；seg2 起点 L0–L1；seg3 L5–L10）
+//   lawB         B 右半法规角：限制令 / 解除冻结 / 公章 / T3 牌 / GENIUS / 6 小时钟，右边缘露出 C 的跨链桥（seg3 L11–L17）
+//   exitC        C 出城口：四个出口 + 关卡 + 分散地址 + 国道 + 劫匪（seg2 L7–L14、L21–L22 终点；seg3 起点 L0）
+//   counterC     C 交易所柜台 + 风控名单 + 关卡特写（seg3 L18–L20 终点；seg4 起点 L0）
+//   chainD       D 链级冻结：链 + 验证者转台 + 多签保险箱 + 安全委员会（seg4 L1–L9）
+//   talkD        D 谈判：喊话塔 + 赏金信封 + 归还签 + 点阵（seg4 L10–L15）
+//   courtD       D 法院：天平 + 云存储桶 + 私钥 + 沙漏 + 两份文件（seg4 L16–L20 终点；seg5 起点）
+//   warE         E 作战室：工位 + 告警灯 + 时钟 + 暂停闸 + 地址清单（seg5 L0–L3、L15–L16）
+//   notifyE      E 通知：地址清单 + 五封信 + 五块收件牌 + 登记台（seg5 L4–L6）
+//   prepE        E 准备：喊话塔（左）+ 证据保全相机 + 机柜 + 报案 + 安全港盾 + 监控放大镜 + 值守板（seg5 L7–L14、L17 终点；seg6 起点）
+//   userE        E 用户角：你 + 手机 + 全新地址 + 新助记词 + 新设备 + 两份记录 + 追回诈骗者（seg6 L0–L6）
 import { segInit, codeCard, codeRowY, ck, kw, evt, gtag, at, Wp, f } from "../../../kit/segbase.mjs";
 import * as O from "../../../kit/objects.mjs";
-import * as X from "../../kit-ext/objects-ext.mjs";
 import * as E1 from "../../../ep01/kit-ext/objects-ext.mjs";
 import * as E2 from "../../../ep02/kit-ext/objects-ext.mjs";
 import * as E4 from "../../../ep04/kit-ext/objects-ext.mjs";
 import * as E6 from "../../../ep06/kit-ext/objects-ext.mjs";
-import * as E22 from "../../../ep22/kit-ext/objects-ext.mjs";
+import * as E7 from "../../../ep07/kit-ext/objects-ext.mjs";
+import * as E8 from "../../../ep08/kit-ext/objects-ext.mjs";
+import * as E11 from "../../../ep11/kit-ext/objects-ext.mjs";
 import * as L from "../../shared/layout.mjs";
+// ends static on CAMS.exitC
 
-const S = segInit(import.meta.url, { cams: L.CAMS, ext: [E1, E2, E4, E6, E22, X] });
+const S = segInit(import.meta.url, { cams: L.CAMS, ext: [E1, E7] });
 const { A, put, add, lb, pin, up, LS, LE, w, we } = S;
-const K = 0.866;   // z → screen px
 
-/** 不支持 scale 的物件：绕地面点包一层缩放（k），可再抬高 dz（传送带上），并换算 anchors */
-function wput(key, o, r, k = 1, dz = 0, dy = 0, opts = {}) {
-  const [gx, gy] = at(o);
-  put(key, o, r, dy, { ...opts, wrap: (svg) => `${opts.gid ? `<g id="${opts.gid}">` : ""}<g transform="translate(0,${f(-dz * K)}) translate(${gx},${gy}) scale(${k}) translate(${-gx},${-gy})">${svg}</g>${opts.gid ? "</g>" : ""}` });
-  for (const n in A[key]) if (Array.isArray(A[key][n])) A[key][n] = [gx + (A[key][n][0] - gx) * k, gy + (A[key][n][1] - gy) * k - dz * K];
-}
+// 不支持 scale 的物件：绕地面点包一层并换算 anchors
+const putW = (key, o, r, dy = 0) => {
+  const [gx, gy] = at(o), k = o.scale ?? 1;
+  put(key, o, r, dy, { wrap: (svg) => `<g transform="translate(${gx},${gy}) scale(${k}) translate(${-gx},${-gy})">${svg}</g>` });
+  for (const n of Object.keys(A[key])) { const p = A[key][n]; if (Array.isArray(p) && typeof p[0] === "number") A[key][n] = [gx + (p[0] - gx) * k, gy + (p[1] - gy) * k]; }
+};
+const P = (pts) => pts.map((q) => q.map((x) => x.toFixed(1)).join(",")).join(" ");
+const quad = (u0, u1, v0, v1) => [at({ u: u0, v: v0 }), at({ u: u1, v: v0 }), at({ u: u1, v: v1 }), at({ u: u0, v: v1 })];
 
 // ---------------------------------------------------------------- 世界物件
-// A 事故展台（= seg1 末帧 versionA）
-put("vmA", L.A_VEND, E1.vending(L.A_VEND, { id: "vmA", sign: "金库合约", scale: 0.9 }));
-put("cdA", L.A_CARD_AUDIT, E4.punchCard(L.A_CARD_AUDIT, { id: "cdA", kind: "card", title: "审计版本", scale: 0.9 }));
-put("cdL", L.A_CARD_LIVE, E4.punchCard(L.A_CARD_LIVE, { id: "cdL", kind: "card", title: "上线版本", scale: 0.9 }));
-put("rpA", L.A_REPORT, O.doc(L.A_REPORT, { id: "rpA", title: "审计报告", stamp: true, w: 120, h: 150 }));
-wput("slA", L.A_SEAL, O.seal(L.A_SEAL, { id: "slA" }), 0.7);
-put("snA", L.A_SIGN, E1.signBoard(L.A_SIGN, { id: "snA", style: "plate", text: "事故展台" }));
-{ const q = L.rect(L.A_CARD_LIVE, "punchCard"); add(L.A_CARD_LIVE, `<rect x="${f(q[0] - 14)}" y="${f(q[1] - 14)}" width="${f(q[2] - q[0] + 28)}" height="${f(q[3] - q[1] + 28)}" rx="10" fill="none" stroke="#e0453a" stroke-width="4" stroke-dasharray="14 10"/>`, 200);
-  const [qx, qy] = at(L.A_QUIZ);
-  add(L.A_QUIZ, `<g><rect x="${qx - 180}" y="${qy - 120}" width="360" height="110" rx="14" fill="#ffffff" stroke="#2aa3c9" stroke-width="3"/><text x="${qx}" y="${qy - 52}" font-family="Noto Sans SC" font-size="28" font-weight="900" fill="#1c1c1c" text-anchor="middle">通过审计 = 线上代码安全？</text></g>`); }
-// 传送带 B–E + 八道关卡
-L.BELT.forEach((s, i) => put("belt" + i, s.o, E2.conveyor(s.o, { id: "belt" + i, len: s.len, width: L.BELT_W }), -40));
-const GATES = [...L.B_GATES, ...L.C_GATES, ...L.D_GATES, L.E_GATE];
-const GN = ["①", "②", "③", "④", "⑤", "⑥", "⑦", "⑧"];
-GATES.forEach((g, i) => wput("g" + (i + 1), g, O.checkpoint(g, { id: "g" + (i + 1), n: GN[i], road: false }), 0.6));
-[["snB", L.B_SIGN, "设计台"], ["snC", L.C_SIGN, "测试车间"], ["snD", L.D_SIGN, "审计与部署"], ["snE", L.E_SIGNS[0], "监控与应急"]]
-  .forEach(([id, o, text]) => put(id, o, E1.signBoard(o, { id, style: "plate", text })));
-put("vmE", L.E_VEND, E1.vending(L.E_VEND, { id: "vmE", sign: "合约", scale: 0.8 }));
-// 版本卡：跑全程的 vc（L13 起）+ B 区停在 ②③ 之间的 bc（L18 起）
-const RUN0 = L.BELT_U[0] + 120;
-wput("vc", L.beltAt(RUN0), E4.punchCard(L.beltAt(RUN0), { id: "vc", kind: "card", title: "版本", scale: 0.7 }), 1, L.BELT_Z, 30, { gid: "vcm" });
-wput("bc", L.B_CARD, E4.punchCard(L.B_CARD, { id: "bc", kind: "card", title: "版本", scale: 0.7 }), 1, L.BELT_Z, 30);
-put("mag", L.B_MAG, O.magnifier(L.B_MAG, { id: "mag", z: 150 }), 60);
-L.B_BEACONS.forEach((o, i) => put("bk" + i, o, O.beacon(o, { id: "bk" + i })));
-// B 比喻角
-put("plane", L.B_PLANE, X.planeModel(L.B_PLANE, { id: "plane", scale: 0.9 }), 0, { grow: true });
-put("bp", L.B_BLUEPRINT, O.doc(L.B_BLUEPRINT, { id: "bp", title: "图纸", w: 140, h: 110 }), 0, { grow: true });
-wput("sealB", L.B_SEAL, O.seal(L.B_SEAL, { id: "sealB", text: "适航认证", markText: "认证" }), 0.6, 0, 0, { grow: true });
-wput("hsm", L.B_HSM, O.hsm(L.B_HSM, { id: "hsm" }), 0.6);
-wput("tw", L.B_TOWER, O.tower(L.B_TOWER, { id: "tw" }), 0.5);
-put("wr", L.B_WRENCH, E22.wrench(L.B_WRENCH, { id: "wr", scale: 0.8 }));
-put("burn", L.B_BURN, E6.burnBox(L.B_BURN, { id: "burn", plate: "不可升级", sub: "", cards: 0, scale: 0.6 }));
-// 原生 SVG：风洞气流线、螺丝、焊缝红光
-{ const [cx, cy] = A.plane.center, P = [];
-  for (const [dx, dy, bend] of [[-330, -40, -30], [-300, -130, 40], [-290, 60, -40], [-200, -190, 30], [-210, 130, -20]]) {
-    const x0 = cx + dx, y0 = cy + dy, x1 = cx - 70 + dx * 0.15, y1 = cy + dy * 0.2;
-    P.push(`<path d="M${f(x0)} ${f(y0)} Q${f((x0 + x1) / 2)} ${f((y0 + y1) / 2 + bend)} ${f(x1)} ${f(y1)}" fill="none" stroke="#2aa3c9" stroke-width="4" stroke-dasharray="16 10" stroke-linecap="round"/><path d="M${f(x1 - 12)} ${f(y1 - 8)} L${f(x1)} ${f(y1)} L${f(x1 - 12)} ${f(y1 + 8)}" fill="none" stroke="#2aa3c9" stroke-width="4" stroke-linecap="round"/>`);
-  }
-  add(L.B_WIND, S.hid("wind", P.join("")), 400);
-  const sc = [], hi = [];
-  for (let i = 0; i < 6; i++) {
-    const [sx, sy] = at(S.rel(L.B_BLUEPRINT, 150 + i * 45, 40));
-    const g = `<ellipse cx="${f(sx)}" cy="${f(sy)}" rx="12" ry="7" fill="#b9b4aa" stroke="#7d786e" stroke-width="2"/><path d="M${f(sx - 7)} ${f(sy)}H${f(sx + 7)}" stroke="#6d685e" stroke-width="2.4"/>`;
-    sc.push(g);
-    if (i === 3) { A.spot = [sx, sy]; hi.push(`<ellipse cx="${f(sx)}" cy="${f(sy)}" rx="22" ry="13" fill="none" stroke="#2aa3c9" stroke-width="4"/><ellipse cx="${f(sx)}" cy="${f(sy)}" rx="12" ry="7" fill="#2aa3c9"/>`); }
-  }
-  add(L.B_BLUEPRINT, `<g id="screws">${sc.join("")}</g>` + S.hid("screw-hi", hi.join("")), 60);
-  const [bx, by] = A.burn.center;
-  add(L.B_BURN, S.hid("weld", `<ellipse cx="${f(bx)}" cy="${f(by + 6)}" rx="70" ry="64" fill="none" stroke="#e0453a" stroke-width="6" stroke-dasharray="4 7" stroke-linecap="round"/><ellipse cx="${f(bx)}" cy="${f(by + 6)}" rx="80" ry="74" fill="none" stroke="#e0453a" stroke-width="2" opacity="0.5"/>`), 200);
-}
+// 石板路 + 资金管（全世界）
+add({ u: 0, v: -2000 }, `<polygon points="${P(quad(L.ROAD.u0, L.ROAD.u1, L.ROAD.v0, L.ROAD.v1))}" fill="#d9d4ca" stroke="#c4bdb0" stroke-width="3"/>`, -99999);
+put("pipe", L.PIPE.o, E1.pipe(L.PIPE.o, { id: "pipe", pts: L.PIPE.pts, r: 8, flowColor: "#e0453a" }), -99990);
+// 国道（C 出城后的灰色宽路，在大路前方）
+const c = (du, dv) => ({ u: 6900 + du, v: dv });
+add({ u: 0, v: -1990 }, `<polygon points="${P(quad(8550, 9600, 130, 430))}" fill="#bdb8ae" stroke="#a49e92" stroke-width="3"/>`
+  + `<polyline points="${P([at(c(1650, 280)), at(c(2700, 280))])}" stroke="#ffffff" stroke-width="8" stroke-dasharray="40 30" fill="none"/>`, -99980);
 
-// ---------------------------------------------------------------- 世界标签（默认隐藏，用 pop 出现）
-lb("lb-plane", up(A.plane.top, 10), "模型飞机", "lab-ink");
-lb("lb-nb", [A.plane.wingL[0] - 60, A.plane.wingL[1] + 10], "任何情况下不能断", "lab-cs", "r");
-lb("lb-inv", [A.plane.wingL[0] - 60, A.plane.wingL[1] + 62], "不变量", "lab-g lab-sm", "r");
-const [wx, wy] = at(L.B_WIND);
-lb("lb-unit", [wx - 130, wy - 150], "单元测试", "lab-cs lab-sm");
-lb("lb-fuzz", [wx + 60, wy - 150], "模糊测试", "lab-cs lab-sm");
-lb("lb-audit", up(A.sealB.top, 8), "审计 · 适航认证", "lab-ink");
-lb("lb-spot", up(A.spot, 22), "抽查", "lab-cs lab-sm");
-lb("lb-hsm", up(A.hsm.top, 8), "黑匣子", "lab-ink lab-sm");
-lb("lb-tw", up(A.tw.top, 8), "地面雷达", "lab-ink lab-sm");
-lb("lb-mon", [A.hsm.ground[0], A.hsm.ground[1] + 24], "监控 · 应急", "lab-cs", "t");
-const WR_DX = -70, WR_DY = 10;   // 扳手靠到飞机旁（世界画布 px）
-lb("lb-wr", [A.wr.top[0] + WR_DX - 10, A.wr.top[1] + WR_DY - 70], "召回维修 ✓", "lab-g");
-lb("lb-wx", [A.wr.center[0] + WR_DX, A.wr.center[1] + WR_DY], "✕", "lab-r", "c");
-lb("lb-burn", up(A.burn.top, 8), "不可升级", "lab-r");
-// gatesB：三个告警灯各一张"已结论"（左 / 上 / 右错开）
-lb("lb-ok0", [A.bk0.top[0] - 30, A.bk0.top[1] + 10], "✓ 已结论", "lab-g lab-sm", "r");
-lb("lb-ok1", up(A.bk1.top, 14), "✓ 已结论", "lab-g lab-sm");
-lb("lb-ok2", [A.bk2.top[0] + 30, A.bk2.top[1] + 10], "✓ 已结论", "lab-g lab-sm", "l");
+// A 被盗现场（只在全景里看到）
+put("hsafe", L.HOTSAFE, O.safe(L.HOTSAFE, { id: "hsafe", variant: "hot", plate: "热钱包", open: 105, state: "broken" }));
+L.CMETH.forEach((q, i) => put("cm" + i, q, E6.shareCert(q, { id: "cm" + i, scale: q.scale, text: "cmETH", stand: true })));
+
+// B 发行方路口（与 seg1 末帧一致）
+// 与 seg1 末帧对齐：五枚主角币排在 B 区路面（带币名、高亮底、问号），两把锁抬高 70，钟 12:40，ETH/TRX 换出币
+const TX = (x, y, sz, txt, fill = "#1c1c1c") => `<text x="${f(x)}" y="${f(y)}" font-size="${sz}" font-weight="900" text-anchor="middle" fill="${fill}" font-family="inherit">${txt}</text>`;
+["USDT", "USDC", "BTC", "XRP", "SOL"].forEach((tk, i) => { const o = { u: 2000 + 110 * i, v: 0 }, [gx, gy] = at(o), k = 0.55;
+  put("h" + i, o, E7.oddCoin(o, { id: "h" + i, scale: k }), 0, { wrap: (svg) => `<g id="hw${i}">${svg}`
+    + `<g id="hl${i}"><rect x="${f(gx - 34)}" y="${f(gy + 14)}" width="68" height="26" rx="13" fill="#d4f0f8" stroke="#2aa3c9" stroke-width="2.5"/></g>`
+    + TX(gx, gy + 34, 17, tk) + `<g id="qm${i}">${TX(gx, gy - 109 * k - 12, 34, "?", "#1d93ba")}</g></g>` }); });
+put("mp0", L.MINT[0], E11.mintPress(L.MINT[0], { id: "mp0", scale: 0.55, plate: "USDT", count: "—", pile: 0.4 }));
+put("mp1", L.MINT[1], E11.mintPress(L.MINT[1], { id: "mp1", scale: 0.55, plate: "USDC", count: "—", pile: 0.4 }));
+L.ADDR_B.forEach((q, i) => putW("ab" + i, q, E2.addrPlate(q, { id: "ab" + i, text: "攻击者地址" })));
+L.LOCK_B.forEach((q, i) => { const [gx, gy] = at(q), k = q.scale;
+  put("lk" + i, q, O.padlock(q, { id: "lk" + i }), 0, { wrap: (svg) => `<g id="lkw${i}" transform="translate(0,-70)"><g transform="translate(${gx},${gy}) scale(${k}) translate(${-gx},${-gy})">${svg}</g></g>` }); });
+put("clkb", L.CLOCK_B[0], O.clock(L.CLOCK_B[0], { id: "clkb", h: 12, m: 40 }));
+put("amm", L.AMM, E8.ammPool(L.AMM, { id: "amm", scale: 0.6, labelL: "USDT", labelR: "ETH", lvlL: 0.85, lvlR: 0.5 }));
+L.OUTCOIN.forEach((q, i) => { const [gx, gy] = at(q);
+  put("oc" + i, q, E7.oddCoin(q, { id: "oc" + i, scale: q.scale }), 0, { wrap: (svg) => `${svg}${TX(gx, gy + 30, 16, ["ETH", "TRX"][i], "#e0453a")}` }); });
+put("sgb", L.SIGN_B, E1.signBoard(L.SIGN_B, { id: "sgb", style: "plate", text: "发行方路口" }));
+lb("lb-mp0", up(A.mp0.top, 8), "Tether · USDT 发行方", "lab-cs lab-sm");
+lb("lb-mp1", up(A.mp1.top, 8), "Circle · USDC 发行方", "lab-cs lab-sm");
+
+// C 出城口
+putW("br", L.BRIDGE, E1.bridge(L.BRIDGE, { id: "br" }));
+putW("lot", L.LOTTERY, E2.lottery(L.LOTTERY, { id: "lot", plate: "混币器" }));
+put("stall", L.STALL, E8.marketStall(L.STALL, { id: "stall", scale: 0.55, head: "场外交易" }));
+put("tc", L.COUNTER, E4.tellerCounter(L.COUNTER, { id: "tc", scale: 0.6, sign: "交易所 · 风控" }));
+L.CHECKS.forEach((q, i) => putW("chk" + i, q, O.checkpoint(q, { id: "chk" + i, n: "①②③④"[i], armUp: true })));
+putW("rdoc", { ...L.RISKDOC, scale: 0.7 }, O.doc(L.RISKDOC, { id: "rdoc", title: "风控名单", standing: true }));
+L.ADDR_C.forEach((q, i) => putW("ac" + i, q, E2.addrPlate(q, { id: "ac" + i, text: "地址 " + (i + 1) })));
+L.COINS_C.forEach((q, i) => put("cc" + i, q, E7.oddCoin(q, { id: "cc" + i, scale: q.scale }), 0,
+  { wrap: (svg) => `<g id="mvc${i}">${svg}</g>` }));
+put("sgc", L.SIGN_C, E1.signBoard(L.SIGN_C, { id: "sgc", style: "plate", text: "出城口" }));
+// 劫匪 + 车牌（一起走上国道）
+{
+  const [rx, ry] = at(L.ROBBER), pl = (txt, fill, id, op) => `<g id="${id}" opacity="${op}"><rect x="${rx - 260}" y="${ry - 130}" width="170" height="78" rx="12" fill="${fill}" stroke="#ffffff" stroke-width="5"/>`
+    + `<text x="${rx - 175}" y="${ry - 76}" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-weight="900" font-size="50" fill="#ffffff">${txt}</text></g>`;
+  put("rob", L.ROBBER, O.person(L.ROBBER, { id: "rob", role: "attacker", scale: 0.5 }), 0,
+    { wrap: (svg) => `<g id="rob-mv">${pl("USDT", "#1d93ba", "plt-a", 1)}${pl("BTC", "#1c1c1c", "plt-b", 0)}${svg}</g>` });
+}
+lb("lb-br", up(A.br.top, 8), "跨链桥 · 兑换服务", "lab-cs lab-sm");
+lb("lb-lot", up(A.lot.top, 8), "混币器", "lab-cs lab-sm");
+lb("lb-stall", up(A.stall.top, 8), "场外交易", "lab-cs lab-sm");
+lb("lb-tc", up(A.tc.top, 8), "交易所 · 风控", "lab-cs lab-sm");
+lb("lb-rob", up(A.rob.top, 70), "劫匪", "lab-rs lab-sm");
+lb("lb-hw", at(c(2450, 470)), "国道", "lab-g lab-sm", "t");
+lb("lb-stop", up(A.cc1.top, 10), "拦住", "lab-gs lab-sm");
+lb("lb-free", at(c(-400, -820)), "去中心化 · 没有义务配合", "lab-g", "b");
+lb("lb-op1", up(A.br.top, 10), "兑换服务 · 有运营方", "lab-gs lab-sm");
+lb("lb-op2", up(A.tc.top, 10), "交易所 · 有运营方", "lab-gs lab-sm");
+
+// ---------------------------------------------------------------- 屏幕层（全景 0.10 下的标记一律画在屏幕层，画大）
+const WS = (u, v = 0) => S.scr("wide", at({ u, v })).map((x) => Math.round(x));
+const pA = WS(120), pE = WS(19520), sh = WS(L.CMETH[1].u, L.CMETH[1].v), sb = WS(L.ADDR_B[1].u, 0), sx = WS(L.COUNTER.u, L.COUNTER.v);
+const nodes = [3500, 5600, 6900, 8200].map((u) => WS(u));
+const amm = WS(L.AMM.u, L.AMM.v), pC = WS(6900), lockAt = WS(L.ADDR_B[1].u, L.ADDR_B[1].v);
+const ring = (id, [x, y], col = "#1f9d55", r = 52) => `<circle id="${id}" cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${col}" stroke-width="9" opacity="0"/>`;
+const lead = (id, x0, y0, [x1, y1]) => `<line id="${id}" x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="#e0453a" stroke-width="4" stroke-dasharray="10 8" opacity="0"/>`;
+const fan = [0, 1, 2, 3, 4, 5].map((i) => { const x = 560 + i * 44, y = 790; return `<line x1="${nodes[1][0]}" y1="${nodes[1][1]}" x2="${x}" y2="${y}" stroke="#e0453a" stroke-width="4"/><rect x="${x - 14}" y="${y}" width="28" height="34" rx="6" fill="#ffffff" stroke="#e0453a" stroke-width="5"/>`; }).join("");
+const mag = `<g id="ic-mag" opacity="0"><g transform="translate(${pA[0]},${pA[1] - 70})"><line x1="22" y1="22" x2="58" y2="58" stroke="#1c1c1c" stroke-width="14" stroke-linecap="round"/><circle r="36" fill="#d8f0f8" stroke="#1c1c1c" stroke-width="10"/></g></g>`;
+const lock = `<g id="ic-lock" opacity="0"><g transform="translate(${lockAt[0]},${lockAt[1] - 40})"><path d="M-22 -10 V-30 A22 22 0 0 1 22 -30 V-10" fill="none" stroke="#1d93ba" stroke-width="10"/><rect x="-36" y="-12" width="72" height="56" rx="10" fill="#1d93ba" stroke="#ffffff" stroke-width="4"/><circle cy="12" r="8" fill="#ffffff"/></g></g>`;
+const hg = `<g id="ic-hg" opacity="0" transform="translate(1000,470)"><path d="M-30 -46 H30 L0 0 L30 46 H-30 L0 0 Z" fill="#f3e3b8" stroke="#1c1c1c" stroke-width="7" stroke-linejoin="round"/><path d="M-14 34 H14 L0 18 Z" fill="#c9a24a"/><line x1="-40" y1="-46" x2="40" y2="-46" stroke="#1c1c1c" stroke-width="9"/><line x1="-40" y1="46" x2="40" y2="46" stroke="#1c1c1c" stroke-width="9"/></g>`;
+const nodeSvg = nodes.map(([x, y], i) => `<g id="nd${i}" opacity="0"><circle cx="${x}" cy="${y}" r="26" fill="#e0453a" stroke="#ffffff" stroke-width="5"/><text x="${x}" y="${y + 11}" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-weight="900" font-size="32" fill="#fff">${i + 1}</text></g>`).join("");
+const wsvg = `<svg id="wsv" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;overflow:visible" data-layout-ignore>
+  <line id="wpipe" x1="${pA[0]}" y1="${pA[1]}" x2="${pE[0]}" y2="${pE[1]}" stroke="#e0453a" stroke-width="7" stroke-linecap="round" opacity="0"/>
+  <line id="trail" x1="${pA[0]}" y1="${pA[1] - 4}" x2="${pC[0]}" y2="${pC[1] - 4}" stroke="#2aa3c9" stroke-width="12" stroke-linecap="round" stroke-dasharray="${Math.ceil(Math.hypot(pC[0] - pA[0], pC[1] - pA[1]))} 9999" opacity="0"/>
+  ${ring("rg-sh", sh)}${ring("rg-st", sb)}${ring("rg-ex", sx)}
+  <g id="end-mk" opacity="0"><circle cx="${pE[0]}" cy="${pE[1]}" r="20" fill="#e0453a"/><line x1="${pE[0] - 10}" y1="${pE[1] + 20}" x2="1640" y2="470" stroke="#e0453a" stroke-width="4" stroke-dasharray="10 8"/></g>
+  ${ring("rg-amm", amm, "#e0453a", 60)}
+  <g id="fan" opacity="0">${fan}</g>
+  ${nodeSvg}
+  <g id="cut" opacity="0"><rect x="${nodes[2][0] + 22}" y="${nodes[2][1] - 30}" width="34" height="40" fill="#efebe3"/><path d="M${nodes[2][0] + 26} ${nodes[2][1] - 34} l26 26 m0 -26 l-26 26" stroke="#e0453a" stroke-width="7" stroke-linecap="round"/></g>
+  ${lead("ld0", 380, 622, nodes[0])}${lead("ld1", 560, 482, nodes[1])}${lead("ld2", 820, 362, nodes[2])}${lead("ld3", 1000, 640, nodes[3])}
+  ${mag}${lock}${hg}
+  <g id="grad" opacity="0"><defs><linearGradient id="gr" x1="0" x2="1"><stop offset="0" stop-color="#1f9d55"/><stop offset="1" stop-color="#e0453a"/></linearGradient></defs>
+    <path d="M520 214 H1040 V196 L1090 230 L1040 264 V246 H520 Z" fill="url(#gr)"/></g>
+</svg>`;
+const card = (id, x, y, txt, cls = "") => `<div class="wc ${cls} hide" id="${id}" style="left:${x}px;top:${y}px">${txt}</div>`;
+// 100 点：72 红实心（THORChain → BTC）、16 红空心（eXch）、12 灰（其他）
+const dots = []; for (let i = 0; i < 100; i++) { const r = Math.floor(i / 20), q = i % 20, x = 22 + q * 28, y = 22 + r * 28;
+  dots.push(i < 72 ? `<circle cx="${x}" cy="${y}" r="10" fill="#e0453a"/>` : i < 88 ? `<circle cx="${x}" cy="${y}" r="8" fill="none" stroke="#e0453a" stroke-width="4"/>` : `<circle cx="${x}" cy="${y}" r="10" fill="#c9c3b7"/>`); }
+const dotCard = `<div class="dcard hide" id="dots"><svg width="580" height="160" viewBox="0 0 580 160">${dots.join("")}</svg>
+  <div class="dleg"><span id="lg0"><i style="background:#e0453a"></i>约 72% THORChain → BTC</span><span id="lg1"><i style="border:4px solid #e0453a"></i>约 16% eXch</span><span><i style="background:#c9c3b7"></i>其他</span></div></div>`;
+const html = wsvg
+  + kw("kw-hr", `追回窗口 <b>以小时计</b>`, { x: 700, y: 130, size: 56, accent: "#e0453a" })
+  + card("c-st", 300, 548, "可冻结的稳定币", "g") + card("c-ex", 660, 410, "交易所里的充值", "g") + card("c-sh", 64, 620, "可暂停的合约份额", "g")
+  + card("c-n1", 1300, 470, "跨链后的原生币", "r") + card("c-n2", 1300, 550, "混币器里的存款", "r") + card("c-n3", 1300, 630, "场外交易的现金", "r")
+  + kw("kw-tr", `资金<b>追踪</b>`, { x: 700, y: 120, size: 52, accent: "#1d93ba" })
+  + kw("kw-fz", `<b>冻结</b> · 阻止地址转出`, { x: 1000, y: 120, size: 52, accent: "#1d93ba" })
+  + `<div class="meta hide" id="meta">比喻</div><div class="metabox hide" id="metabox"></div>`
+  + card("s1", 80, 562, "① 换掉稳定币 · 躲开发行方冻结", "r") + card("s2", 330, 424, "② 分散到大量地址", "r")
+  + card("s3", 560, 304, "③ 跨链 / 进混币器 · 切断关联", "r") + card("s4", 960, 640, "④ 场外交易 · 小额进交易所 → 现金", "r")
+  + card("s5", 1050, 438, "等关注度下降", "n")
+  + dotCard + card("c-iss", 70, 430, "← 稳定币发行方", "")
+  + evt("ev-by", `<b>Bybit</b> · 2025 年 2 月`, { color: "#e0453a" }) + evt("ev-src", gtag("公开报道", "margin:0"), { top: 200 })
+  + `<div class="gcap hide" id="gcap"><span>拦截点 靠前</span><b>成功率</b><span>靠后</span></div>`;
+const css = `
+  .wc { position: absolute; background: #ffffff; border-radius: 14px; padding: 8px 20px 10px; font-size: 32px; font-weight: 900; white-space: nowrap;
+    border-left: 8px solid #1d93ba; box-shadow: 0 8px 20px rgba(70,60,40,0.14); }
+  .wc.g { border-left-color: #1f9d55; color: #17733f; } .wc.r { border-left-color: #e0453a; color: #b8322a; } .wc.n { border-left-color: #8a8478; color: #4a463f; }
+  .meta { position: absolute; left: 1100px; top: 128px; font-size: 38px; font-weight: 900; color: #6d685e; background: #ebe6dc; border-radius: 10px; padding: 4px 20px 6px; }
+  .metabox { position: absolute; left: 1086px; top: 114px; width: 144px; height: 84px; border: 5px dashed #e0453a; border-radius: 12px; }
+  .dcard { position: absolute; left: 470px; top: 112px; width: 620px; background: #fffdf8; border-radius: 16px; padding: 10px 14px 12px; box-shadow: 0 10px 24px rgba(70,60,40,0.12); }
+  .dleg { display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 28px; font-weight: 800; color: #1c1c1c; white-space: nowrap; }
+  .dleg i { display: inline-block; width: 18px; height: 18px; border-radius: 50%; margin-right: 6px; vertical-align: -2px; box-sizing: border-box; }
+  .gcap { position: absolute; left: 520px; top: 270px; width: 570px; display: flex; justify-content: space-between; align-items: baseline; font-size: 30px; font-weight: 900; }
+  .gcap span:first-child { color: #17733f; } .gcap span:last-child { color: #b8322a; } .gcap b { font-size: 38px; }`;
 
 // ---------------------------------------------------------------- 词语时刻
 const TM = {
-  gate: [w("规格与威胁模型", 14), w("安全编码规范", 14), w("静态分析", 14), w("单元", 15), w("形式化验证", 15), w("外部审计", 16), w("安全部署", 16), w("监控", 17)],
-  bounty: w("漏洞赏金", 17), eight: w("八个", 13),
+  hr: w("以小时计", 1), st: w("稳定币", 2), dep: w("充值", 2), sh: w("合约份额", 2),
+  n1: w("原生币", 3), n2: w("混币器", 3), n3: w("场外交易", 3),
+  tr: w("资金追踪", 5), fz: w("冻结", 6), ad: w("地址", 6),
+  meta: w("打个比方", 7), exits: w("出口", 7),
+  e0: w("稳定币发行方", 8), e1: w("交易所", 8), e2: w("跨链桥", 8), e3: w("混币器", 8),
+  hw: w("国道", 10), plate: w("换了车牌", 10), no: w("没有义务", 13), op: w("中心化运营方", 14),
+  s1: w("换掉", 16), s2: w("分散", 17), s3: w("跨链", 18), cut: w("切断", 18), s4: w("场外交易", 19), s4b: w("小额分批", 19), s5: w("关注度", 20),
+  by: LS[21], gr: w("拦截点", 22), rate: w("成功率", 22),
 };
 const t = (x) => f(x);
-
-// ---------------------------------------------------------------- 屏幕层（wide k 0.115：标记一律屏幕层、大字号）
-const sW = (p) => S.scr("wide", p), sG = (p) => S.scr("gatesB", p);
-const MK = GATES.map((_, i) => { const p = sW(A["g" + (i + 1)].plate); return [p[0], p[1] - 24]; });   // 门牌圆点中心
-const beltP = (u, dv = 0) => sW(Wp(u, dv, L.BELT_Z));
-const box = (id, x, y, cls, inner, extra = "") => `<div id="${id}" class="${cls}" style="left:${f(x)}px;top:${f(y)}px;${extra}">${inner}</div>`;
-let H = "", SV = "";
-// 门牌圆点 ①–⑧
-MK.forEach(([x, y], i) => { H += box("gm" + (i + 1), x - 22, y - 22, "gm h0", GN[i]); });
-// 关口名牌：①–⑤ 左列，⑥–⑧ 右列，引线连到圆点
-const NAMES = ["规格与威胁模型", "编码规范", "静态分析", "测试", "形式化验证", "外部审计", "安全部署", "监控 · 应急"];
-const TAGY = [580, 510, 440, 370, 300, 600, 520, 400];
-NAMES.forEach((n, i) => {
-  const left = i < 5, x = left ? 70 : 1530, y = TAGY[i];
-  H += box("gt" + (i + 1), x, y, "gt h0", `<i>${GN[i]}</i>${n}${i === 7 ? `<div id="gt8b" class="h0">赏金 · 保险</div>` : ""}`);
-  const [mx, my] = MK[i], lx = left ? x + 300 : x, ly = y + 26;
-  SV += `<line id="ld${i + 1}" x1="${lx}" y1="${ly}" x2="${f(mx + (left ? -16 : 16))}" y2="${f(my + 10)}" stroke="#1f9d55" stroke-width="3" stroke-dasharray="7 6" style="opacity:0"/>`;
-});
-// L1 起点？ / 终点？
-{ const p0 = beltP(L.BELT_U[0]), p1 = beltP(L.BELT_U[1]);
-  H += box("q0", p0[0] - 110, p0[1] + 40, "qt h0", `起点？<b>✕</b>`) + box("q1", p1[0] + 30, p1[1] - 120, "qt h0", `终点？<b>✕</b>`); }
-// L2 ⑥ 外部审计；L3 之前 / 之后 色带
-{ const [x6, y6] = MK[5]; H += box("ea", x6 - 100, y6 - 110, "gt gt-c h0", "外部审计");
-  const band = (id, u0, u1) => { const P = [beltP(u0, -300), beltP(u1, -300), beltP(u1, 300), beltP(u0, 300)]; return `<polygon id="${id}" points="${P.map((p) => p.map(f).join(",")).join(" ")}" fill="#2aa3c9" fill-opacity="0.28" stroke="#1d93ba" stroke-width="2.5" style="opacity:0"/>`; };
-  const m56 = (GATES[4].u + GATES[5].u) / 2, m67 = (GATES[5].u + GATES[6].u) / 2;
-  SV += band("bandB", L.BELT_U[0], m56 - 250) + band("bandA", m67 + 250, L.BELT_U[1]);
-  const pb = beltP((L.BELT_U[0] + m56) / 2, 0), pa = beltP((m67 + L.BELT_U[1]) / 2, 0);
-  H += box("tb", pb[0] - 70, pb[1] + 50, "gt gt-c h0", "之前") + box("ta", pa[0] - 10, pa[1] + 50, "gt gt-c h0", "之后"); }
-// L13–L17 跑全程的版本卡标记（8 个点逐个变绿）
-{ const p = beltP(RUN0); H += box("run", p[0] - 98, p[1] + 34, "run h0", `版本${GN.map((_, i) => `<span id="rd${i}"></span>`).join("")}`); }
-// L21 回到 wide：⑥→④ 补成测试；⑧→① 后方回流
-S.curve("cvT", MK[5], MK[3], { color: "#2aa3c9", c1: [MK[5][0] - 80, MK[5][1] - 160], c2: [MK[3][0] + 60, MK[3][1] - 170] });
-S.curve("cvR", MK[7], MK[0], { color: "#2aa3c9", c1: [MK[7][0] - 300, MK[7][1] - 260], c2: [MK[0][0] + 120, MK[0][1] - 420] });
-H += box("lbT", (MK[5][0] + MK[3][0]) / 2 - 90, MK[3][1] - 230, "gt gt-c h0", "补成测试");
-H += box("lbR", 640, 190, "gt gt-c h0", "发现问题 → 回到规格");
-// gatesB：L18 修复成本条；L19 每次提交；L22 气泡；L23 没想到的
-{ const g3 = sG(A.g3.top);
-  H += `<div id="cost" class="h0" style="left:330px;top:300px"><div class="cost-t">修复成本</div><div class="cost-bar"></div><div class="cost-l">改文档</div><div class="cost-r">改线上</div></div>`;
-  H += box("loop3", g3[0] - 100, g3[1] - 72, "gt gt-c h0", "↻ 每次提交");
-  H += box("loop45", 1560, 470, "gt gt-c h0", "↻ ④ 测试 →", "width:270px") + box("loop5", 1560, 540, "gt gt-c h0", "↻ ⑤ 形式化 →", "width:270px");
-  SV += `<ellipse id="bub" cx="860" cy="660" rx="430" ry="190" fill="#2aa3c9" fill-opacity="0.12" stroke="#1d93ba" stroke-width="4" stroke-dasharray="14 9" style="opacity:0"/>`;
-  SV += `<rect id="grey" x="1300" y="470" width="540" height="390" rx="40" fill="#8a8478" fill-opacity="0.2" stroke="#8a8478" stroke-width="3" stroke-dasharray="10 8" style="opacity:0"/>`;
-  H += box("lbBub", 760, 400, "gt gt-c h0", "你想到的") + box("lbGrey", 1330, 490, "qt h0", "没想到的");
-  H += box("ux0", 1340, 580, "gt gt-r h0", "经济攻击") + box("ux1", 1340, 660, "gt gt-r h0", "跨协议组合") + box("ux2", 1340, 760, "gt gt-c h0", "→ 经济审计"); }
-// L9 比喻的局限；L12 越早越严
-H += box("lim", 1500, 130, "qt h0", "比喻的局限") + box("early", 640, 200, "gt gt-c h0", "← 越早越严", "font-size:40px");
-// ---------------------------------------------------------------- 镜头时间线需要的 Node 侧数值
-const W0 = Wp(0, 0, 0);
-const RUNW = (u) => { const p = Wp(u - RUN0, 0, 0); return [p[0] - W0[0], p[1] - W0[1]]; };   // 世界画布位移
-const RUNS = (u) => { const a = beltP(u), b = beltP(RUN0); return [a[0] - b[0], a[1] - b[1]]; };  // 屏幕位移
-let runJs = "", prev = LS[13] + 1.6;
-TM.gate.forEach((tg, i) => {
-  const u = GATES[i].u + 70, t0 = Math.max(prev + 0.05, tg - 1.0), d = Math.max(0.3, tg - t0);
-  const [wx2, wy2] = RUNW(u), [sx, sy] = RUNS(u);
-  runJs += `tl.to("#vcm", { x: ${f(wx2)}, y: ${f(wy2)}, duration: ${f(d)}, ease: "power1.inOut" }, ${f(t0)}); tl.to("#run", { x: ${f(sx)}, y: ${f(sy)}, duration: ${f(d)}, ease: "power1.inOut" }, ${f(t0)});
-      tl.to("#gm${i + 1}", { backgroundColor: "#1f9d55", duration: 0.2 }, ${f(tg)}); KIT.arm(tl, "g${i + 1}", ${f(tg)}, true, 0.5); fadeIn("#g${i + 1}-glow", ${f(tg)}, 0.3);
-      pop("#gt${i + 1}", ${f(tg + 0.1)}); fadeIn("#ld${i + 1}", ${f(tg + 0.1)}); tl.set("#rd${i}", { backgroundColor: "#1f9d55" }, ${f(tg)});
-      `;
-  prev = tg;
-});
-TM.wideOut = [...GATES.map((_, i) => `#gm${i + 1}, #gt${i + 1}, #ld${i + 1}`), "#run"].join(", ");
-
-const html = `<svg id="ovw" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;overflow:visible">${SV}</svg>` + H;
-const css = `
-    .h0 { opacity: 0; }
-    .gm { position: absolute; width: 44px; height: 44px; border-radius: 50%; background: #8a8478; color: #fff; font-size: 30px; font-weight: 900; line-height: 44px; text-align: center; border: 3px solid #fff; box-shadow: 0 4px 12px rgba(70,60,40,0.25); }
-    .gt { position: absolute; box-sizing: border-box; background: #ffffff; border-radius: 12px; padding: 6px 16px 8px; border-left: 7px solid #1f9d55; box-shadow: 0 8px 20px rgba(70,60,40,0.14); font-size: 30px; font-weight: 900; white-space: nowrap; color: #1c1c1c; }
-    #gt1, #gt2, #gt3, #gt4, #gt5, #gt6, #gt7, #gt8 { width: 300px; }
-    .gt i { font-style: normal; color: #1f9d55; margin-right: 8px; }
-    #gt8b { font-size: 28px; color: #1d93ba; padding-left: 40px; }
-    .gt-c { border-left-color: #1d93ba; color: #1d93ba; }
-    .gt-r { border-left-color: #e0453a; color: #c23a30; }
-    .qt { position: absolute; background: #ebe6dc; color: #6d685e; border-radius: 12px; padding: 6px 18px 8px; font-size: 30px; font-weight: 900; white-space: nowrap; box-shadow: 0 6px 16px rgba(70,60,40,0.12); }
-    .qt b { color: #e0453a; margin-left: 10px; font-size: 34px; }
-    .run { position: absolute; width: 196px; box-sizing: border-box; background: #fffdf8; border: 3px solid #1d93ba; border-radius: 10px; padding: 2px 8px 4px; font-size: 28px; font-weight: 900; color: #1c1c1c; white-space: nowrap; display: flex; align-items: center; gap: 4px; }
-    .run span { width: 10px; height: 10px; border-radius: 50%; background: #cfc9bd; flex: none; }
-    #cost { position: absolute; width: 640px; height: 120px; }
-    .cost-t { position: absolute; left: 0; top: 0; font-size: 30px; font-weight: 900; color: #1c1c1c; background: #fffdf8; border-radius: 10px; padding: 2px 14px 4px; }
-    .cost-bar { position: absolute; left: 0; top: 52px; width: 640px; height: 22px; border-radius: 11px; background: linear-gradient(90deg, #1f9d55, #e0453a); }
-    .cost-l { position: absolute; left: 0; top: 80px; font-size: 28px; font-weight: 900; color: #1b8a4b; }
-    .cost-r { position: absolute; right: 0; top: 80px; font-size: 28px; font-weight: 900; color: #e0453a; }`;
+// 世界画布位移（u, v）→ (dx, dy)
+const dXY = (du, dv) => [du * 0.819 + dv * 0.574, -du * 0.287 + dv * 0.41].map((x) => x.toFixed(1));
+const [cdx, cdy] = dXY(150, 0), [rdx, rdy] = dXY(750, 70);
+const mdx = pC[0] - pA[0], mdy = pC[1] - pA[1], TL = Math.ceil(Math.hypot(mdx, mdy));
 
 S.build({
-  cam0: "versionA", sub: "审计是一个关口，不是起点也不是终点",
-  grid: { u0: -3900, u1: 21200, v0: -12300, v1: 13400 }, box: [-1100, -7100, 17000, 9700],   // 盖住本段镜头 versionA · wide · planeB · gatesB
-  shown: [], css, html,
+  cam0: "mintB", sub: "越早设卡，拦住越多",
+  grid: { u0: -4800, u1: 24000, v0: -14900, v1: 14600 }, box: [-1990, -8360, 19510, 11110],   // 盖住本段镜头 mintB / wide / exitC（含上一段终点）
+  shown: ["#lb-mp0", "#lb-mp1"], css, html,
   terms: [
-    { id: "t0", t: "威胁模型", d: "列出谁会攻击、从哪攻击、损失多大", at: w("威胁模型", 14) },
-    { id: "t1", t: "形式化验证", d: "用数学方法证明代码满足规格", at: w("形式化验证", 15) },
-    { id: "t2", t: "漏洞赏金", d: "向报告漏洞的白帽支付奖励", at: w("漏洞赏金", 17) },
-    { id: "t3", t: "静态分析", d: "不运行代码，通过分析源码发现问题", at: w("静态分析", 20) },
+    { id: "t0", t: "原生币", d: "链自身的币，没有发行方", at: w("原生币", 3) },
+    { id: "t1", t: "混币器", d: "把多人的币混在一起、切断关联的服务", at: w("混币器", 18) },
+    { id: "t2", t: "跨链桥", d: "把资产从一条链转到另一条链的服务", at: w("跨链桥", 8) },
+    { id: "t3", t: "场外交易", d: "不经交易所撮合、双方直接买卖", at: w("场外交易", 19) },
   ],
   // end: 只有全集最后一段才有结束卡
   js: `
-      // SHOTS
-      tl.set("#vcm, #bc", { opacity: 0 }, 0); tl.set("${GATES.map((_, i) => `#g${i + 1}-glow`).join(", ")}", { opacity: 0 }, 0);
-      // ===== L0 先给一句准确的说法。
-      cam(${t(LS[0])}, "wide", 1.6, "power2.inOut");
-      // ===== L1 审计不是安全的起点，也不是终点。
-      pop("#q0", ${t(w("起点", 1))}); pop("#q1", ${t(w("终点", 1))});
-      // ===== L2 它是流水线上的一个关口。
-      tl.set("#gm6", { backgroundColor: "#1d93ba" }, 0); pop("#gm6", ${t(w("关口", 2))}); pop("#ea", ${t(w("关口", 2) + 0.2)});
-      // ===== L3 它之前要有设计和测试，之后要有监控和应急。
-      fadeIn("#bandB", ${t(w("设计", 3))}, 0.4); pop("#tb", ${t(w("设计", 3) + 0.2)}); fadeIn("#bandA", ${t(w("监控", 3))}, 0.4); pop("#ta", ${t(w("监控", 3) + 0.2)});
-      out("#q0, #q1, #gm6, #ea, #bandB, #bandA, #tb, #ta", ${t(LS[4] - 0.25)});
-      // ===== L4 打个比方，合约开发像造一架飞机。
-      cam(${t(LS[4])}, "planeB", 1.5, "power2.inOut"); grow("plane", ${t(LS[4] + 1.1)}); pop("#lb-plane", ${t(LS[4] + 1.5)});
-      // ===== L5 设计时画图纸，写下任何情况下机翼都不能断。
-      grow("bp", ${t(w("图纸", 5))}); X27.wingRed(tl, "plane", ${t(w("机翼", 5))}, "L"); pop("#lb-nb", ${t(w("机翼", 5))}); pop("#lb-inv", ${t(w("机翼", 5) + 0.5)});
-      X27.wingRed(tl, "plane", ${t(LE[5] - 0.2)}, "L", false);
-      // ===== L6 每个零件出厂前都要测，还要放进风洞，用各种极端风向去吹。
-      pop("#lb-unit", ${t(w("测", 6))}); fadeIn("#wind", ${t(w("风洞", 6))}, 0.4); tl.fromTo("#wind", { x: -30 }, { x: 12, duration: 3.2, ease: "none", immediateRender: false }, ${t(w("风洞", 6))}); pop("#lb-fuzz", ${t(w("风洞", 6) + 0.4)});
-      // ===== L7 外部机构做适航认证，它不查每一颗螺丝，只抽查关键系统。
-      grow("sealB", ${t(w("适航认证", 7))}); pop("#lb-audit", ${t(w("适航认证", 7) + 0.4)}); fadeIn("#screw-hi", ${t(w("抽查", 7))}); pop("#lb-spot", ${t(w("抽查", 7) + 0.1)});
-      // ===== L8 飞上天以后，有黑匣子和地面雷达，出了事有应急程序。
-      flash("#hsm", ${t(w("黑匣子", 8))}, 2, 0.4); pop("#lb-hsm", ${t(w("黑匣子", 8))}); flash("#tw", ${t(w("地面雷达", 8))}, 2, 0.4); pop("#lb-tw", ${t(w("地面雷达", 8))}); pop("#lb-mon", ${t(w("应急", 8))});
-      // ===== L9 这个比方有一处不成立。
-      pop("#lim", ${t(LS[9] + 0.3)});
-      // ===== L10 飞机出厂后，还能召回维修。
-      tl.to("#wr-mv", { x: ${WR_DX}, y: ${WR_DY}, duration: 0.8, ease: "power2.inOut" }, ${t(w("召回", 10) - 0.4)}); pop("#lb-wr", ${t(w("召回", 10) + 0.5)});
-      // ===== L11 不可升级的合约，部署之后，就再也不能修改。
-      fadeIn("#weld", ${t(w("不可升级", 11))}, 0.3); flash("#weld", ${t(w("不可升级", 11) + 0.4)}, 2, 0.4); pop("#lb-burn", ${t(w("不可升级", 11) + 0.2)});
-      out("#lb-wr", ${t(w("再也不能", 11) - 0.1)}); pop("#lb-wx", ${t(w("再也不能", 11))});
-      // ===== L12 所以前面的关口，必须更严。
-      pop("#early", ${t(LS[12] + 0.5)});
-      out("#lb-plane, #lb-nb, #lb-inv, #lb-unit, #lb-fuzz, #lb-audit, #lb-spot, #lb-hsm, #lb-tw, #lb-mon, #lb-wx, #lb-burn, #lim, #early", ${t(LS[13] - 0.25)});
-      // ===== L13 把这条流水线展开，一共八个关口。
-      cam(${t(LS[13])}, "wide", 1.5, "power2.inOut"); tl.set("#gm6", { backgroundColor: "#8a8478" }, ${t(LS[13])});
-      ${GN.map((_, i) => `pop("#gm${i + 1}", ${t(TM.eight + i * 0.1)});`).join(" ")}
-      fadeIn("#vcm", ${t(LS[13] + 1.4)}); pop("#run", ${t(LS[13] + 1.5)});
-      // ===== L14–L17 关口依次亮绿（版本卡走到哪道就亮哪道）
-      ${runJs}
-      pop("#gt8b", ${t(TM.bounty)});
-      out("${TM.wideOut}", ${t(LS[18] - 0.25)});
-      // ===== L18 越靠左的关口，修复越便宜，规格阶段发现的问题，只要改文档。
-      cam(${t(LS[18])}, "gatesB", 1.5, "power2.inOut"); fadeIn("#bc", ${t(LS[18] + 1.2)}); fadeIn("#cost", ${t(w("修复", 18))}, 0.4); bump(".cost-l", ${t(w("改文档", 18))}, 1.2);
-      // ===== L19 静态分析、测试和形式化验证是自动的，每次提交代码都该跑一遍。
-      pop("#loop3", ${t(w("静态分析", 19))}); pop("#loop45", ${t(w("测试", 19))}); pop("#loop5", ${t(w("形式化验证", 19))});
-      // ===== L20 静态分析误报多，不求零告警，要求每个告警都有结论。
-      tl.fromTo("#mag", { x: -50 }, { x: 50, duration: 1.0, ease: "sine.inOut", yoyo: true, repeat: 1, immediateRender: false }, ${t(LS[20])});
-      ${[0, 1, 2].map((i) => `KIT.beacon(tl, "bk${i}", ${t(w("误报", 20) + i * 0.25)}, 3.0);`).join(" ")}
-      ${[0, 1, 2].map((i) => `pop("#lb-ok${i}", ${t(w("结论", 20) + i * 0.2)});`).join(" ")}
-      out("#cost, #loop3, #loop45, #loop5, #lb-ok0, #lb-ok1, #lb-ok2", ${t(LS[21] - 0.25)});
-      // ===== L21 审计发现的问题，要反过来补成测试，防止以后再犯。（短暂拉到 wide）
-      cam(${t(LS[21])}, "wide", 1.1, "power2.inOut"); pop("#gm1, #gm4, #gm6, #gm8", ${t(LS[21] + 1.0)});
-      draw("cvT", ${t(LS[21] + 1.2)}, 0.7); pop("#lbT", ${t(LS[21] + 1.6)}); draw("cvR", ${t(LS[21] + 2.1)}, 0.9); pop("#lbR", ${t(LS[21] + 2.6)});
-      out("#cvT, #cvR, #lbT, #lbR, #gm1, #gm4, #gm6, #gm8", ${t(LE[21] - 0.75)});
-      cam(${t(LE[21] - 0.5)}, "gatesB", 1.0, "power2.inOut");
-      // ===== L22 但所有关口都有一个前提，你想到了要检查什么。
-      fadeIn("#bub", ${t(w("想到", 22))}, 0.4); pop("#lbBub", ${t(w("想到", 22) + 0.2)}); fadeIn("#grey", ${t(w("想到", 22) + 0.9)}, 0.4); pop("#lbGrey", ${t(w("想到", 22) + 1.1)});
-      // ===== L23 经济攻击和跨协议的组合风险，常常要专门的经济审计。
-      pop("#ux0", ${t(w("经济攻击", 23))}); pop("#ux1", ${t(w("组合", 23))}); pop("#ux2", ${t(w("经济审计", 23))});
+      // SHOTS ———— 只写这里。可用：tl CAMS KIT X<NN> $ fadeIn out pop grow draw cam bump flash hot
+      // ===== L0 先给一句准确的说法（mintB，续 seg1 末帧）
+      out("#qm0, #qm1, #qm2, #qm3, #qm4, #hl0, #hl1, #hl2, #hl3, #hl4", 1.0, 0.4);   // 标题卡期间收起 seg1 的题卡残留
+      tl.to("#lkw0, #lkw1", { y: 0, duration: 0.6, ease: "bounce.out" }, ${t(LS[0] + 0.4)});
+      // ===== L1 以小时计
+      pop("#kw-hr", ${t(LS[1])});
+      // ===== L2 拉到全景：三处绿圈（屏幕层，画大）
+      out("#kw-hr", ${t(LS[2] + 0.3)}); out("#lb-mp0, #lb-mp1", ${t(LS[2] - 0.2)}); cam(${t(LS[2])}, "wide", 1.6);
+      fadeIn("#wpipe", ${t(LS[2] + 1.0)}, 0.5);
+      fadeIn("#rg-st", ${t(TM.st)}); pop("#c-st", ${t(TM.st + 0.1)});
+      fadeIn("#rg-ex", ${t(TM.dep)}); pop("#c-ex", ${t(TM.dep + 0.1)});
+      fadeIn("#rg-sh", ${t(TM.sh)}); pop("#c-sh", ${t(TM.sh + 0.1)});
+      // ===== L3 几小时之后：绿圈变红，资金管右端三种去向
+      tl.to("#rg-st, #rg-ex, #rg-sh", { attr: { stroke: "#e0453a" }, duration: 0.4 }, ${t(LS[3] + 0.1)});
+      tl.to("#c-st, #c-ex, #c-sh", { color: "#b8322a", borderLeftColor: "#e0453a", opacity: 0.55, duration: 0.4 }, ${t(LS[3] + 0.1)});
+      fadeIn("#end-mk", ${t(TM.n1 - 0.3)}); pop("#c-n1", ${t(TM.n1)}); pop("#c-n2", ${t(TM.n2)}); pop("#c-n3", ${t(TM.n3)});
+      // ===== L4–L6 追踪（放大镜沿管滑过）与冻结（锁挂上地址）
+      out("#rg-st, #rg-ex, #rg-sh, #c-st, #c-ex, #c-sh, #c-n1, #c-n2, #c-n3, #end-mk", ${t(LS[4])});
+      fadeIn("#ic-mag", ${t(TM.tr - 0.3)}); pop("#kw-tr", ${t(TM.tr)});
+      tl.fromTo("#ic-mag", { x: 0, y: 0 }, { x: ${mdx}, y: ${mdy}, duration: 3.0, ease: "power1.inOut", immediateRender: false }, ${t(TM.tr + 0.2)});
+      tl.fromTo("#trail", { attr: { "stroke-dashoffset": ${TL} } }, { attr: { "stroke-dashoffset": 0 }, duration: 3.0, ease: "power1.inOut", immediateRender: false }, ${t(TM.tr + 0.2)}); fadeIn("#trail", ${t(TM.tr + 0.2)}, 0.2);
+      out("#kw-tr, #ic-mag, #trail", ${t(LS[6] - 0.2)});
+      pop("#kw-fz", ${t(TM.fz)});
+      tl.fromTo("#ic-lock", { y: -90, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "bounce.out", immediateRender: false }, ${t(TM.ad)});
+      // ===== L7 比喻：右移到出城口，四座关卡依次亮
+      out("#kw-fz, #ic-lock, #wpipe", ${t(LS[7] - 0.2)}); cam(${t(LS[7])}, "exitC", 1.6);
+      pop("#meta", ${t(TM.meta + 0.3)});
+      [0, 1, 2, 3].forEach((i) => flash("#chk" + i, ${t(TM.exits + 0.2)} + i * 0.35, 2, 0.35));
+      // ===== L8 四个出口的门牌依次亮（发行方出口指向 B）
+      pop("#c-iss", ${t(Math.min(TM.e0, LS[8] + 0.3))}); pop("#lb-tc", ${t(TM.e1)}); pop("#lb-br", ${t(TM.e2)}); pop("#lb-lot", ${t(TM.e3)}); pop("#lb-stall", ${t(TM.e3 + 0.5)});
+      // ===== L9 设卡越早：一号道闸先落，币挡在闸前
+      KIT.arm(tl, "chk0", ${t(LS[9])}, false, 0.6);
+      [0, 1, 2].forEach((i) => tl.to("#mvc" + i, { x: ${cdx}, y: ${cdy}, duration: 0.8, ease: "power2.out" }, ${t(LS[9] + 0.4)} + i * 0.1));
+      pop("#lb-stop", ${t(LS[9] + 1.3)});
+      // ===== L10 关键画面：劫匪开上国道，车牌 USDT → BTC，身后道闸落下
+      out("#lb-stop", ${t(LS[10] - 0.2)}); pop("#lb-rob", ${t(LS[10])});
+      tl.to("#rob-mv", { x: ${rdx}, y: ${rdy}, duration: 1.8, ease: "power1.inOut" }, ${t(TM.hw - 0.3)});
+      out("#lb-rob", ${t(TM.hw - 0.4)}); pop("#lb-hw", ${t(TM.hw)});
+      out("#plt-a", ${t(TM.plate)}, 0.25); fadeIn("#plt-b", ${t(TM.plate + 0.15)}, 0.25);
+      [1, 2, 3].forEach((i) => KIT.arm(tl, "chk" + i, ${t(TM.plate + 0.4)} + (i - 1) * 0.25, false, 0.5));
+      // ===== L11 比方有一处不成立
+      pop("#metabox", ${t(LS[11] + 0.3)}); flash("#metabox", ${t(LS[11] + 0.7)}, 2, 0.3);
+      // ===== L12–L13 桥和混币器的关卡变灰：没人管
+      tl.to("#chk0, #chk1", { opacity: 0.4, filter: "grayscale(1)", duration: 0.6 }, ${t(LS[12] + 0.4)});
+      out("#lb-hw", ${t(LS[12])}); pop("#lb-free", ${t(TM.no - 0.2)});
+      // ===== L14 有中心化运营方的出口亮绿
+      out("#lb-tc", ${t(TM.op - 0.2)}); pop("#lb-op2", ${t(TM.op)}); out("#lb-br", ${t(TM.op + 0.1)}); pop("#lb-op1", ${t(TM.op + 0.3)}); tl.to("#chk3", { scale: 1.0 }, ${t(TM.op)});
+      // ===== L15 拉回全景：资金管上四个编号节点
+      out("#meta, #metabox, #lb-free, #lb-op1, #lb-op2, #c-iss, #lb-tc, #lb-br, #lb-lot, #lb-stall", ${t(LS[15] - 0.2)});
+      cam(${t(LS[15])}, "wide", 1.6); fadeIn("#wpipe", ${t(LS[15] + 1.0)}, 0.4);
+      [0, 1, 2, 3].forEach((i) => pop("#nd" + i, ${t(LS[15] + 1.7)} + i * 0.25, 0.25));
+      // ===== L16 ① 换掉稳定币（AMM 池闪）
+      fadeIn("#rg-amm", ${t(TM.s1 - 0.2)}); flash("#rg-amm", ${t(TM.s1 + 0.1)}, 2, 0.3); fadeIn("#ld0", ${t(TM.s1)}); pop("#s1", ${t(TM.s1 + 0.1)});
+      out("#rg-amm", ${t(LS[17] - 0.2)});
+      // ===== L17 ② 分散到六个地址
+      fadeIn("#ld1", ${t(TM.s2)}); pop("#s2", ${t(TM.s2 + 0.1)}); pop("#fan", ${t(TM.s2 + 0.4)}, 0.4);
+      // ===== L18 ③ 跨链 / 混币器：红线断开
+      fadeIn("#ld2", ${t(TM.s3)}); pop("#s3", ${t(TM.s3 + 0.1)}); pop("#cut", ${t(TM.cut)});
+      // ===== L19 ④ 场外交易 / 小额进交易所
+      fadeIn("#ld3", ${t(TM.s4)}); pop("#s4", ${t(TM.s4 + 0.1)});
+      // ===== L20 等关注度下降（沙漏）
+      pop("#ic-hg", ${t(TM.s5 - 0.4)}); pop("#s5", ${t(TM.s5)});
+      tl.to("#ic-hg", { rotation: 180, svgOrigin: "1000 470", duration: 0.8, ease: "power2.inOut" }, ${t(TM.s5 + 0.6)});
+      // ===== L21 回到出城口：Bybit 100 点
+      out("#wpipe, #nd0, #nd1, #nd2, #nd3, #ld0, #ld1, #ld2, #ld3, #s1, #s2, #s3, #s4, #s5, #fan, #cut, #ic-hg", ${t(LS[21] - 0.2)});
+      cam(${t(LS[21])}, "exitC", 1.6);
+      pop("#ev-by", ${t(LS[21] + 0.6)}); pop("#ev-src", ${t(LS[21] + 1.0)}); pop("#dots", ${t(LS[21] + 1.8)}, 0.4);
+      flash("#lg0", ${t(LS[21] + 4.4)}, 2, 0.35); flash("#lg1", ${t(LS[21] + 7.6)}, 2, 0.35); flash("#lg0", ${t(LS[21] + 10.2)}, 1, 0.5);
+      // ===== L22 拦截点越靠前越好：绿 → 红渐变箭头
+      out("#dots, #ev-by, #ev-src", ${t(LS[22] - 0.2)});
+      fadeIn("#grad", ${t(TM.gr)}, 0.5); pop("#gcap", ${t(TM.rate - 0.1)});
 `,
 });

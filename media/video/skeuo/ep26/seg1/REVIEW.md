@@ -1,17 +1,19 @@
-start: CAMS.vaultA (first segment, own cam0)
-end: CAMS.ruleA (static from ~32.7s; = seg2 cam0)
+start: CAMS.callB
+end: CAMS.homeA (static from ~47 s; L13 only draws the cyan line + label, last action 67.1 s)
 
 # ep26 seg1 review
 
-- termCards report: 术语卡 2 张：AI 智能体@4.91s×3.6s，提示词@35.38s×3.6s
-- hyperframes check: passed, 0 errors. Warnings: composition_file_too_large (generated file, ignored); line_unread on the title-card subtitle (segbase title card timing, shared by all segments).
-- layout_lint: 版面检查通过（48.5s）
-- Images viewed: 2 contact sheets (3, 16, 24.5, 28.5, 36, 45 s; 17.6, 30.8, 47.5 s).
+- 术语卡 report: 术语卡 2 张：外包客服@6.64s×3.6s，SEC@34.6s×3.6s
+- `npx hyperframes check`: 0 errors. Warnings: composition_file_too_large (structural, all segments), craft dead_stretch 14.87–18.50 s (false positive: the 69-dot rows fade in, the legends pop and the ledger flashes in that window; visible in the 17 s frame).
+- `layout_lint`: 版面检查通过.
+- Snapshot contact sheet viewed once (8 frames: 4 / 11.8 / 17 / 27.5 / 40 / 44.5 / 58.5 / 69.5 s). 1 image total.
 
-Shots: L0–L7 vaultA (safe 奖池, Freysa, player slides in along the road, 新会话 doc with red dashed frame slides toward Freysa, screen/label 绝不转账 → 转账→收款? (flash) → 转账=收款, door opens, claw opens, pipe flow turns red, 4 coins roll toward player, 47 gold dots + 约 4.7 万美元, source card, ✓代码完好 / ✓私钥完好 解读, 被说服 + red dashed curve to safe). L8 cam → ruleA + 先猜; L9 prompt doc + contract machine grow with green labels; L10 转账请求 letter + two "?"; L11 question card shrinks under the pills.
+## Notes
+- seg1 is the first segment, so there is no continuity constraint at the start. It starts on callB with all B objects placed.
+- End frame (homeA) contains: sign "用户家", user, phone (incoming-call screen), addrPlate "住址", hwWallet, parcel, SIM "手机号", two envelopes, whitelist doc, the "先猜 / 他是真客服吗？" card shrunk to the top right (scale 0.8), and the cyan dashed line plus the "导出的数据" label. The two attackers (ATK_CALL, ATK_DOOR) are deliberately **not** placed, so the answer is not given away. seg2 should not expect them in its first frame.
+- WL_A doc: the title is "白名单" with the line "提币地址". The kit `doc` title is fixed at 30 px, so "提币白名单" would overflow a 120-wide sheet. seg2/seg6 should use the same title.
+- The dbLedger has no `tag` option, so "客服后台" is a world label (pops at L0, hidden from L8).
+- The L4 and L7 red dashed lines are screen-layer curves (S.curve). They cross the desk area or the sign pole, which is acceptable for a dashed overlay.
 
-Unresolved / notes:
-- At vaultA the camera scale is small, so Freysa (liqBot 1.4) and the coins read small; labels carry the meaning.
-- 47-dot matrix sits close to the opened safe door (A_DOTS position from layout); slight visual crowding, no lint overlap.
-- "被说服" label enlargement (.conv 1.5em) looks modest in the snapshot.
-- 新会话 label added after the final snapshot (lint passed, not re-snapshotted).
+## Unresolved
+- None blocking.

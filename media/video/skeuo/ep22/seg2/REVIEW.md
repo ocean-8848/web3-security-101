@@ -1,18 +1,15 @@
-start: CAMS.simC
-end: CAMS.linkB
+start: CAMS.barE (= seg1 end; L0 pulls out to CAMS.contractE)
+end: CAMS.wide (static; = seg3 cam0)
 
-# ep22 seg2 自审
+# ep22 seg2 review
 
-- 首帧 = 上段终点 simC，已放 C 区受害者手机 / 原 SIM 卡（青蓝）/ 攻击者新卡（红）/ 攻击者手机，L0 横移到 safeE。
-- 段内专用镜头 `doorE`（海报 + 门牌 + 书桌 + 持币人 + 多签金库 + 攻击者两处站位），用于 L6–L9（safeE 装不下门牌和海报）。
-- 段尾静止在 linkB（等于 seg3 的 cam0），最后 1 秒无动作。
-- 术语卡 2 张：私钥@7.58s×3.6s，KYC@66.95s×3.6s
-- hyperframes check：0 error，1 warning（标题卡副标题 line_unread，属于 segbase 标题卡的公共时长，段内不改）
-- layout_lint：版面检查通过
-- 看图：2 张拼图（contact-sheet-1/2，12 帧）
+- termCards: 术语卡 3 张：依赖包@53.89s×3s，CDN@57.04s×3.6s，合约审计@64.82s×3.6s；注意：CDN 推迟 1s
+- hyperframes check: passed, 0 errors. Warnings: composition_file_too_large (901 lines, inherent to segbase); line_unread on the title-card subtitle (segbase-owned title timing); dead_stretch 42.61–45.74s (L10 tail: the curve, sticker pops and bumps are there, the checker still reports it).
+- layout_lint: 版面检查通过（每 0.5s 一次，共检查到 69.0s）
+- Images viewed: 1 (contact sheet at 4, 14, 20, 30, 41, 56, 63, 68.5s).
 
-## 未解决 / 留意
-- C 区物件不全（未放柜台、号码转移锁、伪造证件），只放了 simC 构图里的四件；如果 seg1 的结尾放了别的东西，首帧会有差别（被标题卡盖住大半）。
-- E 区扳手和算力机在 safeE 里偏小，可以认出但不突出。
-- 只放了 D 区的广播塔和账号设置笔记本，供 L18 全景"攻账号"箭头指向；D 区其余物件在全景里是空的。
-- L12 的放大镜做的是左右平移一次，不是真正扫过地址行。
+Shots: contractE L0–L5 (read / not-read labels, page row, letter browser→phone, clone page + red letter, frontend box + JS icons) → bankE L6–L10 (green sticker, checks, dim + red sticker, three letters to counter, door, long red line from off-screen, one customer sees red) → wide L11–L15 (pipe lit station by station with stacked zone labels, 供应链 brace, A/B/C/D each flash red → red run to E + 克隆页, audit box only on vending + 未覆盖 per zone).
+
+Unresolved / notes:
+- At wide (scale 0.187) objects are tiny; the red station halo and runs read, the browser page flip itself is barely visible, so the 克隆页 label carries it.
+- The L10 "far" red dashed curve is short on screen in the 41s frame (still drawing); not re-checked frame by frame.

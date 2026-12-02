@@ -446,7 +446,7 @@ sequenceDiagram
 ## 6. 相关章节
 
 - [B23 复杂协议](B23-complex-protocols.md)、[B31 自动化工具](B31-automation-tools.md)
-- [27 审计与测试](../chapters/27-audit-testing-workflow.md)
+- [31 审计与测试](../chapters/31-audit-testing-workflow.md)
 - [A08 复现攻击](../assessment/A08-reproduce-attacks.md)
 - 交互实验：[模糊测试](../interactive/audit-fuzz.html)
 - 下一章：[B13 第 1 次审计：NoteBox](B13-audit-1-notebox.md)

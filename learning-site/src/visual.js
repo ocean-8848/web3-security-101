@@ -85,27 +85,6 @@ const CSS = `
 @media (prefers-reduced-motion:no-preference){.lv-cover .lv-tile{animation:lv-float 6s ease-in-out infinite}@keyframes lv-float{50%{transform:translateY(-4px)}}}
 .lv-prog{position:absolute;left:0;right:0;bottom:-1px;height:2px;pointer-events:none;overflow:hidden}
 .lv-prog i{display:block;height:100%;width:0;background:var(--ll-acc);opacity:.75;transition:width .15s linear}
-.lv-toc{position:fixed;z-index:20;right:max(16px,env(safe-area-inset-right,0px));top:calc(var(--bar,52px) + env(safe-area-inset-top,0px) + 28px);width:200px;max-height:calc(100vh - var(--bar,52px) - 60px);overflow-y:auto;padding:12px 4px 12px 0;font-size:13px;line-height:1.45}
-.lv-toc .k{font-size:11px;letter-spacing:.12em;font-weight:700;color:var(--ink-2);margin:0 0 8px 14px}
-.lv-toc ol{list-style:none;margin:0;padding:0;position:relative}
-.lv-toc ol::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:var(--rule);border-radius:1px}
-.lv-toc li{position:relative;padding:4px 0 4px 18px;margin:0;max-width:none}
-.lv-toc li::before{content:"";position:absolute;left:1px;top:9px;width:10px;height:10px;border-radius:50%;background:var(--paper);border:2px solid var(--rule)}
-.lv-toc li.seen::before{border-color:var(--ll-ok);background:var(--ll-ok)}
-.lv-toc li.on::before{border-color:var(--ll-acc);background:var(--paper);box-shadow:0 0 0 3px var(--ll-acc-soft)}
-.lv-toc a{color:var(--ink-2);text-decoration:none;display:block}
-.lv-toc li.on a{color:var(--ink);font-weight:700}.lv-toc a:hover{color:var(--ll-acc)}
-body:not(.lv-wide) .lv-toc{display:none}
-body.lv-wide .lv-tocbtn{display:none}
-body.lv-wide .lv-tocpop{display:none}
-main.has-toc{display:block!important}
-main .toc{position:fixed!important;right:16px;bottom:68px;top:auto!important;z-index:29;width:min(320px,calc(100vw - 32px));max-height:min(60vh,520px)!important;overflow-y:auto;padding:12px 6px!important;background:var(--paper);border:1px solid var(--rule);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
-main .toc:not(.open){display:none!important}
-.toc-fab:not([hidden]){display:block!important}
-body.lv-wide .toc-fab,body.lv-wide main .toc{display:none!important}
-.lv-tocpop{display:grid;gap:2px;padding:8px;margin:-6px 0 16px;border:1px solid var(--rule);border-radius:10px;background:var(--paper);font-size:14px}
-.lv-tocpop a{padding:5px 8px;border-radius:6px;color:var(--ink);text-decoration:none;display:flex;gap:8px}
-.lv-tocpop a:hover{background:var(--tint)}.lv-tocpop a.seen::after{content:"✓";color:var(--ll-ok);margin-left:auto}
 /* callout icons for both handbook styles */
 .call.analogy>.tag::before,.call.info>.tag::before,.call.warn>.tag::before,.call.risk>.tag::before,.call.deep>.tag::before,.call.start>.tag::before,.call.try>.tag::before{content:"";display:inline-block;width:13px;height:13px;margin-right:5px;vertical-align:-2px;background:currentColor;-webkit-mask:var(--lv-m) center/contain no-repeat;mask:var(--lv-m) center/contain no-repeat}
 blockquote.analogy,blockquote.info,blockquote.warn,blockquote.deep{position:relative;padding-left:46px!important}
@@ -172,34 +151,8 @@ function cover(root, ch) {
   h1.before(el);
 }
 
-/* ---------- section map + reading progress ---------- */
-let autoDone = null, spy = null, heads = [], seen = new Set(), tocFor = null;
-function slug(h, i) { if (!h.id) h.id = 'lv-s' + i + '-' + hash(h.textContent).toString(36); return h.id; }
-function sectionMap(root, ch) {
-  heads = $$(':scope > h2, :scope > section > h2, h2', root).filter((h, i, a) => a.indexOf(h) === i && !h.closest('.ll-card, .lab, .quiz') && h.textContent.trim());
-  if (tocFor !== ch.id) { seen = new Set(); tocFor = ch.id; }
-  let toc = $('.lv-toc');
-  if (!toc) { toc = document.createElement('nav'); toc.className = 'lv-toc'; toc.setAttribute('aria-label', '本章地图'); document.body.appendChild(toc); }
-  toc.hidden = heads.length < 2;
-  toc.innerHTML = `<div class="k">本章地图</div><ol>${heads.map((h, i) => `<li data-i="${i}"><a href="#${esc(ch.id)}" data-lv-go="${slug(h, i)}">${esc(h.textContent.replace(/^\d+[.、]\s*/, ''))}</a></li>`).join('')}</ol>`;
-  const strip = $('.ll-strip', root);
-  if (strip && heads.length >= 2 && !$('.lv-tocbtn', strip)) {
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'll-btn lv-tocbtn'; b.innerHTML = `${svgIcon('layersDeep', 15, 2)}本章 ${heads.length} 节`;
-    b.addEventListener('click', () => {
-      let p = $('.lv-tocpop', root);
-      if (p) { p.remove(); return; }
-      p = document.createElement('div'); p.className = 'lv-tocpop';
-      p.innerHTML = heads.map((h, i) => `<a href="#${esc(ch.id)}" data-lv-go="${h.id}" class="${seen.has(i) ? 'seen' : ''}">${esc(h.textContent)}</a>`).join('');
-      strip.after(p);
-    });
-    strip.insertBefore(b, $('.ll-sp', strip));
-  }
-  fitToc(); onScroll();
-}
-function fitToc() {
-  const r = curRoot && curRoot.getBoundingClientRect();
-  document.body.classList.toggle('lv-wide', !!(r && r.width && window.innerWidth - r.right >= 228));
-}
+/* ---------- reading progress (uses single unified native #toc for H2/H3) ---------- */
+let autoDone = null, spy = null;
 function onScroll() {
   const bar = $('.lv-prog i');
   const root = curRoot; if (!root || !bar) return;
@@ -207,8 +160,6 @@ function onScroll() {
   const p = Math.min(1, Math.max(0, (vh * 0.35 - r.top) / Math.max(1, r.height - vh * 0.5)));
   bar.style.width = (curId ? p * 100 : 0) + '%';
   if (curId && p >= 0.97 && autoDone !== curId && r.height > vh * 1.2) { autoDone = curId; window.LearnLayer && LearnLayer.autoRead && LearnLayer.autoRead(curId); }
-  let on = -1; heads.forEach((h, i) => { if (h.getBoundingClientRect().top < vh * 0.35) { on = i; seen.add(i); } });
-  $$('.lv-toc li').forEach((li, i) => { li.classList.toggle('on', i === on); li.classList.toggle('seen', seen.has(i) && i !== on); });
 }
 
 /* ---------- route map (rendered into the 学习台 overview) ---------- */
@@ -233,21 +184,15 @@ function apply() {
   const api = window.LearnLayer && LearnLayer.ctx && LearnLayer.ctx(); if (!api) return;
   const { root, cur, chapters } = api;
   curRoot = root; curId = cur ? cur.id : null;
-  const toc = $('.lv-toc');
-  if (!root || !cur) { if (toc) toc.hidden = true; onScroll(); return; }
+  if (!root || !cur) { onScroll(); return; }
   const meta = chapters.find(c => c.id === cur.id) || {};
   cover(root, { id: cur.id, title: cur.title, group: meta.group });
-  sectionMap(root, cur);
+  onScroll();
 }
 function init() {
   const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
   const pb = document.createElement('div'); pb.className = 'lv-prog'; pb.innerHTML = '<i></i>'; const hb = $('.bar'); if (hb) { if (getComputedStyle(hb).position === 'static') hb.style.position = 'relative'; hb.appendChild(pb); }
-  document.addEventListener('click', e => {
-    const a = e.target.closest('[data-lv-go]'); if (!a) return;
-    e.preventDefault(); const h = document.getElementById(a.dataset.lvGo);
-    if (h) { const y = h.getBoundingClientRect().top + window.scrollY - 70; window.scrollTo({ top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
-  });
-  window.addEventListener('resize', () => { fitToc(); onScroll(); }, { passive: true });
+  window.addEventListener('resize', () => { onScroll(); }, { passive: true });
   window.addEventListener('scroll', () => { if (!spy) spy = requestAnimationFrame(() => { spy = null; onScroll(); }); }, { passive: true });
   if (window.LearnLayer && LearnLayer.onSync) LearnLayer.onSync(apply);
   if (window.LearnLayer && LearnLayer.addHome) LearnLayer.addHome((chs, S, cur) => routeHtml(chs, S, cur));

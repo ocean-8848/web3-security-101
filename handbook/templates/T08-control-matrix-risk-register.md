@@ -1,7 +1,7 @@
 # T08 控制矩阵与风险登记表
 
 > 用途：把"资产 → 威胁 → 控制"落成一张可验证的矩阵，并用风险登记表和已接受风险记录管理"暂时不做"的事。首次建立用一次，之后每季度复核一次。
-> 配套：[X01 安全体系怎么搭](../architecture/X01-security-program-controls.md)（控制矩阵、风险登记）、[X02 标准与合规映射](../architecture/X02-standards-compliance-map.md)、[X06 韧性与验证](../architecture/X06-resilience-validation.md)（安全月报中的未关闭风险）、[T06 运营安全自查清单](T06-ops-security-self-check.md)
+> 配套：[X01 安全体系怎么搭](../architecture/X01-security-program-controls.md)（控制矩阵、风险登记）、[X02 标准与合规映射](../architecture/X02-standards-compliance-map.md)、[X08 韧性与验证](../architecture/X08-resilience-validation.md)（安全月报中的未关闭风险）、[T06 运营安全自查清单](T06-ops-security-self-check.md)
 > 说明：表中带"示例"的行是填写示范，不是任何真实机构的数据。使用时删除。
 
 ## 使用方法
@@ -109,7 +109,7 @@
 | 4.1 ★ | 签字完整 | 每条记录有风险所有人与管理层批准人 | | |
 | 4.2 ★ | 无过期条目 | 没有超过到期日仍然有效的记录 | | |
 | 4.3 | 补偿控制已验证 | 每条记录的补偿控制在本季度验证过 | | |
-| 4.4 | 汇总可见 | 已接受风险汇总进入安全月报（见 X06 月报模板） | | |
+| 4.4 | 汇总可见 | 已接受风险汇总进入安全月报（见 X08 月报模板） | | |
 
 ## 5. 季度复核结论
 

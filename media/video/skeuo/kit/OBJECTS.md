@@ -3,9 +3,9 @@
 选物件只看这份目录和缩略图 `kit/objects-sheet*.png`，不要读源码；确定要用哪几个后，再去源码里看那几个函数的参数。
 
 调用方式都是 `名称(origin, opts) → { svg, anchors }`；`opts.id` 必填且同一画面唯一；通用 `opts.state` = normal | broken | attacker，`opts.glow` 加绿色地光。
-导入：kit 用 `import * as O from "../../../kit/objects.mjs"`，第 NN 集的扩展用 `import * as ENN from "../../../epNN/kit-ext/objects-ext.mjs"`。
+导入：kit 用 `import * as O from "../../../kit/objects.mjs"`，各集扩展用 `import * as ENN from "../../../epMM/kit-ext/objects-ext.mjs"`（ENN 是物件库编号 = KITXNN，epMM 是它所在目录，见下面每节标题；改号后两者不一定相同）。
 
-共 126 个。缩略图编号与下表 # 列一致。
+共 133 个。缩略图编号与下表 # 列一致。
 
 ## kit/objects.mjs（O）
 
@@ -217,33 +217,55 @@
 | 119 | `E17.viewWindow` | 看街的窗 viewWindow — 立在地上的一扇木窗：两根短木脚 + 木窗框 + 前伸的窗台，正面朝 +v；窗里不是玻璃而是一块屏幕： 浅色天空 + 一条灰色小街 + 三辆青蓝简笔小车，屏幕下沿一条细进度条；窗台前挂一块白底小牌（labe | scale state mode label | top center ground screen sill label lamp |
 | 120 | `E17.peerPanel` | 对等连接插线板 peerPanel — 一块立式网络插线板：墨色金属立板装在小底座上，正面顶部一块白底小铭牌（label），下面一排 n 个网口， 每个网口插一根短线缆垂下、线缆末端一个圆形小标签（来源颜色）；立板顶上一盏状态灯。 约 16 | scale state n label mode anchorsOn colors lamp | top center ground ports tags lamp plate |
 
-## ep20/kit-ext/objects-ext.mjs（E20）
+## ep22/kit-ext/objects-ext.mjs（E20）
 
 | # | 名称 | 说明 | 常用 opts | anchors |
 |---|---|---|---|---|
 | 121 | `E20.dnsSignpost` | 域名路牌 dnsSignpost — 水泥小底座 + 墨色立杆（约 200 高），杆顶一块横向箭头牌（白底青蓝框，约 150×40，写 domain）， 杆身中部一块小方牌"DNS"（朝 +v，看向观众）。箭头牌绕立杆在水平面里转动：dir | scale state domain label dir | top tip tipFlip arm center ground dns pole |
 
-## ep22/kit-ext/objects-ext.mjs（E22）
+## ep24/kit-ext/objects-ext.mjs（E22）
 
 | # | 名称 | 说明 | 常用 opts | anchors |
 |---|---|---|---|---|
 | 122 | `E22.simCard` | SIM 卡 simCard — 一张立在黑色小夹座上的手机 SIM 卡（卡约 60×4×44，正面朝 +v 看向观众）：白色塑料卡身、右上角切一个斜角， 正面中间一块金色六格芯片（细线分格），芯片下方一行小字 label。stand:fal | scale state label stand tone | top center chip ground |
 | 123 | `E22.wrench` | 扳手 wrench — 一把银灰色活动扳手斜靠在一块小木垫上（约 120×30×40，扳手在 u 方向的竖直面里，头朝 +u 抬起）： 开口端两颚（上面固定颚、下面活动颚）+ 调节螺纹轮，长柄末端一个挂孔，柄上压一圈深灰防滑纹。只是工具，不 | scale state | top center head ground |
 
-## ep24/kit-ext/objects-ext.mjs（E24）
+## ep26/kit-ext/objects-ext.mjs（E24）
 
 | # | 名称 | 说明 | 常用 opts | anchors |
 |---|---|---|---|---|
 | 124 | `E24.saltShaker` | 盐罐 saltShaker — 等距小盐罐（约 50×50×90）：透明玻璃圆柱罐身，里面白色细颗粒（点阵小圆）占约 2/3，顶上银色钢盖带 5 个小孔； 罐身正面贴一张米白小标签写 label（"盐 · 32 字节" 这类带 " · "  | scale state level label | top center ground spout label |
 
-## ep26/kit-ext/objects-ext.mjs（E26）
+## ep29/kit-ext/objects-ext.mjs（E26）
 
 | # | 名称 | 说明 | 常用 opts | anchors |
 |---|---|---|---|---|
 | 125 | `E26.faceMask` | 换脸面具 faceMask — 一只白色硬质半脸面具（额头到鼻尖，无五官细节：两个眼洞 + 一道浅色鼻梁高光）正对 +v（观众）， 立在墨色小托架上（底座 + 背后一根立杆）；面具背面是一层略大的墨色内壳，边缘露出一圈青蓝细电路纹（= "A | scale state label | top center ground mask plate |
 
-## ep27/kit-ext/objects-ext.mjs（E27）
+## ep31/kit-ext/objects-ext.mjs（E27）
 
 | # | 名称 | 说明 | 常用 opts | anchors |
 |---|---|---|---|---|
 | 126 | `E27.planeModel` | 模型飞机 planeModel — 一架白色等距小客机模型：机身沿 u（机头朝 +u），约 160×140×40（机身长 160、翼展 140、机身高约 26 + 垂尾）， 两侧后掠主翼 + 水平尾翼 + 垂直尾翼，机身两侧一条青蓝窗带、机 | scale state label | top center ground wingL wingR nose tail plate |
+
+## ep19/kit-ext/objects-ext.mjs（E31）
+
+| # | 名称 | 说明 | 常用 opts | anchors |
+|---|---|---|---|---|
+| 127 | `E31.escapeHatch` | 逃生舱门 escapeHatch — 地面上一圈铸铁舱口座（直径约 124，高 20，顶面一圈螺栓），上面一扇圆形厚钢舱盖（半径 54、厚 7）， 盖顶中心一只三辐手轮（立在短轴上）；舱盖后沿（−v）一只铰链座，开启时舱盖绕铰链向后掀起，露 | scale state label stuck open | top center ground hinge wheel plate hole |
+| 128 | `E31.noticeBoard` | 电子公告牌 noticeBoard — 两根墨色立柱夹着一块横向黑色 LED 屏（约 192×20×110，屏面朝 +v），屏上 rows 行青蓝点阵字 （左栏字段名、右栏数值，点阵网格压在字上）；顶上一条白底青蓝框小标题条（title）。 | scale state title rows bad | top center screen ground title rows |
+
+## ep28/kit-ext/objects-ext.mjs（E32）
+
+| # | 名称 | 说明 | 常用 opts | anchors |
+|---|---|---|---|---|
+| 129 | `E32.typesetter` | 排版机 typesetter（编译器）— 老式铸铁印刷排版机：底座 + 铸铁机身 + 顶罩 + 黄铜顶钮；左侧（−u）进纸托盘上放一张源码纸（几行墨线）， 机身正面（+v）一块白底铭牌（name）+ 下方一块小版本牌（ver），右侧（+u） | scale state name ver lever verColor tape cells leverOn | top center ground inTray out plate ver lever |
+| 130 | `E32.chipBoard` | 芯片板 chipBoard（硬件钱包内部）— 一块绿色小电路板平放（约 120×90×6，芯片顶 z ≈ 15），中间一颗方形芯片： kind "mcu" = 普通黑色芯片（四边引脚）+ 旁边一块小闪存片（FLASH）；kind "se"  | scale state kind label probe lamp dip leaked z | top center ground chip lamp probe data |
+| 131 | `E32.extPiece` | 浏览器扩展块 extPiece — 一块厚拼图形的扩展图标立着（约 50×20×50，正面朝 +v）：白底青蓝边，顶上和右侧各一个拼图凸起， 正面一个小图标位 + 下方小字 label；底部一根金属插脚，可插在 kit browserWin | scale state label z reach tendril | top center ground plug tendril |
+
+## ep30/kit-ext/objects-ext.mjs（E33）
+
+| # | 名称 | 说明 | 常用 opts | anchors |
+|---|---|---|---|---|
+| 132 | `E33.bondingRamp` | 联合曲线坡道 bondingRamp — 木质长坡道沿 +u 升高：左端（−u）20 高、右端（+u）160 高，坡面是一条下凸上升的曲线（越往右越陡）； +v 侧板刻刻度（沿曲线的短刻线 + 三条淡横线）和一行字（label，默认"联合曲 | scale state level grad label flag sign | top center ground start end cursor flag sign |
+| 133 | `E33.gloveBox` | 手套箱 gloveBox — 实验室手套箱：墨灰金属底柜 + 上半深色烟玻璃罩（看不见里面），罩子 +v 面两只圆形手套口，各垂下一只黑色橡胶手套； +u 侧挂一个小传递舱（"取件口"），口在它的 +v 面：方窗 + 可翻的小盖（盖上贴小签 | scale state hatch lamp label tag paper | top center ground hatch paper gloves lamp label |

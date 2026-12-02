@@ -6,7 +6,8 @@ cd "$(dirname "$0")/.."
 ep="$1"; src=EP01-security-landscape
 [ -e "$ep" ] && { echo "$ep 已存在"; exit 1; }
 mkdir -p "$ep/compositions" "$ep/assets/fonts"
-cp "$src/package.json" "$src/hyperframes.json" "$src/AGENTS.md" "$src/CLAUDE.md" "$ep/"
+cp "$src/package.json" "$src/hyperframes.json" "$ep/"
+for f in AGENTS.md CLAUDE.md; do [ -e "$src/$f" ] && cp "$src/$f" "$ep/"; done
 slug=$(echo "$ep" | tr 'A-Z' 'a-z')
 sed -i '' "s/ep01-security-landscape/$slug/" "$ep/package.json"
 printf '{\n  "id": "%s",\n  "name": "%s",\n  "createdAt": "%s"\n}\n' "$ep" "$ep" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "$ep/meta.json"

@@ -83,8 +83,9 @@ def slides_for(ep):
     return spec, out
 
 
-def viewer(spec, slides, nseg):
-    data = json.dumps(dict(chapter=spec['chapter'], title=spec['title'], segs=nseg, slides=slides),
+def viewer(spec, slides, nseg, num):
+    # chapter id = handbook nav id "nNN" (episode NN = chapter NN); deck.json's own value is ignored
+    data = json.dumps(dict(chapter=f'n{num}', title=spec['title'], segs=nseg, slides=slides),
                       ensure_ascii=False).replace('</', '<\\/')
     tpl = open(os.path.join(HF, 'tools', 'deck-viewer.html'), encoding='utf-8').read()
     return tpl.replace('/*DECK_DATA*/null', data).replace('{{TITLE}}', html.escape(spec['title']))
@@ -103,7 +104,7 @@ def build(ep):
         page = seg_page(ep, k)
         open(os.path.join(d, f's{k}.html'), 'w', encoding='utf-8').write(page)
         total += len(page.encode())
-    v = viewer(spec, slides, len(segs))
+    v = viewer(spec, slides, len(segs), num)
     open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(v)
     print(f'{ep}: {len(slides)} slides, {len(segs)} segment pages, {total / 1e6:.1f} MB -> {d}')
 

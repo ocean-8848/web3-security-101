@@ -9,7 +9,7 @@
 > 预计用时：4–6 小时。
 > 靶场：[code/ranges/perplite/](../../code/ranges/perplite/README.md)
 > 交互实验：[perp-lab.html](../interactive/perp-lab.html)
-> 关联章节：[08 预言机](../chapters/08-oracle-flashloan.md)｜[07 外部调用](../chapters/07-external-calls-tokens.md)｜[11 DeFi 经济安全](../chapters/11-defi-economic-security.md)｜[27 审计流程](../chapters/27-audit-testing-workflow.md)｜[B25 综合实战](B25-capstone-minilend.md)
+> 关联章节：[08 预言机](../chapters/08-oracle-flashloan.md)｜[07 外部调用](../chapters/07-external-calls-tokens.md)｜[11 DeFi 经济安全](../chapters/11-defi-economic-security.md)｜[31 审计流程](../chapters/31-audit-testing-workflow.md)｜[B25 综合实战](B25-capstone-minilend.md)
 > 最后核对：2026-11-10（forge 1.5.1、solc 0.8.28 本地运行；下文输出来自真实运行）
 
 > ⚠️ 警告：法律与道德边界。PerpLite 是本地玩具合约。不要部署到公开网络。不要把这些方法用于未经书面授权的目标。

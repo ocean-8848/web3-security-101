@@ -1,15 +1,18 @@
-start: CAMS.barE (= seg1 end; L0 pulls out to CAMS.contractE)
-end: CAMS.wide (static; = seg3 cam0)
+start: CAMS.walletsA
+end: CAMS.keyB (static)
 
 # ep20 seg2 review
 
-- termCards: 术语卡 3 张：依赖包@53.89s×3s，CDN@57.04s×3.6s，合约审计@64.82s×3.6s；注意：CDN 推迟 1s
-- hyperframes check: passed, 0 errors. Warnings: composition_file_too_large (901 lines, inherent to segbase); line_unread on the title-card subtitle (segbase-owned title timing); dead_stretch 42.61–45.74s (L10 tail: the curve, sticker pops and bumps are there, the checker still reports it).
-- layout_lint: 版面检查通过（每 0.5s 一次，共检查到 69.0s）
-- Images viewed: 1 (contact sheet at 4, 14, 20, 30, 41, 56, 63, 68.5s).
+- Continuity: cam0 = walletsA, which matches the end of seg1 (coordinator fix). L0 pans to schemesB over 1.6 s. The segment ends static on keyB, which is where seg3 starts.
+- Term cards: 浏览器扩展@25.03s×3.6s, Safe@41.18s×3.6s, 分片@52.39s×3.6s. None were deferred.
+- `npx hyperframes check`: 0 errors. Warnings, none blocking:
+  - composition file size
+  - starter title subtitle line_unread (1.53 s)
+  - dead_stretch at 67.4–70.8 s (L15 row pops)
+- layout_lint: passed (every 0.5 s up to 115.0 s).
+- Snapshot: one contact sheet with 9 frames (6, 23, 47, 56, 66, 74, 92, 103, 112 s). Objects are recognisable and the L20 key frame reads: the 3 locks have lines to one 签名界面 card, then "退化成 1 把".
 
-Shots: contractE L0–L5 (read / not-read labels, page row, letter browser→phone, clone page + red letter, frontend box + JS icons) → bankE L6–L10 (green sticker, checks, dim + red sticker, three letters to counter, door, long red line from off-screen, one customer sees red) → wide L11–L15 (pipe lit station by station with stacked zone labels, 供应链 brace, A/B/C/D each flash red → red run to E + 克隆页, audit box only on vending + 未覆盖 per zone).
-
-Unresolved / notes:
-- At wide (scale 0.187) objects are tiny; the red station halo and runs read, the browser page flip itself is barely visible, so the 克隆页 label carries it.
-- The L10 "far" red dashed curve is short on screen in the 41s frame (still drawing); not re-checked frame by frame.
+Notes / unresolved:
+- Inside the vitrines, the safe is scaled to 0.42 (not 0.6) so it fits under the 150-high glass.
+- The padlocks on the multisig safe are small at multiB and keyB.
+- The L23 weak-spot rings are viewed at cam B, then the camera returns to keyB for L24. The three red-dashed cards (设备 / 日志 / 眼睛) are screen-layer cards at y 180.

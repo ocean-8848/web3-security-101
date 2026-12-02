@@ -1,18 +1,16 @@
-start: CAMS.checksA (continuity with the end of seg3; the A objects (scale, checkpoints 1-4, finality signal, two nodes) are placed, then the camera pans to signC at L0)
-end: CAMS.signC (static, = seg5 cam0)
+起始镜头：CAMS.signD（= seg3 终点）
+结束镜头：CAMS.counterF（= seg5 cam0，最后静止）
 
-# ep23 seg4 review
+# ep23 seg4 自审
 
-- Term cards: 2 cards: 零日漏洞 at 22.62s × 3.6s, 部署令牌 at 58.75s × 3.6s (none deferred or short)
-- hyperframes check: 0 errors. Warnings:
-  - composition_file_too_large (from segbase)
-  - line_unread on the title subtitle (the title-card timing comes from segbase)
-  - dead_stretch 37.66–40.98s (L8). The screen does change in that window: the desk 1 screen fades in, a red dot flashes, and the "6 月" and "被篡改的 Homebrew" labels pop. The detector apparently misses these small changes.
-- layout_lint: passes
-- Images viewed: 2 contact sheets (0.5/40/70/96/116s; 1.2/27/112/116.5s)
-- Choices:
-  - The defence plaques and the event-board text are too small to read as native SVG text, so the readable text is in world labels and screen ck cards. The plaques in the world stay as numbered blank boards.
-  - L19: zone B's cold wallet is not in the devC frame, so "冷热隔离 · 没失守" is a screen ck card.
-  - L22 uses the zone-wide CAMS.C so the keycard/clock/engineer are in frame. L23 returns to signC.
-  - L14: the red line out of the rack ends at the left edge of the screen, with a card "去往热钱包".
-- Unresolved: none blocking. The desk screens (Homebrew / 面试作业) are small at devC scale; the labels carry the meaning.
+- 镜头：signD → meetE（L0）→ 段内 zoomE 笔记本特写（L4–L7）→ meetE → hireB（L10）→ 段内 boardB（L13，门禁 + 权限板 + 点阵）→ counterF（L15 起停到段尾）。
+- 开场 D 区摆了上段终点的主要物件：金库（门开）、门槛表、三名签名人、三台红色笔记本、三个硬件钱包、多签前端、50 点红点阵（直接可见），所以标题卡下面不是空网格。
+- 术语卡 report：`术语卡 3 张：路演@8.43s×3.6s，窃密木马@44.81s×3.6s，冒名受雇@59.72s×3.6s`（没有推迟，也没有偏短）。
+- hyperframes check：0 error，检查通过。剩下的警告：标题副标题 line_unread（segbase 标题卡的标准时长）、dead_stretch 95.9–99.3s（L20 期间钱包门开和点阵是慢动作；检查器似乎没算进去）、旁白时长差 0.06s 的 clip_media_fit、文件过大。
+- layout_lint：通过（修掉了"权限板 × 合约发布"和"运营电脑 × 来源卡"两处重叠）。
+- 看图：1 张拼图（1s、31.5s、70.5s、101s）。L6 关键画面清楚：弹窗"Zoom 请求控制你的屏幕"有一条红虚线连到视频格里的红色"Zoom"名牌。
+
+## 未解决 / 留意
+- boardB 镜头要同时装下权限板、门禁和点阵，所以 B 区物件偏小，护照在这一镜几乎看不出来（它的戏在 hireB 的 L10–L11 已经演完）。
+- 弹窗文字在 zoomE 下大约 24px，读得出，但偏小。
+- D 区开场的样子是按 BRIEF 推出来的（没读 seg3 源码），可能和 seg3 最后一帧的标签或物件状态有小差别。

@@ -1,0 +1,92 @@
+<template>
+  <style>
+    @font-face { font-family: "NotoSC"; src: url("assets/fonts/noto-sc.woff2") format("woff2"); font-weight: 100 900; }
+    #root { position: absolute; inset: 0; background: #0f1117; overflow: hidden; }
+    #root svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #root text { font-family: "NotoSC", sans-serif; }
+    #root text.mono, #root tspan.mono { font-family: "JetBrains Mono", "NotoSC", monospace; }
+    #root .h { opacity: 0; }
+    #root .dr { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  </style>
+  <div id="root" data-composition-id="answer" data-duration="49.05" data-width="1920" data-height="1080">
+    <svg viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="a-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#58C4DD" /></marker>
+      </defs>
+      <g id="a-all">
+        <g id="a-pin" class="h">
+          <rect x="520" y="60" width="880" height="100" rx="18" fill="none" stroke="#FF9F43" stroke-width="3" stroke-dasharray="10 8" />
+          <text x="960" y="127" font-size="44" fill="#e8e6df" text-anchor="middle" font-weight="700">源码里明明写了<tspan fill="#58C4DD">锁</tspan>，为什么<tspan fill="#FF9F43">没锁住</tspan>？</text>
+        </g>
+        <!-- 源码 → 字节码 -->
+        <g id="a-src" class="h">
+          <rect x="160" y="230" width="620" height="200" rx="16" fill="#121a22" stroke="#58C4DD" stroke-width="3" />
+          <text x="190" y="280" font-size="28" fill="#8a8f99">源码</text>
+          <text class="mono" x="190" y="340" font-size="30" fill="#58C4DD">@nonreentrant('lock') x2</text>
+          <text x="190" y="400" font-size="28" fill="#83C167">同名的锁 ✓</text>
+        </g>
+        <path id="a-arr" class="dr h" pathLength="1" d="M785 330 H 1012" stroke="#58C4DD" stroke-width="3" fill="none" marker-end="url(#a-ab)" />
+        <text id="a-cmp" class="h" x="900" y="310" font-size="28" fill="#8a8f99" text-anchor="middle">编译器</text>
+        <g id="a-bc" class="h">
+          <rect x="1020" y="230" width="740" height="200" rx="16" fill="#161a22" stroke="#FC6255" stroke-width="3" />
+          <text x="1050" y="280" font-size="28" fill="#8a8f99">字节码</text>
+          <rect x="1060" y="310" width="200" height="80" rx="10" fill="none" stroke="#FF9F43" stroke-width="3" /><text x="1160" y="362" font-size="28" fill="#FF9F43" text-anchor="middle">槽位 A</text>
+          <rect x="1290" y="310" width="200" height="80" rx="10" fill="none" stroke="#FF9F43" stroke-width="3" /><text x="1390" y="362" font-size="28" fill="#FF9F43" text-anchor="middle">槽位 B</text>
+          <text x="1520" y="362" font-size="28" fill="#FC6255" font-weight="700">跨函数的锁</text>
+          <text x="1520" y="402" font-size="28" fill="#FC6255" font-weight="700">不存在</text>
+        </g>
+        <!-- 两对"看到的 ≠ 执行的" -->
+        <g id="a-pairs" font-size="34">
+          <g class="a-p h">
+            <text x="160" y="540" fill="#83C167">审计确认的：源码</text>
+            <text x="900" y="540" fill="#FF9F43" text-anchor="middle" font-weight="800">≠</text>
+            <text x="1020" y="540" fill="#58C4DD">链上跑的：编译器的输出</text>
+          </g>
+          <g class="a-p h">
+            <text x="160" y="620" fill="#e8e6df">网页给你看的</text>
+            <text x="900" y="620" fill="#FF9F43" text-anchor="middle" font-weight="800">≠</text>
+            <text x="1020" y="620" fill="#B48EF0">你在硬件上签下的</text>
+          </g>
+        </g>
+        <!-- 成立条件 -->
+        <g id="a-cond" class="h">
+          <rect x="160" y="690" width="1600" height="190" rx="20" fill="#13200f" stroke="#83C167" stroke-width="4" />
+          <text x="200" y="745" font-size="32" fill="#83C167" font-weight="700">成立条件</text>
+          <text class="a-c" x="200" y="800" font-size="30" fill="#e8e6df" opacity="0">编译器版本对照过已知漏洞清单 · 链上字节码做过验证</text>
+          <text class="a-c" x="200" y="850" font-size="30" fill="#e8e6df" opacity="0">签名前，在可信的屏幕上看懂每个字段</text>
+        </g>
+        <text id="a-next2" class="h" x="960" y="1030" font-size="30" fill="#6b6f7a" text-anchor="middle">一段伪造的“新会话”，让 AI 智能体转出了奖池</text>
+        <text id="a-next" class="h" x="960" y="970" font-size="36" fill="#6b6f7a" text-anchor="middle">下一集 · AI 与 Web3 安全：AI 两边都在用，边界在哪？</text>
+      </g>
+    </svg>
+  </div>
+  <script>
+    (function () {
+      const C = /*CUES*/{"d": 49.05, "L": [[0.6, 5.11], [5.56, 15.4], [15.85, 24.88], [25.33, 35.33], [35.78, 47.95]]}/*END*/;
+      const L = C.L, at = (i, f = 0) => L[i][0] + f * (L[i][1] - L[i][0]);
+      const tl = gsap.timeline({ paused: true });
+      const IN = (s, t, d = 0.7, from = {}, to = {}) => tl.fromTo(s, { opacity: 0, ...from }, { opacity: 1, duration: d, ease: "power3.out", ...to }, t);
+      const DRAW = (s, t, d = 0.6) => tl.fromTo(s, { strokeDashoffset: 1, opacity: 0 }, { strokeDashoffset: 0, opacity: 1, duration: d, ease: "power2.inOut" }, t);
+
+      // L0 钉住的问题回来
+      IN("#a-pin", at(0, 0.05), 0.8, { scale: 0.6, svgOrigin: "960 110" }, { scale: 1, ease: "expo.out" });
+      // L1 锁写在源码里，执行的是字节码
+      IN("#a-src", at(1, 0.05), 0.5, { x: -20 }, { x: 0 });
+      DRAW("#a-arr", at(1, 0.25), 0.5);
+      IN("#a-cmp", at(1, 0.28), 0.4);
+      IN("#a-bc", at(1, 0.45), 0.5, { x: 20 }, { x: 0 });
+      // L2 两对 ≠
+      gsap.utils.toArray("#root .a-p").forEach((p, i) => IN(p, at(2, 0.05 + i * 0.5), 0.5, { y: 15 }, { y: 0 }));
+      // L3 成立条件
+      IN("#a-cond", at(3, 0.02), 0.5, { y: 20 }, { y: 0 });
+      gsap.utils.toArray("#root .a-c").forEach((c, i) => tl.to(c, { opacity: 1, duration: 0.4 }, at(3, 0.12 + i * 0.5)));
+      // L4 预告
+      tl.to(["#a-src", "#a-arr", "#a-cmp", "#a-bc", "#a-pairs", "#a-cond"], { opacity: 0.35, duration: 0.5 }, at(4, 0));
+      IN("#a-next", at(4, 0.08), 0.6);
+      IN("#a-next2", at(4, 0.35), 0.6);
+      tl.to("#a-pin", { opacity: 0.35, duration: 0.5 }, at(4, 0.7));
+      tl.to("#a-all", { opacity: 0, filter: "blur(6px)", duration: 0.5, ease: "power2.in" }, C.d - 0.6);
+      window.__timelines["answer"] = tl;
+    })();
+  </script>
+</template>

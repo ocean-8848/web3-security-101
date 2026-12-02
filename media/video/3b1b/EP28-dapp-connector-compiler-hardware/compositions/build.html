@@ -1,0 +1,158 @@
+<template>
+  <style>
+    @font-face { font-family: "NotoSC"; src: url("assets/fonts/noto-sc.woff2") format("woff2"); font-weight: 100 900; }
+    #root { position: absolute; inset: 0; background: #0f1117; overflow: hidden; }
+    #root svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #root text { font-family: "NotoSC", sans-serif; }
+    #root text.mono, #root tspan.mono { font-family: "JetBrains Mono", "NotoSC", monospace; }
+    #root .h { opacity: 0; }
+    #root .dr { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  </style>
+  <div id="root" data-composition-id="build" data-duration="49.72" data-width="1920" data-height="1080">
+    <svg viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="b-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#58C4DD" /></marker>
+        <marker id="b-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#FC6255" /></marker>
+        <marker id="b-agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#83C167" /></marker>
+      </defs>
+      <g id="b-all">
+        <!-- 编译器（从上一场景"槽位"的位置长出） -->
+        <g id="b-cmp" class="h">
+          <rect x="760" y="130" width="400" height="100" rx="16" fill="#121a22" stroke="#58C4DD" stroke-width="3" />
+          <text x="960" y="192" font-size="34" fill="#58C4DD" text-anchor="middle">编译器也是软件</text>
+          <circle id="b-bug" cx="1150" cy="140" r="16" fill="#FC6255" />
+        </g>
+
+        <!-- 同一份源码，两条流水线 -->
+        <g id="b-pipe">
+          <g id="b-src" class="h"><rect x="100" y="400" width="260" height="110" rx="16" fill="#121a22" stroke="#58C4DD" stroke-width="3" /><text x="230" y="452" font-size="30" fill="#58C4DD" text-anchor="middle">同一份</text><text x="230" y="490" font-size="30" fill="#58C4DD" text-anchor="middle">源码</text></g>
+          <path class="b-p dr h" pathLength="1" d="M365 440 C 430 440, 440 340, 512 340" stroke="#58C4DD" stroke-width="3" fill="none" marker-end="url(#b-ab)" />
+          <path class="b-p dr h" pathLength="1" d="M365 470 C 430 470, 440 570, 512 570" stroke="#58C4DD" stroke-width="3" fill="none" marker-end="url(#b-ab)" />
+          <g class="b-pp h"><rect x="520" y="295" width="520" height="90" rx="14" fill="#161a22" stroke="#8a8f99" stroke-width="3" /><text x="780" y="352" font-size="30" fill="#e8e6df" text-anchor="middle">旧流水线</text></g>
+          <g class="b-pp h"><rect x="520" y="525" width="520" height="90" rx="14" fill="#161a22" stroke="#58C4DD" stroke-width="3" /><text x="780" y="582" font-size="30" fill="#58C4DD" text-anchor="middle">via-ir：Yul 中间表示 → 优化</text></g>
+          <path class="b-q dr h" pathLength="1" d="M1045 340 H 1172" stroke="#58C4DD" stroke-width="3" fill="none" marker-end="url(#b-ab)" />
+          <path class="b-q dr h" pathLength="1" d="M1045 570 H 1172" stroke="#58C4DD" stroke-width="3" fill="none" marker-end="url(#b-ab)" />
+          <g class="b-bc h"><rect x="1180" y="295" width="420" height="90" rx="14" fill="#161a22" stroke="#58C4DD" stroke-width="3" /><text x="1390" y="352" font-size="32" fill="#e8e6df" text-anchor="middle" class="mono">0x6080…a1c4</text></g>
+          <g class="b-bc h"><rect id="b-bc2r" x="1180" y="525" width="420" height="90" rx="14" fill="#161a22" stroke="#58C4DD" stroke-width="3" /><text x="1390" y="582" font-size="32" fill="#e8e6df" text-anchor="middle" class="mono">0x6080…<tspan fill="#FC6255">7f02</tspan></text></g>
+          <text id="b-neq" class="h" x="1390" y="470" font-size="44" fill="#FC6255" text-anchor="middle" font-weight="800">≠</text>
+          <text id="b-bugt" class="h" x="1650" y="470" font-size="30" fill="#FC6255">行为不一致</text>
+          <text id="b-gas" class="h" x="780" y="660" font-size="28" fill="#8a8f99" text-anchor="middle">省 Gas</text>
+          <text id="b-exn" class="h" x="1820" y="1040" font-size="28" fill="#6b6f7a" text-anchor="end">字节码为示意</text>
+        </g>
+
+        <!-- 三条工程准则（画在流水线上） -->
+        <g id="b-rules">
+          <g id="b-cal" class="h">
+            <path d="M100 800 H 640" stroke="#8a8f99" stroke-width="3" />
+            <circle cx="140" cy="800" r="10" fill="#58C4DD" />
+            <text x="140" y="770" font-size="28" fill="#58C4DD" text-anchor="middle">发布</text>
+            <path id="b-mon" class="dr" pathLength="1" d="M140 830 H 520" stroke="#FF9F43" stroke-width="6" />
+            <text x="330" y="875" font-size="28" fill="#FF9F43" text-anchor="middle">不到 1 个月：先别上主网</text>
+          </g>
+          <g id="b-rerun" class="h">
+            <path d="M760 750 a 50 50 0 1 1 0 100" fill="none" stroke="#83C167" stroke-width="4" marker-end="url(#b-agr)" />
+            <text x="830" y="790" font-size="28" fill="#83C167">切换 via-ir 后</text>
+            <text x="830" y="835" font-size="28" fill="#83C167">测试 + 字节码核对，全部重跑</text>
+          </g>
+          <g id="b-list" class="h">
+            <rect x="1300" y="720" width="520" height="210" rx="14" fill="#161a22" stroke="#8a8f99" stroke-width="2" />
+            <text x="1330" y="765" font-size="28" fill="#8a8f99" class="mono">bugs_by_version.json</text>
+            <rect id="b-hit" x="1316" y="790" width="488" height="50" rx="8" fill="#FC6255" fill-opacity="0" />
+            <text x="1340" y="826" font-size="28" fill="#e8e6df" class="mono">0.3.0  ...  known bug</text>
+            <text x="1340" y="890" font-size="28" fill="#6b6f7a" class="mono">0.3.1  ...  fixed</text>
+          </g>
+        </g>
+
+        <!-- 投毒：开发者本机 -->
+        <g id="b-poison">
+          <g id="b-dev" class="h">
+            <rect x="1180" y="280" width="600" height="380" rx="20" fill="#18142a" stroke="#B48EF0" stroke-width="3" />
+            <text x="1480" y="335" font-size="32" fill="#B48EF0" text-anchor="middle">开发者本机 · CI</text>
+            <g id="b-key">
+              <circle cx="1420" cy="470" r="34" fill="none" stroke="#B48EF0" stroke-width="6" />
+              <path d="M1454 470 H 1560 M1530 470 V 500 M1555 470 V 495" stroke="#B48EF0" stroke-width="6" fill="none" />
+              <text x="1480" y="580" font-size="30" fill="#B48EF0" text-anchor="middle">部署私钥</text>
+            </g>
+          </g>
+          <g font-size="30" text-anchor="middle">
+            <g class="b-pz h"><rect x="140" y="290" width="520" height="90" rx="14" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="400" y="347" fill="#FC6255">伪造的 Hardhat 插件</text></g>
+            <g class="b-pz h"><rect x="140" y="425" width="520" height="90" rx="14" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="400" y="482" fill="#FC6255">恶意的 Foundry 依赖</text></g>
+            <g class="b-pz h"><rect x="140" y="560" width="520" height="90" rx="14" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="400" y="617" fill="#FC6255">测试里打开的 ffi</text></g>
+          </g>
+          <path class="b-pa dr h" pathLength="1" d="M665 335 C 900 335, 1050 430, 1372 460" stroke="#FC6255" stroke-width="3" fill="none" marker-end="url(#b-ar)" />
+          <path class="b-pa dr h" pathLength="1" d="M665 470 H 1372" stroke="#FC6255" stroke-width="3" fill="none" marker-end="url(#b-ar)" />
+          <path class="b-pa dr h" pathLength="1" d="M665 605 C 900 605, 1050 510, 1372 480" stroke="#FC6255" stroke-width="3" fill="none" marker-end="url(#b-ar)" />
+          <text id="b-steal" class="h" x="1480" y="630" font-size="30" fill="#FC6255" text-anchor="middle" font-weight="700">被读走</text>
+
+          <!-- 防线 -->
+          <g id="b-pin" class="h" font-size="28" fill="#83C167">
+            <text x="400" y="412" text-anchor="middle">依赖哈希锁定 ✓</text>
+            <path d="M140 605 H 660" stroke="#83C167" stroke-width="4" />
+            <text x="400" y="680" text-anchor="middle">不需要的 ffi：关掉</text>
+          </g>
+          <g id="b-repro" class="h">
+            <rect x="140" y="760" width="1640" height="200" rx="18" fill="#13200f" stroke="#83C167" stroke-width="3" />
+            <text x="180" y="820" font-size="30" fill="#e8e6df">你的构建</text>
+            <text x="460" y="820" font-size="30" fill="#e8e6df" class="mono">0x6080…a1c4</text>
+            <text x="180" y="900" font-size="30" fill="#e8e6df">Sourcify / Etherscan 重新编译</text>
+            <text id="b-rv" x="760" y="900" font-size="30" fill="#e8e6df" class="mono">0x6080…a1c4</text>
+            <text id="b-ok" x="1740" y="865" text-anchor="end" font-size="34" fill="#83C167" font-weight="700" opacity="0">同样的源码和设置 → 同样的字节码 ✓</text>
+          </g>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <script>
+    (function () {
+      const C = /*CUES*/{"d": 49.72, "L": [[0.6, 3.86], [4.31, 14.87], [15.32, 27.01], [27.46, 37.16], [37.61, 48.62]]}/*END*/;
+      const L = C.L, at = (i, f = 0) => L[i][0] + f * (L[i][1] - L[i][0]);
+      const tl = gsap.timeline({ paused: true });
+      const IN = (s, t, d = 0.7, from = {}, to = {}) => tl.fromTo(s, { opacity: 0, ...from }, { opacity: 1, duration: d, ease: "power3.out", ...to }, t);
+      const OUT = (s, t, d = 0.35) => tl.to(s, { opacity: 0, duration: d, ease: "power2.in" }, t);
+      const DRAW = (s, t, d = 0.6) => tl.fromTo(s, { strokeDashoffset: 1, opacity: 0 }, { strokeDashoffset: 0, opacity: 1, duration: d, ease: "power2.inOut" }, t);
+
+      // L0 编译器也是软件
+      IN("#b-cmp", at(0, 0.05), 0.6, { scale: 0.85, svgOrigin: "960 180" }, { scale: 1 });
+      tl.fromTo("#b-bug", { scale: 0, svgOrigin: "1150 140" }, { scale: 1, duration: 0.4, ease: "back.out(2)" }, at(0, 0.6));
+      // L1 两条流水线
+      IN("#b-src", at(1, 0.0), 0.4);
+      gsap.utils.toArray("#root .b-p").forEach((p, i) => DRAW(p, at(1, 0.08) + i * 0.1, 0.4));
+      gsap.utils.toArray("#root .b-pp").forEach((g, i) => IN(g, at(1, 0.12) + i * 0.15, 0.4));
+      IN("#b-gas", at(1, 0.35), 0.4);
+      gsap.utils.toArray("#root .b-q").forEach((p, i) => DRAW(p, at(1, 0.5) + i * 0.06, 0.3));
+      gsap.utils.toArray("#root .b-bc").forEach((g, i) => IN(g, at(1, 0.55) + i * 0.1, 0.4));
+      IN("#b-neq", at(1, 0.8), 0.4, { scale: 0.5, svgOrigin: "1390 455" }, { scale: 1 });
+      IN("#b-bugt", at(1, 0.84), 0.4);
+      tl.to("#b-bc2r", { stroke: "#FC6255", strokeWidth: 5, duration: 0.3 }, at(1, 0.8));
+      IN("#b-exn", at(1, 0.6), 0.4);
+      // L2 三条准则
+      IN("#b-cal", at(2, 0.02), 0.4);
+      tl.fromTo("#b-mon", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.8, ease: "power2.inOut" }, at(2, 0.08));
+      IN("#b-rerun", at(2, 0.35), 0.5);
+      tl.fromTo("#b-rerun path", { rotation: -90, svgOrigin: "760 800" }, { rotation: 0, duration: 0.6, ease: "power2.out" }, at(2, 0.35));
+      IN("#b-list", at(2, 0.68), 0.5);
+      tl.to("#b-hit", { fillOpacity: 0.3, duration: 0.3, repeat: 1, yoyo: true }, at(2, 0.85));
+      tl.to("#b-hit", { fillOpacity: 0.3, duration: 0.3 }, at(2, 0.85) + 0.6);
+      // L3 构建投毒
+      OUT(["#b-pipe", "#b-rules", "#b-cmp"], at(3, 0), 0.4);
+      IN("#b-dev", at(3, 0.05), 0.5);
+      gsap.utils.toArray("#root .b-pz").forEach((g, i) => IN(g, at(3, 0.1) + i * 0.15, 0.4, { x: -20 }, { x: 0 }));
+      gsap.utils.toArray("#root .b-pa").forEach((p, i) => DRAW(p, at(3, 0.5) + i * 0.08, 0.5));
+      tl.to("#b-key *", { stroke: "#FC6255", fill: "none", duration: 0.3 }, at(3, 0.8));
+      tl.to("#b-key text", { fill: "#FC6255", duration: 0.3 }, at(3, 0.8));
+      IN("#b-steal", at(3, 0.85), 0.3);
+      // L4 防线 + 可复现验证
+      OUT(["#root .b-pa", "#b-steal"], at(4, 0), 0.3);
+      tl.to("#b-key *", { stroke: "#B48EF0", duration: 0.3 }, at(4, 0));
+      tl.to("#b-key text", { fill: "#B48EF0", duration: 0.3 }, at(4, 0));
+      tl.to("#root .b-pz rect", { stroke: "#83C167", fill: "#13200f", duration: 0.3 }, at(4, 0.05));
+      tl.to("#root .b-pz text", { fill: "#83C167", duration: 0.3 }, at(4, 0.05));
+      IN("#b-pin", at(4, 0.1), 0.4);
+      IN("#b-repro", at(4, 0.45), 0.5, { y: 20 }, { y: 0 });
+      IN("#b-rv", at(4, 0.62), 0.4);
+      tl.to("#b-ok", { opacity: 1, duration: 0.4 }, at(4, 0.75));
+      tl.to("#b-all", { opacity: 0, filter: "blur(6px)", duration: 0.4, ease: "power2.in" }, C.d - 0.5);
+      window.__timelines["build"] = tl;
+    })();
+  </script>
+</template>

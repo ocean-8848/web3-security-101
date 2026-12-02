@@ -1,0 +1,154 @@
+<template>
+  <style>
+    @font-face { font-family: "NotoSC"; src: url("assets/fonts/noto-sc.woff2") format("woff2"); font-weight: 100 900; }
+    #root { position: absolute; inset: 0; background: #0f1117; overflow: hidden; }
+    #root svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #root text { font-family: "NotoSC", sans-serif; }
+    #root text.mono, #root tspan.mono { font-family: "JetBrains Mono", "NotoSC", monospace; }
+    #root .h { opacity: 0; }
+    #root .dr { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  </style>
+  <div id="root" data-composition-id="lock" data-duration="59.68" data-width="1920" data-height="1080">
+    <svg viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="k-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#FC6255" /></marker>
+        <marker id="k-ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#8a8f99" /></marker>
+      </defs>
+      <g id="k-all">
+        <!-- 源码：两个函数，同名锁 -->
+        <g id="k-code" font-size="32">
+          <g id="k-f1" class="h">
+            <rect id="k-f1r" x="100" y="170" width="760" height="150" rx="14" fill="#121a22" stroke="#58C4DD" stroke-opacity=".6" stroke-width="3" />
+            <text class="mono" x="130" y="230" fill="#58C4DD">@nonreentrant('lock')</text>
+            <text class="mono" x="130" y="285" fill="#e8e6df">def remove_liquidity():</text>
+          </g>
+          <g id="k-f2" class="h">
+            <rect id="k-f2r" x="100" y="370" width="760" height="150" rx="14" fill="#121a22" stroke="#58C4DD" stroke-opacity=".6" stroke-width="3" />
+            <text class="mono" x="130" y="430" fill="#58C4DD">@nonreentrant('lock')</text>
+            <text class="mono" x="130" y="485" fill="#e8e6df">def add_liquidity():</text>
+          </g>
+        </g>
+
+        <!-- 存储槽位 -->
+        <text id="k-st" class="h" x="1460" y="150" font-size="32" fill="#8a8f99" text-anchor="middle">存储槽位</text>
+        <g id="k-one" class="h">
+          <rect id="k-oner" x="1340" y="300" width="240" height="120" rx="14" fill="#161a22" stroke="#83C167" stroke-width="3" />
+          <text x="1460" y="290" font-size="28" fill="#83C167" text-anchor="middle">同一个槽位</text>
+          <text id="k-onev" class="mono" x="1460" y="382" font-size="60" fill="#e8e6df" text-anchor="middle">0</text>
+        </g>
+        <path id="k-l1" class="dr h" pathLength="1" d="M865 245 C 1100 245, 1150 340, 1332 350" stroke="#8a8f99" stroke-width="3" fill="none" marker-end="url(#k-ag)" />
+        <path id="k-l2" class="dr h" pathLength="1" d="M865 445 C 1100 445, 1150 380, 1332 372" stroke="#8a8f99" stroke-width="3" fill="none" marker-end="url(#k-ag)" />
+        <text id="k-block" class="h" x="1100" y="530" font-size="30" fill="#83C167" text-anchor="middle">看到 1 → 进不来 ✓</text>
+
+        <!-- 受影响版本：两个槽位 -->
+        <g id="k-two" class="h">
+          <rect x="1250" y="190" width="200" height="110" rx="14" fill="#161a22" stroke="#FF9F43" stroke-width="3" />
+          <text x="1350" y="180" font-size="28" fill="#FF9F43" text-anchor="middle">槽位 A</text>
+          <text id="k-av" class="mono" x="1350" y="266" font-size="56" fill="#e8e6df" text-anchor="middle">1</text>
+          <rect id="k-br" x="1250" y="400" width="200" height="110" rx="14" fill="#161a22" stroke="#FF9F43" stroke-width="3" />
+          <text x="1350" y="390" font-size="28" fill="#FF9F43" text-anchor="middle">槽位 B</text>
+          <text id="k-bv" class="mono" x="1350" y="476" font-size="56" fill="#e8e6df" text-anchor="middle">0</text>
+        </g>
+        <path id="k-m1" class="dr h" pathLength="1" d="M865 245 H 1242" stroke="#FF9F43" stroke-width="3" fill="none" />
+        <path id="k-m2" class="dr h" pathLength="1" d="M865 455 H 1242" stroke="#FF9F43" stroke-width="3" fill="none" />
+        <text id="k-ver" class="h" x="1520" y="360" font-size="32" fill="#FF9F43" font-weight="700">Vyper 0.2.15 – 0.3.0</text>
+
+        <!-- 回调重入 -->
+        <g id="k-caller" class="h"><rect x="1560" y="560" width="260" height="100" rx="16" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="1690" y="621" font-size="32" fill="#FC6255" text-anchor="middle">调用者</text></g>
+        <path id="k-out" class="dr h" pathLength="1" d="M865 300 C 1050 330, 1100 560, 1552 590" stroke="#F0B90B" stroke-width="4" fill="none" stroke-dasharray="1" />
+        <text id="k-outt" class="h" x="1480" y="545" font-size="28" fill="#F0B90B">转钱</text>
+        <path id="k-back" class="dr h" pathLength="1" d="M1600 665 C 1300 720, 1000 640, 872 505" stroke="#FC6255" stroke-width="4" fill="none" marker-end="url(#k-ar)" />
+        <text id="k-backt" class="h" x="1180" y="720" font-size="30" fill="#FC6255" text-anchor="middle">回调里进入 add_liquidity</text>
+        <text id="k-pass" class="h" x="1480" y="476" font-size="30" fill="#FC6255" font-weight="700">值是 0 → 放行</text>
+
+        <!-- 示例：实际 vs 账上 -->
+        <g id="k-ex">
+          <text id="k-ext" class="h" x="100" y="640" font-size="30" fill="#6b6f7a">示例</text>
+          <g id="k-real" class="h">
+            <text x="100" y="800" font-size="30" fill="#e8e6df">实际</text>
+            <rect x="200" y="770" width="600" height="44" rx="6" fill="#2a2f3a" />
+            <rect id="k-realb" x="200" y="770" width="600" height="44" rx="6" fill="#F0B90B" />
+            <text id="k-realv" x="830" y="804" font-size="32" fill="#F0B90B" class="mono">100</text>
+          </g>
+          <g id="k-book" class="h">
+            <text x="100" y="880" font-size="30" fill="#e8e6df">账上</text>
+            <rect x="200" y="850" width="600" height="44" rx="6" fill="#F0B90B" fill-opacity=".45" />
+            <text x="830" y="884" font-size="32" fill="#F0B90B" class="mono">100</text>
+          </g>
+          <text id="k-calc" class="h" x="100" y="720" font-size="34" fill="#e8e6df">池子 100 ETH − 取出 10 ETH = <tspan fill="#F0B90B">90</tspan></text>
+          <text id="k-gap" class="h" x="960" y="845" font-size="32" fill="#FF9F43" font-weight="700">回调那一刻：90 ≠ 100</text>
+        </g>
+
+        <!-- 修复 -->
+        <g id="k-fix" class="h">
+          <rect x="100" y="590" width="1720" height="130" rx="18" fill="#13200f" stroke="#83C167" stroke-width="3" />
+          <text x="140" y="645" font-size="32" fill="#83C167" font-weight="700">① 升级到 0.3.1 以上：同名的锁回到同一个槽位</text>
+          <text x="140" y="695" font-size="32" fill="#83C167" font-weight="700">② 先改状态，后调外部：安全不只靠一把锁</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <script>
+    (function () {
+      const C = /*CUES*/{"d": 59.68, "L": [[0.6, 8.4], [8.85, 17.32], [17.77, 25.74], [26.19, 36.51], [36.96, 47.9], [48.35, 58.58]]}/*END*/;
+      const L = C.L, at = (i, f = 0) => L[i][0] + f * (L[i][1] - L[i][0]);
+      const tl = gsap.timeline({ paused: true });
+      const IN = (s, t, d = 0.7, from = {}, to = {}) => tl.fromTo(s, { opacity: 0, ...from }, { opacity: 1, duration: d, ease: "power3.out", ...to }, t);
+      const OUT = (s, t, d = 0.35) => tl.to(s, { opacity: 0, duration: d, ease: "power2.in" }, t);
+      const DRAW = (s, t, d = 0.6) => tl.fromTo(s, { strokeDashoffset: 1, opacity: 0 }, { strokeDashoffset: 0, opacity: 1, duration: d, ease: "power2.inOut" }, t);
+      const txt = (sel, t, a, b) => { const el = document.querySelector(sel); const o = { v: 0 }; tl.fromTo(o, { v: 0 }, { v: 1, duration: 0.01, immediateRender: false, onUpdate: () => { el.textContent = o.v >= 1 ? b : a; } }, t); };
+
+      // L0 源码：两个函数，同名锁
+      IN("#k-f1", at(0, 0.2), 0.5, { x: -20 }, { x: 0 });
+      IN("#k-f2", at(0, 0.45), 0.5, { x: -20 }, { x: 0 });
+      // L1 同一个槽位，0 → 1，另一函数进不来
+      IN("#k-st", at(1, 0), 0.4);
+      IN("#k-one", at(1, 0.05), 0.5);
+      DRAW("#k-l1", at(1, 0.2), 0.5);
+      tl.to("#k-f1r", { strokeOpacity: 1, strokeWidth: 5, duration: 0.3 }, at(1, 0.35));
+      txt("#k-onev", at(1, 0.42), "0", "1");
+      DRAW("#k-l2", at(1, 0.65), 0.5);
+      IN("#k-block", at(1, 0.8), 0.4);
+      // L2 受影响版本：同名锁被分到两个槽位
+      OUT(["#k-one", "#k-l1", "#k-l2", "#k-block"], at(2, 0), 0.4);
+      IN("#k-two", at(2, 0.2), 0.6, { scale: 0.8, svgOrigin: "1350 350" }, { scale: 1 });
+      DRAW("#k-m1", at(2, 0.3), 0.4);
+      DRAW("#k-m2", at(2, 0.35), 0.4);
+      IN("#k-ver", at(2, 0.55), 0.5);
+      // L3 转钱 → 回调 → 进入 add_liquidity，槽位 B 仍是 0
+      IN("#k-caller", at(3, 0.02), 0.4);
+      tl.fromTo("#k-out", { strokeDashoffset: 1, opacity: 0 }, { strokeDashoffset: 0, opacity: 1, duration: 0.6 }, at(3, 0.08));
+      IN("#k-outt", at(3, 0.12), 0.3);
+      DRAW("#k-back", at(3, 0.3), 0.8);
+      IN("#k-backt", at(3, 0.38), 0.4);
+      tl.to("#k-f2r", { stroke: "#FC6255", strokeOpacity: 1, strokeWidth: 5, duration: 0.3 }, at(3, 0.55));
+      tl.to("#k-br", { stroke: "#FC6255", strokeWidth: 5, duration: 0.3 }, at(3, 0.72));
+      OUT("#k-ver", at(3, 0.7), 0.3);
+      IN("#k-pass", at(3, 0.78), 0.4);
+      // L4 示例：实际 90，账上 100
+      tl.to(["#k-backt"], { opacity: 0, duration: 0.3 }, at(4, 0));
+      IN("#k-ext", at(4, 0.02), 0.3);
+      IN("#k-calc", at(4, 0.05), 0.5);
+      IN("#k-real", at(4, 0.2), 0.4);
+      IN("#k-book", at(4, 0.3), 0.4);
+      tl.to("#k-realb", { attr: { width: 540 }, duration: 0.8, ease: "power2.inOut" }, at(4, 0.6));
+      txt("#k-realv", at(4, 0.68), "100", "90");
+      IN("#k-gap", at(4, 0.8), 0.4);
+      // L5 修复
+      OUT(["#k-ex", "#k-caller", "#k-out", "#k-outt", "#k-back", "#k-pass"], at(5, 0), 0.4);
+      tl.to("#k-two", { opacity: 0.3, duration: 0.4 }, at(5, 0));
+      tl.to(["#k-f2r", "#k-f1r"], { stroke: "#58C4DD", strokeWidth: 3, strokeOpacity: 0.6, duration: 0.4 }, at(5, 0));
+      IN("#k-fix", at(5, 0.08), 0.6, { y: 20 }, { y: 0 });
+      tl.to("#k-two", { opacity: 0, duration: 0.4 }, at(5, 0.25));
+      IN("#k-one", at(5, 0.28), 0.5);
+      txt("#k-onev", at(5, 0.25), "1", "0");
+      DRAW("#k-l1", at(5, 0.32), 0.4);
+      DRAW("#k-l2", at(5, 0.36), 0.4);
+      txt("#k-onev", at(5, 0.62), "0", "1");
+      tl.to("#k-f1r", { strokeOpacity: 1, strokeWidth: 5, duration: 0.3 }, at(5, 0.6));
+      IN("#k-block", at(5, 0.7), 0.4);
+      tl.to("#k-all", { opacity: 0, filter: "blur(6px)", duration: 0.4, ease: "power2.in" }, C.d - 0.5);
+      window.__timelines["lock"] = tl;
+    })();
+  </script>
+</template>

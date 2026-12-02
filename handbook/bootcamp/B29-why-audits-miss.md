@@ -118,7 +118,7 @@
 **对策：**
 
 1. 读测试的目的：找出作者**没有**考虑什么。
-2. 写一条跨操作的不变量测试（[B28](B28-bug-patterns.md)、[27 章](../chapters/27-audit-testing-workflow.md)）。
+2. 写一条跨操作的不变量测试（[B28](B28-bug-patterns.md)、[31 章](../chapters/31-audit-testing-workflow.md)）。
 3. 把覆盖率理解为"哪些代码没有被执行过"，不把它理解为"正确性"。
 
 ### 2.8 疲劳（Fatigue）

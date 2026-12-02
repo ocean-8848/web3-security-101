@@ -10,7 +10,7 @@
   `python3 -c "import json,glob;e='ep12';[print(f.split('/')[-1], i, round(l['start'],1), l['text']) for f in sorted(glob.glob(e+'/timing/seg*.json')) for i,l in enumerate(json.load(open(f))['lines'])]"`
 
 ## deck.json 规则
-- 结构：`{"chapter": "sNN", "title": <script.json 的 title>, "slides": [{"seg": 1, "lines": [a, b], "title": "...", "points": ["..."]}]}`。ep29 的分段 id 是字符串（"3a"、"5b"），seg 就写字符串；其他集写数字。
+- 结构：`{"chapter": "nNN", "title": <script.json 的 title>, "slides": [{"seg": 1, "lines": [a, b], "title": "...", "points": ["..."]}]}`。ep33 的分段 id 是字符串（"3a"、"5b"），seg 就写字符串；其他集写数字。
 - 全章 25–35 页。每页 = 同一分段里连续的 1–6 行旁白。每个分段的行从 0 到最后一行按顺序全部覆盖，不重不漏。唯一例外：末段最后一行若是「下一集讲……」，不收（最后一页止于它前一行）。
 - 页标题 ≤14 字，说出这一页的结论或主题；要点 ≤3 条，每条 ≤40 字，句末不加句号。
 - 内容只来自旁白，不加新事实。保留口径：「按 X 报道/分析」写成「（X）」或「X 称」；金额保留「约」。

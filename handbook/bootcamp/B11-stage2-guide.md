@@ -20,7 +20,7 @@
 
 | 主题 | 在哪学 | 掌握标准 |
 |---|---|---|
-| 模糊测试与不变量测试入门 | [B12 第 1 节](B12-foundry-advanced.md)、主线 [27](../chapters/27-audit-testing-workflow.md) | 你跑出 `BuggyInvariantDemo` 的失败，并手工解释缩减后的调用序列。 |
+| 模糊测试与不变量测试入门 | [B12 第 1 节](B12-foundry-advanced.md)、主线 [31](../chapters/31-audit-testing-workflow.md) | 你跑出 `BuggyInvariantDemo` 的失败，并手工解释缩减后的调用序列。 |
 | 审计员的工作台 | [B12 第 2–3 节](B12-foundry-advanced.md) | 你能用 `cast storage` 读出一个字符串，用 `cast run` 重放一笔交易，并说出 PoC 的 5 条标准。 |
 | 第一次完整审计与覆盖率 | [B13](B13-audit-1-notebox.md)、主线 [05](../chapters/05-access-control.md) | 你独立找到 NB-01 和 NB-03，并能解释 38.46% 和 100.00% 两个覆盖率数字的差异。 |
 | 写一条发现与定级 | [B14](B14-writing-findings.md)、[A02](../assessment/A02-risk-rating-reporting.md)、[T03](../templates/T03-finding-report.md) | 你能把 3 个差标题改写成"根因 + 影响"，`BrokenVaultB` 的发现自检表全部通过。 |

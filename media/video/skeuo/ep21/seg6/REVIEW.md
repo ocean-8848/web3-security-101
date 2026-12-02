@@ -1,17 +1,18 @@
-start: CAMS.gateB (= seg5 end; B key objects placed: checkpoint, roleBoard, 离职清单, 访问日志, 匿名报告, passport, magnifier)
-end: CAMS.wide (static, end card)
+start: CAMS.exchE (= seg5 end; moves to rolesE at L0)
+end: CAMS.wide (= CAMS.world, static under the end card)
 
-# ep21 seg6 review
+# ep21 seg6 REVIEW
 
-- Camera: gateB → L0 homeGL (segment-local: G zone framed left, role cards on right) → L8 ansC (local: hero laptop + parcel + engineer + shield, question card on right) → L11 deskC6 (local: left desk + laptop, org-chart card on right) → L14 wide → end card.
-- termCards: `术语卡 2 张：pyenv@48.54s×3.6s，Homebrew@61.67s×3.6s` (none delayed or short)
-- End card: title "社会工程与内部人", line "攻击者先攻破人，防线要让一个人被攻破也不够", next "人身与账号安全".
-- hyperframes check: 0 errors. Warnings: composition_file_too_large (structural, same for all segments); title-card subtitle line_unread (from segbase title card, not this segment).
-- layout_lint: passed.
-- Snapshot: 1 contact sheet (8 frames: 1, 8.5, 24, 38, 48.5, 55, 69, 77.5 s).
+- termCards: `术语卡 1 张：地址簿@58.65s×3.6s` (nothing deferred or short)
+- hyperframes check: 0 errors. Warnings: composition_file_too_large (shared by all segments), text_below_floor (small world labels / phone screen text), dead_stretch 41.6–45.45s (L8: the board is static while the line is read; extra bump/flash added but the checker still flags it)
+- layout_lint: 版面检查通过
+- End card: title "用户侧诈骗" (short topic name, overrides the long script title), line "每次确认之前，先看清你在签什么", next "前端、DNS 与供应链安全"
 
-## Unresolved / notes
-- seg5 is still a starter, so the exact end state of B (which keycards remain, which labels are visible) can't be matched. B objects are placed static with roleBoard showing only the "npm" card (matching seg5 L15), and no labels.
-- Key frame L9: the content on the hero laptop screen (install steps, obfuscated row, pyenv swapped green → red) reads at ansC scale but is small. Could add a zoomed screen card if the coordinator wants it larger.
-- In the wide shot, zones A/D/E/F show only a few representative objects (recruiter + sign, vault + meter + signers, meeting desk + exec, teller counter).
-- L12: the red dashed curve from the left desk to the org card passes over the hero laptop.
+## Camera path
+exchE → rolesE (L0–L1) → kitE (segment-local: role board + new "普通用户工具台" right of it, L2–L8) → quizA (L9–L11) → bookA (segment-local: PHONE_A + plates + magnifier, L12) → wide (L13–L14, static)
+
+## Notes
+- All five zones are placed from shared/layout.mjs so the wide shot is populated. Objects are in roughly their end-of-episode state (they are not synced with what seg1–5 actually animate).
+- Segment-local objects (all to the right of ROLES_E, X ≈ 6950–7400): 2 cheques (crossed out = 撤销), a new coin (卖出测试), phones 日常 / 大额 (wrap 1.2), old/new addrPlate on the road with a letter walking between them. The A-zone timeline (L11 key frame) is native SVG in front of the plates, with two small letters.
+- roleBoard: 3 hooks, blank cards, tags "看清再签 / 能否解码 / 首尾比对" hidden at t=0 and shown per role.
+- Unresolved: the phone screen fields (L2 / L3) are small at kitE scale (about 0.9); the world labels carry the meaning. At the wide shot the world is very small (overview only), and the zone pills are what you read.

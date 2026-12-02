@@ -1,4 +1,4 @@
-// objects.mjs — 拟物等距物件（ep29）
+// objects.mjs — 拟物等距物件（ep33）
 // 每个物件：objName(origin, opts) → { svg, anchors }
 //   origin  = 世界坐标 {u, v}（用 iso.G(X,Y) 从世界画布地面 px 换算）
 //   opts.id = id 前缀（同一画面多个实例必须不同）；所有内部 id 都是 `${id}-xxx`

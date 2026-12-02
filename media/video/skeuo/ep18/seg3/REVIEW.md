@@ -1,16 +1,17 @@
-start: lineC
-end: backupC
+start: CAMS.roninB (= seg2 end; Ronin keys ×9 with 5 red + threshold meter 5/9 placed from layout.mjs, L0 pans to pipeC)
+end: CAMS.detC (static from L18, = seg4 cam0)
 
-# ep18 seg3 REVIEW
+# ep18 seg3 review
 
-- 起始镜头 `CAMS.lineC`（starter 的 cam0），止于 `CAMS.backupC`（静止，文件头已写 `ends static on CAMS.backupC`）。镜头路线：lineC → genC (L2) → storeC (L11) → releaseC (L16) → backupC (L21)。
-- 术语卡 report：术语卡 5 张：靶号地址@13.51s×3.6s，GPU@20.5s×3.6s，遥测@63.56s×3.6s，GitHub secrets@87.68s×3.6s，CI@92.16s×3.6s（无推迟、无偏短）。
-- `npx hyperframes check`：0 error。警告：composition_file_too_large、narration 时长差 0.06s、3 处 dead_stretch（3.5–7.4s 牌子依次长出 + 传送带走动，L7 29–32s 门牌/金币 bump，L18 80–83s 红线淡入；画面里有小动作，采样器判不出，未加 data-hold）。
-- `layout_lint`：版面检查通过。
-- 看图：1 张 contact sheet（5 / 39.5 / 81.5 / 127.5s）。
-- 物件全部复用：kit safe/hwWallet/key/phone/dbLedger/browserWin/rack/person/clock；E01 signBoard/pipe/letter；E02 conveyor/prngCounter/gpuRig/addrPlate；E05 keycard。不支持 scale 的 gpuRig/safe/browserWin/rack 绕地面点包一层并换算 anchors。点阵、金币、支管、闸门、金条、云账户框、分离后的青蓝框为原生 SVG。时钟位置为段内补点（ADMIN_C 右后方）。
+- Shots: pipeC (L0–L5) → policyC (L6–L12) → privacyC (L13–L17) → detC (L18–L19), as in BRIEF section 2.
+- termCards: 术语卡 5 张：读写集@12.94s×3s，排序服务@16.09s×3.6s，崩溃容错@44.65s×3.6s，BFT@59.49s×3.6s，随机盐@80.54s×3.6s；注意：排序服务 推迟 1.43s
+- hyperframes check: passed, 0 errors. Warnings: composition file size, narration 94.34s vs 94.42s slot, title subtitle under read floor (segbase title card), 读写集 term card 2.9s (pushed by 排序服务), dead_stretch 5.04–8.20s (the ①②③ labels and object bump in that window are world labels; the check does not seem to count them).
+- layout_lint: 版面检查通过.
+- Code cards: A (policy, L6–L8, top-left, curves to both policy boards), C (transient, L17, top centre, curves to envelope + salt shaker), B (determinism, L19, top centre, row 1 red → clock, row 2 green → rw-set 2).
+- Images viewed: 2 contact sheets (8 + 4 frames).
 
-## 未解决 / 留意
-- shared 镜头 genC / storeC / releaseC / backupC 的缩放约 0.57–0.83，物件在画面中偏小（layout 设计如此，没改）。
-- 事件卡里的金额挪到点阵图例里（避免右上卡片出框）：e2/e3/e4 文案已缩短。
-- 字幕按逐字估算计时，L0 牌子长出提前 0.5s 对齐口播。
+## Unresolved / notes
+- Threshold meter in the first 1.6 s is mostly behind the title card (keys are visible).
+- The rejected-tx letter sits by the sorter's block box (L.C_LETTER), not inside it.
+- Raft leader compromise is shown by red LEDs + a red dashed box; the "order scrambled / dropped" is a label ("顺序 3 · 1 · 延迟 2 · 丢弃 4"), not animated envelopes.
+- Hash tags are written H(A)/H(B)/H(C) and "H(B + 盐)"; no invented hash strings.

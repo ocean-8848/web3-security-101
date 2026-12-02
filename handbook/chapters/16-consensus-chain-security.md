@@ -8,7 +8,7 @@
 > 5. 在上币评估中记录算力、份额、罚没、检查点和托管资产投票的风险。
 >
 > 前置章节：[01 Web3 安全全景](01-security-landscape.md)、[12 跨链桥安全](12-cross-chain-bridges.md)
-> 相关：[C01 BNB Chain](../chains/C01-bnb-chain.md)、[C03 Mantle](../chains/C03-mantle.md)、[17 节点与 RPC](17-node-rpc-infrastructure.md)、[23 托管与充提安全](23-custody-exchange-ops.md)、[02 密码学与随机数](02-cryptography-randomness.md)
+> 相关：[C01 BNB Chain](../chains/C01-bnb-chain.md)、[C03 Mantle](../chains/C03-mantle.md)、[17 节点与 RPC](17-node-rpc-infrastructure.md)、[25 托管与充提安全](25-custody-exchange-ops.md)、[02 密码学与随机数](02-cryptography-randomness.md)
 > 交互实验：[confirmation-depth-lab.html](../interactive/confirmation-depth-lab.html)
 
 > 最后核对：2026-11-10
@@ -459,7 +459,7 @@ P+ε 攻击：攻击者承诺，只要你投给选项 X 而 X 最终落败，就
 | CON-9、CON-14 | 入账规则；节点入站配置；数据源的运营方清单 | High（影响入账时） | [确认深度实验](../interactive/confirmation-depth-lab.html)、[RPC 多源仲裁实验](../interactive/rpc-quorum-lab.html) |
 | CON-10、CON-16 | 上币报告中的算力、份额、罚没和随机数来源 | Medium | [A05 上币尽调](../assessment/A05-listing-due-diligence.md) |
 | CON-11 | 检查点来源、比对记录、变更审批 | High（新节点可被误导时） | [17 章](17-node-rpc-infrastructure.md) |
-| CON-12 | 托管资产投票策略、授权记录、治理份额披露 | High（动用客户资产时） | [23 章](23-custody-exchange-ops.md) |
+| CON-12 | 托管资产投票策略、授权记录、治理份额披露 | High（动用客户资产时） | [25 章](25-custody-exchange-ops.md) |
 | CON-15 | 矿池账户的份额与出块统计 | Medium / 不适用 | [A06](../assessment/A06-operational-key-security.md) |
 
 发现按 [T03 报告模板](../templates/T03-finding-report.md) 记录。运营层面的复核见 [A06](../assessment/A06-operational-key-security.md)。

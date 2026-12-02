@@ -1,4 +1,4 @@
-/* ep29 kit runtime — browser side helpers for objects built with objects.mjs.
+/* ep33 kit runtime — browser side helpers for objects built with objects.mjs.
  * Inline once per composition (iso.runtimeJs()) before the scene script.
  * Every helper schedules tweens on a GSAP timeline `tl` at time `t`; all motion is a
  * function of timeline time (seek-safe, no timers, no repeat:-1).

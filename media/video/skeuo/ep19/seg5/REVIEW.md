@@ -1,23 +1,27 @@
-start: CAMS.casesD (seg4 ends on it), moves to CAMS.guardE at L0
-end: CAMS.rolesE (static, matches seg6 cam0)
+起始镜头：CAMS.protectD（= seg4 段尾；D 防护角的 pipe / 清算机器人 / 盾牌已摆好，0.6 s 起右移到 ensE）
+结束镜头：CAMS.quorumE（L18 起静止，= seg6 cam0）
 
-# ep19 seg5 ⑤ 拦在每一步 · REVIEW
+# seg5 ⑤ 公告牌被换 · 自审
 
-## What was done
-- World: stone road (native SVG), all of zone D (for the opening casesD frame), and zone E's defence objects (phone ×1.4 wrap, cheque 1.3, shield, addrPlate + delegateTag, scale, checkpoint, whitelist plate, hourglass, fake USDT coin, two address plates, magnifier, two ledgers, standing doc, user). The four action icons and their barriers are native SVG.
-- Segment-only cameras: `walletR` and `exchR` (walletE / exchE groups fitted to x 640–1830), which leave the left side free for code card A/B and the listing checklist.
-- L0 casesD→guardE; L1 two green check cards; L2 icons light in order; L3 barriers drop + green glow (key frame); L4–L11 wallet layer (hex→decoded fields, cheque fields green/red, "无法解析" screen, shield + 3 warnings, delegate tag red→"审计过的实现" + web letter bounced, scale simulation + card B, domain gate drops on a fake-domain letter, amount slot → "额度 100 USDT"); L12–L17 exchange layer (whitelist + cooldown sand, address head/tail compare, zero-value rows folded, fake USDT bounced, listing checklist, risk-list rows); L18 camera to rolesE, doc "官方从不要求签名领取" grows.
+## 做了什么
+- 副标题：存储去中心化，入口未必（BRIEF 第 4 节）。
+- 世界：交易路线 + D / E 区牌（原生 SVG）；D 防护角（E01 pipe、E08 liqBot 0.8、shield wrap 0.6）；E 区四个角全部按 layout.mjs 摆位。不支持 scale 的物件用本地 `wput` 包一层并换算 anchors。
+- 段内新增位置（只在本段）：钓鱼前端红机柜 e(-1650,180) 0.35；用户 e(-560,120) 0.5 + 两位用户 e(-700,40) / e(-430,200) 0.4；信封起点 RACK_E 前方。
+- 镜头：L0–L4 ensE → L5–L11 gatewayE → L12–L17 indexE → L18–L22 quorumE。
+- 关键画面 L8：IPFS 节点"哈希不可变 ✓"（绿），信封从网关走到浏览器前，浏览器页面换成红色"恶意脚本"，标签"拿到恶意脚本 ✕"。
+- L22：台秤先 1000/1000"差 0"绿，再 980"差 20"红，代码卡 B 第 3 行变红 + "暂停放行"。为赶在末尾静止前做完，不一致演示提前到 两套 + 2.0 s（"交叉比对"一词在 107.2 s，太晚）。
 
-## termCards report
-术语卡 4 张：交易模拟@44.14s×3.6s，DApp@53.55s×3.6s，白名单@59.84s×3s，冷却期@62.99s×3.6s；注意：冷却期 推迟 1.38s
+## 术语卡 report
+术语卡 6 张：IPFS@8.27s×3s，ENS@11.42s×3.6s，内容哈希@20.38s×3.6s，网关@28.7s×3.6s，Subgraph@63.56s×3.6s，链重组@70.69s×3.6s；注意：ENS 推迟 2.05s
 
-## Checks
-- `hyperframes check`: 0 errors. Remaining warnings: title-card subtitle line_unread (segbase default), 3 × dead_stretch (motion inside #cam SVG is invisible to the sampler, a known kit limitation), and the composition file size.
-- `layout_lint`: passed (sampled every 0.5 s to 92.2 s).
-- Images viewed: 2 contact sheets + 1 single frame (91.5 s).
+## 检查结果
+- `npx hyperframes check`：0 error；3 warning（标题卡副标题 line_unread，由 segbase 标题卡时长决定；两处 dead_stretch 24–27 s、43–46 s，动作在 #cam 内 SVG 上，取样器看不到，同 kit-ext README 已知不足）。
+- `layout_lint`：版面检查通过。
+- 看图：2 张拼图（6 帧 + 2 帧）。
 
-## Unresolved / notes for the coordinator
-- seg4 was still a blank starter when this was built, so the opening casesD frame uses the D objects in their BRIEF default states (stall "↑", pool 新币/USDT, burnBox 貔貅盘, mintPress 隐藏增发, boards SQUID/LIBRA/979 个) with no labels. Recheck the seg4→seg5 seam once seg4 is done.
-- BRIEF lists seg5 as ending on exchE. I ended on rolesE so the last frame matches seg6's cam0. The roleBoard (ROLES_E) is **not** in this segment's world. If seg6 shows it at frame 0, add it here (or seg6 grows it). The doc label "官方从不要求签名领取" stays visible at the end.
-- BRIEF L16 "D 区 burnBox 远景闪红框" was skipped because zone D is off-screen in exchR. The checklist cards carry that line.
-- BRIEF L8 asked for the delegate request to come from a browserWin. It is drawn as a red letter with the label "✕ 网站发起". L10's fake site is likewise a red letter, labelled "仿冒域名 · 拦下".
+## 未解决 / 偏离 BRIEF
+- 代码卡 B 第 1 行按 BRIEF 应连到 noticeBoard，但 quorumE 镜头里看不到公告牌，所以第 1 行没有连线；第 2 行连独立节点、第 3 行连台秤。
+- L19 的时间锁 / 多签"归位"在 quorumE 看不到，改成右侧①②③清单 + "到期前 90 天 续费 + 告警"关键词卡。
+- L20 没放放大镜，用签名发布包 + "离线核对哈希 ✓"标签表达。
+- L17 用户误签用左下红色勾选卡"用户误签 · 授权无限"表达（indexE 没有手机位置）。
+- 浏览器上标题和 ENS 路牌域名写的是示意名 dapp.eth / dapp.xyz，不是真实项目。

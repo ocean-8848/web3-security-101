@@ -1,574 +1,246 @@
-// seg4「④ 三个共同点」— builds compositions/story.html
-// Run: node src/build-story.mjs
-// World layout follows seg3b (gates 480 apart along +u, flags behind the road, RPC branch behind ⑤).
-import fs from "node:fs";
-import {
-  at, f, Wp, CE, U, V, M, C, mat, darken, lighten, camAt, toScreen, worldSvg, gridSvg, wlab, wpin, BADGE, CHECK,
-  box, rbox, cyl, sphere, flat, line3, faceV, faceTop, frameV, frameTop, matStr, applyM, contactShadow, glow,
-  kitCss, runtimeJs,
-} from "../../kit/iso.mjs";
-import * as O from "../../kit/objects.mjs";
-import { pills } from "../../kit/pills.mjs";
+// ep29/seg4「④ 冲着人来」— 画面生成脚本（kit/segbase.mjs）。运行：node src/build-story.mjs
+// 读 kit/SEGBASE.md。起始镜头 CAMS.panelB（BRIEF）。
+// 可用镜头（shared/layout.mjs 的 CAMS）：
+//   wide         全景：整条智能体大街（seg2 L0–L5 放大器、seg6 L16 结束卡）
+//   vaultA       A 奖池保险柜 + Freysa + 玩家 + 新会话文件 + 金币 + 点阵（seg1 起点 L0–L7）
+//   ruleA        A 提示词文件 + 合约机器 + 转账请求信封（seg1 L8–L11 终点；seg2 起点）
+//   aideA        A 右半助理角：新助理 + 支付卡 + 递纸条的人（seg2 L6–L15）
+//   crossA       A 五岔路口五块牌（seg2 L16–L20）
+//   workshopB    B 智能体 + 五个入口 + 钱包工具 + 链（seg2 L21 终点；seg3 起点 L0–L4）
+//   injectB      B Grok + 智能体 + 会员 NFT 卡 + 屏蔽墙 + 20 点点阵（seg3 L5–L9）
+//   memoryB      B 记忆柜 + 伪造历史记录 + 智能体（seg3 L10–L14）
+//   toolB        B 工具说明手册 + MCP 包 + 两把私钥（seg3 L15–L18）
+//   panelB       B 运维面板 + 攻击者 + 回复信封 + 55.5 ETH + 台秤 + 代币（seg3 L19–L24 终点；seg4 起点）
+//   meetC        C 笔记本视频会议 + 扩展包裹 + 手机视频 + 换脸面具 + 诈骗集团 + 受害者（seg4 L0–L6）
+//   kycC         C 相机 + 护照 + 注入电缆 + 钓鱼信 + 暗语 + 家人 + 换渠道确认 + 点阵（seg4 L7–L18 终点；seg5 起点）
+//   benchD       D 阅卷机 + 答题卡 + 审计 AI + 放大镜 + 合约机器 + 沙漏 + 点阵（seg5 L0–L9）
+//   oracleD      D 开发机 + 工程师 + 报价机 + 幽灵指针 + 坏账点阵（seg5 L10–L14；代码卡 A 在左侧）
+//   supplyD      D 假扩展 + 荒地抢注 + 三张工位 + 内部 AI 机柜（seg5 L15–L18）
+//   defendD      D 盾 + 工程师 + 审计 AI + 放大镜（seg5 L19–L20 终点；seg6 起点）
+//   gateE        E 加固智能体 + 输入隔离墙 + 三道关卡 + 低额钱包 + 主资产 + 额度表 + 确认设备 + 记忆 / 余额 / 面板（seg6 L0–L9）
+//   userE        E 右端用户角（seg6 L10–L11）
+//   answerE      E 合约限额机器 + 被拒的信封 + 小提示词文件 + 三道关卡（seg6 L12–L15）
+import { segInit, codeCard, codeRowY, ck, kw, evt, gtag, at, Wp, f } from "../../../kit/segbase.mjs";
+import * as O from "../../../kit/objects.mjs";
+import * as X from "../../kit-ext/objects-ext.mjs";
+import * as E1 from "../../../ep01/kit-ext/objects-ext.mjs";
+import * as E5 from "../../../ep05/kit-ext/objects-ext.mjs";
+import * as E7 from "../../../ep07/kit-ext/objects-ext.mjs";
+import * as E11 from "../../../ep11/kit-ext/objects-ext.mjs";
+import * as E13 from "../../../ep13/kit-ext/objects-ext.mjs";
+import * as L from "../../shared/layout.mjs";
+// ends static on CAMS.kycC
 
-const timing = JSON.parse(fs.readFileSync(new URL("../timing.json", import.meta.url), "utf8"));
-const TOTAL = timing.total;
+// 段内专用镜头：L4–L6 微移到笔记本 + 员工 + 扩展包裹
+const MEETLAP = L.fit([L.rect(L.C_LAPTOP, "laptop"), L.rect(L.C_EMPLOYEE, "person"), L.rect(L.C_EXT, "parcel")], [360, 300, 1560, 860], 1.25);
+const S = segInit(import.meta.url, { cams: { ...L.CAMS, meetLap: MEETLAP }, ext: [X, E1, E5, E7, E11, E13] });
+const { A, put, add, lb, pin, up, LS, LE, w, we } = S;
 
-// ------------------------------------------------------------------ helpers
-const P = (u, v) => ({ u, v });
-const G_ = (tr, inner, extra = "") => `<g transform="${tr}" ${extra}>${inner}</g>`;
-const wrap = (id, o, s, extra = "") => { const [ox, oy] = at(o); return `<g id="${id}" data-ox="${f(ox)}" data-oy="${f(oy)}" ${extra}>${s}</g>`; };
-const FONT = `font-family="Noto Sans SC, sans-serif"`;
-const T = (x, y, s, size, o = {}) => `<text x="${x}" y="${y}" ${FONT} font-size="${size}" font-weight="${o.w ?? 900}" fill="${o.fill ?? C.ink}" text-anchor="${o.a ?? "middle"}" ${o.extra ?? ""}>${s}</text>`;
-/** scale an object's svg about its ground point gp by s; returns transform fn for anchors */
-const scaleAbout = (gp, s) => ({
-  open: `<g transform="translate(${f(gp[0])} ${f(gp[1])}) scale(${s}) translate(${f(-gp[0])} ${f(-gp[1])})">`,
-  p: (q) => [gp[0] + s * (q[0] - gp[0]), gp[1] + s * (q[1] - gp[1])],
-});
-/** fit camera: world-canvas points into screen rect [x0,y0,x1,y1] */
-function camFit(pts, rect, kMax = 3) {
-  const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
-  const X0 = Math.min(...xs), X1 = Math.max(...xs), Y0 = Math.min(...ys), Y1 = Math.max(...ys);
-  const k = Math.min(kMax, (rect[2] - rect[0]) / (X1 - X0), (rect[3] - rect[1]) / (Y1 - Y0));
-  return camAt([(X0 + X1) / 2, (Y0 + Y1) / 2], (rect[0] + rect[2]) / 2, (rect[1] + rect[3]) / 2, Math.round(k * 1000) / 1000);
-}
+// C 区本地坐标（同 layout.mjs 的 zone(9300)）
+const cz = (Xs, Ys, extra = {}) => ({ u: Math.round(9300 + 0.8192 * Xs - 1.1472 * Ys), v: Math.round(0.5736 * Xs + 1.6383 * Ys), ...extra });
+// 世界画布点 → 地面 (u, v)（Wp 的逆，z = 0）
+const inv = ([x, y]) => { const det = 0.819 * 0.410 + 0.574 * 0.287; return { u: Math.round((x * 0.410 - y * 0.574) / det), v: Math.round((0.287 * x + 0.819 * y) / det) }; };
+// 不支持 scale 的物件：绕地面点包一层并换算 anchors；hide = 外层隐藏组 id
+const wrapK = (o, k, inner = (s) => s) => { const [gx, gy] = at(o); return (svg) => inner(`<g transform="translate(${gx},${gy}) scale(${k}) translate(${-gx},${-gy})">${svg}</g>`); };
+const wput = (key, o, r, k, dy = 0, inner) => {
+  put(key, o, r, dy, { wrap: wrapK(o, k, inner) });
+  const [gx, gy] = at(o);
+  for (const n of Object.keys(A[key])) { const p = A[key][n]; if (Array.isArray(p) && p.length === 2 && typeof p[0] === "number") A[key][n] = [gx + (p[0] - gx) * k, gy + (p[1] - gy) * k]; }
+};
+const hidMv = (gid) => (svg) => S.hid(gid, `<g id="${gid}-mv">${svg}</g>`);
 
-// ------------------------------------------------------------------ world layout (= seg3b)
-const SP = 480;
-const GU = (i) => (i - 1) * SP;
-const GN = ["①", "②", "③", "④", "⑤", "⑥", "⑦"];
-const GNAME = ["业务意图", "请求构造", "风控与审批", "显示与解码", "签名", "广播", "链上状态"];
-const RED_PLATES = [2, 4, 5, 7];
-const gates = [];
-for (let i = 1; i <= 7; i++) gates.push({ i, o: P(GU(i), 0), r: O.checkpoint(P(GU(i), 0), { id: "g" + i, n: GN[i - 1], road: false }) });
-const BR_U = GU(5) - 140;
-const rpcO = P(BR_U, -660), rpcR = O.rpc(rpcO, { id: "rpc" });
-const srcAO = P(GU(5) - 170, 470), srcAR = O.rpc(srcAO, { id: "srcA" });
-const rpc2O = P(GU(5) + 90, 520), rpc2R = O.rpc(rpc2O, { id: "rpc2" });
-const towerO = P(GU(6) + 20, -470), towerR = O.tower(towerO, { id: "tower" });
-const chainO = P(GU(7) + 600, 30), chainR = O.chain(chainO, { id: "ch", n: 4, labels: ["#1", "#2", "#3", "#4"] });
-const b4 = { u: chainO.u + 270, v: chainO.v };
-// off-chain controls & hot wallet (= seg3b)
-const swO = P(2520, 600), hwsO = P(2800, 640), hwO = P(3380, 860);
-const swR = O.knifeSwitch(swO, { id: "sw", text: "提现", lampOff: "#3c3f45" });
-const hwsR = O.rack(hwsO, { id: "hws", tag: "HOT-SVC" });
-const hwR = O.hotWallet(hwO, { id: "hw", plate: "ETH 热钱包", open: 105, core: "attacker" });
-const DIV_U = 3080;
-// beacon for principle ② (gate ⑤ refuses)
-const bcnO = P(GU(5) - 120, 130), bcnR = O.beacon(bcnO, { id: "bcn" });
-
-// ------------------------------------------------------------------ custom objects
-/** red event flag (= seg3b) */
-function flag(o, id) {
-  let s = contactShadow(o, 34, 22) + cyl(o, 0, 0, 16, 0, 7, M.plinth, { seg: 18, sw: 1.2 }) + cyl(o, 0, 0, 4.5, 7, 210, M.ink, { seg: 10, sw: 1 });
-  s += sphere(id + "-k", o, 0, 0, 214, 7, M.chrome, 1.2);
-  s += G_(faceV(o, 4, 0, 206), `<path d="M0 0L96 26L0 52Z" fill="#e0453a" stroke="#a8322a" stroke-width="2.4" stroke-linejoin="round"/><path d="M0 0L96 26L0 26Z" fill="#ffffff" opacity="0.18"/>`);
-  return { svg: wrap(id, o, s), top: at(o, 40, 0, 218) };
-}
-const FL = [
-  ["f-bitget", P(GU(2) + 110, -150), "Bitget"],
-  ["f-wazirx", P(GU(4) + 110, -150), "WazirX"],
-  ["f-bybit", P(GU(4) + 230, -340), "Bybit"],
-  ["f-drift", P(GU(5) + 110, -150), "Drift"],
-  ["f-kelp", P(BR_U + 120, -640), "KelpDAO"],
-  ["f-bn5", P(GU(5) + 240, -340), "Binance"],
-  ["f-bn7", P(GU(7) + 110, -150), "Binance"],
-];
-const flags = FL.map(([id, o, label]) => ({ id, o, label, r: flag(o, id) }));
-
-/** roof signboard on a checkpoint: two legs on the booth roof, a 680×340 board in the v=-146 plane, flips (flap) front → back */
-const BW = 680, BH = 340, BZ0 = 350, BZ1 = BZ0 + BH, BV = -146;
-function signboard(o, id, front, back) {
-  let s = "";
-  // legs from the roof
-  for (const du of [-62, 54]) s += box(o, du, du + 8, BV - 10, BV - 2, 190, BZ0 + 30, M.dark, 1.2);
-  // back slab (seen when the face flips)
-  s += box(o, -BW / 2, BW / 2, BV - 12, BV - 4, BZ0, BZ1, mat("#b9b1a2", { st: "#6d685e" }), 1.6);
-  const face = (head, headFill, body) => `<rect x="5" y="9" width="${BW}" height="${BH}" rx="18" fill="#cfc7b8"/>
-    <rect x="0" y="0" width="${BW}" height="${BH}" rx="18" fill="#fffdf8" stroke="#1c1c1c" stroke-width="5"/>
-    <path d="M18 0H${BW - 18}A18 18 0 0 1 ${BW} 18V86H0V18A18 18 0 0 1 18 0Z" fill="${headFill}"/>
-    <rect x="0" y="0" width="${BW}" height="${BH}" rx="18" fill="none" stroke="#1c1c1c" stroke-width="5"/>
-    ${T(30, 64, head, 58, { a: "start", fill: "#ffffff" })}
-    <circle cx="${BW - 40}" cy="43" r="9" fill="#ffffff" opacity="0.85"/><circle cx="${BW - 70}" cy="43" r="9" fill="#ffffff" opacity="0.5"/>${body}`;
-  const m = faceV(o, -BW / 2, BV, BZ1);
-  s += `<g transform="${m}"><g id="${id}-f">${face(front.head, "#1d93ba", front.body)}</g><g id="${id}-b" opacity="0">${face(back.head, "#1f9d55", back.body)}</g></g>`;
-  const mm = frameV(o, -BW / 2, BV, BZ1);
-  return { svg: wrap(id, o, s), center: applyM(mm, BW / 2, BH / 2), top: applyM(mm, BW / 2, 0), bottom: applyM(mm, BW / 2, BH), corners: [applyM(mm, 0, 0), applyM(mm, BW, 0), applyM(mm, 0, BH), applyM(mm, BW, BH)], m: mm };
-}
-const SIGNS = [
-  { gate: 2, id: "sg1",
-    front: { head: "共同点一", body: T(BW / 2, 236, "校验放错位置", 92) },
-    back: { head: "原则一", body: T(BW / 2, 186, "每层重新检查", 80) + `<g id="sg1-l2">${T(BW / 2, 290, "不继承上层结论", 70)}</g>` } },
-  { gate: 4, id: "sg2",
-    front: { head: "共同点二", body: T(BW / 2, 240, "单一来源", 104) },
-    back: { head: "原则二", body: T(BW / 2, 186, "多个独立来源", 80) + `<g id="sg2-l2">${T(BW / 2, 290, "对不上就拒签", 70)}</g>` } },
-  { gate: 7, id: "sg3",
-    front: { head: "共同点三", body: T(BW / 2, 236, "响应只管链下", 92) },
-    back: { head: "原则三", body: T(BW / 2, 186, "响应覆盖链上", 80) +
-      `<g id="sg3-l2"><text x="${BW / 2}" y="292" ${FONT} font-weight="900" text-anchor="middle" fill="${C.ink}"><tspan font-size="64">暂停提现</tspan><tspan id="sg3-ne" font-size="104" fill="#e0453a" dx="6" dy="8">≠</tspan><tspan font-size="64" dx="6" dy="-8">撤销权限</tspan></text></g>` } },
-];
-const signs = SIGNS.map((s) => ({ ...s, o: P(GU(s.gate), 0), r: signboard(P(GU(s.gate), 0), s.id, s.front, s.back) }));
-
-/** red delegation chain (hot wallet → red block) */
-function delegation(A, B, n, id) {
-  let s = "";
-  for (let i = 0; i <= n; i++) {
-    const t = i / n, c = { u: A[0] + (B[0] - A[0]) * t, v: A[1] + (B[1] - A[1]) * t }, z = A[2] + (B[2] - A[2]) * t;
-    const ring = `<ellipse cx="0" cy="0" rx="24" ry="11" fill="none" stroke="#a8322a" stroke-width="9"/><ellipse cx="0" cy="0" rx="24" ry="11" fill="none" stroke="#f08a80" stroke-width="3.5"/>`;
-    s += `<g id="${id}-${i}">${i % 2 ? G_(faceTop(c, 0, 0, z), ring) : G_(`${matStr(frameV(c, 0, 0, z))} rotate(${f(-33)})`, ring)}</g>`;
-  }
-  return s;
-}
-const DLA = [hwO.u + 30, hwO.v - 100, 170], DLB = [b4.u - 20, b4.v + 70, 60];
-const dlMid = Wp((DLA[0] + DLB[0]) / 2, (DLA[1] + DLB[1]) / 2, (DLA[2] + DLB[2]) / 2);
-const delegSvg = `<g id="dlg">${delegation(DLA, DLB, 9, "dl")}</g>`;
-const redBlock = `<g id="blkR">${rbox(b4, -50, 50, -50, 50, 0, 100, 10, M.red, { sw: 2 })}${G_(faceV(b4, -40, 50, 90), `<rect x="0" y="0" width="80" height="24" rx="4" fill="#ffffff"/><text x="40" y="18" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="800" fill="#a8322a">7702</text><rect x="4" y="36" width="62" height="6" rx="3" fill="#ffffff" opacity="0.7"/><rect x="4" y="50" width="48" height="6" rx="3" fill="#ffffff" opacity="0.7"/>`)}</g>`;
-
-// ---- L0 red envelopes passing through flagged gates
-const ENVS = [
-  { id: "e2", end: P(GU(2) + 170, 70), d: [-330, 0] },
-  { id: "e4", end: P(GU(4) + 170, 70), d: [-330, 0] },
-  { id: "e5", end: P(GU(5) + 170, 70), d: [-330, 0] },
-  { id: "eb", end: P(BR_U, -180), d: [0, -380] },
-  { id: "e7", end: P(GU(7) + 200, 70), d: [-360, 0] },
-];
-for (const e of ENVS) {
-  const a = Wp(e.end.u, e.end.v), b = Wp(e.end.u + e.d[0], e.end.v + e.d[1]);
-  e.off = [f(b[0] - a[0]), f(b[1] - a[1])];
-  e.r = O.envelope(e.end, { id: e.id + "-o", state: "attacker", w: 150, h: 100 });
-}
-
-// ---- L2 vignette at gate ②: counter + standing envelope + rulers + hidden red doc + inspector
-const v2O = P(GU(2) + 20, 520);
-const deskM = { f: "#e9d9c2", s: "#d3bea0", t: "#f4e7d4", st: "#9a8466" };
-const EVW = 400, EVH = 260, EVZ0 = 96, EVZ1 = EVZ0 + EVH;
-const counterSvg = wrap("ctr", v2O, contactShadow(v2O, 280, 110) + box(v2O, -240, 240, -64, 64, 0, EVZ0, deskM, 1.8) +
-  G_(faceV(v2O, -240, 64, EVZ0), `<rect x="0" y="14" width="480" height="8" fill="${darken(deskM.s, 0.08)}"/>`));
-const docLocal = `<path d="M0 0H264L300 36V250H0Z" fill="#fff6f4" stroke="#e0453a" stroke-width="4" stroke-linejoin="round"/><path d="M264 0V36H300Z" fill="#f4d6d2" stroke="#e0453a" stroke-width="3" stroke-linejoin="round"/>
-  ${T(24, 58, "提现单", 44, { a: "start" })}<rect x="24" y="72" width="252" height="4" fill="#1c1c1c"/>
-  ${T(24, 128, "对应业务：无", 40, { a: "start", fill: "#c3352b" })}
-  <rect x="24" y="160" width="220" height="12" rx="6" fill="#efd3cf"/><rect x="24" y="190" width="170" height="12" rx="6" fill="#efd3cf"/>`;
-const doc2 = `<g id="v2doc" opacity="0"><g transform="${faceV(v2O, -150, 6, EVZ1 - 12)}"><g id="v2doc-in">${docLocal}</g></g></g>`;
-const envLocal = `<rect x="6" y="10" width="${EVW}" height="${EVH}" rx="12" fill="#d8d1c4"/>
-  <rect x="0" y="0" width="${EVW}" height="${EVH}" rx="12" fill="#ffffff" stroke="#6b665c" stroke-width="5"/>
-  <path d="M6 8L${EVW / 2} ${EVH * 0.56}L${EVW - 6} 8" fill="none" stroke="#6b665c" stroke-width="5" stroke-linejoin="round"/>
-  <path d="M6 ${EVH - 6}L${EVW * 0.36} ${EVH * 0.46}M${EVW - 6} ${EVH - 6}L${EVW * 0.64} ${EVH * 0.46}" stroke="#c9c2b5" stroke-width="3"/>
-  <rect x="${EVW - 92}" y="22" width="66" height="78" rx="4" fill="#d9eff6" stroke="#2aa3c9" stroke-width="3" stroke-dasharray="6 4"/>
-  ${T(EVW / 2, EVH - 34, "提现请求", 42)}`;
-const env2 = `<g id="v2env" opacity="0"><g id="v2env-in">${G_(faceV(v2O, -EVW / 2, 12, EVZ1), envLocal)}</g></g>`;
-let rulerH = `<rect x="-14" y="-52" width="${EVW + 28}" height="40" rx="5" fill="#e4e7ea" stroke="#5a5e65" stroke-width="2.5"/><rect x="-14" y="-52" width="${EVW + 28}" height="8" rx="4" fill="#ffffff" opacity="0.7"/>`;
-for (let x = 0; x <= EVW; x += 20) rulerH += `<path d="M${x} -12V${x % 100 ? -24 : -34}" stroke="#2b2d31" stroke-width="2.4"/>`;
-let rulerV = `<rect x="${EVW + 12}" y="-14" width="40" height="${EVH + 28}" rx="5" fill="#e4e7ea" stroke="#5a5e65" stroke-width="2.5"/>`;
-for (let y = 0; y <= EVH; y += 20) rulerV += `<path d="M${EVW + 12} ${y}H${EVW + 12 + (y % 100 ? 12 : 22)}" stroke="#2b2d31" stroke-width="2.4"/>`;
-const rulers = `<g transform="${faceV(v2O, -EVW / 2, 18, EVZ1)}"><g id="v2rh" opacity="0">${rulerH}</g><g id="v2rv" opacity="0">${rulerV}</g></g>`;
-const v2M = frameV(v2O, -EVW / 2, 12, EVZ1);
-const inspO = P(v2O.u - 480, v2O.v - 70);
-const inspR = O.person(inspO, { id: "insp", role: "engineer", scale: 1.6 });
-const V2S = 1.35, SC2 = scaleAbout(Wp(v2O.u, v2O.v), V2S);
-
-// ---- L3 vignette at gate ④: four single-thread inputs
-const v3V = 500, ROAD_EDGE = 214;
-const v3 = [
-  { id: "i3a", u: GU(4) - 430, lab: "屏幕 ×1" },
-  { id: "i3b", u: GU(4) - 150, lab: "RPC ×1" },
-  { id: "i3c", u: GU(4) + 130, lab: "发布包 ×1" },
-  { id: "i3d", u: GU(4) + 400, lab: "审批 ×1" },
-];
-function pkg(o, id) {
-  const m = mat("#c99a5b", { st: "#7a5728" });
-  let s = contactShadow(o, 110, 80) + box(o, -70, 70, -55, 55, 0, 110, m, 1.8);
-  s += G_(faceTop(o, -70, -12, 110), `<rect x="0" y="0" width="140" height="24" fill="#e8d3a8" opacity="0.9"/>`);
-  s += G_(faceV(o, -70, 55, 110), `<rect x="0" y="0" width="140" height="18" fill="#e8d3a8" opacity="0.8"/><rect x="18" y="38" width="104" height="46" rx="4" fill="#ffffff" stroke="#7a5728" stroke-width="2"/>
-    <text x="70" y="70" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="24" font-weight="800" fill="#1c1c1c">v1.0</text>`);
-  return { svg: wrap(id, o, s), top: at(o, 0, 0, 190) };
-}
-v3[0].r = O.laptop(P(v3[0].u, v3V), { id: "i3a" });
-v3[1].r = O.rpc(P(v3[1].u, v3V), { id: "i3b" });
-v3[2].r = pkg(P(v3[2].u, v3V), "i3c");
-v3[3].r = O.person(P(v3[3].u, v3V), { id: "i3d", role: "signer", scale: 1.0 });
-const threadSvg = v3.map((it) => {
-  const o = P(it.u, 0), vA = v3V - 100, vM = (vA + ROAD_EDGE) / 2;
-  const plug = box(o, -12, 12, ROAD_EDGE - 10, ROAD_EDGE + 10, 0, 14, M.ink, 1.2);
-  return `<g id="${it.id}-th" opacity="0">${plug}<g id="${it.id}-tA">${line3(o, [[0, vA, 3], [0, vM + 6, 3]], "#1d93ba", 5)}</g><g id="${it.id}-tB">${line3(o, [[0, vM - 6, 3], [0, ROAD_EDGE + 8, 3]], "#1d93ba", 5)}</g></g>`;
-}).join("");
-const cutPts = v3.map((it) => Wp(it.u, (v3V - 100 + ROAD_EDGE) / 2, 3));
-
-// ---- L5/L6 plaza: key in the safe, seal about to stamp, doc swapped by a red glove
-const safeO = P(1300, 3300);
-const safeR = O.safe(safeO, { id: "cs", plate: "COLD", gold: false });
-// key hanging inside the safe (injected into the cavity group so the door covers it while closed)
-const keyLocal = (() => {
-  const K = { f: "#d6a64a", s: "#b58630", t: "#ecc778", st: "#7a5716" };
-  const shape = (fill) => `<circle cx="0" cy="0" r="26" fill="${fill}" stroke="${K.st}" stroke-width="2.5"/><circle cx="0" cy="-4" r="9" fill="#2a2c31" stroke="${K.st}" stroke-width="2"/>
-    <path d="M-7 22V118H7V108H18V98H7V90H16V80H7V22Z" fill="${fill}" stroke="${K.st}" stroke-width="2.4" stroke-linejoin="round"/>`;
-  return `<g transform="translate(4,5)">${shape(K.s)}</g>${shape(K.f)}<path d="M-16 -16A22 22 0 0 1 10 -22" fill="none" stroke="${K.t}" stroke-width="4" stroke-linecap="round"/>`;
-})();
+// ---------------------------------------------------------------- 路面 + 资金管（B 右半 → C）
 {
-  // cavity back wall is at v = -120 + 26 = -94; hang the key from a hook near the top of the opening
-  const hookM = frameV(safeO, 10, 40, 282);
-  const keyG = `<g id="cs-key">${G_(matStr(hookM), `<rect x="-10" y="-4" width="20" height="10" rx="3" fill="#c9cdd2" stroke="#4b4f56" stroke-width="1.5"/><path d="M0 4V22" stroke="#4b4f56" stroke-width="4"/>
-    <g transform="translate(0,40) scale(0.86)">${keyLocal}</g>`)}</g>`;
-  const tag = `<g id="${"cs"}-cav" clip-path="url(#cs-cav-c)">`;
-  const i0 = safeR.svg.indexOf(tag), i1 = safeR.svg.indexOf("</g>", i0);
-  safeR.svg = safeR.svg.slice(0, i1) + keyG + safeR.svg.slice(i1);
+  const U0 = 4900, U1 = 12700, P = [[U0, -110], [U1, -110], [U1, 110], [U0, 110]].map(([u, v]) => Wp(u, v, 0));
+  add({ u: U0, v: -110 }, `<polygon points="${P.map((q) => q.map((x) => f(x)).join(",")).join(" ")}" fill="#dcd8d0" stroke="#c9c3b7" stroke-width="2"/>`, -20000);
+  const po = { u: U0, v: 0 };
+  put("pipe", po, E1.pipe(po, { id: "pipe", pts: [[0, 0, 4], [U1 - U0, 0, 4]], r: 8 }), -19000);
 }
-const SAFE_S = 1.45, SCS = scaleAbout(Wp(safeO.u, safeO.v), SAFE_S);
-const keyPt = SCS.p(applyM(frameV(safeO, 10, 40, 282), 0, 80));
-// seal group (scaled about its ground point)
-const SEAL_S = 1.85;
-const sealO = P(1300 + 690, 3300 + 480);
-const sealGP = Wp(sealO.u, sealO.v);
-const SC = scaleAbout(sealGP, SEAL_S);
-const sealR = O.seal(sealO, { id: "sl", paper: false, stamped: false, text: "签名专用章", markText: "核准" });
-const docO = P(sealO.u - 36, sealO.v + 8);
-const docN = O.doc(docO, { id: "dn", title: "提现单" });
-const docA = O.doc(docO, { id: "da", title: "提现单", state: "attacker", lines: ["收款 攻击者", "金额 全部"] });
-// glove (2D, world px, fingertips at its local origin pointing −x)
-const glove = `<g id="glv-in"><path d="M150 -30L238 -50L250 4L162 26Z" fill="#a8322a" stroke="#6a1a15" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M168 -26L176 20M186 -30L194 16M204 -34L212 12M222 -38L230 8" stroke="#c94a40" stroke-width="3"/>
-  <path d="M152 -30C120 -40 84 -40 60 -34L10 -40C-4 -41 -6 -24 8 -22L52 -16L6 -12C-8 -11 -8 6 6 6L52 4L10 14C-4 17 -2 32 12 30L58 22L30 36C18 42 24 56 38 52L92 34C120 34 144 30 162 26Z" fill="#e0453a" stroke="#8f2620" stroke-width="3.2" stroke-linejoin="round"/>
-  <path d="M120 -30C110 -52 84 -66 70 -58C62 -52 72 -42 88 -34" fill="#e0453a" stroke="#8f2620" stroke-width="3.2" stroke-linejoin="round"/>
-  <path d="M30 -32C60 -34 90 -34 120 -26" fill="none" stroke="#f08a80" stroke-width="5" stroke-linecap="round" opacity="0.8"/></g>`;
-const gloveAt = at(docO, 100, 30, 6); // right edge of the doc, toward the viewer
-const GLV_OFF = [700, 120];
-const plazaSvg = SC.open + docN.svg + `<g id="daW" opacity="0">${docA.svg}</g>` + sealR.svg +
-  `<g id="glv" opacity="0"><g transform="translate(${f(gloveAt[0] + 18)},${f(gloveAt[1] - 4)}) rotate(-14)">${glove}</g></g></g>`;
-const sealTopP = SC.p(at(sealO, -36, 8, 260));
-const docSideP = SC.p(at(docO, 40, 160, 0));
 
-// ---- principle ①: a magnifier at every gate
-const mags = gates.map((g) => {
-  const o = P(g.o.u + 150, -40), r = O.magnifier(o, { id: "mg" + g.i, z: 60 });
-  const gp = Wp(o.u, o.v), sc = scaleAbout(gp, 0.85);
-  return { o, svg: sc.open + r.svg + "</g>" };
+// ---------------------------------------------------------------- B 运维面板角（上一段终点 panelB 的物件，开场 2 秒用）
+wput("fp", L.B_PANEL, E5.funcPanel(L.B_PANEL, { id: "fp", title: "运维面板" }), 0.6);
+put("batk", L.B_ATK, O.person(L.B_ATK, { id: "batk", role: "attacker", scale: 0.5 }));
+L.B_REPLIES.forEach((q, i) => put("rep" + i, q, E1.letter(q, { id: "rep" + i, w: 60, h: 40, state: "attacker" })));
+put("eth", L.B_ETH, E7.oddCoin(L.B_ETH, { id: "eth", scale: 0.5 }));
+put("bsc", L.B_SCALE, E7.scale(L.B_SCALE, { id: "bsc", scale: 0.7 }));
+L.B_TOKENS.forEach((q, i) => put("tok" + i, q, E7.oddCoin(q, { id: "tok" + i, scale: q.scale })));
+lb("lb-fp", up(A.fp.top, 6), "运维面板", "lab-ink lab-sm");
+lb("lb-bsc", up(A.bsc.top, 6), "钱包状态", "lab-ink lab-sm");
+
+// ---------------------------------------------------------------- C 会议室
+const SW = 222, SH = 146, cw = SW / 2, ch = SH / 2;
+const head = (x, y, col = "#5f6670") => `<circle cx="${x}" cy="${y - 12}" r="11" fill="${col}"/><path d="M${x - 22} ${y + 26} Q${x - 22} ${y + 4} ${x} ${y + 4} Q${x + 22} ${y + 4} ${x + 22} ${y + 26}Z" fill="${col}"/>`;
+const cell = (i, name, bg) => { const x = (i % 2) * cw, y = Math.floor(i / 2) * ch;
+  return `<rect x="${x + 1}" y="${y + 1}" width="${cw - 2}" height="${ch - 2}" fill="${bg}"/>${head(x + cw / 2, y + 34)}<rect x="${x + 4}" y="${y + ch - 18}" width="${name.length * 13 + 8}" height="15" rx="3" fill="#1c1c1c" opacity="0.7"/><text x="${x + 8}" y="${y + ch - 6}" font-size="12" fill="#fff" font-family="Noto Sans SC, sans-serif">${name}</text>`; };
+const vcScreen = `<rect x="0" y="0" width="${SW}" height="${SH}" fill="#2f3237"/>` + cell(0, "高管", "#e9e4da") + cell(1, "同事", "#dfe6ea") + cell(2, "同事", "#e3e8e1") + cell(3, "你", "#ece7dd") +
+  `<rect id="vc-red" opacity="0" x="2" y="2" width="${cw - 4}" height="${ch - 4}" fill="none" stroke="#e0453a" stroke-width="5"/>`;
+wput("lap", L.C_LAPTOP, O.laptop(L.C_LAPTOP, { id: "lap", screen: vcScreen }), 0.8);
+put("emp", L.C_EMPLOYEE, O.person(L.C_EMPLOYEE, { id: "emp", role: "signer", scale: 0.5 }));
+put("ext", L.C_EXT, E7.parcel(L.C_EXT, { id: "ext", scale: 0.8, state: "attacker" }), 0, { wrap: hidMv("extg") });
+{ const [x0, y0, x1, y1] = L.rect(L.C_EXT, "parcel"), pd = 14;
+  add(L.C_EXT, S.hid("ext-bad", `<rect x="${f(x0 - pd)}" y="${f(y0 - pd)}" width="${f(x1 - x0 + 2 * pd)}" height="${f(y1 - y0 + 2 * pd)}" rx="8" fill="none" stroke="#e0453a" stroke-width="4" stroke-dasharray="10 7"/>` +
+    `<path d="M${f(x0 - pd)} ${f(y0 - pd)} L${f(x1 + pd)} ${f(y1 + pd)} M${f(x1 + pd)} ${f(y0 - pd)} L${f(x0 - pd)} ${f(y1 + pd)}" stroke="#e0453a" stroke-width="5" stroke-linecap="round"/>`), 2); }
+// 手机视频通话：屏幕 1 = 来电画面，屏幕 2 = 女性剪影（换脸后）
+const callScr = `<rect x="0" y="0" width="76" height="150" fill="#2f3237"/><rect x="0" y="0" width="76" height="24" fill="#3b3e44"/><text x="38" y="17" text-anchor="middle" font-size="11" fill="#cfd3d8" font-family="Noto Sans SC, sans-serif">视频通话</text>${head(38, 80, "#6b717a")}`;
+const womanScr = `<rect x="0" y="0" width="76" height="150" fill="#f3e7e4"/><path d="M18 100 Q14 40 38 38 Q62 40 58 100Z" fill="#3b3e44"/><circle cx="38" cy="66" r="15" fill="#d9b8a8"/><path d="M8 150 Q10 108 38 106 Q66 108 68 150Z" fill="#c9566a"/>`;
+wput("cph", L.C_PHONE, O.phone(L.C_PHONE, { id: "cph", screen: callScr, screen2: womanScr }), 0.7);
+put("mask", L.C_MASK, X.faceMask(L.C_MASK, { id: "mask", scale: 0.8 }));
+L.C_SCAM.forEach((q, i) => put("scam" + i, q, O.person(q, { id: "scam" + i, role: "attacker", scale: q.scale }), 0, { grow: true }));
+put("vic", L.C_VICTIM, O.person(L.C_VICTIM, { id: "vic", role: "signer", scale: 0.45 }), 0, { grow: true });
+put("sgC0", L.C_SIGN[0], E1.signBoard(L.C_SIGN[0], { id: "sgC0", style: "plate", text: "会议室", size: 40 }));
+
+// ---------------------------------------------------------------- C 开户台
+put("kcam", L.C_CAMERA, E11.snapshotCamera(L.C_CAMERA, { id: "kcam", scale: 0.6, photo: "活体检测", sub: "" }));
+put("kpp", L.C_PASSPORT, E13.passport(L.C_PASSPORT, { id: "kpp", scale: 0.7, title: "KYC" }));
+{ const [sx, sy] = at(L.C_CABLE), [ex, ey] = A.kcam.body ?? A.kcam.center;
+  add(L.C_CABLE, S.hid("cable", `<path d="M${f(sx)} ${f(sy)} C${f(sx + 80)} ${f(sy + 40)} ${f(ex - 90)} ${f(ey + 30)} ${f(ex - 14)} ${f(ey)}" fill="none" stroke="#e0453a" stroke-width="5" stroke-dasharray="12 8" stroke-linecap="round"/>` +
+    `<rect x="${f(sx - 14)}" y="${f(sy - 9)}" width="28" height="18" rx="4" fill="#e0453a"/><circle cx="${f(ex - 14)}" cy="${f(ey)}" r="7" fill="#e0453a"/>`), 30); }
+const PH0 = at(L.C_PHISH[0]);
+L.C_PHISH.forEach((q, i) => put("ph" + i, q, E1.letter(q, { id: "ph" + i, w: 60, h: 40 }), 0, { wrap: hidMv("phg" + i) }));
+// 放大镜：镜片落在第 4 封信上（wrap 0.55）
+const MK = 0.55, mg0 = O.magnifier({ u: 0, v: 0 }, { id: "tmp" }).anchors, g0 = at({ u: 0, v: 0 });
+const LET3 = A.ph3.center, MAG = inv([LET3[0] - MK * (mg0.lens[0] - g0[0]), LET3[1] - MK * (mg0.lens[1] - g0[1])]);
+wput("mag", MAG, O.magnifier(MAG, { id: "mag" }), MK, 40, (s) => S.hid("magg", s));
+put("code", L.C_CODE, O.doc(L.C_CODE, { id: "code", w: 90, h: 110, title: "暗语" }), 0, { grow: true });
+L.C_FAMILY.forEach((q, i) => put("fam" + i, q, O.person(q, { id: "fam" + i, role: "signer", scale: q.scale }), 0, { grow: true }));
+const okScr = `<rect x="0" y="0" width="76" height="150" fill="#e6f4ec"/><circle cx="38" cy="72" r="24" fill="#1f9d55"/><path d="M26 72 L35 82 L51 62" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;
+wput("cfm", L.C_CONFIRM, O.phone(L.C_CONFIRM, { id: "cfm", screen2: okScr }), 0.7, 0, (s) => S.hid("cfmg", s));
+const RP = cz(1080, -230, { scale: 0.6 });
+put("rp", RP, E7.parcel(RP, { id: "rp", scale: 0.6, state: "attacker" }), 0, { wrap: (s) => S.hid("rpg", s) });
+put("sgC1", L.C_SIGN[1], E1.signBoard(L.C_SIGN[1], { id: "sgC1", style: "plate", text: "开户台", size: 40 }));
+
+// 点阵（C_DOTS 区 340×170）：L12 17 点（14 红实 + 3 红空，每点约 10 亿美元）；L13 两根点柱 2 灰 / 9 红
+const [DX, DY] = at(L.C_DOTS);
+{ let d = ""; for (let i = 0; i < 17; i++) { const r = Math.floor(i / 9), c = i % 9, x = DX + 50 + c * 30, y = DY + 70 + r * 32;
+    d += i < 14 ? `<circle cx="${x}" cy="${y}" r="11" fill="#e0453a"/>` : `<circle cx="${x}" cy="${y}" r="9.5" fill="none" stroke="#e0453a" stroke-width="3"/>`; }
+  add(L.C_DOTS, S.hid("dm", d), -400);
+  let c = ""; for (let i = 0; i < 2; i++) c += `<circle cx="${DX + 50}" cy="${DY + 160 - i * 17}" r="7" fill="#9a958c"/>`;
+  for (let i = 0; i < 9; i++) c += `<circle cx="${DX + 300}" cy="${DY + 160 - i * 17}" r="7" fill="#e0453a"/>`;
+  add(L.C_DOTS, S.hid("dcol", c), -400); }
+const MASKI = `<svg width="30" height="34" viewBox="0 0 34 40" style="vertical-align:-6px"><path d="M3 6 Q17 -2 31 6 Q33 26 17 38 Q1 26 3 6Z" fill="#fff" stroke="#1c1c1c" stroke-width="2.5"/><ellipse cx="11" cy="15" rx="4" ry="2.6" fill="#1c1c1c"/><ellipse cx="23" cy="15" rx="4" ry="2.6" fill="#1c1c1c"/></svg>`;
+const UPA = `<svg width="34" height="28" viewBox="0 0 34 28" style="vertical-align:-5px"><path d="M2 24 L13 14 L19 19 L31 5" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 4 L32 4 L32 14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>`;
+
+// ---------------------------------------------------------------- 世界标签（默认隐藏，用 pop 出现）
+lb("lb-df", up(A.mask.top, 8), "深度伪造 · 视频 / 图像 / 语音", "lab-cs lab-sm");
+lb("lb-scam", up(A.scam0.top, 8), "诈骗集团", "lab-rs lab-sm");
+lb("lb-27", [A.cph.top[0] + 40, A.cph.top[1]], "拘捕 27 人", "lab-ink", "l");
+lb("lb-fake", up(A.vic.top, 8), "假交易平台", "lab-r lab-sm");
+lb("lb-36", [A.vic.ground[0] + 30, A.vic.ground[1] + 18], "超过 3.6 亿港元", "lab-rs", "t");
+lb("lb-emp", up(A.emp.top, 6), "员工", "lab-ink lab-sm");
+lb("lb-mic", up(A.lap.top, 8), "麦克风有问题？", "lab-r");
+lb("lb-mal", [A.ext.ground[0], A.ext.ground[1] + 26], "实为恶意脚本", "lab-rs lab-sm", "t");
+lb("lb-attr", [A.emp.ground[0] + 40, A.emp.ground[1] + 16], "高置信度归因", "lab-cs lab-sm", "t");
+lb("lb-cam", up(A.kcam.top, 6), "活体检测", "lab-cs lab-sm");
+lb("lb-kpp", [A.kpp.ground[0] + 20, A.kpp.ground[1] + 14], "KYC", "lab-cs lab-sm", "t");
+lb("lb-cable", [at(L.C_CABLE)[0] + 10, at(L.C_CABLE)[1] + 20], "虚拟摄像头注入", "lab-r lab-sm", "t");
+lb("lb-mi", [A.kcam.top[0] - 120, A.kcam.top[1] + 10], `${MASKI} 换脸`, "lab-rs lab-sm", "r");
+lb("lb-neq", [A.kcam.top[0] - 120, A.kcam.top[1] + 120], "≠ 真人", "lab-r", "r");
+lb("lb-up", [DX + 170, DY + 110], `${UPA} 在增长`, "lab-rs");
+const LANGS = ["中", "EN", "日", "한", "ES", "FR"];
+lb("lb-ph", up(A.ph3.top, 10), LANGS.join(" / "), "lab-ink lab-sm");
+lb("lb-q", up(A.mag.lens, 46), "?", "lab-ink q-grey");
+lb("lb-qx", up(A.mag.lens, 46), "✕", "lab-rs");
+lb("lb-dm", [DX + 170, DY + 40], "已确认约 140 亿美元 · 估算约 170 亿", "lab-rs lab-sm");
+lb("lb-c0", [DX + 50, DY + 120], "无关联", "lab-ink lab-sm");
+lb("lb-c1", [DX + 300, DY + 176], "有关联 · 约 4.5 倍", "lab-rs lab-sm", "t");
+lb("lb-c2", [DX + 300, DY + 4], "单起获利 ↑", "lab-r");
+lb("lb-flow", [DX + 170, DY + 110], "防御 · 回到流程", "lab-gs");
+lb("lb-rp", up(A.rp.top, 4), "拒绝", "lab-gs lab-sm");
+lb("lb-cfm", up(A.cfm.top, 6), "换渠道确认", "lab-gs lab-sm");
+lb("lb-code", up(A.code.top, 6), "暗语", "lab-ink lab-sm");
+lb("lb-fam", up(A.fam1.top, 6), "家人", "lab-ink lab-sm");
+
+// ---------------------------------------------------------------- 屏幕层卡片
+const html =
+  evt("ev-hk", `香港警方 · 2024 年 10 月 ${gtag("公开报道")}`, { top: 120 }) +
+  evt("ev-rthk", `RTHK · SCMP 报道`, { top: 196 }) +
+  evt("ev-zoom", `假 Zoom 会议 · 2025 年 6 月 ${gtag("公开报道")}`, { top: 122 }) +
+  evt("ev-hun", `Huntress 分析 ${gtag("第三方分析")}`, { top: 198 }) +
+  evt("ev-ip", `iProov · Sumsub ${gtag("厂商自报")}`, { top: 124 }) +
+  evt("ev-ch", `Chainalysis ${gtag("第三方分析")}`, { top: 126 }) +
+  evt("ev-fbi", `FBI 公告`, { top: 128 });
+const css = `.q-grey { color: #8a857c; border-color: #b9b3a8; font-size: 40px; font-weight: 800; }`;
+
+// ---------------------------------------------------------------- 词语时刻（w("词语", 句号)）
+const TM = { mic: w("麦克风", 5), inst: w("扩展", 5), mal: w("恶意脚本", 5), ref: w("拒绝", 17), alt: w("渠道", 17) };
+const MV = [A.cph.screen[0] - A.mask.mask[0], A.cph.screen[1] - A.mask.mask[1]];
+const EXT0 = [A.lap.screen[0] - A.ext.center[0], A.lap.screen[1] - A.ext.center[1]];
+const t = (x) => f(x);
+
+S.build({
+  cam0: "panelB", sub: "真人脸，不能证明是真人",
+  grid: { u0: 4900, u1: 12700, v0: -3900, v1: 4200 }, box: [4730, -3990, 5110, 3030],   // 盖住本段镜头 panelB / meetC / kycC（含上一段终点 panelB）
+  shown: ["#lb-fp", "#lb-bsc"], css, html,
+  terms: [
+    { id: "t0", t: "归因", d: "判断攻击是谁做的", at: w("归因", 6) },
+    { id: "t1", t: "KYC", d: "开户时核验真实身份", at: w("KYC", 8) },
+    { id: "t2", t: "活体检测", d: "确认镜头前是真人的检测", at: w("活体检测", 8) },
+  ],
+  // end: 只有全集最后一段才有结束卡
+  js: `
+      // SHOTS ———— 只写这里。可用：tl CAMS KIT X<NN> $ fadeIn out pop grow draw cam bump flash hot
+      // ===== L0 AI 也被用来骗人。 B 面板角 → C 会议室
+      out("#lb-fp, #lb-bsc", 1.5, 0.2); cam(${t(LS[0])}, "meetC", 1.6);
+      // ===== L1 深度伪造：面具电路纹闪
+      X26.circuit(tl, "mask", ${t(LS[1] + 0.2)}, 0.9, 2); pop("#lb-df", ${t(LS[1] + 0.3)});
+      // ===== L2 香港警方拘捕 27 人
+      out("#lb-df", ${t(LS[2] - 0.2)});
+      grow("scam0", ${t(LS[2] + 0.2)}); grow("scam1", ${t(LS[2] + 0.4)}); pop("#lb-scam", ${t(LS[2] + 0.8)});
+      pop("#ev-hk", ${t(LS[2] + 0.3)}); pop("#lb-27", ${t(LS[2] + 2.6)}); bump("#lb-scam", ${t(LS[2] + 4.0)}, 1.1, 1);
+      // ===== L3 换脸假扮女性 · 假平台 · 超过 3.6 亿港元
+      out("#lb-27", ${t(LS[3] - 0.2)});
+      X26.maskMove(tl, "mask", ${t(LS[3] + 0.3)}, [${f(MV[0])}, ${f(MV[1])}], 0.9); X26.maskRed(tl, "mask", ${t(LS[3] + 1.3)});
+      fadeIn("#cph-scr2", ${t(LS[3] + 1.2)}, 0.5);
+      grow("vic", ${t(LS[3] + 2.2)}); pop("#lb-fake", ${t(LS[3] + 2.8)}); bump("#lb-fake", ${t(LS[3] + 4.8)}, 1.1, 1);
+      pop("#lb-36", ${t(LS[3] + 6.6)}); pop("#ev-rthk", ${t(LS[3] + 6.8)});
+      // ===== L4 假 Zoom 会议：微移到笔记本
+      out("#lb-scam, #lb-fake, #lb-36, #ev-hk, #ev-rthk", ${t(LS[4] - 0.2)});
+      cam(${t(LS[4])}, "meetLap", 1.3); pop("#ev-zoom", ${t(LS[4] + 0.4)}); pop("#lb-emp", ${t(LS[4] + 1.4)});
+      fadeIn("#vc-red", ${t(LS[4] + 5.2)}, 0.3); flash("#vc-red", ${t(LS[4] + 5.6)}, 3, 0.2);
+      // ===== L5 关键画面：麦克风有问题 → 扩展滑出 → 实为恶意脚本
+      pop("#lb-mic", ${t(TM.mic)});
+      fadeIn("#extg", ${t(TM.inst)}, 0.2); tl.fromTo("#extg-mv", { x: ${f(EXT0[0])}, y: ${f(EXT0[1])}, scale: 0.4, transformOrigin: "50% 50%" }, { x: 0, y: 0, scale: 1, duration: 0.8, ease: "power2.out" }, ${t(TM.inst)});
+      fadeIn("#ext-bad", ${t(TM.mal)}, 0.3); pop("#lb-mal", ${t(TM.mal + 0.2)});
+      // ===== L6 Huntress 高置信度归因
+      out("#lb-mic, #ev-zoom", ${t(LS[6] - 0.2)});
+      pop("#ev-hun", ${t(LS[6] + 0.2)}); pop("#lb-attr", ${t(LS[6] + 1.0)});
+      // ===== L7 开户台
+      out("#lb-emp, #lb-mal, #lb-attr, #ev-hun", ${t(LS[7] - 0.2)});
+      cam(${t(LS[7])}, "kycC", 1.5); pop("#lb-cam", ${t(LS[7] + 1.4)}); pop("#lb-kpp", ${t(LS[7] + 1.6)});
+      // ===== L8 虚拟摄像头注入 + 换脸 → 活体检测
+      fadeIn("#cable", ${t(LS[8] + 0.2)}, 0.6); pop("#lb-cable", ${t(LS[8] + 0.6)});
+      pop("#lb-mi", ${t(LS[8] + 1.8)}); bump("#lb-cam", ${t(LS[8] + 3.4)}, 1.12, 1);
+      // ===== L9 厂商报告：在增长
+      pop("#lb-up", ${t(LS[9] + 0.3)}); pop("#ev-ip", ${t(LS[9] + 0.5)});
+      // ===== L10 钓鱼信扇形飞出
+      out("#lb-up, #ev-ip, #lb-cable", ${t(LS[10] - 0.2)});
+      ${JSON.stringify(L.C_PHISH.map((_, i) => [at(L.C_PHISH[i])[0], at(L.C_PHISH[i])[1]].map((v, j) => +(PH0[j] - v).toFixed(1))))}.forEach((d, i) => {
+        const t0 = ${t(LS[10] + 0.6)} + i * 0.35;
+        fadeIn("#phg" + i, t0, 0.2); tl.fromTo("#phg" + i + "-mv", { x: d[0], y: d[1] }, { x: 0, y: 0, duration: 0.5, ease: "power2.out" }, t0);
+        });
+      pop("#lb-ph", ${t(LS[10] + 2.8)});
+      // ===== L11 放大镜：看不出真假
+      out("#lb-ph", ${t(LS[11] - 0.2)});
+      fadeIn("#magg", ${t(LS[11] + 0.1)}, 0.4); pop("#lb-q", ${t(LS[11] + 0.7)});
+      out("#lb-q", ${t(LS[11] + 2.0)}, 0.15); pop("#lb-qx", ${t(LS[11] + 2.1)});
+      // ===== L12 Chainalysis 17 点点阵
+      out("#lb-qx, #magg", ${t(LS[12] - 0.2)});
+      pop("#ev-ch", ${t(LS[12] + 0.3)}); fadeIn("#dm", ${t(LS[12] + 2.5)}, 0.6); pop("#lb-dm", ${t(LS[12] + 1.6)}); bump("#lb-dm", ${t(LS[12] + 4.6)}, 1.08, 1);
+      // ===== L13 两根点柱：无关联 2 / 有关联 9
+      out("#dm, #lb-dm", ${t(LS[13] - 0.2)});
+      fadeIn("#dcol", ${t(LS[13] + 0.4)}, 0.6); pop("#lb-c1", ${t(LS[13] + 1.0)}); pop("#lb-c0", ${t(LS[13] + 2.4)}); bump("#lb-c1", ${t(LS[13] + 4.6)}, 1.1, 1);
+      // ===== L14 单起获利 ↑
+      pop("#lb-c2", ${t(LS[14] + 0.4)});
+      // ===== L15 防御回到流程
+      out("#dcol, #lb-c0, #lb-c1, #lb-c2, #ev-ch", ${t(LS[15] - 0.2)}); pop("#lb-flow", ${t(LS[15] + 0.2)});
+      // ===== L16 真人脸 ≠ 真人
+      bump("#lb-mi", ${t(LS[16] + 0.2)}, 1.15, 1); pop("#lb-neq", ${t(LS[16] + 1.6)});
+      // ===== L17 安装一律拒绝 · 换渠道确认
+      fadeIn("#rpg", ${t(LS[17] + 0.3)}, 0.3); pop("#lb-rp", ${t(TM.ref)});
+      fadeIn("#cfmg", ${t(TM.alt - 0.6)}, 0.3); fadeIn("#cfm-scr2", ${t(TM.alt)}, 0.3); pop("#lb-cfm", ${t(TM.alt + 0.2)});
+      // ===== L18 FBI：家人暗语
+      pop("#ev-fbi", ${t(LS[18] + 0.2)});
+      grow("fam0", ${t(LS[18] + 1.0)}); grow("fam1", ${t(LS[18] + 1.2)}); pop("#lb-fam", ${t(LS[18] + 1.6)});
+      grow("code", ${t(LS[18] + 2.0)}); pop("#lb-code", ${t(LS[18] + 2.4)});
+`,
 });
-
-// ------------------------------------------------------------------ ground layer
-let ground = "";
-ground += flat(P(0, 0), [[-300, -86], [GU(7) + 330, -86], [GU(7) + 330, 210], [-300, 210]], 0, "#f8f6f1", "#dcd5c8", 2);
-for (let u = -260; u < GU(7) + 300; u += 140) ground += line3(P(0, 0), [[u, 62], [u + 70, 62]], "#d3ccbf", 4);
-ground += flat(P(0, 0), [[BR_U - 40, -86], [BR_U + 40, -86], [BR_U + 40, -600], [BR_U - 40, -600]], 0, "#f8f6f1", "#dcd5c8", 2);
-for (let v = -120; v > -580; v -= 90) ground += line3(P(0, 0), [[BR_U, v], [BR_U, v - 45]], "#2aa3c9", 3, `opacity="0.5"`);
-// second source spur (principle ②)
-const spur = `<g id="spur" opacity="0">${line3(P(0, 0), [[srcAO.u, srcAO.v - 60, 2], [srcAO.u, 214, 2]], "#1d93ba", 5)}${line3(P(0, 0), [[rpc2O.u, rpc2O.v - 60, 2], [rpc2O.u, 214, 2]], "#1d93ba", 5)}</g>`;
-// red ground glows under flagged gates (L0)
-const rglows = [2, 4, 5, 7].map((i) => `<g id="rg${i}" opacity="0">${glow("rgl" + i, P(GU(i), 40), 230, "", "red")}</g>`).join("") +
-  `<g id="rgb" opacity="0">${glow("rglb", P(BR_U, -420), 200, "", "red")}</g>`;
-const divider = `<g id="divider" opacity="0">${line3(P(0, 0), [[DIV_U, 300], [DIV_U, 1300]], "#1c1c1c", 4, `stroke-dasharray="18 12" opacity="0.55"`)}</g>`;
-
-// ------------------------------------------------------------------ objects (painter's order)
-const items = [];
-const add = (o, svg, dy = 0) => items.push({ y: at(o)[1] + dy, svg });
-for (const g of gates) add(g.o, g.r.svg);
-for (const s of signs) add(P(s.o.u, s.o.v - 147), `<g id="${s.id}-w" opacity="0">${s.r.svg}</g>`);
-add(rpcO, rpcR.svg); add(rpc2O, `<g id="rpc2-w" opacity="0">${rpc2R.svg}</g>`); add(srcAO, `<g id="srcA-w" opacity="0">${srcAR.svg}</g>`);
-add(towerO, towerR.svg); add(chainO, chainR.svg);
-add(b4, redBlock, 1);
-for (const fl of flags) add(fl.o, fl.r.svg);
-add(swO, swR.svg); add(hwsO, hwsR.svg); add(hwO, hwR.svg);
-add(bcnO, `<g id="bcn-w" opacity="0">${bcnR.svg}</g>`);
-for (const e of ENVS) add(e.end, `<g id="${e.id}" opacity="0" transform="translate(${e.off[0]},${e.off[1]})">${e.r.svg}</g>`, 2);
-for (const mg of mags) add(mg.o, `<g id="${mg.svg.match(/id="(mg\d)"/)[1]}-w" opacity="0">${mg.svg}</g>`, 3);
-// L2 vignette (one depth slot; internal order fixed)
-add(inspO, `<g id="insp-w" opacity="0">${inspR.svg}</g>`);
-add(v2O, `<g id="v2" opacity="0">${SC2.open}${counterSvg}${doc2}${env2}${rulers}</g></g>`);
-// L3 vignette
-add(P(GU(4), ROAD_EDGE), `<g id="v3th">${threadSvg}</g>`, -1);
-for (const it of v3) { const sc = scaleAbout(Wp(it.u, v3V), 1.4); it.sc = sc; add(P(it.u, v3V), `<g id="${it.id}-w" opacity="0">${sc.open}${it.r.svg}</g></g>`); }
-// plaza
-add(safeO, `<g id="cs-w" opacity="0">${SCS.open}${safeR.svg}</g></g>`);
-add(sealO, `<g id="plz" opacity="0">${plazaSvg}</g>`);
-items.sort((a, b) => a.y - b.y);
-
-const world = worldSvg("world-svg",
-  gridSvg({ u0: -3600, u1: 7600, v0: -4200, v1: 5200 }) + ground + spur + rglows + divider +
-  items.map((it) => it.svg).join("\n") + delegSvg,
-  [-2400, -2800, 9000, 5600]);
-
-// ------------------------------------------------------------------ cameras
-const CAMS = {};
-CAMS.PAN = camAt(Wp(1720, -220, 120), 690, 470, 0.405); // = seg3b end
-const SAFE_R = [70, 110, 1850, 905];
-CAMS.C2 = camFit([Wp(GU(2) - 360, -146, BZ1 + 20), Wp(GU(2) + 360, -146, BZ1), at(inspO, -70, 0, 0), SC2.p(at(v2O, 240, 70, 0)), SC2.p(at(v2O, -240, 70, 0)), SC2.p(at(v2O, 260, 0, EVZ1 + 60))], [120, 110, 1800, 905]);
-CAMS.C3 = camFit([Wp(GU(4) - 350, -146, BZ1 + 20), Wp(GU(4) + 350, -146, BZ1), Wp(v3[0].u - 200, v3V + 120, 0), Wp(v3[3].u + 80, v3V + 80, 0), Wp(v3[0].u - 200, v3V, 300), Wp(GU(4), ROAD_EDGE, 0)], [120, 110, 1800, 905]);
-CAMS.C4 = camFit([Wp(GU(7) - 350, -146, BZ1 + 20), Wp(GU(7) + 350, -146, BZ1), at(swO, -160, 0, 0), at(hwO, 120, 120, 0), at(chainO, 330, 0, 120), at(swO, -150, 0, 360)], [120, 110, 1800, 900]);
-CAMS.C5 = camFit([SCS.p(at(safeO, -150, 120, 0)), SCS.p(at(safeO, -150, -120, 470)), sealTopP, docSideP, SC.p(at(docO, 120, -140, 0)), SC.p(at(docO, 120, 140, 0)), SC.p([gloveAt[0] + 330, gloveAt[1] + 30])], [90, 120, 1830, 900]);
-CAMS.C6 = camFit([Wp(GU(2) - BW / 2, -146, BZ1 + 40), Wp(GU(7) + BW / 2, -146, BZ1 + 30), Wp(GU(2) - BW / 2, -146, BZ0 - 120), Wp(GU(7) + BW / 2, 200, 0)], [50, 96, 1870, 900]);
-
-// ------------------------------------------------------------------ labels (world, counter-scaled)
-let labels = "";
-for (const g of gates) labels += wlab("gl-" + g.i, g.r.anchors.top, `<span class="gn">${GN[g.i - 1]}</span>${GNAME[g.i - 1]}`, "lab-g lab-30");
-for (const fl of flags) labels += wlab("fl-" + fl.id, fl.r.top, fl.label, "lab-rs lab-30 fl-lab");
-labels += wlab("lb-rpc", rpcR.anchors.top, "数据源 RPC", "lab-30", "r");
-labels += wlab("lb-chain", at(chainO, 0, 0, 200), "区块链", "lab-30");
-// L0
-labels += wlab("lb-ok", at(P(GU(3), 0), 0, 260, 0), "签名系统 · 正常运行", "lab-gs hide", "t");
-labels += wlab("lb-want", at(P(GU(5), 0), 0, 300, 0), "签出：攻击者想要的", "lab-rs hide", "t");
-// L2
-labels += wlab("lb-insp", inspR.anchors.top, "下游检查员", "hide");
-labels += wlab("lb-fmt", SC2.p(applyM(v2M, EVW + 40, -40)), "格式 ✓", "lab-gs hide", "l");
-labels += wlab("lb-biz", SC2.p(applyM(v2M, 340, -190)), "真实业务？没人看", "lab-rs hide", "l");
-// L3
-v3.forEach((it, k) => { labels += k % 2 ? wlab("lb-" + it.id, it.sc.p(it.r.top ?? it.r.anchors.top), it.lab, "hide") : wlab("lb-" + it.id, it.sc.p(Wp(it.u, v3V + (k === 0 ? 20 : 110), 0)), it.lab, "hide", "t"); });
-labels += wpin("sci", cutPts[0], `<svg id="sci-s" class="hide" width="96" height="80" viewBox="0 0 96 80"><g fill="none" stroke="#1c1c1c" stroke-width="6" stroke-linecap="round"><circle cx="20" cy="22" r="13"/><circle cx="20" cy="58" r="13"/><path d="M31 29L88 62M31 51L88 18"/></g><circle cx="52" cy="40" r="5" fill="#1c1c1c"/></svg>`, "c");
-v3.forEach((it, i) => { labels += wpin("cx" + i, cutPts[i], BADGE("cx" + i + "-b", 44, "hide"), "c"); });
-labels += wlab("lb-cut", [cutPts[3][0] + 70, cutPts[3][1] + 10], "一断就没有输入", "lab-rs hide", "l");
-// L4
-labels += wlab("lb-sw", at(swO, 0, 0, 390), "暂停提现", "lab-ink hide");
-labels += wlab("lb-hws", at(hwsO, 0, 0, 400), "热钱包服务", "lab-ink hide");
-labels += wlab("lb-off", Wp(DIV_U - 40, 820, 0), "链下", "zone hide", "r");
-labels += wlab("lb-on", Wp(DIV_U + 40, 820, 0), "链上", "zone zone-r hide", "l");
-labels += wlab("lb-deleg", [dlMid[0] + 40, dlMid[1]], "链上委托 · 仍然有效", "lab-rs hide", "l");
-// L5/L6
-labels += wlab("lb-pk", SCS.p(at(safeO, 0, 0, 440)), "私钥保护", "lab-cs lab-big hide");
-labels += wlab("lb-pk2", SCS.p(at(safeO, 0, 0, 440)), "谁拿着钥匙", "lab-q hide", "t");
-labels += wpin("ck-key", [keyPt[0] + 60, keyPt[1] - 20], CHECK("ck-key-b", 52, "hide"), "c");
-labels += wlab("lb-sp", [sealTopP[0], sealTopP[1] - 40], "签名路径", "lab-cs lab-big hide");
-labels += wlab("lb-sp2", [sealTopP[0], sealTopP[1] - 40], "谁决定盖在什么文件上", "lab-q hide", "t");
-labels += wlab("lb-glv", SC.p([gloveAt[0] + 210, gloveAt[1] + 40]), "攻击者", "lab-rs hide", "t");
-// principle ②
-labels += wlab("lb-ra", srcAR.anchors.top, "来源 A", "hide");
-labels += wlab("lb-rb", rpc2R.anchors.top, "来源 B", "hide");
-labels += wlab("lb-ne", Wp((srcAO.u + rpc2O.u) / 2, (srcAO.v + rpc2O.v) / 2, 60), "≠", "lab-rs lab-ne hide");
-labels += wlab("lb-noauto", Wp(srcAO.u - 130, srcAO.v, 60), "拒签 · 不自动切换", "lab-r hide", "r");
-
-// ------------------------------------------------------------------ screen-space HTML
-const EV = [
-  ["②", "Bitget", "2026.09 · 约 3.9 亿美元", "Bitget 称"],
-  ["④", "WazirX", "2024.07 · 约 2.3 亿美元", "说法冲突"],
-  ["④", "Bybit", "2025.02 · 约 15 亿美元", "FBI 口径"],
-  ["⑤", "Drift", "2026.04 · 约 2.85 亿美元", "Chainalysis 分析"],
-  ["支线", "KelpDAO", "2026.04 · 约 2.92 亿美元", "LayerZero 称"],
-  ["⑤⑦", "Binance", "2026.10 · 约 63.4 亿美元", "Binance 称"],
-];
-const evCard = (n, name, sub, src, i) => `<div class="ev" id="ev-${i}" style="top:${i * 116}px"><div class="ev-g${n.length > 1 ? " ev-g2" : ""}">${n}</div><div class="ev-m"><div class="ev-r1"><span class="ev-n">${name}</span><span class="ev-src">${src}</span></div><div class="ev-s">${sub}</div></div></div>`;
-const evHtml = EV.map((e, i) => evCard(...e, i)).join("");
-const EVCOL = { x: 1446, y: 128 };
-const STACK = { x: 560, y: 690 }; // screen position of the stacked deck (top-left)
-// three teal lines: stack → each sign (screen space, camera = PAN during L1)
-const lineSvg = signs.map((s, i) => {
-  const A = [STACK.x + 215 + (i - 1) * 120, STACK.y], B = toScreen(CAMS.PAN, s.r.bottom);
-  const L = Math.ceil(Math.hypot(B[0] - A[0], B[1] - A[1]));
-  return `<g id="ln${i}"><path id="ln${i}-p" d="M${f(A[0])} ${f(A[1])}L${f(B[0])} ${f(B[1])}" stroke="#2aa3c9" stroke-width="4" stroke-linecap="round" stroke-dasharray="${L} ${L}" stroke-dashoffset="${L}" fill="none"/><circle id="ln${i}-a" cx="${f(A[0])}" cy="${f(A[1])}" r="7" fill="#2aa3c9" opacity="0"/><circle id="ln${i}-b" cx="${f(B[0])}" cy="${f(B[1])}" r="9" fill="#ffffff" stroke="#2aa3c9" stroke-width="4" opacity="0"/></g>`;
-}).join("");
-const LN = signs.map((s, i) => { const A = [STACK.x + 215 + (i - 1) * 120, STACK.y], B = toScreen(CAMS.PAN, s.r.bottom); return Math.ceil(Math.hypot(B[0] - A[0], B[1] - A[1])); });
-
-const css = `
-${kitCss()}
-#root { position: absolute; inset: 0; overflow: hidden; background: #efebe3; font-family: "Noto Sans SC", sans-serif; color: #1c1c1c; }
-.lab-30 { font-size: 30px; padding: 3px 14px 5px; border-radius: 10px; }
-.lab-big { font-size: 44px; padding: 6px 24px 9px; border-radius: 14px; }
-.lab-q { font-size: 34px; border-color: #1c1c1c; color: #1c1c1c; margin-top: 12px; }
-.lab-ne { font-size: 52px; padding: 0 22px 4px; line-height: 1.1; }
-.zone { background: #1c1c1c; border-color: #1c1c1c; color: #ffffff; font-size: 36px; }
-.zone-r { background: #ffffff; border-color: #1c1c1c; color: #1c1c1c; }
-#evcol { position: absolute; left: ${EVCOL.x}px; top: ${EVCOL.y}px; width: 430px; }
-.ev { position: absolute; left: 0; width: 430px; height: 104px; background: #ffffff; border-radius: 16px; box-shadow: 0 8px 20px rgba(70, 60, 40, 0.10);
-  display: flex; align-items: center; gap: 14px; padding: 0 16px; }
-.ev-g { flex: none; width: 54px; height: 54px; border-radius: 50%; background: #e0453a; color: #fff; font-size: 30px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
-.ev-g2 { width: 70px; border-radius: 27px; font-size: 28px; letter-spacing: -1px; }
-.ev-g2 ~ .ev-m .ev-s { letter-spacing: -0.5px; }
-.ev-g2 ~ .ev-m .ev-n { font-size: 30px; }
-.ev-g2 ~ .ev-m .ev-src { padding: 1px 7px 3px; letter-spacing: -0.5px; }
-.ev-m { flex: 1; min-width: 0; }
-.ev-r1 { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.ev-n { font-size: 32px; font-weight: 900; line-height: 1.15; white-space: nowrap; }
-.ev-src { font-size: 28px; font-weight: 700; color: #6d685e; background: #f1ede5; border-radius: 8px; padding: 1px 10px 3px; white-space: nowrap; }
-.ev-s { font-size: 28px; font-weight: 700; color: #4a463f; white-space: nowrap; font-variant-numeric: tabular-nums; line-height: 1.3; }
-#stk-tag { position: absolute; left: ${STACK.x + 20}px; top: ${STACK.y + 150}px; }
-#lines { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
-#veil { position: absolute; inset: 0; background: #efebe3; }
-#tcard { position: absolute; left: 510px; top: 330px; width: 900px; height: 260px; background: #fffdf8; border-radius: 30px;
-  box-shadow: 0 18px 40px rgba(70, 60, 40, 0.14); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
-#tcard .t-main { font-size: 84px; font-weight: 900; line-height: 1.1; white-space: nowrap; }
-#tcard .t-main .num { color: #1d93ba; margin-right: 18px; }
-#tcard .t-sub { font-size: 34px; font-weight: 700; color: #6d685e; white-space: nowrap; }
-`;
-
-const html = `<template>
-  <style>${css}
-  </style>
-  <div id="root" data-composition-id="story" data-width="1920" data-height="1080">
-    <div class="k-stage" id="stage">
-      <div id="cam" data-layout-allow-overflow data-layout-ignore>
-        ${world}
-        <div class="k-layer" id="labels">${labels}</div>
-      </div>
-      <svg id="lines" data-layout-ignore viewBox="0 0 1920 1080">${lineSvg}</svg>
-      <div id="evcol" data-layout-allow-overlap>${evHtml}</div>
-      <div id="stk-tag" class="lab lab-ink hide">六起叠在一起</div>
-      <div id="tcard" data-layout-allow-overlap><div class="t-main">三个共同点</div><div class="t-sub">签名路径</div></div>
-      ${pills(4)}
-    </div>
-  </div>
-  <script>
-${runtimeJs()}
-  (function () {
-    const CAMS = ${JSON.stringify(CAMS)};
-    const ENVS = ${JSON.stringify(ENVS.map((e) => ({ id: e.id, off: e.off })))};
-    const LN = ${JSON.stringify(LN)};
-    const CUT = ${JSON.stringify(cutPts.map((p) => [f(p[0]), f(p[1])]))};
-    const STACK = ${JSON.stringify(STACK)}, EVCOL = ${JSON.stringify(EVCOL)};
-    const tl = gsap.timeline({ paused: true });
-    const IO = "power2.inOut";
-    const pop = (sel, t, d) => KIT.pop(tl, sel, t, d);
-    const fade = (sel, t, d) => tl.to(sel, { opacity: 0, duration: d || 0.25, ease: "power1.in" }, t);
-    const show = (id, t, d) => { tl.set("#" + id + "-w", { opacity: 1 }, t); KIT.grow(tl, id, t, d); };
-    KIT.camSet(tl, CAMS.PAN);
-    ["#gl-2", "#gl-4", "#gl-5", "#gl-6", "#gl-7"].forEach((x) => tl.set(x, { opacity: 0 }, 0));
-    ${JSON.stringify(RED_PLATES)}.forEach((i) => { tl.set("#g" + i + "-plate", { attr: { fill: "#e0453a", stroke: "#a8322a" } }, 0); tl.set("#g" + i + "-plate-n", { attr: { fill: "#ffffff" } }, 0); });
-
-    // ================= 0–1.6 title card
-    tl.fromTo("#tcard", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.4, ease: "power3.out", immediateRender: false }, 0.05);
-    tl.set("#tcard", { opacity: 0 }, 0);
-    tl.to("#tcard", { scale: 0.32, x: 560, y: -400, opacity: 0, duration: 0.5, ease: "power3.in" }, 1.25);
-
-    // ================= L0 六个位置，结果一样 (1.7–9.4)
-    [2, 4, 5, 7].forEach((i, k) => tl.fromTo("#rg" + i, { opacity: 0 }, { opacity: 1, duration: 0.25, immediateRender: false }, 2.85 + k * 0.2));
-    tl.fromTo("#rgb", { opacity: 0 }, { opacity: 1, duration: 0.25, immediateRender: false }, 3.65);
-    ENVS.forEach((e, k) => tl.fromTo("#" + e.id, { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, 4.8 + k * 0.08));
-    fade("#rg2, #rg4, #rg5, #rg7, #rgb", 5.8, 0.4);
-    for (let i = 1; i <= 7; i++) KIT.arm(tl, "g" + i, 6.0 + i * 0.06, true, 0.6);
-    pop("#lb-ok", 6.4);
-    ENVS.forEach((e, k) => tl.to("#" + e.id, { x: 0, y: 0, duration: 0.85, ease: IO }, 7.1 + k * 0.06));
-    pop("#lb-want", 8.05);
-
-    // ================= L1 叠在一起 → 三个共同点 (10.5–13.3)
-    fade("#lb-ok, #lb-want", 10.2, 0.2);
-    for (let i = 0; i < 6; i++) {
-      const dx = STACK.x - EVCOL.x + i * 6 - 15, dy = STACK.y - EVCOL.y - i * 116 - i * 8 + 40;
-      tl.to("#ev-" + i, { x: dx, duration: 0.6, ease: "power2.inOut" }, 10.55 + i * 0.07);
-      tl.to("#ev-" + i, { y: dy, duration: 0.6, ease: "power2.in" }, 10.55 + i * 0.07);
-    }
-    pop("#stk-tag", 11.3);
-    ${JSON.stringify(signs.map((s) => s.id))}.forEach((id, k) => { tl.set("#" + id + "-w", { opacity: 1 }, 11.95 + k * 0.18); KIT.grow(tl, id, 11.95 + k * 0.18, 0.5); });
-    for (let i = 0; i < 3; i++) {
-      tl.fromTo("#ln" + i + "-p", { attr: { "stroke-dashoffset": LN[i] } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.55, ease: IO, immediateRender: false }, 12.05 + i * 0.18);
-      pop("#ln" + i + "-a", 12.05 + i * 0.18, 0.2);
-      pop("#ln" + i + "-b", 12.5 + i * 0.18, 0.25);
-    }
-    [2, 4, 7].forEach((i) => fade("#gl-" + i, 11.9, 0.2));
-    fade("#lines, #evcol, #stk-tag", 13.35, 0.3);
-
-    // ================= L2 共同点一：校验放错位置 (14.4–21.6)
-    // 总览镜头里 ② ④ ⑤ ⑦ 的关名被旗子标签盖住（门牌上已有编号），这四个关名开场先隐藏，⑤ 在推近后再出现
-    tl.to("#gl-5", { opacity: 1, duration: 0.3 }, 13.4);
-    // 镜头推近后这些常驻标签会被画面边缘切掉或压到右上角胶囊，提前淡出（原本 48.5 s 才淡）
-    fade(".fl-lab, #gl-1, #gl-6, #lb-chain, #lb-rpc", 13.2, 0.2);
-    KIT.cam(tl, 13.5, CAMS.C2, 1.1);
-    tl.set("#v2", { opacity: 1 }, 14.0);
-    KIT.grow(tl, "ctr", 14.1);
-    show("insp", 14.35);
-    pop("#lb-insp", 14.8);
-    tl.set("#v2env", { opacity: 1 }, 15.2);
-    tl.fromTo("#v2env-in", { x: -420, y: 147 }, { x: 0, y: 0, duration: 0.7, ease: "power3.out", immediateRender: false }, 15.2);
-    tl.set("#v2doc", { opacity: 1 }, 15.95);
-    tl.fromTo("#v2rh", { opacity: 0, x: -160 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 16.95);
-    tl.fromTo("#v2rv", { opacity: 0, y: -80 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 17.45);
-    pop("#lb-fmt", 18.3);
-    tl.fromTo("#v2doc-in", { y: 0 }, { y: -205, duration: 0.7, ease: "power3.out", immediateRender: false }, 19.1);
-    pop("#lb-biz", 20.45);
-
-    // ================= L3 共同点二：单一来源 (22.7–29.8)
-    fade("#lb-insp, #lb-fmt, #lb-biz", 21.7, 0.2);
-    KIT.cam(tl, 21.8, CAMS.C3, 1.1);
-    const T3 = [25.6, 26.68, 27.86, 28.78];
-    ${JSON.stringify(v3.map((it) => it.id))}.forEach((id, k) => {
-      show(id, T3[k]);
-      tl.fromTo("#" + id + "-th", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, T3[k] + 0.2);
-      pop("#lb-" + id, T3[k] + 0.25);
-    });
-    // scissors sweep and cut
-    tl.set("#sci-s", { opacity: 1 }, 29.35);
-    tl.fromTo("#sci-pin", { x: -90, y: 0 }, { x: 0, y: 0, duration: 0.1, ease: "power1.out", immediateRender: false }, 29.35);
-    for (let k = 0; k < 4; k++) {
-      const tk = 29.5 + k * 0.2;
-      if (k > 0) tl.to("#sci-pin", { x: CUT[k][0] - CUT[0][0], y: CUT[k][1] - CUT[0][1], duration: 0.2, ease: "none" }, tk - 0.19);
-      const id = ${JSON.stringify(v3.map((it) => it.id))}[k];
-      tl.to("#" + id + "-tA polyline, #" + id + "-tB polyline", { attr: { stroke: "#e0453a" }, duration: 0.1 }, tk);
-      tl.to("#" + id + "-tA", { x: 6, y: 5, duration: 0.3, ease: "power2.out" }, tk);
-      tl.to("#" + id + "-tB", { x: -6, y: -5, duration: 0.3, ease: "power2.out" }, tk);
-      pop("#cx" + k + "-b", tk + 0.02, 0.2);
-    }
-    fade("#sci-s", 30.25, 0.2);
-    pop("#lb-cut", 29.95);
-
-    // ================= L4 共同点三：响应只管链下 (30.9–36.6)
-    fade("#lb-i3a, #lb-i3b, #lb-i3c, #lb-i3d, #lb-cut", 30.45, 0.2);
-    KIT.cam(tl, 30.5, CAMS.C4, 1.1);
-    tl.to("#divider", { opacity: 1, duration: 0.4 }, 31.7);
-    pop("#lb-off", 32.5);
-    pop("#lb-sw", 33.0); pop("#lb-hws", 33.15);
-    KIT.toggle(tl, "sw", 33.5, false, 0.5);
-    ["hws-led-0", "hws-led-1", "hws-led-2", "hws-act-0", "hws-act-1", "hws-act-2"].forEach((id, i) => KIT.led(tl, id, 33.85 + (i % 3) * 0.12, "off"));
-    pop("#lb-on", 34.7);
-    pop("#lb-deleg", 35.45);
-
-    // ================= L5–L6 钥匙与公章 (37.7–47.4)
-    fade("#lb-sw, #lb-hws, #lb-off, #lb-on, #lb-deleg", 36.6, 0.2);
-    KIT.cam(tl, 36.7, CAMS.C5, 1.1);
-    show("cs", 37.1, 0.5);
-    tl.set("#plz", { opacity: 1 }, 37.25);
-    KIT.grow(tl, "dn", 37.25); KIT.grow(tl, "sl", 37.4);
-    // hide the vignettes we left behind (off screen now)
-    fade("#v2, #insp-w, #v3th, #i3a-w, #i3b-w, #i3c-w, #i3d-w, #cx0-pin, #cx1-pin, #cx2-pin, #cx3-pin", 37.4, 0.3);
-    pop("#lb-pk", 39.45);
-    KIT.door(tl, "cs", 39.6, 105, 1.0);
-    pop("#lb-pk2", 41.6);
-    pop("#ck-key-b", 40.5);
-    pop("#lb-sp", 43.5);
-    tl.to("#sl-stamp", { x: 0, y: -120, duration: 0.7, ease: IO }, 43.75);
-    pop("#lb-sp2", 45.15);
-    // the swap: glove brings the red document in, the real one slides away underneath
-    tl.set("#glv", { opacity: 1 }, 45.25);
-    tl.set("#daW", { opacity: 1 }, 45.25);
-    tl.fromTo("#glv, #daW", { x: ${GLV_OFF[0]}, y: ${GLV_OFF[1]} }, { x: 0, y: 0, duration: 0.65, ease: "power3.out", immediateRender: false }, 45.25);
-    tl.to("#dn", { opacity: 0, duration: 0.3 }, 45.75);
-    tl.to("#glv", { x: 70, y: 22, duration: 0.4, ease: "power2.inOut" }, 46.0);
-    pop("#lb-glv", 46.05);
-    // the stamp comes down on the swapped document
-    tl.to("#sl-stamp", { y: 0, duration: 0.18, ease: "power3.in" }, 46.55);
-    tl.fromTo("#sl-mark", { opacity: 0, scale: 1.15, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.2, ease: "power2.out", immediateRender: false }, 46.72);
-    tl.to("#sl-stamp", { y: -70, duration: 0.45, ease: "power2.out" }, 46.95);
-
-    // ================= L7–L9 三条原则 (48.6–68.0)
-    fade(".fl-lab, #gl-1, #lb-chain, #lb-rpc", 48.5, 0.2);
-    fade("#lb-pk, #lb-pk2, #ck-key-b, #lb-key, #lb-sp, #lb-sp2, #lb-glv", 48.55, 0.25);
-    KIT.cam(tl, 48.65, CAMS.C6, 1.2);
-    function flip(id, t) {
-      tl.to("#" + id + "-f", { scaleY: 0, svgOrigin: "${BW / 2} 0", duration: 0.22, ease: "power2.in" }, t);
-      tl.fromTo("#" + id + "-b", { opacity: 1, scaleY: 0, svgOrigin: "${BW / 2} 0" }, { scaleY: 1, svgOrigin: "${BW / 2} 0", duration: 0.32, ease: "power2.out", immediateRender: false }, t + 0.22);
-    }
-    // ① 每一层重新检查
-    tl.set("#sg1-l2", { opacity: 0 }, 0);
-    flip("sg1", 50.95);
-    for (let i = 1; i <= 7; i++) show("mg" + i, 51.7 + (i - 1) * 0.1, 0.4);
-    tl.fromTo("#sg1-l2", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, 53.4);
-    // ② 多个独立来源 · 对不上就拒签
-    tl.set("#sg2-l2", { opacity: 0 }, 0);
-    flip("sg2", 55.8);
-    tl.to("#spur", { opacity: 1, duration: 0.3 }, 57.4);
-    show("srcA", 57.45); show("rpc2", 57.6);
-    pop("#lb-ra", 57.6); pop("#lb-rb", 57.75);
-    KIT.led(tl, "rpc2-led-0", 58.85, "red");
-    pop("#lb-ne", 58.85);
-    tl.fromTo("#sg2-l2", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, 58.85);
-    KIT.arm(tl, "g5", 59.3, false, 0.55);
-    show("bcn", 59.3, 0.35);
-    KIT.beacon(tl, "bcn", 59.6, 2.6, 0.9);
-    tl.set("#bcn-lit", { attr: { opacity: 1 } }, 62.25);
-    pop("#lb-noauto", 59.95);
-    // ③ 响应覆盖链上状态
-    tl.set("#sg3-l2", { opacity: 0 }, 0);
-    flip("sg3", 61.95);
-    tl.fromTo("#sg3-l2", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, 64.7);
-    tl.fromTo("#sg3-ne", { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, 65.85);
-    tl.set("#sg3-ne", { opacity: 0 }, 0);
-    // hold still to the end
-    tl.to({}, { duration: 0.01 }, ${f(TOTAL - 0.05)});
-    window.__timelines["story"] = tl;
-  })();
-  </script>
-</template>
-`;
-fs.writeFileSync(new URL("../compositions/story.html", import.meta.url), html);
-console.log("wrote compositions/story.html", html.length, JSON.stringify(CAMS));

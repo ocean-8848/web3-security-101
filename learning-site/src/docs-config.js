@@ -13,7 +13,7 @@
     watch: '#main',
     root: () => document.getElementById('view'),
     current() {
-      const id = location.hash.slice(1) || 'home';
+      const id = (location.hash.slice(1) || 'home').split('/')[0];
       return ok(id) ? { id, title: DATA.docs[id].title } : null;
     },
     chapters: () => DATA.nav.flatMap(g => g.items).filter(ok).map(id => ({ id, title: DATA.docs[id].title, group: groupOf[id] })),

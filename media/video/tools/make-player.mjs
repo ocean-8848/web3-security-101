@@ -1,7 +1,7 @@
 // Build media/video/index.html — the episode player for the whole handbook.
 // Usage: node make-player.mjs   (no dependencies; re-run after adding slides, decks or rendered MP4s)
 //
-// One entry per handbook chapter (01–30), assessment chapter (A01–A11) and chain topic (C00–C03).
+// One entry per handbook chapter (01–33; chapter NN = skeuo/epNN = 3b1b EPNN = slides EPNN = decks chNN), assessment chapter (A01–A11) and chain topic (C00–C03).
 // Each entry offers up to six views, picked automatically from what exists on disk:
 //   vs     → video/skeuo/epNN/out/epNN-full.mp4 (+ .srt, chapters.txt)   拟物化 video
 //   v3     → video/3b1b/output/EPNN-*.mp4 (+ .srt)                        3b1b video

@@ -54,7 +54,8 @@ export function convert(md, mdPath, mdMap, { bookDir = 'handbook' } = {}) {
     const key = norm.endsWith('.md') ? norm : norm.replace(/\/?$/, '/');
     const id = mdMap[key];
     if (!id) throw new Error(`${mdPath}: unresolved link ${href}`);
-    return `<a href="#${id}" data-nav="${id}"${rest}>`;
+    const target = frag ? `${id}/${frag}` : id;
+    return `<a href="#${target}" data-nav="${target}"${rest}>`;
   });
   return out;
 }

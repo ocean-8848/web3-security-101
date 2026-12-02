@@ -1,7 +1,7 @@
 # T06 运营安全自查清单
 
 > 用途：每季度一次，覆盖密钥、签名流程、前端发布、终端、账号、供应链与第三方、监控与应急七个方面。由安全负责人组织，各项负责人填写，结果提交管理层。
-> 配套：[18 钱包与密钥管理](../chapters/18-wallet-key-management.md)、[20 前端、DNS 与供应链](../chapters/20-frontend-dns-supply-chain.md)、[21 社工与内部人](../chapters/21-social-engineering-insiders.md)、[22 人身与账号安全](../chapters/22-physical-account-security.md)、[25 资金追踪与事后处置](../chapters/25-fund-tracing-response.md)、[A06 运营与密钥安全](../assessment/A06-operational-key-security.md)
+> 配套：[20 钱包与密钥管理](../chapters/20-wallet-key-management.md)、[22 前端、DNS 与供应链](../chapters/22-frontend-dns-supply-chain.md)、[23 社工与内部人](../chapters/23-social-engineering-insiders.md)、[24 人身与账号安全](../chapters/24-physical-account-security.md)、[27 资金追踪与事后处置](../chapters/27-fund-tracing-response.md)、[A06 运营与密钥安全](../assessment/A06-operational-key-security.md)
 
 ## 使用方法
 

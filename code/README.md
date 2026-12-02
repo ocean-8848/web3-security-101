@@ -64,7 +64,7 @@ cd ../ranges/minilend && forge test  # 接着上一条命令，已在 foundry-de
 | [non-evm/solana-vault/](non-evm/solana-vault/README.md) | Rust / Anchor | [C04 Solana](../handbook/chains/C04-solana.md)、[B50](../handbook/bootcamp/B50-solana-audit.md) | 缺失 Signer/PDA 校验、账户关闭复活（Revival）、任意 CPI 权限透传 |
 | [non-evm/sui-move-lending/](non-evm/sui-move-lending/README.md) | Sui Move | [C05 Move](../handbook/chains/C05-move-sui-aptos.md)、[B51](../handbook/bootcamp/B51-move-audit.md) | 热土豆跨池还款绕过、`AdminCap` 权限缺失、`<<` 位左移静默截断溢出 |
 | [non-evm/zk-circom-underconstrained/](non-evm/zk-circom-underconstrained/README.md) | Circom / Node | [14 ZK](../handbook/chapters/14-zk-proof-systems.md)、[B69](../handbook/bootcamp/B69-zk-bridge-practice.md) | `<--` 无约束电路被伪造见证攻破 vs `<==` + 范围位约束修复（附无依赖 Node 演示脚本） |
-| [non-evm/vyper-reentrancy/](non-evm/vyper-reentrancy/README.md) | Vyper | [32 编译器与连接层](../handbook/chapters/32-dapp-connector-compiler-hardware.md)、[04 重入](../handbook/chapters/04-reentrancy.md) | Vyper 0.2.15–0.3.0 `@nonreentrant` 跨函数槽位失效历史机制与 CEI + 升级修复 |
+| [non-evm/vyper-reentrancy/](non-evm/vyper-reentrancy/README.md) | Vyper | [28 编译器与连接层](../handbook/chapters/28-dapp-connector-compiler-hardware.md)、[04 重入](../handbook/chapters/04-reentrancy.md) | Vyper 0.2.15–0.3.0 `@nonreentrant` 跨函数槽位失效历史机制与 CEI + 升级修复 |
 
 > 💡 注意：Foundry 的一个测试函数在单个交易上下文内运行。EIP-7702 测试把委托放在 `setUp` 中，再用 `vm.roll` 和 `vm.warp` 表示后续区块。这模拟了委托跨交易持续，不是真实网络上的两笔交易。
 

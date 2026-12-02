@@ -1,18 +1,22 @@
-start: CAMS.weakC (= seg3 end; C stalls, docs, phone, SIM, bucket, letters, magnifier placed from layout.mjs under the title card)
-end: CAMS.courtD (static from L23, = seg5 cam0)
+start: CAMS.staffD（L0 右移到 CAMS.homeE）
+end: CAMS.homeE（静止，从 119.5s 起无动作）
 
-# ep24 seg4 review
+# ep24 seg4「④ 找上门来」自审
 
-- termCards: 术语卡 5 张：去匿名化@5.51s×3.6s，ENS@44.45s×3.6s，启发式规则@49.82s×3.6s，CoinJoin@62.04s×3.6s，混币器@74.64s×3.6s (none deferred or short)
-- hyperframes check: passed, 0 errors. Warnings: overlapping tween on a `rect` at 0 s (from kit runtime), file size, narration 0.08 s shorter than the slot, 3 dead_stretch hints (11–14 s while the magnifier sweeps, 89–92 s, 104–107 s; the sweep was confirmed visually, so these are detector noise or short holds)
-- layout_lint: 版面检查通过
-- Images viewed: 3 contact sheets
+- 术语卡：`术语卡 1 张：实体攻击@17.31s×3.6s`
+- `npx hyperframes check`：0 error（警告：composition 文件行数、narration 时长差 0.06s、55.9–59.8s dead_stretch 3.8s：事件牌 1 第二行出现后到 L11 前的停留）
+- `layout_lint`：版面检查通过
+- 看图：2 张 contact sheet（1s/6/33/59/88/92/110/118；88/92/103/120.6）
 
-## Local additions
-- Camera `plazaL` = plazaD refit into [100,290,1400,860] so the right column holds the "五种方法" list card (L3–L10). It also covers the grey "真人" figure and the L4 tx node.
-- Native SVG: tx nodes, dashed links and rings, red X, the "源代码" folder. Extra positions are REAL, TX1, PAY, REAL2, UC and SRC (zone-D-local, in build-story).
+## 做法
+- 首帧连续：cam0 = staffD，放了 D 区员工工位 / 员工 / 手机 / 交易所金库，以及账号设置笔记本 / FIDO2 / 专用邮箱 / 被盗预案；E 区全部常驻物件（门牌、海报、窗、书桌、暗号手机、持币人、家属 ×2、随身设备、多签金库、时间锁、算力机、扳手）+ 石板路。
+- 段内镜头：`listE`（点阵 + 公开清单特写）、`evts`（四块事件牌 + 法国政府牌）。
+- 点阵：每点 = 1 起，四行 74 / 106 / 170 / 147，2026 行前 52 点青蓝"其中法国 52"，标"至 10 月底"、"口径不同"、虚线延伸"低估"。
+- 事件牌：原生 SVG 立牌，只有文字和标签（已获救 / 未付赎金 / 未遂 / 审理中 · 未查到判决 / 囚禁 17 天），没画人物、没有暴力画面。
+- 回到 homeE（L16、L21）时收起事件牌、点阵、清单、政府牌，结尾画面只剩 E 区常驻物件，方便 seg5 接。
 
-## Known / unresolved
-- The CoinJoin people (black) stay visible at the bottom-left edge of courtD. The red overlays fade out at L15.
-- The "Bitcoin Fog" label stays on until the end. This is intentional because it names the mixer.
-- The amounts on the mixer in L8 are written as "等额进 / 等额出", not as numbers.
+## 和 BRIEF 不同 / 未解决
+- L21"门口两个灰色 person 中的一个转红虚线"：没用家属（避免暗示家属是施暴者），改为 L21 门口新出现两个灰色小人（访客），其中一个套红虚线框"熟人也可能"，段尾收起。
+- 首帧缺 D 区关键人员板（E05 roleBoard 默认是英文角色字段，没有可靠的中文配置）和 seg3 L21 的点阵（DOTS_D2）；两者出现时都在标题卡下面，由交叉淡化遮住。
+- E 区物件的具体文字（海报 "海报"、窗 label "日常路线"、暗号手机屏幕用默认内容）是我定的，需要和 seg2 / seg5 对齐。
+- evts 镜头为了装下右侧政府牌缩到约 1.06 倍，事件牌小字（日期、"（当地法院）"）偏小，但能读。

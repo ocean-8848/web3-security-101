@@ -1,23 +1,20 @@
-start: CAMS.prepE（= seg5 终点；L0 右移到 userE）
-end: CAMS.world（= CAMS.wide，全集最后一段，结束卡静止）
+start: CAMS.freezeD (= seg5 end; L0 pans left to delegB)
+end: CAMS.wide (static, end card)
 
-# ep25 seg6 ⑥ 能冻结哪些 · 自审
+# ep25 seg6 ⑥ 撤销委托 — review
 
-## 做了什么
-- 世界：石板路 + 红色资金管贯穿全城；A–E 五区主要物件按 shared/layout.mjs 全部摆上（不支持 scale 的用 putW 包一层并换算 anchors），保证 prepE 首帧与全景都不空。
-- B 区五枚主角币（USDT/USDC/BTC/XRP/SOL）放在铸币机前路面，USDT、USDC 旁各一把 padlock。
-- L0–L6 userE：手机授权列表三行逐行划掉（撤销）→ 绿虚线到"全新地址"→ 新助记词 / 新设备；"被盗记录"五行按词逐条揭开；两封信飞向左（发行方 / 交易所官方渠道）；报案回执长出 + 盖章 + "冻结常需执法请求"；追回诈骗者长出、气泡"先付费，帮你追回"、红虚线框 + 红叉。
-- L7–L12 全景（scale 0.10）：所有标记放屏幕层并画大——题卡"发行方冻结能管到哪几种？"；B 区上方五枚大币标记（USDT/USDC 绿 + 锁，BTC/XRP/SOL 红虚线框 + 红叉 +"原生资产 · 没有发行方"，关键画面 L9）；E→B 青蓝虚线"第一批通知 · 不是全部"；A 暂停闸 / 时间锁、E 地址清单 / 值守板四个绿环；资金管 A→B 段绿色粗线 +"大半在出事之前就定了 · 解读"。
-- 结束卡：标题"资金追踪与事后处置"（按统筹指示覆盖 script 长标题），收束句照 BRIEF，"下一集 · AI 与 Web3 安全"；结束卡前 0.2 s 收起全部屏幕标记。
+## What was built
+- The whole airport world is populated, so the start frame and the final `wide` shot are not empty. A: sign, chain, 3 deposit plates, 4 checkpoints. B: cold/warm/3 hot safes, meter, 3 knife switches, pipe + toll clip, address plate + delegate tag (attacker), attacker miniVend, beacon, clock. C: ledger, shield, rack, HSM, withdraw doc, 3 desks + engineers. D: 4 checkpoints, red coin, USDT/USDC + padlocks, BTC/XRP coins, balance, plea docs, user, stamped withdraw doc + seal, two dot matrices (97+82 teal, 43 red). E: user, phone, manual (address book), time lock, whitelist doc. There is also a slate road from A to E.
+- Segment-only cameras: `delegClk` (clock + ETH hot wallet + tag + attacker contract, L4–L6), `fixB` (B vault + revoke doc, L7–L9), `signC2` (C chain, left room for code card B, L10).
+- L0 question card → L1 red "不安全" → L2 red dashed tag box + line to a mini chain "链上", grey divider "链下 | 链上" → L3 a new coin drops into the address plate and runs along a red line into the attacker contract → L4 source card "Binance 初步报告", clock 20:20 → 00:10 UTC, tag goes to `cleared` at "清零" → L5 "存活 约 3 小时 50 分" → L6 two check cards "暂停提现 ✓" and "撤销权限 ✗" → L7–L10 three numbered plaques fill in (revoke doc grows, meter fills to the limit, the three knife switches toggle one at a time, code card B row 4 turns green) → L11–L14 user counter (phone ✓✓ screen, whitelist, time-lock countdown, address book opens, official-App screen, crossed-out mail) → L15 wide: green line ledger→rack "只为真实订单签名", "拦住赃款" on the red coin at D, "不误伤普通人" on the user, grey "解读" tag → L16 end card (title "托管、充提与合规安全", next "数据与隐私安全").
 
-## termCards report
-术语卡 2 张：授权@6.28s×3.6s，助记词@10.02s×3.6s
+## Checks
+- termCards: `术语卡 1 张：冷却期@53.72s×3.6s`
+- `hyperframes check`: 0 errors. Warnings: file size, the segbase title-card subtitle `line_unread`, and `dead_stretch` 46.8–50.9 s (L12; the phone label flashes at about 49.1 s, but the checker does not count it).
+- layout_lint: passes.
+- Images viewed: 1 contact sheet (9 frames).
 
-## 检查
-- `npx hyperframes check`：Check passed，0 error。
-- `layout_lint`：版面检查通过（每 0.5s 一次，共检查到 78.7s）。
-- 看图：3 张（8 帧拼图、41.5s 单帧、3 帧拼图）。
-
-## 未解决 / 备注
-- check 仍有 warning（非 error）：dead_stretch 25.9–29.0s、32.3–36.1s（已加标签闪烁，采样器仍判为静止）；标题副标题 1.5 s 偏短（segbase 固定）；"锁"徽标 18px 低于 28px 字号下限；composition 文件偏大。
-- seg5 终点画面里若有标签或点阵（DOTS_E），本段首帧没有复现，靠交叉淡化 + 标题卡衔接。
+## Unresolved / notes
+- The L4 clock has no red sector ring. The time span is given by the labels "20:20 UTC" → "00:10 UTC" and "存活 约 3 小时 50 分". The tag is not enlarged to 1.2; the closer `delegClk` camera is used instead.
+- The `wide` shot is very small, as the layout intends. Labels stay readable.
+- The first frame shows D objects under `freezeD`, but without seg5's own labels or review boxes; the crossfade and title card cover the difference.

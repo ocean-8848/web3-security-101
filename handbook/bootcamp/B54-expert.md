@@ -143,7 +143,7 @@ HF：健康因子（Health Factor），借贷协议判断仓位能否被清算�
 | L2 与跨链 | 排序器、证明系统、消息传递、重放防护 | L2BEAT 风险页、公开桥事故复盘 | [12](../chapters/12-cross-chain-bridges.md)、[16](../chapters/16-consensus-chain-security.md) |
 | ZK | 电路约束、欠约束、可信设置 | [Updraft ZK 基础](https://updraft.cyfrin.io/courses/fundamentals-of-zero-knowledge-proofs) | [14](../chapters/14-zk-proof-systems.md)、[ZK 约束实验](../interactive/zk-constraint-lab.html) |
 | 非 EVM | Solana 账户模型、Move 资源模型 | [Updraft Solana](https://updraft.cyfrin.io/courses/solana) | [13](../chapters/13-non-evm-ecosystems.md)、[B50](B50-solana-audit.md)、[B51](B51-move-audit.md) |
-| 钱包与基础设施 | 签名流程、密钥管理、节点、RPC、前端供应链 | 自建测试节点和钱包流程 | [15](../chapters/15-account-abstraction-wallets.md)、[17](../chapters/17-node-rpc-infrastructure.md)、[18](../chapters/18-wallet-key-management.md)、[20](../chapters/20-frontend-dns-supply-chain.md)、[29](../chapters/29-signing-path-2026.md) |
+| 钱包与基础设施 | 签名流程、密钥管理、节点、RPC、前端供应链 | 自建测试节点和钱包流程 | [15](../chapters/15-account-abstraction-wallets.md)、[17](../chapters/17-node-rpc-infrastructure.md)、[20](../chapters/20-wallet-key-management.md)、[22](../chapters/22-frontend-dns-supply-chain.md)、[33](../chapters/33-signing-path-2026.md) |
 
 选择方法：
 

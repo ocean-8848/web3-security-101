@@ -1,16 +1,18 @@
-start: CAMS.detC (= seg3 end; C 确定性角 clock / die / 两张读写集已放好，开场不空)
-end: CAMS.cloudD (static; = seg5 cam0)
+start: CAMS.proofC (= seg3 end; C 证明角物件已摆好：高度链 / 证明卡 / 阅卷机 / 两台模型机 / 权重哈希 / 沙漏), L0 pans to fieldD
+end: CAMS.defD (static from ~74.6 s)
 
-# seg4 REVIEW
+# ep30 seg4 自审
 
-- 术语卡：4 张：中间 CA@18.96s×3.6s，HSM@23.52s×3.6s，吊销@52.95s×3.6s，外部锚定@73.77s×3.6s（无推迟 / 偏短）
-- hyperframes check：0 error，1 warning（composition_file_too_large，segbase 生成物通病）
-- layout_lint：通过（首轮报 L19 桶铭牌 1/2 重叠 13%，已把"账户 2 · 地域 B"移到桶上方）
-- 镜头：detC → caD(L0) → adminD(L6) → configD(L10) → colludeD(L15) → cloudD(L19)
-- 截图：2 张 contact sheet（11 帧）
+- 术语卡 report：`术语卡 5 张：DePIN@4.38s×3.6s，TEE@33.76s×3.14s，侧信道@37.05s×3.6s，代理转发@42.95s×3.6s，罚没@71.28s×3.6s`
+  - 罚没卡提前到 L14 开头 + 0.6 s（原定在"罚没"一词上，离片尾太近，check 报 line_unread）。
+- `npx hyperframes check`：0 error；warning：composition_file_too_large（segbase 通病）、dead_stretch 23.0–27.2 s（L5 的侧盖 / 私钥 / 标签都在 #cam 里，取样器看不到；快照 25.8 s 确认标签与私钥已出现）。
+- `layout_lint`：版面检查通过。
+- 镜头：proofC → fieldD(L0) → forgeD(L4) → forgeSeamD(L6，段内镜头 = 拆机角 + 焊缝环 ③) → forgeD(L7) → spoofD(L8) → econD(L9) → defD(L11)。
+- 关键画面 L6（32.6 s 快照）：红克隆热点排亮起，焊缝环 ③ 变红虚线，四条红虚线 + 金币从环流向克隆排。
+- 看图：contact sheet ×1 + 单帧 32.6 s ×1。
 
-## 未解决 / 备注
-- D_ADMINCARDS 用 role pauser（绿）印 Org1–3，红色态用叠加的 attacker 卡淡入；服务商小人同理用 attacker 叠加
-- 在线服务器 rack tag 写"在线"（铭牌短），上方标签"在线服务器"
-- cloudD 末帧桶 2 的铭牌放在桶上方，略压住飞入的小机柜顶部，可读
-- 82s 抽帧时"数据为真 ✕"尚未出现（按"不能证明"词时刻弹出），未单独复核
+## 未解决 / 取舍
+- L12 "私钥收进安全芯片"：hsm 在拆机角，defD 镜头里看不到，改为右侧台阶第一层"安全芯片"变绿；吊销列表用"✕ 过期证书"标签代替划线。
+- L13 GPU 应答绿勾：gpuRig 不在 defD 画面里，改为骰子下"随机挑战 ✓"。
+- L14 焊缝环 ③ 变绿发生在画面外（defD 看不到环）。
+- L6 金币沿直线飞向克隆排，红虚线是弧线，二者不完全重合。

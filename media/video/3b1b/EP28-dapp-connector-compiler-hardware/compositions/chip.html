@@ -1,0 +1,166 @@
+<template>
+  <style>
+    @font-face { font-family: "NotoSC"; src: url("assets/fonts/noto-sc.woff2") format("woff2"); font-weight: 100 900; }
+    #root { position: absolute; inset: 0; background: #0f1117; overflow: hidden; }
+    #root svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #root text { font-family: "NotoSC", sans-serif; }
+    #root text.mono, #root tspan.mono { font-family: "JetBrains Mono", "NotoSC", monospace; }
+    #root .h { opacity: 0; }
+    #root .dr { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  </style>
+  <div id="root" data-composition-id="chip" data-duration="63.52" data-width="1920" data-height="1080">
+    <svg viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="c-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#FC6255" /></marker>
+        <marker id="c-ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#8a8f99" /></marker>
+      </defs>
+      <g id="c-all">
+        <!-- 硬件钱包（代码之外 = 紫） -->
+        <g id="c-dev" class="h">
+          <rect x="160" y="200" width="400" height="560" rx="40" fill="#18142a" stroke="#B48EF0" stroke-width="4" />
+          <rect x="200" y="250" width="320" height="200" rx="12" fill="#0f1117" stroke="#B48EF0" stroke-opacity=".6" stroke-width="2" />
+          <text x="360" y="365" font-size="30" fill="#B48EF0" text-anchor="middle">硬件钱包</text>
+          <circle cx="280" cy="560" r="36" fill="none" stroke="#B48EF0" stroke-width="3" />
+          <circle cx="440" cy="560" r="36" fill="none" stroke="#B48EF0" stroke-width="3" />
+          <rect id="c-chipmini" x="300" y="640" width="120" height="80" rx="8" fill="#2a2f3a" stroke="#B48EF0" stroke-width="2" />
+          <text x="360" y="690" font-size="28" fill="#B48EF0" text-anchor="middle">芯片</text>
+        </g>
+
+        <!-- 1. 供应链 -->
+        <g id="c-sup">
+          <g font-size="32" text-anchor="middle">
+            <g class="c-st h"><rect x="720" y="250" width="260" height="100" rx="16" fill="#161a22" stroke="#8a8f99" stroke-width="3" /><text x="850" y="312" fill="#e8e6df">出厂</text></g>
+            <g class="c-st h"><rect id="c-shipr" x="1100" y="250" width="260" height="100" rx="16" fill="#161a22" stroke="#8a8f99" stroke-width="3" /><text x="1230" y="312" fill="#e8e6df">运输途中</text></g>
+            <g class="c-st h"><rect x="1480" y="250" width="260" height="100" rx="16" fill="#161a22" stroke="#8a8f99" stroke-width="3" /><text x="1610" y="312" fill="#e8e6df">收货</text></g>
+          </g>
+          <path class="c-sa dr h" pathLength="1" d="M985 300 H 1092" stroke="#8a8f99" stroke-width="3" fill="none" marker-end="url(#c-ag)" />
+          <path class="c-sa dr h" pathLength="1" d="M1365 300 H 1472" stroke="#8a8f99" stroke-width="3" fill="none" marker-end="url(#c-ag)" />
+          <g id="c-mal" class="h" font-size="30" fill="#FC6255" text-anchor="middle">
+            <text x="1230" y="410">刷进恶意固件</text>
+            <text x="1230" y="455">附上写好的助记词卡</text>
+          </g>
+          <g id="c-supok" class="h">
+            <rect x="720" y="540" width="1020" height="170" rx="18" fill="#13200f" stroke="#83C167" stroke-width="3" />
+            <text x="1230" y="605" font-size="32" fill="#83C167" text-anchor="middle" font-weight="700">只从官方渠道买 · 开机做真伪校验</text>
+            <text x="1230" y="665" font-size="32" fill="#83C167" text-anchor="middle" font-weight="700">助记词在设备上现场生成</text>
+          </g>
+        </g>
+
+        <!-- 2. 普通微控制器 + 读保护 -->
+        <g id="c-mcu" class="h">
+          <rect x="720" y="230" width="440" height="380" rx="18" fill="#161a22" stroke="#8a8f99" stroke-width="3" />
+          <text x="940" y="290" font-size="30" fill="#e8e6df" text-anchor="middle">普通微控制器</text>
+          <text x="940" y="335" font-size="28" fill="#8a8f99" text-anchor="middle">没有独立安全芯片</text>
+          <rect id="c-rdp" x="800" y="380" width="280" height="180" rx="14" fill="none" stroke="#FF9F43" stroke-width="5" />
+          <text id="c-rdpt" x="940" y="590" font-size="28" fill="#FF9F43" text-anchor="middle">读保护</text>
+          <g id="c-seed"><rect x="850" y="430" width="180" height="80" rx="10" fill="#B48EF0" fill-opacity=".2" stroke="#B48EF0" stroke-width="3" /><text x="940" y="482" font-size="30" fill="#B48EF0" text-anchor="middle">闪存：种子</text></g>
+        </g>
+        <!-- 3. 电压故障注入 -->
+        <g id="c-gl">
+          <text id="c-vt" class="h" x="1260" y="250" font-size="28" fill="#8a8f99">供电电压</text>
+          <path id="c-v" class="dr h" pathLength="1" d="M1260 320 H 1480 L 1492 470 L 1506 320 H 1800" stroke="#FF9F43" stroke-width="4" fill="none" />
+          <text id="c-vd" class="h" x="1500" y="520" font-size="28" fill="#FF9F43" text-anchor="middle">瞬间拉低</text>
+          <text id="c-skip" class="h" x="940" y="660" font-size="30" fill="#FC6255" text-anchor="middle" font-weight="700">跳过读保护</text>
+          <g id="c-out" class="h"><rect x="1300" y="580" width="420" height="90" rx="14" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="1510" y="637" font-size="30" fill="#FC6255" text-anchor="middle">导出加密的种子</text></g>
+          <path id="c-outa" class="dr h" pathLength="1" d="M1035 470 C 1150 470, 1200 625, 1292 625" stroke="#FC6255" stroke-width="4" fill="none" marker-end="url(#c-ar)" />
+          <text id="c-15" class="h" x="1510" y="730" font-size="32" fill="#e8e6df" text-anchor="middle">物理接触 · <tspan fill="#FC6255" font-weight="700">15 分钟以内</tspan></text>
+          <text id="c-src" class="h" x="1820" y="1040" font-size="28" fill="#6b6f7a" text-anchor="end">Kraken Security Labs 等研究</text>
+        </g>
+        <!-- 4. PIN 计算与 Passphrase -->
+        <g id="c-pin">
+          <text id="c-pt" class="h" x="720" y="820" font-size="32" fill="#e8e6df">离线猜 PIN 码（示例：4 位数字）</text>
+          <g font-size="44" fill="#e8e6df" class="mono">
+            <text class="c-n h mono" x="720" y="900">10</text>
+            <text class="c-n h mono" x="830" y="900">× 10</text>
+            <text class="c-n h mono" x="990" y="900">× 10</text>
+            <text class="c-n h mono" x="1150" y="900">× 10</text>
+          </g>
+          <text id="c-eq" class="h" x="1310" y="900" font-size="44" fill="#FC6255" font-weight="800">= <tspan id="c-num" class="mono">0</tspan> 种</text>
+          <g id="c-pp" class="h">
+            <rect x="160" y="790" width="480" height="140" rx="18" fill="#13200f" stroke="#83C167" stroke-width="4" />
+            <text x="400" y="850" font-size="32" fill="#83C167" text-anchor="middle" font-weight="700">独立的强 Passphrase</text>
+            <text x="400" y="900" font-size="28" fill="#e8e6df" text-anchor="middle">没有它，派生不出真正的地址</text>
+          </g>
+        </g>
+        <!-- 5. 侧信道 -->
+        <g id="c-sc">
+          <text id="c-sct" class="h" x="720" y="250" font-size="32" fill="#e8e6df">侧信道：测量签名时的功耗 / 电磁辐射</text>
+          <path id="c-tr" class="dr h" pathLength="1" d="" stroke="#FC6255" stroke-width="3" fill="none" />
+          <g id="c-bits" class="h" font-size="28" fill="#FC6255"></g>
+          <text id="c-bt" class="h" x="720" y="620" font-size="30" fill="#FC6255">波形跟着私钥位变 → 逐步推出私钥</text>
+          <path id="c-tr2" class="dr h" pathLength="1" d="" stroke="#83C167" stroke-width="3" fill="none" />
+          <text id="c-se" class="h" x="720" y="860" font-size="32" fill="#83C167" font-weight="700">认证过的安全芯片：随机掩码 · 恒定时间运算</text>
+          <text id="c-se2" class="h" x="720" y="910" font-size="28" fill="#83C167">波形与私钥位无关</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <script>
+    (function () {
+      const C = /*CUES*/{"d": 63.52, "L": [[0.6, 6.02], [6.47, 19.51], [19.96, 27.59], [28.04, 39.68], [40.13, 51.12], [51.57, 62.42]]}/*END*/;
+      const L = C.L, at = (i, f = 0) => L[i][0] + f * (L[i][1] - L[i][0]);
+      const tl = gsap.timeline({ paused: true });
+      const IN = (s, t, d = 0.7, from = {}, to = {}) => tl.fromTo(s, { opacity: 0, ...from }, { opacity: 1, duration: d, ease: "power3.out", ...to }, t);
+      const OUT = (s, t, d = 0.35) => tl.to(s, { opacity: 0, duration: d, ease: "power2.in" }, t);
+      const DRAW = (s, t, d = 0.6) => tl.fromTo(s, { strokeDashoffset: 1, opacity: 0 }, { strokeDashoffset: 0, opacity: 1, duration: d, ease: "power2.inOut" }, t);
+      // 功耗波形：私钥位 = 1 的地方峰更高（示意）
+      const bits = [1, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 1];
+      const W = 90, X0 = 720, Y = 500;
+      let d1 = `M${X0} ${Y}`, d2 = `M${X0} ${Y + 270}`;
+      bits.forEach((b, i) => {
+        const x = X0 + i * W, hgt = b ? 170 : 60;
+        d1 += ` L${x + 20} ${Y} L${x + 35} ${Y - hgt} L${x + 50} ${Y} L${x + W} ${Y}`;
+        d2 += ` L${x + 20} ${Y + 270} L${x + 35} ${Y + 270 - 110} L${x + 50} ${Y + 270} L${x + W} ${Y + 270}`;
+      });
+      document.querySelector("#c-tr").setAttribute("d", d1);
+      document.querySelector("#c-tr2").setAttribute("d", d2);
+      const NS = "http://www.w3.org/2000/svg", bg = document.querySelector("#c-bits");
+      bits.forEach((b, i) => { const t = document.createElementNS(NS, "text"); t.setAttribute("x", X0 + i * W + 35); t.setAttribute("y", 560); t.setAttribute("text-anchor", "middle"); t.setAttribute("class", "mono"); t.textContent = b; bg.appendChild(t); });
+
+      // L0 硬件钱包
+      IN("#c-dev", at(0, 0.05), 0.6, { y: 20 }, { y: 0 });
+      tl.to("#c-chipmini", { stroke: "#FF9F43", strokeWidth: 4, duration: 0.3, repeat: 1, yoyo: true }, at(0, 0.7));
+      // L1 供应链
+      gsap.utils.toArray("#root .c-st").forEach((g, i) => IN(g, at(1, 0.02) + i * 0.12, 0.4));
+      gsap.utils.toArray("#root .c-sa").forEach((p, i) => DRAW(p, at(1, 0.08) + i * 0.12, 0.3));
+      tl.to("#c-shipr", { stroke: "#FC6255", strokeWidth: 5, duration: 0.3 }, at(1, 0.2));
+      IN("#c-mal", at(1, 0.22), 0.4);
+      IN("#c-supok", at(1, 0.6), 0.5, { y: 15 }, { y: 0 });
+      // L2 普通微控制器
+      OUT("#c-sup", at(2, 0), 0.4);
+      IN("#c-mcu", at(2, 0.2), 0.5, { scale: 0.6, svgOrigin: "360 680" }, { scale: 1 });
+      // L3 电压故障注入
+      IN("#c-vt", at(3, 0.0), 0.3);
+      DRAW("#c-v", at(3, 0.05), 0.8);
+      IN("#c-vd", at(3, 0.2), 0.3);
+      tl.to("#c-rdp", { stroke: "#FC6255", strokeDasharray: "20 30", duration: 0.3 }, at(3, 0.3));
+      tl.to("#c-rdpt", { opacity: 0, duration: 0.2 }, at(3, 0.3));
+      IN("#c-skip", at(3, 0.32), 0.3);
+      DRAW("#c-outa", at(3, 0.45), 0.5);
+      IN("#c-out", at(3, 0.55), 0.4);
+      tl.to("#c-seed rect", { stroke: "#FC6255", duration: 0.3 }, at(3, 0.55));
+      IN("#c-src", at(3, 0.4), 0.4);
+      IN("#c-15", at(3, 0.75), 0.4);
+      // L4 PIN 计算 → Passphrase
+      IN("#c-pt", at(4, 0.0), 0.4);
+      gsap.utils.toArray("#root .c-n").forEach((n, i) => IN(n, at(4, 0.12) + i * 0.3, 0.3, { y: 10 }, { y: 0 }));
+      IN("#c-eq", at(4, 0.45), 0.3);
+      const n = { v: 0 }, num = document.querySelector("#c-num");
+      tl.fromTo(n, { v: 0 }, { v: 10000, duration: 1.0, ease: "power2.out", onUpdate: () => { num.textContent = Math.round(n.v).toLocaleString("en-US"); } }, at(4, 0.45));
+      IN("#c-pp", at(4, 0.7), 0.5, { x: -20 }, { x: 0 });
+      tl.to("#c-out rect", { stroke: "#6b6f7a", duration: 0.3 }, at(4, 0.82));
+      tl.to("#c-out text", { fill: "#6b6f7a", duration: 0.3 }, at(4, 0.82));
+      // L5 侧信道
+      OUT(["#c-mcu", "#c-gl", "#c-pin"], at(5, 0), 0.4);
+      IN("#c-sct", at(5, 0.05), 0.4);
+      DRAW("#c-tr", at(5, 0.1), 1.0);
+      IN("#c-bits", at(5, 0.25), 0.4);
+      IN("#c-bt", at(5, 0.32), 0.4);
+      DRAW("#c-tr2", at(5, 0.58), 1.0);
+      IN("#c-se", at(5, 0.62), 0.4);
+      IN("#c-se2", at(5, 0.78), 0.4);
+      tl.to("#c-all", { opacity: 0, filter: "blur(6px)", duration: 0.4, ease: "power2.in" }, C.d - 0.5);
+      window.__timelines["chip"] = tl;
+    })();
+  </script>
+</template>

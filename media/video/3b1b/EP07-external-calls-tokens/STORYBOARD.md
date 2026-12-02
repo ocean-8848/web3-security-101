@@ -1,6 +1,6 @@
 # EP07 外部调用与代币兼容性：对方不按标准出牌时，你的代码怎样（脚本与分镜）
 
-> 来源：《Web3 安全学习手册》第 07 章 [handbook/chapters/07-external-calls-tokens.md](../../07-external-calls-tokens.md)。
+> 来源：《Web3 安全学习手册》第 07 章 [handbook/chapters/07-external-calls-tokens.md](../../../../handbook/chapters/07-external-calls-tokens.md)。
 > 风格：3Blue1Brown 式，深色背景，画面上只放当前要讲的对象，一次引入一个新对象。旁白：微软云希 `zh-CN-YunxiNeural`（edge-tts，语速 +5%，音调 +3Hz）。
 > 成片：`../output/EP07-external-calls-tokens.mp4`（1920×1080，30 fps，7 分 12 秒）＋ `.srt` 字幕。旁白原文在 [narration.json](narration.json)，镜头时间由配音长度决定，见 [cues.json](cues.json)。
 

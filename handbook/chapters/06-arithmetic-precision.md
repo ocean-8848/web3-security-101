@@ -131,7 +131,7 @@ uint256 interest = Math.mulDiv(principal, rateBps, 10_000, Math.Rounding.Floor);
 - 攻击者在一笔批量交换中串联大量小额交换，让每一步的舍入都朝对自己有利的方向累积，操纵池子不变量和 BPT（池子份额）价格。
 - [Balancer 官方复盘](https://medium.com/balancer-protocol/nov-3-exploit-post-mortem-51dcbeb6b020)把根因定位在稳定池 exact-out 交换路径的取整错误，并估算用户资金被盗约 9,480 万美元（事发时估值）。该数字只覆盖 Balancer 部署的池子。
 - 早期分析（[Check Point Research](https://research.checkpoint.com/2025/how-an-attacker-drained-128m-from-balancer-through-rounding-error-exploitation/)）的数字是约 1.28 亿美元。引用时要写明口径。事故涉及多条链上的部署。
-- 教训：舍入误差在**单步**测试中可以忽略，在**可批量、可循环**的路径中会被放大。要对"重复 N 次同一操作"做模糊测试（[27 章](27-audit-testing-workflow.md)）。
+- 教训：舍入误差在**单步**测试中可以忽略，在**可批量、可循环**的路径中会被放大。要对"重复 N 次同一操作"做模糊测试（[31 章](31-audit-testing-workflow.md)）。
 
 ### 3.2 案例：KyberSwap Elastic（2023 年 11 月，以太坊等多链）
 

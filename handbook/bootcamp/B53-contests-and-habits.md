@@ -266,7 +266,7 @@ function test_LocalOnlyHarness() public {
 - [ ] 我的玩具合约只保留了导致漏洞的机制。
 - [ ] 测试同时证明了"漏洞存在"和"修复有效"。
 
-更多方法见 [A08 攻击复现](../assessment/A08-reproduce-attacks.md) 和 [28 事故案例集](../chapters/28-incident-casebook.md)。
+更多方法见 [A08 攻击复现](../assessment/A08-reproduce-attacks.md) 和 [32 事故案例集](../chapters/32-incident-casebook.md)。
 
 ## 10. 如果出错
 
@@ -306,7 +306,7 @@ function test_LocalOnlyHarness() public {
 
 - [B14 如何写发现](B14-writing-findings.md)、[B35 案例方法](B35-case-method.md)
 - [B54 求职与专家之路](B54-expert.md)
-- 主线 [27 审计、测试与开发流程](../chapters/27-audit-testing-workflow.md)
+- 主线 [31 审计、测试与开发流程](../chapters/31-audit-testing-workflow.md)
 - [A02 风险评级与报告](../assessment/A02-risk-rating-reporting.md)、[A07 外部审计与漏洞赏金管理](../assessment/A07-external-audit-bounty.md)
 
 下一章：[B54 求职与专家之路](B54-expert.md)

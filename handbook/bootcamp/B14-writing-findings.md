@@ -178,7 +178,7 @@ LunchPool 的定级过程：
 
 ### 4.3 审计在哪一层
 
-写"范围与假设"时，你要清楚审计覆盖什么、不覆盖什么。审计只是安全流水线上的一个关口，报告写"无高危"不等于协议安全。完整的关口见 [27 章第 2 节](../chapters/27-audit-testing-workflow.md)。运维层的签名流程和前端供应链通常不在合约审计范围内，2025 年 2 月的 Bybit 事件属于这一类（[CertiK 技术分析](https://www.certik.com/blog/bybit-incident-technical-analysis)）。报告仍应提示中心化风险，例如"owner 可以挪走全部资金"。
+写"范围与假设"时，你要清楚审计覆盖什么、不覆盖什么。审计只是安全流水线上的一个关口，报告写"无高危"不等于协议安全。完整的关口见 [31 章第 2 节](../chapters/31-audit-testing-workflow.md)。运维层的签名流程和前端供应链通常不在合约审计范围内，2025 年 2 月的 Bybit 事件属于这一类（[CertiK 技术分析](https://www.certik.com/blog/bybit-incident-technical-analysis)）。报告仍应提示中心化风险，例如"owner 可以挪走全部资金"。
 
 > 💡 注意：中心化风险通常不按"可被利用的漏洞"定级。私人审计常把它写成信息项或单独一节。Code4rena 曾把它放进 QA（见第 3.2 节）。
 
@@ -315,7 +315,7 @@ pdf:  out/LunchPool-report.pdf (595 KB)
 
 - [A02 风险评级与报告](../assessment/A02-risk-rating-reporting.md)
 - [A01 审计方法论](../assessment/A01-methodology.md)、[A04 DeFi 协议审查](../assessment/A04-defi-protocol-review.md)
-- [04 重入](../chapters/04-reentrancy.md)、[27 审计与测试](../chapters/27-audit-testing-workflow.md)
+- [04 重入](../chapters/04-reentrancy.md)、[31 审计与测试](../chapters/31-audit-testing-workflow.md)
 - [T03 发现报告模板](../templates/T03-finding-report.md)
 - [B09 读代码与攻击者思维](B09-reading-code-mindset.md)、[B27 专业审计流程](B27-what-is-audit.md)（阶段 4）、[B53 竞赛与赏金](B53-contests-and-habits.md)（阶段 7）
 - [B25 毕业设计](B25-capstone-minilend.md)

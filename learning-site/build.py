@@ -28,8 +28,11 @@ SITE = dict(
                 + files_in(f'{ROOT}/media/decks/skeuo', 'decks/skeuo/', {'.html', '.woff2', '.webp'})
                 + files_in(f'{ROOT}/media/decks/3b1b', 'decks/3b1b/', {'.html'}))
 
-# Old 合约安全学习手册 chapter ids -> Web3 安全学习手册 ids (same map as handbook/tools/build.mjs ALIASES).
-REMAP = {f'c{i:02d}': f's{j:02d}' for i, j in zip(range(1, 14), [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 27, 28])}
+# Old ids -> current ids (same map as handbook/tools/build.mjs ALIASES).
+# c01-c13: 合约安全学习手册 -> n..
+REMAP = {
+    **{f'c{i:02d}': f'n{j:02d}' for i, j in zip(range(1, 14), [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 31, 32])},
+}
 # Diagrams whose anchor sections were rewritten away (A06 slimmed to a checklist in the Web3 upgrade).
 DROP_DIAG = {'a06'}
 
@@ -97,6 +100,7 @@ def build():
     old, new = s['title']
     assert f'<title>{old}</title>' in html[:8192], s['src']
     html = html.replace(f'<title>{old}</title>', f'<title>{new}</title>', 1)
+    html = html.replace(f'<b>{old}</b>', f'<b>{new}</b>', 1)
     layer = open(os.path.join(HERE, 'src', 'learn.js'), encoding='utf-8').read()
     cfg = open(os.path.join(HERE, 'src', s['config']), encoding='utf-8').read()
     pre = f'const LL_SITE = {json.dumps(s["cfg"], ensure_ascii=False)};\n'

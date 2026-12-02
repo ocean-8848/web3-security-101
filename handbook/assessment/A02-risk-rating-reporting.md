@@ -5,7 +5,7 @@
 > 2. 写出一条让开发者能复现、让管理者能决策的发现报告。
 > 3. 区分"漏洞"与"风险接受"，并为后者建立签字机制。
 >
-> 前置章节：[A01 评估方法论](A01-methodology.md)、[27 审计与测试](../chapters/27-audit-testing-workflow.md)
+> 前置章节：[A01 评估方法论](A01-methodology.md)、[31 审计与测试](../chapters/31-audit-testing-workflow.md)
 > 交互实验：[severity-calculator.html](../interactive/severity-calculator.html) ｜ 模板：[T03 发现报告](../templates/T03-finding-report.md)
 
 ---

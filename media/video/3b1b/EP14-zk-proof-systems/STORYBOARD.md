@@ -1,6 +1,6 @@
 # EP14 ZK 与证明系统：证明对了，钱还是丢了（脚本与分镜）
 
-> 来源：《Web3 安全学习手册》第 14 章 [handbook/chapters/14-zk-proof-systems.md](../../14-zk-proof-systems.md)（最后核对 2026-11-09）。
+> 来源：《Web3 安全学习手册》第 14 章 [handbook/chapters/14-zk-proof-systems.md](../../../../handbook/chapters/14-zk-proof-systems.md)（最后核对 2026-11-09）。
 > 风格：3Blue1Brown 式，深色背景，一次引入一个新对象。旁白：微软云希 `zh-CN-YunxiNeural`（edge-tts，语速 +5%，音调 +3Hz）。
 > 成片：`../output/EP14-zk-proof-systems.mp4`（1920×1080，30 fps，6 分 57 秒）＋ `.srt` 字幕。旁白原文在 [narration.json](narration.json)，镜头时间由配音长度决定，见 [cues.json](cues.json)。
 

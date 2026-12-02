@@ -190,7 +190,7 @@ Build Profile: maxperf
 
 > 💡 注意：本训练营的全部示例输出都在 1.5.1-stable 上实际运行得到。2026-11-10 查询 GitHub，Foundry 已有版本标签 v1.9.0，手册未在该版本上运行。你的版本更新时，输出的格式和 gas 数字会有差别。需要完全一致时，运行 `foundryup --install 1.5.1`。
 
-> ⚠️ 警告：`curl … | bash` 会运行下载的脚本。只对你信任的官方地址这样做。[20 章](../chapters/20-frontend-dns-supply-chain.md) 讲解了供应链攻击。
+> ⚠️ 警告：`curl … | bash` 会运行下载的脚本。只对你信任的官方地址这样做。[22 章](../chapters/22-frontend-dns-supply-chain.md) 讲解了供应链攻击。
 
 ---
 
@@ -293,7 +293,7 @@ Ran 2 test suites in 398.34ms (10.13ms CPU time): 3 tests passed, 0 failed, 0 sk
 
 后面的章节用 `--unlocked` 参数向 `anvil` 发交易。这个参数让本地节点代签，你不需要输入任何私钥。
 
-> ⚠️ 警告：任何网站、私信或"技术支持"要求你提供助记词，都是骗局。详见 [18 钱包与密钥](../chapters/18-wallet-key-management.md) 和 [19 用户诈骗](../chapters/19-user-scams.md)。
+> ⚠️ 警告：任何网站、私信或"技术支持"要求你提供助记词，都是骗局。详见 [20 钱包与密钥](../chapters/20-wallet-key-management.md) 和 [21 用户诈骗](../chapters/21-user-scams.md)。
 
 ---
 
@@ -325,7 +325,7 @@ Ran 2 test suites in 398.34ms (10.13ms CPU time): 3 tests passed, 0 failed, 0 sk
 ## 11. 相关章节
 
 - [01 安全全景](../chapters/01-security-landscape.md)
-- [18 钱包与密钥管理](../chapters/18-wallet-key-management.md)
+- [20 钱包与密钥管理](../chapters/20-wallet-key-management.md)
 - [B53 竞赛与赏金](B53-contests-and-habits.md)
 - 下一章：[B05 第一个合约](B05-first-contract.md)
 

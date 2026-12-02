@@ -5,10 +5,10 @@
 > 2. 用枚举测试证明"不加盐的哈希不是匿名"，并完成一次制裁筛查和 Travel Rule 字段自查。
 >
 > 前置章节：[B66 资金追踪与处置：读交易图、冻结与证据](B66-tracing-privacy-practice.md)（本篇沿用它的地址清单和"置信度"一栏）。
-> 前置知识：完成阶段 0–1（[阶段 1 导读](B07-stage1-guide.md)），建议先完成链下赛道 L1（[L1 导读](B56-offchain-l1-guide.md)）；会运行 `cast` 和 `openssl`；读过 [24 数据与隐私](../chapters/24-data-privacy.md) 第 3–4 节。
+> 前置知识：完成阶段 0–1（[阶段 1 导读](B07-stage1-guide.md)），建议先完成链下赛道 L1（[L1 导读](B56-offchain-l1-guide.md)）；会运行 `cast` 和 `openssl`；读过 [26 数据与隐私](../chapters/26-data-privacy.md) 第 3–4 节。
 > 预计用时：约 1–1.5 小时。
 > 交互实验：[链上去匿名化实验](../interactive/deanonymization-lab.html)
-> 关联章节：[24 数据与隐私](../chapters/24-data-privacy.md)｜[23 合规安全](../chapters/23-custody-exchange-ops.md) 4.1 节｜[25 资金追踪与事后处置](../chapters/25-fund-tracing-response.md)｜[T06 运营安全自查](../templates/T06-ops-security-self-check.md)｜[B66 资金追踪与处置：读交易图、冻结与证据](B66-tracing-privacy-practice.md)
+> 关联章节：[26 数据与隐私](../chapters/26-data-privacy.md)｜[25 合规安全](../chapters/25-custody-exchange-ops.md) 4.1 节｜[27 资金追踪与事后处置](../chapters/27-fund-tracing-response.md)｜[T06 运营安全自查](../templates/T06-ops-security-self-check.md)｜[B66 资金追踪与处置：读交易图、冻结与证据](B66-tracing-privacy-practice.md)
 > 最后核对：2026-11-10（anvil / cast / forge 1.5.1、jq、openssl 3.0.13、node 26 均在本机运行过；下文输出来自真实运行）
 
 > ⚠️ 警告：法律与道德边界。本章的地址、记录和名单都是练习数据，所有命令只在你本机运行。不要用本章方法追踪、标注或公开真实个人的地址。真实事件中的追踪和冻结请求，由受害方、执法机关或其授权的机构发起。
@@ -23,11 +23,11 @@
 
 | 第几步 | 你做什么 | 原理在哪里 | 检查项 |
 |---|---|---|---|
-| 1 | 聚类误判实验 | [24 章 3.3 节](../chapters/24-data-privacy.md) | TRC-10 |
-| 2 | 哈希枚举与加盐承诺 | [24 章 4.5 节](../chapters/24-data-privacy.md) | DAT-10、DAT-13 |
-| 3 | 制裁筛查与 Travel Rule | [23 章 4.2 节](../chapters/23-custody-exchange-ops.md) | CUS-9、CUS-11 |
+| 1 | 聚类误判实验 | [26 章 3.3 节](../chapters/26-data-privacy.md) | TRC-10 |
+| 2 | 哈希枚举与加盐承诺 | [26 章 4.5 节](../chapters/26-data-privacy.md) | DAT-10、DAT-13 |
+| 3 | 制裁筛查与 Travel Rule | [25 章 4.2 节](../chapters/25-custody-exchange-ops.md) | CUS-9、CUS-11 |
 
-> 💡 注意：本章的检查项编号沿用主线章节（TRC-1 至 TRC-10 来自 25 章，DAT 来自 24 章，CUS 来自 23 章），含义与原章一致。
+> 💡 注意：本章的检查项编号沿用主线章节（TRC-1 至 TRC-10 来自 27 章，DAT 来自 26 章，CUS 来自 25 章），含义与原章一致。
 
 ## 2. 第 1 步：去匿名化——聚类会冤枉人
 
@@ -50,7 +50,7 @@
 
 每一行都点"揭示真相"，读"证据清单"里标为"假"的链接。第 1 行的错误来自 CoinJoin（T3）和 OTC 商。第 2 行剩下的错误来自"时间金额"规则：b2 和 f1 被连到 r1。第 4 行窗口太窄，e1 到 r1 的真实关联也丢了。这是精确率和召回率的取舍。
 
-> 💡 注意：启发式结果写进地址清单时，"置信度"一栏写规则名称和参数，例如"时间金额，300 秒 / 1%"。法院采信链上分析时，也有卧底交易等其他证据印证，见 [24 章 5.4 节](../chapters/24-data-privacy.md)。
+> 💡 注意：启发式结果写进地址清单时，"置信度"一栏写规则名称和参数，例如"时间金额，300 秒 / 1%"。法院采信链上分析时，也有卧底交易等其他证据印证，见 [26 章 5.4 节](../chapters/26-data-privacy.md)。
 
 ## 3. 第 2 步：数据最小化——哈希不是匿名
 
@@ -80,7 +80,7 @@ while read e; do [ "$(cast keccak "$e")" = "$COMMIT" ] && echo "命中: $e"; don
 
 输出只有一行 `承诺: 0x746a09b6…`，没有"命中"。没有盐，枚举失败。删除盐以后，承诺无法再关联到这个人。
 
-> 💡 注意：加盐承诺是计算隐藏，不是完美隐藏。盐泄露后可以比对。完整的设计模式和 EDPB 段落号见 [24 章 4.5 节](../chapters/24-data-privacy.md)。本节是工程练习，不是法律意见。
+> 💡 注意：加盐承诺是计算隐藏，不是完美隐藏。盐泄露后可以比对。完整的设计模式和 EDPB 段落号见 [26 章 4.5 节](../chapters/26-data-privacy.md)。本节是工程练习，不是法律意见。
 
 ## 4. 第 3 步：制裁筛查与 Travel Rule 最小演练
 
@@ -99,7 +99,7 @@ req-002 0x0C19Bfc4dF302362f227b0470dd13f2d1fF6e48e 1.0
 
 第一次匹配没有命中。名单是小写，请求是 EIP-55 校验和格式（大小写混合）。筛查前必须统一大小写。这类 bug 会让制裁筛查静默失效（CUS-9）。
 
-2. Travel Rule：服务商之间转账时，要传递发起人和受益人信息（[23 章 4.2 节](../chapters/23-custody-exchange-ops.md)）。用下表检查 req-001 的报文。欧盟 TFR 下服务商之间转账不设最低门槛，所以 3.9 ETH 也要填。
+2. Travel Rule：服务商之间转账时，要传递发起人和受益人信息（[25 章 4.2 节](../chapters/25-custody-exchange-ops.md)）。用下表检查 req-001 的报文。欧盟 TFR 下服务商之间转账不设最低门槛，所以 3.9 ETH 也要填。
 
 | 字段 | 发起人 | 受益人 | 你的报文有吗 |
 |---|---|---|---|

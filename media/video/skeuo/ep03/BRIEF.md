@@ -1,6 +1,6 @@
 # 第 03 章：EVM 与 Solidity 安全基础 · 分镜
 
-全片约 11.4 分钟（不含段间间隔），6 个工程：seg1、seg2、seg3、seg4、seg5a、seg5b（都在 `hf/ep03/` 下）。讲稿 `script.json`，逐句时间见各段 `timing.json`。统一视觉、颜色语义、字号、运动、段首段尾规则见 `../PIPELINE.md` 第 0、4 节和 `../ep29/BRIEF-FULL.md` 第 2、3、5 节，这里不重抄。
+全片约 11.4 分钟（不含段间间隔），6 个工程：seg1、seg2、seg3、seg4、seg5a、seg5b（都在 `hf/ep03/` 下）。讲稿 `script.json`，逐句时间见各段 `timing.json`。统一视觉、颜色语义、字号、运动、段首段尾规则见 `../PIPELINE.md` 第 0、4 节和 `../ep33/BRIEF-FULL.md` 第 2、3、5 节，这里不重抄。
 
 胶囊（`sections`）：① 借来的身份 ② 调用上下文 ③ 存储槽 ④ 八个误解 ⑤ 回滚与Gas。seg5b 属于 ⑤ 的后半段，用小标签"今天能做什么"过渡，不出大标题卡。
 
@@ -53,7 +53,7 @@
 
 已有物件复用：`person`、`laptop`、`browserWin`、`safe`、`checkpoint`、`envelope`、`doc`、`chain`、`key`、`padlock`、`hourglass`、`clock`、`shield`、`magnifier`、`beacon`、`seal`、`hotWallet`。
 
-## 3. 代码卡（每张只放关键 3–6 行，JetBrains Mono，白底墨字（kit 代码卡样式，与 ep29 相同），红色虚线从某一行连到场景物件）
+## 3. 代码卡（每张只放关键 3–6 行，JetBrains Mono，白底墨字（kit 代码卡样式，与 ep33 相同），红色虚线从某一行连到场景物件）
 
 - **卡 A**（seg1 L4、L7；seg5b L1）：
   ```

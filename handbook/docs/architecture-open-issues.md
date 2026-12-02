@@ -2,11 +2,11 @@
 
 | 来源章 | 涉及现有章节 | 问题 | 处理 |
 |---|---|---|---|
-| X04 | 20-frontend-dns-supply-chain.md §5「2025-12 Trust Wallet 扩展」行 | 现有章写“泄露的 GitHub secrets → 发布恶意扩展版本”；X04 独立查证只找到泄露的 Chrome Web Store API key，没有来源把它与 GitHub secrets 联系起来 | 待用户确认后回改 20 章措辞 |
+| X04 | 22-frontend-dns-supply-chain.md §5「2025-12 Trust Wallet 扩展」行 | 现有章写“泄露的 GitHub secrets → 发布恶意扩展版本”；X04 独立查证只找到泄露的 Chrome Web Store API key，没有来源把它与 GitHub secrets 联系起来 | 待用户确认后回改 22 章措辞 |
 | X03 | — | SCP 条件键 `ec2:MetadataHttpTokens` 未能在搜索中确认，发布前需本地测试 | 待测试 |
 | X05 | — | Balancer v2（2025-11）小时级时间线与金额只来自搜索摘要 | 发布前确认或删除 |
-| X10 | 23 / 29 | 2026-10 Binance 事件金额：23/29 章写 $6.34B（Binance）与 63.6–64.3 亿（TRM/Elliptic），X10 未复核；FBI 与 Binance 原文均 403 | 待人工复核 |
-| X15 | — | 前缀 DAT 已被 24 章占用，X15 改用 XDT | 已在简报中记录 |
+| X10 | 25 / 33 | 2026-10 Binance 事件金额：25/33 章写 $6.34B（Binance）与 63.6–64.3 亿（TRM/Elliptic），X10 未复核；FBI 与 Binance 原文均 403 | 待人工复核 |
+| X15 | — | 前缀 DAT 已被 26 章占用，X15 改用 XDT | 已在简报中记录 |
 | X15 | — | GDPR 72 小时、SEC 8-K 四个工作日、NYDFS 72 小时、CloudTrail 日志校验、对象锁合规模式等出自作者知识，未重新抓取官方页 | 发布前核对 |
 | X10/X13/X14 | — | Binance 2026 与 2025 价格事件在 X10、X13、X14 重复出现；Bitget 2026-09 报道金额（约 3.88 亿 vs 交易合计约 3.61 亿）不一致，章内如实标注 | 发布前核对 |
 | X31 | — | 以太坊官方赏金页最高奖金按抓取值写（严重漏洞最高 100 万美元）；有二手来源写 25 万，可能已过时 | 发布前核对官网现行页面 |
@@ -15,7 +15,7 @@
 | X32 | 12-cross-chain-bridges.md | 12 章已用 BRG-1–BRG-8，X32 的检查项从 BRG-9 起；是否把 12 章改前缀待定 | 暂保留 |
 | X32 | — | Linea 2024 排序器停摆案例偏旧；预言机节点运营方本身没有找到合格公开事故，预言机部分靠 Moonwell（消费方失败）支撑 | 若能找到更新案例再换 |
 | X36 | — | SEAL Safe Harbor 上限 100 万美元（SEAL 页）与 Lido 采纳页 200 万美元不同，章内均作示例；发布前核对 SEAL 现行页；DOJ CFAA 2022 政策来自律所转述 | 发布前核对 |
-| X37 | 18-wallet-key-management.md | Trust Wallet v2.68 案例与 18 章摘要重复，X37 换“发布面控制”角度、重新查证；资损 101 链接在 arch/ 下会使 md2data 报 unresolved，章内用纯文字 | 保留 |
+| X37 | 20-wallet-key-management.md | Trust Wallet v2.68 案例与 20 章摘要重复，X37 换“发布面控制”角度、重新查证；资损 101 链接在 arch/ 下会使 md2data 报 unresolved，章内用纯文字 | 保留 |
 | X41 | — | USDC 脱锚最低约 0.88 美元仅媒体口径；Garantex 只作对手方 / 制裁风险案例 | 章内已注明 |
 | X33 | — | Balancer v2 损失估计 9480 万–1.28 亿美元区间；Radiant 与 Safe 对根因有争议；PauseGuardian 合约未编译，cast 命令未对链执行 | 发布前编译 / 运行一次；章内已标注 |
 | X34 | 11-defi-economic-security.md | 稳定币 / RWA 监管：OCC GENIUS 最终规则细节（2026-10 发布、2027-01 生效、两个工作日赎回、5% / 40% 储备限制）来自律所摘要，未读 OCC 原文；Resolv 事件 Blockaid 称“铸造合约漏洞”，11 章等称“服务密钥被控”，章内并列 | 发布前核对 |

@@ -18,8 +18,12 @@ for (const file of files) {
   const src = fs.readFileSync(file, "utf8").split("\n");
   const mod = await import(pathToFileURL(file));
   const rel = path.relative(HF, file);
+  // Library id ENN = the window.KITXNN namespace its runtime-ext.js declares. It is a stable identifier, not a path:
+  // after the 2026-11 renumber some libraries live in a dir with a different number (E31 is in ep19/, E20 in ep22/ …).
+  const rtx = path.join(path.dirname(file), "runtime-ext.js");
+  const ns = fs.existsSync(rtx) && /window\.KITX(\d+)\s*=/.exec(fs.readFileSync(rtx, "utf8"));
   const imp = rel.startsWith("kit/") ? `O`
-    : `E${rel.match(/^ep(\d+)/)[1]}`;
+    : `E${ns ? ns[1] : rel.match(/^ep(\d+)/)[1]}`;
   src.forEach((line, i) => {
     const m = line.match(/^export\s+(?:function\s+(\w+)\s*\(\s*o\b|const\s+(\w+)\s*=\s*\(\s*o\b)/);
     if (!m) return;
@@ -44,7 +48,7 @@ for (const file of files) {
 
 let md = `# 拟物物件目录（自动生成：node tools/catalog.mjs）\n\n选物件只看这份目录和缩略图 \`kit/objects-sheet*.png\`，不要读源码；确定要用哪几个后，再去源码里看那几个函数的参数。\n\n` +
   `调用方式都是 \`名称(origin, opts) → { svg, anchors }\`；\`opts.id\` 必填且同一画面唯一；通用 \`opts.state\` = normal | broken | attacker，\`opts.glow\` 加绿色地光。\n` +
-  `导入：kit 用 \`import * as O from "../../../kit/objects.mjs"\`，第 NN 集的扩展用 \`import * as ENN from "../../../epNN/kit-ext/objects-ext.mjs"\`。\n\n共 ${rows.length} 个。缩略图编号与下表 # 列一致。\n`;
+  `导入：kit 用 \`import * as O from "../../../kit/objects.mjs"\`，各集扩展用 \`import * as ENN from "../../../epMM/kit-ext/objects-ext.mjs"\`（ENN 是物件库编号 = KITXNN，epMM 是它所在目录，见下面每节标题；改号后两者不一定相同）。\n\n共 ${rows.length} 个。缩略图编号与下表 # 列一致。\n`;
 let cur = "";
 rows.forEach((r, k) => {
   if (r.file !== cur) { cur = r.file; md += `\n## ${r.file}（${r.imp}）\n\n| # | 名称 | 说明 | 常用 opts | anchors |\n|---|---|---|---|---|\n`; }

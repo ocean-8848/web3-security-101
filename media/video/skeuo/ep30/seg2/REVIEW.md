@@ -1,20 +1,16 @@
-start: CAMS.hallA (L0 pans to gateB)
-end: CAMS.roninB (static from ~92.1 s; seg3 cam0 = roninB)
+start: CAMS.seamA (= seg1 end; L0 moves to the local cam curveAll)
+end: CAMS.fixB (static from 101.5 s; = seg3 cam0)
 
 # ep30 seg2 自审
 
-- 术语卡 report：术语卡 4 张：许可链@3.58s×3.6s，链码@69.38s×3s，根 CA@72.53s×3s，背书@75.68s×3.6s；注意：根 CA 推迟 2.28s，背书 推迟 1.05s
-- hyperframes check：0 error；警告 = 标题卡副标题停留 1.54 s（segbase 标准标题卡）、8.2–11.2 s 与 52–55 s dead_stretch（已加 bump，仍报；属轻微）、文件行数、音频长度差 0.06 s
-- layout_lint：版面检查通过
-- 看图：2 张拼图（9 帧 + 4 帧）
+- 镜头：seamA → curveAll（局部：curveA + 排队散户）L0–L4 → gradB L5–L12 → honeyB L13–L16 → fixB L17 → gradFix（局部：迁移线 + 修复角）L18 → fixB L19–L20 → abWide（局部：A 特权角 + 焊缝环 ① 到 B 修复角）L21 → fixB（101.5 s 起静止）。
+- 开场把 seamA 看得到的 A 区物件都摆上了（链段、焊缝环 ①（红虚线）、管道、曲线资金、题卡、区牌、坡道、散户、前员工、钥匙、工牌、闪电贷柜台），所以前 2 秒不是空网格。题卡在 L0 淡出。
+- 术语卡 report：`术语卡 5 张：MEV 机器人@14.4s×3.6s，流动性@48.59s×3.6s，蜜罐@74.84s×3.6s，多签@89.62s×3s，时间锁@92.77s×3.6s；注意：时间锁 推迟 2.45s`（因为同一时间只出一张）。
+- hyperframes check：0 个 error。warning 有两条：composition_file_too_large（kit 的通病）和 dead_stretch 62.5–65.6 s（动作都在 #cam 里的 SVG 上，取样器看不到；kit-ext README 写过这个已知问题）。
+- layout_lint：通过。之前 L18 拉到 gradFix 时“时间锁”和“模拟买入加卖出”两个标签重叠，现在这段时间把这两个标签收起来，L19、L20 再弹出。
+- 抽帧（3 张拼图）：A 区开场 / curveAll，狙击机器人冲到坡脚，关键画面（歪池子、跳过的“检查”、本该在这里的灰虚线框、抽向攻击者），蜜罐，gradFix 改道，fixB，abWide 焊缝环变绿，末帧 fixB。
 
-## 实现要点
-- 段首 hallA：按 layout.mjs 摆好 A 区物件（4 机柜 Org1–4 + 绿工牌 + 账本、区块链、解析漏斗、扳道器、证明卡、门禁 + 灰攻击者、哈希签 / 两路签、题卡"风险在哪里？"、区牌）。题卡只写标题，未知 seg1 是否另有三行字。
-- 段内专用镜头：frontB（L8 关键画面：前台 + 工牌堆 + 万能钥匙 + 物业，红虚线框 + "最值得攻击"）、breakB（L9–L12 比方不成立角）、rolesL（L13–L17 资源阶梯靠左，右侧四张入口卡 ck0–ck3）。
-- L5"几家成员共谋"红框圈的是闸机后的四机构铭牌环（gateB 镜头里看不到三名 signer）。
-- Ronin：5 把钥匙叠红色覆盖版淡入，门槛表红液升到 5，事件卡带"公开报道"。
-
-## 未解决 / 待统筹确认
-- hallA 首帧 A 区物件偏小，机柜大多被标题卡挡住；右侧两台机柜在缩略图里只辨认出一台（未逐帧核实）。
-- 门槛表到 5 时顶灯按物件逻辑变绿（BRIEF 写"门槛灯红"），用 flash 强调，没改物件。
-- 账本"翻页"用 bump 代替（ledgerBook 无翻页动画）。
+## 未解决 / 注意
+- seg1 末帧的物件和标签具体长什么样我没看（按要求不读别段），这里的焊缝环红虚线、题卡文字、区牌都是按 BRIEF 重画的，可能和 seg1 有细小差别，靠交叉淡入盖过去。
+- E03 signboard 就算 `blank` 也印着行名“误解 / 事实 / 影响”，所以“卖出税 99%”是用世界标签贴在牌子上面的。
+- L21 的 abWide 镜头倍率约 0.45，A 区的物件看起来小，焊缝环变绿 + 标签能看清。

@@ -5,7 +5,7 @@
 > 本组案例：B36 Uniswap V2 · B38 Aave V3 · B39 Lido stETH 集成 · B40 Safe 多签 · B41 ERC-4626 金库  
 > 交互实验：[逐行源码讲解](../interactive/audit-codewalk.html) ｜ [K 值不变量检查器](../interactive/audit-v2k.html) ｜ [入口 × 检查覆盖矩阵](../interactive/audit-hfmatrix.html)
 
-> 🔗 关联：主线 [03 章](../chapters/03-evm-solidity-basics.md)、[27 章](../chapters/27-audit-testing-workflow.md) ｜ 实验 [逐行讲解](../interactive/audit-codewalk.html)、[K 值检查](../interactive/audit-v2k.html)、[检查覆盖矩阵](../interactive/audit-hfmatrix.html)、[份额换算](../interactive/audit-steth.html)、[多签复核](../interactive/audit-safetx.html)、[取整判定](../interactive/audit-rounding.html) ｜ 评估 [A01](../assessment/A01-methodology.md)、[A04](../assessment/A04-defi-protocol-review.md) ｜ 衔接 [B36](B36-case-uniswap-v2.md)–[B41](B41-case-erc4626.md)
+> 🔗 关联：主线 [03 章](../chapters/03-evm-solidity-basics.md)、[31 章](../chapters/31-audit-testing-workflow.md) ｜ 实验 [逐行讲解](../interactive/audit-codewalk.html)、[K 值检查](../interactive/audit-v2k.html)、[检查覆盖矩阵](../interactive/audit-hfmatrix.html)、[份额换算](../interactive/audit-steth.html)、[多签复核](../interactive/audit-safetx.html)、[取整判定](../interactive/audit-rounding.html) ｜ 评估 [A01](../assessment/A01-methodology.md)、[A04](../assessment/A04-defi-protocol-review.md) ｜ 衔接 [B36](B36-case-uniswap-v2.md)–[B41](B41-case-erc4626.md)
 
 ## 开场：面试官给你 60 行代码
 

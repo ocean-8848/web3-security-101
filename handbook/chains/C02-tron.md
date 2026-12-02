@@ -203,10 +203,10 @@ TRON 是 USDT 转账量最大的链之一。它的链下风险集中在普通用
 
 | 风险 | TRON 上的形态 | 应对 | 详细章节 |
 |---|---|---|---|
-| 地址投毒 | 手续费低，攻击者大量发送粉尘转账，用外观相似的地址污染记录 | 把不请自来的小额入账默认视为可疑；从地址簿取地址 | [19](../chapters/19-user-scams.md) |
-| 权限篡改骗局 | 分发预设多签的助记词，或诱导用户签署权限更新；之后再收"解封费" | Owner 权限变更请求一律中止；客服识别"代付手续费解冻"话术 | 第 4.4 节、[19](../chapters/19-user-scams.md) |
-| 假充值 | 失败但上链的交易被误读为成功 | 检查交易结果字段 | 第 4.2 节、[23](../chapters/23-custody-exchange-ops.md) |
-| 冻结与执法协作 | Tether、TRON、TRM 联合成立 T3 金融犯罪部门，2026 年 5 月称累计冻结 4.5 亿美元以上（自报） | 交易所接入冻结与情报流程 | [25](../chapters/25-fund-tracing-response.md) |
+| 地址投毒 | 手续费低，攻击者大量发送粉尘转账，用外观相似的地址污染记录 | 把不请自来的小额入账默认视为可疑；从地址簿取地址 | [21](../chapters/21-user-scams.md) |
+| 权限篡改骗局 | 分发预设多签的助记词，或诱导用户签署权限更新；之后再收"解封费" | Owner 权限变更请求一律中止；客服识别"代付手续费解冻"话术 | 第 4.4 节、[21](../chapters/21-user-scams.md) |
+| 假充值 | 失败但上链的交易被误读为成功 | 检查交易结果字段 | 第 4.2 节、[25](../chapters/25-custody-exchange-ops.md) |
+| 冻结与执法协作 | Tether、TRON、TRM 联合成立 T3 金融犯罪部门，2026 年 5 月称累计冻结 4.5 亿美元以上（自报） | 交易所接入冻结与情报流程 | [27](../chapters/27-fund-tracing-response.md) |
 
 - 来源：[TRM（TRON 地址投毒）](https://www.trmlabs.com/resources/blog/understanding-address-poisoning-on-the-tron-blockchain)、[SlowMist（恶意多签）](https://slowmist.medium.com/beginners-guide-to-web3-security-risk-of-wallet-being-maliciously-multi-signed-fb5a9269ed87)、[imToken 安全提示](https://support.token.im/hc/en-us/articles/12718931255193-Security-Alert-Beware-of-TRX-Multisig-Scams)、[TRM（T3）](https://www.trmlabs.com/resources/blog/t3-financial-crime-unit-a-model-for-public-private-disruption-in-the-age-of-stablecoins)
 

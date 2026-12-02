@@ -1,6 +1,6 @@
 # EP15 账户抽象与新钱包范式：账户变成合约后，谁在花钱（脚本与分镜）
 
-> 来源：《Web3 安全学习手册》第 15 章 [handbook/chapters/15-account-abstraction-wallets.md](../../15-account-abstraction-wallets.md)（最后核对 2026-11-09）。
+> 来源：《Web3 安全学习手册》第 15 章 [handbook/chapters/15-account-abstraction-wallets.md](../../../../handbook/chapters/15-account-abstraction-wallets.md)（最后核对 2026-11-09）。
 > 风格：3Blue1Brown 式，深色背景，一次引入一个新对象。旁白：微软云希 `zh-CN-YunxiNeural`（edge-tts，语速 +5%，音调 +3Hz）。
 > 成片：`../output/EP15-account-abstraction-wallets.mp4`（1920×1080，30 fps，6 分 17 秒）＋ `.srt` 字幕。旁白原文在 [narration.json](narration.json)，镜头时间见 [cues.json](cues.json)。
 

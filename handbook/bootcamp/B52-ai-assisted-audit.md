@@ -5,11 +5,11 @@
 > 2. 建立"输出必须有证据"的工作流，控制幻觉和保密风险。
 > 3. 识别智能体工具打开陌生仓库时的安全风险。
 >
-> 前置章节：[26 AI × Web3 安全](../chapters/26-ai-web3-security.md)、[B27 专业审计流程](B27-what-is-audit.md)、[B31 工程化](B31-automation-tools.md)
+> 前置章节：[29 AI × Web3 安全](../chapters/29-ai-web3-security.md)、[B27 专业审计流程](B27-what-is-audit.md)、[B31 工程化](B31-automation-tools.md)
 > 交互实验：[不变量模糊测试器](../interactive/audit-fuzz.html) ｜ [风险评级计算器](../interactive/severity-calculator.html)
 > 最后核对：2026-11-09
 
-> 🔗 关联：主线 [26 AI × Web3 安全](../chapters/26-ai-web3-security.md)、[27 审计与测试流程](../chapters/27-audit-testing-workflow.md)、[20 前端与供应链](../chapters/20-frontend-dns-supply-chain.md) ｜ 实验 [模糊测试](../interactive/audit-fuzz.html)、[风险评级](../interactive/severity-calculator.html) ｜ 评估 [A02 定级](../assessment/A02-risk-rating-reporting.md)、[A07 外部审计](../assessment/A07-external-audit-bounty.md)、[A08 复现](../assessment/A08-reproduce-attacks.md)
+> 🔗 关联：主线 [29 AI × Web3 安全](../chapters/29-ai-web3-security.md)、[31 审计与测试流程](../chapters/31-audit-testing-workflow.md)、[22 前端与供应链](../chapters/22-frontend-dns-supply-chain.md) ｜ 实验 [模糊测试](../interactive/audit-fuzz.html)、[风险评级](../interactive/severity-calculator.html) ｜ 评估 [A02 定级](../assessment/A02-risk-rating-reporting.md)、[A07 外部审计](../assessment/A07-external-audit-bounty.md)、[A08 复现](../assessment/A08-reproduce-attacks.md)
 
 ---
 
@@ -155,7 +155,7 @@ flowchart LR
 | 打开仓库即执行 | Claude Code 早于 1.0.111 的版本，可在启动信任对话框之前执行命令（[GHSA-4fgq-fpq9-mr3g](https://github.com/advisories/GHSA-4fgq-fpq9-mr3g)） | 工具保持最新；在隔离环境打开 |
 | 配置窃取数据 | 早于 2.0.65 的版本，可通过恶意环境配置在信任确认前泄露数据（[GHSA-jh7p-qr78-84p7](https://github.com/advisories/GHSA-jh7p-qr78-84p7)） | 工作机不放长期密钥 |
 | 编辑器打开文件夹 | Drift 报告称 VS Code、Cursor 打开文件夹时可能运行代码，并怀疑这是入侵路径之一（[The Block](https://www.theblock.co/post/396361/drift-links-280-million-exploit-to-six-month-social-engineering-op-run-by-suspected-north-korean-actors)） | 待审代码只在一次性虚拟机打开 |
-| MCP 服务器 | 按第三方代码运行，见 [26 章](../chapters/26-ai-web3-security.md) 4.2 节 | 白名单；最小权限 |
+| MCP 服务器 | 按第三方代码运行，见 [29 章](../chapters/29-ai-web3-security.md) 4.2 节 | 白名单；最小权限 |
 
 > ⚠️ 警告：审计员的电脑是高价值目标。待审仓库默认不可信。不要在存放钱包、签名密钥或客户凭证的机器上运行智能体。
 

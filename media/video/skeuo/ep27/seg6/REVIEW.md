@@ -1,20 +1,23 @@
-start: CAMS.methE
-end: CAMS.world (= wide) + end card
+start: CAMS.prepE（= seg5 终点；L0 右移到 userE）
+end: CAMS.world（= CAMS.wide，全集最后一段，结束卡静止）
 
-# ep27 seg6 review
+# ep27 seg6 ⑥ 能冻结哪些 · 自审
 
-- Continuity: cam0 = methE, which is seg5's end preset. The mETH corner (vending "mETH" 0.6, hourglass, knifeSwitch, tower, cmETH coin) and the rest of zone E are placed from layout.mjs, so the first frame is not empty. The labels of the mETH corner are not re-shown, so they may differ from seg5's last frame (the crossfade and title card cover this).
-- Cameras: L0 methE → L1 wide → L2–L9 checkE → L10 world (wide) → end card at LS[11]-0.3 (closing line on screen for about 3.9 s).
-- Wide shot (k 0.115): every wide-shot marking is on the screen layer. That covers the gate flash rings, gate ④'s red dashed "跳过？" box, the eight green ✓ marks, the return dashed curve (`S.curve` via `S.scr("wide", …)`) and the "审计 = 一个关口 · 解读" keyword card. The whole world is placed for the wide shot: the belt B–E, the 8 gates, the zone signs and the main objects of each zone.
-- Deviation: the "改动" cards row uses a local spot `CHG` (front-right of the bench). layout's `E_CHANGES` puts it under the captions in checkE.
-- Deviation: the BRIEF has "审计 = 一个关口" as a world ground label at L10 and the full-pipeline-green beat at L11. The pull to wide moved to L10, with the label as a screen keyword card. At L11 the end card covers the frame, so the wide finale would have been hidden.
-- termCards report: `术语卡 1 张：字节码@19.2s×3.6s`
-- hyperframes check: passed, 0 errors. Remaining warnings:
-  - default title subtitle `line_unread`
-  - `#qz-eq` / `#qz-x` overlap (intentional: the cross is drawn over "=")
-  - "跳过？" at 22 px is below the 28 px type floor
-  - `dead_stretch` 38.99–42.61 s: the magnifier moves inside `#cam`, which the sampler can't see; the snapshot confirms the motion
-  - file size
-- layout_lint: passed.
-- Images viewed: 1 (contact sheet at 2.5, 7.8, 26.5, 34.7, 45.6, 49.8 s).
-- Unresolved: none blocking.
+## 做了什么
+- 世界：石板路 + 红色资金管贯穿全城；A–E 五区主要物件按 shared/layout.mjs 全部摆上（不支持 scale 的用 putW 包一层并换算 anchors），保证 prepE 首帧与全景都不空。
+- B 区五枚主角币（USDT/USDC/BTC/XRP/SOL）放在铸币机前路面，USDT、USDC 旁各一把 padlock。
+- L0–L6 userE：手机授权列表三行逐行划掉（撤销）→ 绿虚线到"全新地址"→ 新助记词 / 新设备；"被盗记录"五行按词逐条揭开；两封信飞向左（发行方 / 交易所官方渠道）；报案回执长出 + 盖章 + "冻结常需执法请求"；追回诈骗者长出、气泡"先付费，帮你追回"、红虚线框 + 红叉。
+- L7–L12 全景（scale 0.10）：所有标记放屏幕层并画大——题卡"发行方冻结能管到哪几种？"；B 区上方五枚大币标记（USDT/USDC 绿 + 锁，BTC/XRP/SOL 红虚线框 + 红叉 +"原生资产 · 没有发行方"，关键画面 L9）；E→B 青蓝虚线"第一批通知 · 不是全部"；A 暂停闸 / 时间锁、E 地址清单 / 值守板四个绿环；资金管 A→B 段绿色粗线 +"大半在出事之前就定了 · 解读"。
+- 结束卡：标题"资金追踪与事后处置"（按统筹指示覆盖 script 长标题），收束句照 BRIEF，"下一集 · AI 与 Web3 安全"；结束卡前 0.2 s 收起全部屏幕标记。
+
+## termCards report
+术语卡 2 张：授权@6.28s×3.6s，助记词@10.02s×3.6s
+
+## 检查
+- `npx hyperframes check`：Check passed，0 error。
+- `layout_lint`：版面检查通过（每 0.5s 一次，共检查到 78.7s）。
+- 看图：3 张（8 帧拼图、41.5s 单帧、3 帧拼图）。
+
+## 未解决 / 备注
+- check 仍有 warning（非 error）：dead_stretch 25.9–29.0s、32.3–36.1s（已加标签闪烁，采样器仍判为静止）；标题副标题 1.5 s 偏短（segbase 固定）；"锁"徽标 18px 低于 28px 字号下限；composition 文件偏大。
+- seg5 终点画面里若有标签或点阵（DOTS_E），本段首帧没有复现，靠交叉淡化 + 标题卡衔接。

@@ -1,17 +1,18 @@
-start: CAMS.tiersE
-end: CAMS.flowE (static from ~L16; zone E, seg6 starts in E on rolesE)
+起始镜头：CAMS.cloudD（= seg4 结尾；三只云桶已放好，L0 右移到 cordaE）
+结束镜头：CAMS.legacyE（= seg6 起点，最后静止）
 
-# ep18 seg5 review
+# seg5 自审
 
-- termCards report: 术语卡 5 张：热钱包@8.63s×3.6s，温钱包@18.26s×3.6s，水位@30.41s×3.6s，风控引擎@62.65s×3.6s，白名单@78.97s×3.6s
-- `npx hyperframes check`: 0 errors. Warnings: composition file size; narration 93.24s vs slot 93.32s; title-card subtitle shown 1.53s (segbase title card); dead_stretch 43.62–46.89s (L10, rack turns red + label + flash are in that window, so the checker still flags it).
-- `layout_lint`: passed.
-- Snapshot: 1 contact sheet (8 frames: 4.5 / 16 / 33 / 45.5 / 53.5 / 69 / 81 / 91.5s).
+- 术语卡 report：术语卡 5 张：公证人@11.52s×3.6s，双花@25.01s×3.6s，拜占庭验证者@50.98s×3.6s，最终确定@82.51s×3.6s，准入@90.93s×3.6s
+- `hyperframes check`：0 error。剩余 warning：标题卡 1.53s 短于阅读下限（segbase 默认标题卡，未改）；文件行数偏大；一处 0.01s 的 rect attr tween 重叠（kit 内部）。
+- `layout_lint`：版面检查通过。
+- 看图：2 张 contact sheet（1/24/33/41/68/82/95/112s；42/97s）。
 
-Shots: L0–L7 on tiersE (users send letters to the hot safe; tier labels; cold dots plus signers with hwWallets; timeLock; HSM; meter fill; hot safe turns attacker; pipe flow plus tollClips). L8–L15 on hsmE (question cards; rack turns attacker; red doc moves into the HSM and the seal stamps while "✓ 私钥不可导出" stays lit; dashed "这里" gap; shield grows; code card B rows 1–3 and 5 with curves). L16–L20 on flowE (doc, ledger, 4-step bar, ticks on the shield, card B row 4, signers plus phone, chain plus magnifier "✓ 一致").
+镜头：cloudD → L0 cordaE → L8 besuE → L15 p2pE → L18 legacyE。
 
-Unresolved / notes:
-- BRIEF says seg5 starts in D and moves to E at L0. The starter's cam0 is tiersE and seg4 has no `ends static` comment, so this segment starts on tiersE as the starter set it. Check this against seg4's end.
-- At flowE, code card B (L16–L19) covers the top of the hot safe and the meter. They are only background there.
-- In L20 the chain and magnifier are small, scaled to 0.45 and 0.6.
-- "用途：大额转出" on the withdrawal slip is illustrative wording.
+## 未解决 / 取舍
+- cordaE 的 fit 较宽，Corda 机柜和柜台偏小但可辨认。
+- L3"只露输入引用"用 doc 只写一行"输入引用" + 标签"非验证型 · 只看输入引用"表示，没有做折页。
+- L4 两次盖章：公章 bump 两次 + 印痕出现再闪烁，随后 doc 变红虚线框 + 红叉。
+- L11 铸币机用 X11.mint 把托盘硬币长满 + 红标签"原生币凭空增加"，没有额外的地面红色硬币点阵。
+- `always-accept` 立牌 w 200，标题横排略超出纸面右上折角，仍可读。

@@ -7,7 +7,7 @@ Run make_deck.py first. Prints the slide list with times; tiles are in slide ord
 import glob, json, os, re, subprocess, sys, tempfile
 
 HF = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DECK = os.path.expanduser('~/Workon/Learning/web3/web3-security-101/handbook/deck')
+DECK = os.path.join(os.path.dirname(os.path.dirname(HF)), 'decks', 'skeuo')  # media/decks/skeuo (chNN = epNN)
 
 ep = sys.argv[1]
 num = re.sub(r'\D', '', ep)

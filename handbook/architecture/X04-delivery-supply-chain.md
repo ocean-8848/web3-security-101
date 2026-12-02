@@ -6,7 +6,7 @@
 > 3. 为合约升级、前端发布和 npm 发布设计各自的发布门禁，并把发布权限与签名权限分开。
 >
 > 适用角色：项目方安全负责人、AppSec 工程师、DevOps / 平台工程师、钱包与交易所的发布负责人。
-> 前置章节：[20 前端、DNS 与供应链](../chapters/20-frontend-dns-supply-chain.md)、[27 审计与测试工作流](../chapters/27-audit-testing-workflow.md)、[X01 安全体系怎么搭](X01-security-program-controls.md)、[X03 生产基础设施安全](X03-production-infra-security.md)
+> 前置章节：[22 前端、DNS 与供应链](../chapters/22-frontend-dns-supply-chain.md)、[31 审计与测试工作流](../chapters/31-audit-testing-workflow.md)、[X01 安全治理与控制矩阵](X01-security-program-controls.md)、[X03 生产基础设施安全](X03-production-infra-security.md)；研发终端防投毒与 AI 编程工具安全见 [X05 研发环境与 AI 编程安全](X05-dev-env-ai-coding-security.md)
 > 交互实验 / 模板：[T04 上线门禁模板](../templates/T04-go-live-gate.md) ｜ 训练营：[B62 前端与供应链实操](../bootcamp/B62-frontend-supply-chain-practice.md)
 > 最后核对：2026-11-23
 
@@ -165,11 +165,11 @@ sequenceDiagram
 | SDL-2 | 默认分支保护：必需评审、禁止强推、敏感路径（`.github/`、部署脚本、合约）设 CODEOWNERS | 单人把恶意代码合入主干 | P0 | 在仓库设置里核对；尝试用普通账号直推主干应被拒绝 |
 | SDL-3 | 提交者与批准者不是同一人；管理员也受规则约束 | 管理员账号失陷后绕过评审 | P1 | 规则集不含管理员绕过；抽查合并记录 |
 | SDL-4 | Secret 扫描：提交前、CI、历史全量三处 | 密钥进入仓库或日志 | P0 | 向测试分支提交一个假密钥，应被拦截 |
-| SDL-5 | SAST、SCA、合约静态分析作为合并门禁 | 已知漏洞模式、已知漏洞依赖 | P1 | 门禁失败时 PR 不能合并 |
-| SDL-6 | 依赖锁定：提交锁文件，CI 用 `npm ci`（或等价命令），生产依赖不使用 `latest`，不从 CDN 动态加载第三方脚本 | "最新版"投毒直接进入产物 | P0 | `grep` 清单；构建时锁文件变化应使 CI 失败 |
+| SDL-5 | 两阶段 SCA + SAST + 合约静态分析 + 许可证审查：PR 扫锁文件、构建后扫镜像与绑定摘要的 SBOM；用 VEX 声明处置非可利用误报；强著佐权（`GPL`/`AGPL`）经法务确认 | 已知漏洞、传递依赖与系统库盲区、因误报关闭门禁、许可证合规风险 | P1 | 门禁失败时 PR 与镜像均不能放行；抽查 VEX 记录与法务审批单 |
+| SDL-6 | 依赖锁定：提交锁文件，CI 用 `npm ci` 或 Python `--require-hashes --only-binary :all:`，锁文件哈希由审核后制品计算，基础镜像按摘要固定，不从 CDN 动态加载第三方脚本 | "最新版"投毒、同版本内容替换、未审核文件被锁进哈希 | P0 | `grep` 清单；构建时锁文件变化或缺少预构建 wheel 应使 CI 失败 |
 | SDL-7 | 新依赖评审 + 新版本冷却期（建议至少 1 天，关键项目 3–7 天） | 刚发布的恶意版本进入构建 | P0 | 检查包管理器配置；尝试安装 1 小时前发布的版本应被拒绝 |
-| SDL-8 | 安装脚本默认禁用，需要的包用白名单 | `preinstall` / `postinstall` 在开发机和 CI 上执行恶意代码 | P0 | 检查 `ignore-scripts` 配置；用一个带安装脚本的测试包验证不执行 |
-| SDL-9 | 依赖经由私有代理 / 镜像，保留可审计的包缓存 | 上游被撤下后无法取证；typosquatting（仿冒包名） | P1 | 构建网络只允许访问代理 |
+| SDL-8 | 安装脚本默认禁用（Node 用 `ignore-scripts`，Python 禁 sdist 源码包），需要的包用白名单 | `preinstall` / `postinstall` 或 Python `setup.py` 在开发机和 CI 执行恶意代码 | P0 | 检查配置；用带安装脚本或源码包的测试包验证构建直接失败 |
+| SDL-9 | 依赖经由企业私有包代理，按内部命名空间（如 `exchange-*`）严格分流、**fail-closed 禁止回退公共源**，保留可审计缓存 | **依赖混淆（Dependency Confusion）**、上游撤包无法取证、仿冒包名 | P0 | 公共源出现同名内部包或私有源缺失时，构建直接报错不查公共源 |
 | SDL-10 | 每次发布生成并留存 SBOM | 事故时无法回答"哪些发布用了受影响的包" | P2 | 任选一个历史版本，能在 10 分钟内查出依赖清单 |
 | SDL-11 | CI 中所有第三方 Action 固定到完整 40 位 SHA；用组织策略强制 | 标签被移动导致任意代码在 CI 里运行 | P0 | 第 6.2 节的 `grep` 脚本；策略开启后未固定的工作流应失败 |
 | SDL-12 | 工作流默认最小权限（`permissions: {}` 起步）；不在 `pull_request_target` 等高权限触发器里运行不可信代码；不把 PR 标题、分支名直接拼进 shell | 外部 PR 窃取密钥或令牌；脚本注入 | P0 | 全库 `grep pull_request_target`；用 `zizmor` 等工作流静态检查工具扫描 |
@@ -180,11 +180,15 @@ sequenceDiagram
 | SDL-17 | 部署端强制验证摘要或证明，不通过不部署 | 发布环节之后的替换 | P1 | 给部署端一个被改过的文件，应拒绝 |
 | SDL-18 | 发布权限与签名权限分离；发布者不能批准自己的发布 | 单点失陷即整条链失陷 | P0 | 画权限矩阵（第 3.3 节），检查无人同时持有两项 |
 | SDL-19 | 合约发布门禁：审计与修复复核、不变量测试、测试网演练、部署后字节码校验 | 未经验证的代码上线 | P0 | 第 6.5 节的校验脚本；门禁记录 |
-| SDL-20 | 升级走多签 + 时间锁；升级提案做独立解码 | 单个密钥改合约；盲签 | P0 | 链上读取时间锁延迟和多签门槛；对照 [29 签名路径](../chapters/29-signing-path-2026.md) |
+| SDL-20 | 升级走多签 + 时间锁；升级提案做独立解码 | 单个密钥改合约；盲签 | P0 | 链上读取时间锁延迟和多签门槛；对照 [33 签名路径](../chapters/33-signing-path-2026.md) |
 | SDL-21 | 前端发布：SRI、CSP、域名与注册商锁、CDN 与存储写权限审批、线上哈希巡检 | 页面被替换却无人发现 | P0 | 第 6.6 节的巡检脚本；注册商后台核对锁状态 |
 | SDL-22 | 开发者终端：硬件密钥 MFA、不在笔记本长期保存云会话、运行不可信项目必须在隔离环境、离职回收清单含 npm 与注册商 | 会话令牌被偷；离职账号被利用 | P0 | 抽查终端基线；检查离职回收清单是否覆盖所有发布相关账号 |
 | SDL-23 | 发布后监控与回滚演练 | 发布出错后无法快速撤回 | P1 | 每季度演练一次回滚，记录耗时 |
-| SDL-24 | 供应链事件手册：令牌轮换、撤销包版本、公告模板、取证步骤 | 事故时临场混乱 | P1 | 桌面推演一次（第 10 节） |
+| SDL-24 | 供应链事件手册：恶意依赖立即停构建并轮换安装任务可读的全部令牌、撤销包版本、公告模板、取证步骤 | 事故时临场混乱或漏轮换被盗凭证 | P1 | 桌面推演一次（第 10 节） |
+| SDL-25 | Python 双阶段离线 wheel 安装：准备任务只连包代理下载已审核 wheel，构建任务无外网仅从本地目录安装 | 依赖混淆与源码包构建脚本执行、构建期外连渗出 | P0 | 检查双阶段 CI 脚本与构建器出站策略；无 wheel 时构建失败转人工 |
+| SDL-26 | SLSA v1.2 in-toto 准入逐字段核对契约：强校验 `subject.digest`/`predicateType`/`buildType`/`externalParameters` 与 `signer`+`builder.id` 配对，发布批准绑定 `(image_digest, target_env)`，验证器故障 fail-closed | 跨仓库真实证明冒用、未登记参数注入、镜像标签被改指 | P1 | 用 5 类负向样本（缺证明、跨仓证明、错 `builder.id`、多余参数、错摘要）验收均被拒 |
+| SDL-27 | 准入策略上线治理：先审计模式运行 2 周再强制拦截；限期应急例外（摘要+命名空间+≤24h+安全负责人批准）；部署后读回线上 Pod 摘要对账 | 误拒逼出全局跳过标签、应急例外长期残留、运行时摘要漂移 | P1 | 查审计转强制记录、例外台账与部署后摘要读回告警日志 |
+| SDL-28 | NIST SSDF（SP 800-218 RV.1–RV.3）漏洞分级修复 SLA（互联网可达严重 3 天、其他严重/高危 14 天、中危 30 天，自测试完成起算）与补偿控制 | 高危依赖长期不修、例外无缓解措施裸奔 | P1 | 抽查近 90 天漏洞工单修复时长与例外审批（含 WAF/限速/功能开关） |
 
 ---
 
@@ -364,7 +368,45 @@ minimumReleaseAge: 1440      # 单位：分钟；1440 = 1 天。pnpm 10.16 起�
 - 冷却期不会阻止安装脚本。所以 SDL-7 和 SDL-8 要一起做。
 - 紧急安全修复要有绕过流程（例如一次性设置 `--min-release-age=0`），并记录审批人。
 
-签名与验证（示例）。CI 内生成来源证明后，下游用命令验证。以下用 GitHub 自带的证明命令和 Sigstore 的 cosign。
+#### 依赖混淆防护与 Python 双阶段离线 wheel 安装（SDL-9、SDL-25）
+
+**依赖混淆（Dependency Confusion）**：当构建工具同时查询私有仓库和公共源并按版本号取高者时，攻击者在公共源发布与内部包同名的高版本恶意包，诱使构建机下载并执行安装脚本。
+
+企业私有包代理必须按包名命名空间严格分流（本手册示例：内部包统一前缀 `exchange-*`）：
+
+1. 内部命名空间（`exchange-*`）只路由到私有仓库；**私有源找不到时必须 fail-closed 直接报错，严禁回退公共源**。
+2. 外部开源包经安全与许可证审核后进入内部镜像库，构建执行器只允许连接包代理，禁止直连公网源。
+3. 基础镜像按 `@sha256:` 摘要引用，第三方 CI 插件按完整 40 位提交哈希固定；它们不在应用 SBOM 内，同样能改写产物。
+
+> ⚠️ 警告：最常见的配置错误，是“为了构建不失败”把包代理配成“私有源未命中则回退公共源”。这会直接重新打开依赖混淆入口。
+
+对 Python 服务，采用**双阶段离线 wheel 安装**（业界通用做法，参考 pip `Secure installs` 文档），杜绝源码包（sdist）在构建机上执行 `setup.py`：
+
+```bash
+# 阶段 1（依赖准备任务）：只连企业包代理，按锁文件下载预构建 wheel
+pip download --require-hashes --only-binary :all: \
+  --index-url "$PKG_PROXY_URL" -r requirements.lock -d wheels/
+
+# 阶段 2（构建任务）：全新且禁止外连的执行器，仅从本地目录离线安装
+pip install --require-hashes --only-binary :all: \
+  --no-index --find-links wheels/ -r requirements.lock
+```
+
+要点：
+
+- `--require-hashes` 要求每个依赖固定精确版本与内容哈希；**锁文件哈希必须从审核过的制品计算**，绝不能对未经审核的自动下载结果直接生成哈希，否则会把恶意内容一起锁定。
+- `--only-binary :all:` 显式禁止安装源码发行包（sdist/tarball），消除安装期脚本执行路径；若某依赖缺少 wheel，构建必须失败并转人工审核，禁止自动回退源码构建。
+- `--no-index` 禁用在线索引；该参数拦不住构建脚本主动发起网络请求，因此必须由构建执行器的网络策略强制阻断出站。
+
+#### 两阶段 SCA、VEX 声明与许可证审查（SDL-5）
+
+1. **两阶段扫描**：代码评审（PR）阶段扫描锁文件（覆盖直接依赖与传递依赖）；镜像构建完成后再扫描实际镜像（补齐操作系统层库），并产出绑定镜像摘要的 SBOM。
+2. **VEX（Vulnerability Exploitability eXchange，漏洞可利用性声明）**：SCA 误报过多时团队容易直接关闭阻断门禁。当扫描报出的漏洞经确认不影响当前服务（例如受影响函数未被调用或运行环境不满足触发条件），用标准化 VEX 声明记录依据、结论与有效期，精准豁免该条告警而不关闭门禁。
+3. **开源许可证审查**：依赖准入同步扫描许可证类型，遇到 `GPL`、`AGPL` 等强著佐权（Copyleft）组件时自动拦截，须法务确认分发与使用方式后再决定是否引入。
+
+#### 签名与 SLSA v1.2 in-toto 准入核对契约（SDL-16、SDL-17、SDL-26、SDL-27）
+
+CI 内生成来源证明后，下游用命令或集群准入控制器核对。以下先给出 CLI 验证示例（GitHub Artifact Attestation 与 Sigstore cosign），再给出生产集群的 SLSA v1.2 逐字段准入契约。
 
 ```bash
 # 示例 1：验证 GitHub Artifact Attestation，并限定产生它的仓库和工作流
@@ -386,11 +428,77 @@ cosign verify-blob \
 
 > 💡 注意：cosign v3 默认使用"bundle"格式，签名时需要指定 `--bundle`；旧的证书与签名分离参数被标记为弃用（[Sigstore 博客](https://blog.sigstore.dev/cosign-3-0-available/)）。验证时把身份写成宽松的正则等于没验证：一定要写死预期的身份。
 
-SLSA（Supply-chain Levels for Software Artifacts）：一套按等级描述供应链完整性的规范。截至 2026 年公开资料，当前版本是 v1.2，2025 年 11 月发布，新增了"源码轨道"（Source Track），与 v1.1 向后兼容（[SLSA 公告](https://slsa.dev/blog/2025/11/announce-slsa-v1.2)）。构建轨道的 L1 到 L3 大致对应"有来源证明"、"由托管平台构建并签名"、"构建环境隔离、不可被其他构建篡改"。精确要求以 [slsa.dev](https://slsa.dev/spec/v1.2/) 为准。
+SLSA（Supply-chain Levels for Software Artifacts）：一套按等级描述供应链完整性的规范。截至 2026 年公开资料，当前版本是 **v1.2**（2025 年 11 月发布，[SLSA 公告](https://slsa.dev/blog/2025/11/announce-slsa-v1.2)），构建轨道（Build Track）与源码轨道（Source Track）两条线独立演进，并与 v1.1 向后兼容：
+
+- **Build L1**：存在来源证明。
+- **Build L2**：由托管构建平台生成并签名，防构建后篡改。
+- **Build L3**：各次构建隔离、签名私钥不对用户定义步骤开放，防构建中篡改（即便依赖混淆脚本在执行器里运行，也拿不到签名私钥）。
+
+> ⚠️ 警告：按 SLSA v1.2 公开规范，**Build L3 不覆盖源码完整性**（获批源码里若含恶意逻辑，可信平台仍会签发合法证明；源码侧须另配提交签名、双人评审、预提交机密扫描、开发者终端 EDR 与磁盘加密），**也不强制要求无网络的封闭构建（Hermetic Build）**（构建器出站限制与依赖锁定是追加控制）。构建平台控制面的管理权限应按 [X03](X03-production-infra-security.md) 的"共同控制点"保护。
+
+生产部署清单按摘要引用镜像（`registry.internal/order-query@sha256:<D的摘要>`）。镜像 `D` 的 in-toto 来源证明（本手册示例，签名封装从略）如下：
+
+```json
+{
+  "subject": [
+    { "name": "registry.internal/order-query", "digest": { "sha256": "<D的摘要>" } }
+  ],
+  "predicateType": "https://slsa.dev/provenance/v1",
+  "predicate": {
+    "buildDefinition": {
+      "buildType": "<平台登记的构建模板URI>",
+      "externalParameters": {
+        "repository": "exchange/order-query",
+        "ref": "refs/heads/main",
+        "workflow": "build.yml"
+      },
+      "resolvedDependencies": [
+        { "uri": "git+exchange/order-query@refs/heads/main", "digest": { "gitCommit": "<提交C>" } }
+      ]
+    },
+    "runDetails": {
+      "builder": { "id": "<认可的构建平台ID>" }
+    }
+  }
+}
+```
+
+集群准入控制器（与 [X03 第 6.4 节](X03-production-infra-security.md) 衔接）按以下契约逐字段核对：
+
+| 字段 | 含义 | 准入核对规则 |
+|---|---|---|
+| `subject.digest` | 证明绑定的目标制品 | 严格等于待部署镜像 `D` 的 `sha256` 摘要 |
+| `predicateType` | 声明类型标识 | 等于平台登记的 `/provenance/v1` 类型；**SLSA v1.2 规范保留 `/provenance/v1`，不改为 `v1.2`**（公开事实） |
+| `buildType` | 构建模板 URI | 等于本服务登记的构建模板 |
+| `externalParameters` | 调用方传入的顶层参数 | **逐项精确匹配期望值，出现任何未登记字段即拒绝**（Build L3 要求外部参数完整） |
+| `resolvedDependencies` | 构建中实际解析的制品与摘要 | 核对源码引用解析为提交 `C`；其余条目**仅作尽力而为（best-effort）的事后追溯，绝不作为放行白名单**（可能漏记构建期下载的文件） |
+| `runDetails.builder.id` | 受信任构建平台及运行模式 | 在认可清单内，且**必须与 `signer` 签名身份配对核对**；自托管执行器（self-hosted runner）安全属性不同，须使用独立的 `builder.id` |
+
+> 💡 注意：只验"签名有效"而不把 `signer` 与 `builder.id`、目标仓库配对，攻击者可拿可信平台为其他仓库签发的真实证明冒充合法发布。期望值清单、准入规则与受信任签名者清单由平台与安全团队共同维护，申请部署的人无权修改。
+
+**准入上线与运行治理（SDL-27，本手册示例）：**
+
+1. **发布批准绑定**：发布负责人审批必须同时绑定 `(image_digest, target_env)`，防止把已批准用于测试环境的摘要直接部署到生产，或把标签改指为未批准摘要 `D'`。
+2. **两周审计模式灰度**：新准入规则先以审计模式（Audit，只记录不拦截）运行 **2 周**，清理误报后再切强制拦截（Enforce），避免首次误拒逼出全局跳过标签。
+3. **限期应急例外**：紧急故障绕过必须限定单个镜像摘要、单个命名空间、最长 **24 小时** TTL 与明确责任人，由安全负责人批准并到期自动失效。
+4. **部署后摘要读回**：每次部署完成后，发布系统从集群读回实际运行 Pod 的镜像摘要，与批准记录逐一比对存档，不符立即触发 P1 告警。
+5. **验证器故障 fail-closed**：当来源证明验证服务不可用时，准入控制器**拒绝新部署、保留现有运行版本**；短暂发版暂停优于放行来源不明的镜像。
+
+#### NIST SSDF 漏洞分级修复 SLA 与恶意依赖响应（SDL-24、SDL-28）
+
+按 **NIST SP 800-218（SSDF v1.1）RV.1–RV.3**（公开事实），团队须持续识别漏洞、按风险优先级修复并分析根因。漏洞公告经 SBOM 映射到具体镜像摘要与运行实例，**修复以新摘要部署到生产为完成**。
+
+| 漏洞级别 | 入库 / 发布门禁 | 修复 SLA（自修复版本完成测试起算，本手册示例） | 超期例外条件 |
+|---|---|---|---|
+| 互联网可达的严重漏洞 | 阻断入库与发布 | **3 天** | 须业务负责人 + 安全团队共同批准限期例外，并落地补偿控制（WAF 规则、限速或功能开关关闭） |
+| 其他严重与高危漏洞 | 阻断入库与发布 | **14 天** | 同上 |
+| 中危漏洞 | 记录跟踪 | **30 天**（与香港证监会 VATP 12.12(f) 测试完成后 1 个月内补丁要求对齐） | 书面延期说明与复核日期 |
+
+**恶意依赖应急处置（区别于普通 CVE）：** 一旦确认引入投毒包，不走常规修复排期——立即① 停止受影响流水线构建，② **轮换安装任务在运行期间可读到的全部令牌与凭证**，③ 按日志追查窗口期内的异常访问与产物上传。
 
 ### 6.5 示例：合约发布门禁与部署后校验
 
-合约发布的门禁以 [27 章](../chapters/27-audit-testing-workflow.md) 的八个关口为基础。本节只写"发布这一步"需要的运营控制。
+合约发布的门禁以 [31 章](../chapters/31-audit-testing-workflow.md) 的八个关口为基础。本节只写"发布这一步"需要的运营控制。
 
 ```mermaid
 stateDiagram-v2
@@ -409,8 +517,8 @@ stateDiagram-v2
 
 **读图要点：**
 
-- "独立解码"是 [29 章](../chapters/29-signing-path-2026.md) 的结论落到发布流程里：提案的字节码和调用数据由第二个人在另一台设备上解码比对。
-- 时间锁期间，监控系统和社区有机会发现问题并取消。这个窗口的长度是权衡：越长越安全，越不利于应急修复。很多协议为紧急暂停保留一条单独的、权限更窄的快速通道，见 [X33](X33-defi-project-ops.md)。
+- "独立解码"是 [33 章](../chapters/33-signing-path-2026.md) 的结论落到发布流程里：提案的字节码和调用数据由第二个人在另一台设备上解码比对。
+- 时间锁期间，监控系统和社区有机会发现问题并取消。这个窗口的长度是权衡：越长越安全，越不利于应急修复。很多协议为紧急暂停保留一条单独的、权限更窄的快速通道，见 [X28](X28-defi-project-ops.md)。
 - 局限：时间锁只能拦住"已排队的恶意升级"。如果多签的签名人被欺骗，批准了恶意提案，时间锁仍然会让它如期执行。
 
 部署后校验脚本（示例，使用 Foundry 的 `cast`）：
@@ -445,7 +553,7 @@ echo "发布后校验通过"
 
 ### 6.6 示例：前端发布门禁与线上巡检
 
-前端是用户读到的合约（见 [20 章](../chapters/20-frontend-dns-supply-chain.md)）。发布门禁包含三层：
+前端是用户读到的合约（见 [22 章](../chapters/22-frontend-dns-supply-chain.md)）。发布门禁包含三层：
 
 1. **构建时**：产物里每个外部脚本都带 SRI（子资源完整性，Subresource Integrity，浏览器校验脚本哈希）；CSP（内容安全策略，Content Security Policy）限制脚本来源。
 2. **发布时**：发布 job 只能写指定存储桶；CDN 配置、DNS、注册商由另一套账号和审批管理；注册商和 DNS 开启变更锁。
@@ -461,7 +569,7 @@ while read -r EXPECTED PATH_; do
   ACTUAL=$(curl -fsS "$BASE/$PATH_" | openssl dgst -sha384 -binary | openssl base64 -A)
   if [ "$ACTUAL" != "$EXPECTED" ]; then
     echo "ALERT: $PATH_ 与发布清单不一致" >&2
-    # 这里接入值班告警（见 X05），并触发暂停前端 / 通知签名人
+    # 这里接入值班告警（见 X07），并触发暂停前端 / 通知签名人
     exit 2
   fi
 done < release-manifest.txt
@@ -499,10 +607,13 @@ Content-Security-Policy: default-src 'self'; script-src 'self' 'sha384-<构建�
 | 固定率 | 已固定到 SHA 的 Action 引用占比 | 100% |
 | 长期令牌数 | 仓库和组织里长期云密钥、npm 令牌的数量 | 0 |
 | 构建 job 的发布权限数 | 构建 job 持有的写生产权限数量 | 0 |
-| 签名覆盖率 | 有来源证明的生产发布占比 | 100%（标准档） |
+| **SBOM 覆盖率**（月度供应链 KPI） | 附带摘要绑定 SBOM 的生产制品占比 | 100% |
+| **签名制品占比**（月度供应链 KPI） | 携带有效签名与来源证明的生产发布占比 | 100%（标准档） |
+| **目标 SLSA 构建等级占比**（月度供应链 KPI） | 达到目标 SLSA Build 等级（如 L3）的核心制品比例 | 逐季提升至 ≥ 95% |
+| **VEX 回传时效**（月度供应链 KPI） | 从漏洞公告发布到给出本服务受影响结论（VEX）的平均时间 | 严重/高危 ≤ 24 小时（示例） |
 | 线上哈希偏差次数 | 巡检发现线上与清单不一致的次数 | 0；非 0 必须有工单 |
 | 新依赖评审时长 | 从提出新依赖到评审完成 | 3 个工作日内（示例） |
-| 紧急绕过次数 | 冷却期、审批的紧急绕过 | 每次有记录；趋势下降 |
+| 紧急绕过次数 | 冷却期、审批与准入例外的紧急绕过 | 每次有记录；趋势下降 |
 
 ### 7.2 告警
 
@@ -514,9 +625,10 @@ Content-Security-Policy: default-src 'self'; script-src 'self' 'sha384-<构建�
 | 令牌异常使用 | 云或注册表日志里，发布角色从未见过的 IP 调用 | P1 | 撤销会话，轮换 |
 | 线上哈希不一致 | 第 6.6 节巡检失败 | P1 | 暂停前端、通知签名人、保全证据 |
 | 时间锁出现新排队操作 | 链上事件 `CallScheduled` | P1 | 核对是否对应一个已批准的发布 |
+| 运行中出现未批准摘要或准入策略被改 | 部署后 Pod 摘要读回不符批准记录，或准入策略发生变更 | P1 | 冻结相关部署身份，核实镜像来源并准备回滚 |
 | 包的新版本无来源证明 | 依赖或自家包的新版本缺少以前有的证明 | P2 | 视为可疑，暂不升级（pnpm 的 `trustPolicy` 等机制可以辅助，以官方文档为准） |
 
-告警的完整分级和值班升级，见 [X05 检测与响应工程](X05-detection-response-engineering.md)。
+告警的完整分级和值班升级，见 [X07 检测与响应工程](X07-detection-response-engineering.md)。
 
 ### 7.3 季度节奏
 
@@ -549,7 +661,7 @@ Content-Security-Policy: default-src 'self'; script-src 'self' 'sha384-<构建�
 
 - **经过**：美国 FBI 称，约 2025 年 2 月 21 日，加密交易所 Bybit 被盗约 15 亿美元（事发时估值），并将该活动归因于朝鲜的 TraderTraitor（[FBI 公告](https://www.ic3.gov/psa/2025/psa250226)）。多家来源（Safe 与 Mandiant 的调查，经媒体转述）称：Safe{Wallet} 一名开发者的 macOS 电脑，因运行了冒充开源贡献者发来的恶意 Docker Python 项目而失陷；攻击者劫持了该开发者仍然有效的 AWS 会话令牌，绕过了 MFA；之后修改了托管在 AWS S3 上的前端 JavaScript。Sygnia 称恶意脚本在攻击前约两天就已上传。Bybit 方面未发现自身基础设施被入侵的证据（[CryptoSlate 转述 Safe 调查](https://cryptoslate.com/safes-internal-investigation-reveals-developers-laptop-breach-led-to-bybit-hack/)、[Elastic Security Labs 分析](https://www.elastic.co/security-labs/bit-bybit)）。各来源对具体日期略有出入，细节以 Safe 的官方复盘为准。
 - **绕过了哪条控制**：SDL-22（不可信项目没有隔离、会话令牌可被开发机恶意软件直接使用）；SDL-15 与 SDL-18（一台开发者终端的会话就能写生产存储桶，没有"发布需要第二人批准"）；SDL-21（线上前端文件没有哈希巡检）；SDL-20（签名人信任页面显示，没有独立解码）。
-- **教训**：多签的安全取决于签名人"看到"的内容，而"看到"的内容来自前端。发布路径上任何一个人的终端，都是链上资金的入口。详细的攻击链与签名路径防御见 [20 章](../chapters/20-frontend-dns-supply-chain.md) 和 [29 章](../chapters/29-signing-path-2026.md)。完整复盘见《Web3 行业安全资损 101》。
+- **教训**：多签的安全取决于签名人"看到"的内容，而"看到"的内容来自前端。发布路径上任何一个人的终端，都是链上资金的入口。详细的攻击链与签名路径防御见 [22 章](../chapters/22-frontend-dns-supply-chain.md) 和 [33 章](../chapters/33-signing-path-2026.md)。完整复盘见《Web3 行业安全资损 101》。
 
 ### 8.4 chalk 与 debug 等 npm 包：维护者被钓鱼（2025 年 9 月）
 
@@ -617,7 +729,11 @@ Content-Security-Policy: default-src 'self'; script-src 'self' 'sha384-<构建�
 - [ ] **SDL-21** 前端有 SRI 与 CSP；注册商与 DNS 开启变更锁；CDN 与存储写权限有审批；线上哈希巡检在运行。
 - [ ] **SDL-22** 开发者与发布人员使用硬件密钥 MFA；不可信项目在隔离环境运行；离职回收清单覆盖 npm、注册商、商店、云。
 - [ ] **SDL-23** 每季度有一次回滚演练和耗时记录。
-- [ ] **SDL-24** 有供应链事件手册；做过一次桌面推演。
+- [ ] **SDL-24** 有供应链事件手册（含恶意依赖停构建与轮换安装任务全部可读令牌）；做过一次桌面推演。
+- [ ] **SDL-25** 企业包代理对内部命名空间（如 `exchange-*`）fail-closed 不回退公共源；Python 采用双阶段离线 wheel 安装并禁用 sdist 源码包。
+- [ ] **SDL-26** 准入控制执行 SLSA v1.2 in-toto 逐字段核对（`externalParameters` 严格精确匹配并拒未登记字段、`resolvedDependencies` 仅追溯、`signer` 与 `builder.id` 配对），发布批准绑定 `(image_digest, target_env)`，验证器故障 fail-closed。
+- [ ] **SDL-27** 新准入策略先经过 2 周审计模式灰度；应急例外限定摘要、命名空间与 ≤ 24 小时并经安全负责人批准；部署后读回线上 Pod 摘要比对存档。
+- [ ] **SDL-28** 落实两阶段 SCA、VEX 声明、强著佐权（`GPL`/`AGPL`）法务审查及 NIST SSDF 分级补丁 SLA（3/14/30 天），并按月跟踪 4 项供应链 KPI。
 
 **把检查结果写进报告：**
 
@@ -628,6 +744,8 @@ Content-Security-Policy: default-src 'self'; script-src 'self' 'sha384-<构建�
 | SDL-11、12、13 | `grep` 输出、组织策略截图、工作流静态检查结果 | 高 | CI/CD 加固 |
 | SDL-14、15、18 | 密钥清单、环境设置、权限矩阵 | 高 | 发布权限 |
 | SDL-16、17 | 验证命令输出、拒绝部署的测试记录 | 中 | 签名与证明 |
+| SDL-25、26、27 | 包代理分流测试、Python 离线构建日志、5 类负向准入拒绝记录、部署后摘要读回日志 | 高 | 依赖分流与准入契约 |
+| SDL-28 | 两阶段 SCA/SBOM 报告、VEX 记录、许可证审批单、漏洞 SLA 统计与月度 KPI 看板 | 中 | 漏洞与合规治理 |
 | SDL-19、20 | 发布清单、校验脚本输出、链上读数 | 高 | 合约发布 |
 | SDL-21 | 响应头、注册商锁截图、巡检日志 | 高 | 前端发布 |
 | SDL-22 | 终端基线报告、离职清单 | 高 | 开发者终端 |
@@ -660,7 +778,7 @@ Content-Security-Policy: default-src 'self'; script-src 'self' 'sha384-<构建�
 2. 把第 6.5 节的校验脚本接入合约发布流程，并和 [T04](../templates/T04-go-live-gate.md) 结合。
 3. 做一次供应链桌面推演（见第 13 节练习 3）。
 4. 做一次回滚演练，记录耗时。
-5. 向管理层汇报：指标（第 7.1 节）、未关闭风险、下季度计划。检测和度量见 [X05](X05-detection-response-engineering.md)、[X06](X06-resilience-validation.md)。
+5. 向管理层汇报：指标（第 7.1 节）、未关闭风险、下季度计划。检测和度量见 [X07](X07-detection-response-engineering.md)、[X08](X08-resilience-validation.md)。
 
 ---
 
@@ -695,6 +813,9 @@ Content-Security-Policy: default-src 'self'; script-src 'self' 'sha384-<构建�
 | 时间锁 | Timelock | 升级或参数变更排队，满延迟后才可执行的合约机制 |
 | 独立解码 | Independent Decoding | 第二人在另一台设备上解码提案数据并与预期比对 |
 | 自托管 runner | Self-hosted Runner | 用自己的机器运行 CI 任务的执行器 |
+| 依赖混淆 | Dependency Confusion | 攻击者在公共源发布与内部私有包同名的高版本恶意包，诱使配置不当的包管理器下载执行 |
+| 漏洞可利用性声明 | VEX（Vulnerability Exploitability eXchange） | 说明某个公开漏洞是否真正影响特定产品及理由的机器可读声明，用于在不关闭门禁的前提下处置误报 |
+| 强著佐权 | Strong Copyleft | 如 `GPL`、`AGPL` 一类要求衍生或网络提供服务软件同步开源的许可证条款 |
 
 ---
 

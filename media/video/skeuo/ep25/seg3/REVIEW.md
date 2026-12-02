@@ -1,20 +1,21 @@
-start: CAMS.exitC (= seg2 end; zone C objects placed, so the title card sits on the full exit scene)
-end: CAMS.counterC (static from ~114.6 s; = seg4 cam0)
+start: CAMS.flowAC (= seg2 end)
+end: CAMS.checksA (static, = seg4 cam0)
 
-# ep25 seg3 ③ 前排拦截 — self-review
+# seg3 ③ 假充值 · review
 
-- Camera route: L0 exitC → L1 heistA → L5 mintB → L7 `bAll` (segment-local: mint presses + addr plates + AMM + T3 sign + law dots) → L10 lawB → L18 counterC.
-- termCards report: 术语卡 3 张：延迟提款@8.59s×3.6s，临时限制令@63.55s×3.6s，风控名单@108.61s×3.6s
-- `hyperframes check`: passed, 0 errors. Warnings: file size (generated), narration slot 0.08 s longer than the audio, 3 × craft `dead_stretch` (17.3–20.4, 84.4–87.9, 104.6–107.9 s). Those times did not move when I added actions in those windows, so they look like they come from index.html/captions, not from the story timeline.
-- `layout_lint`: passed (checked every 0.5 s up to 117.5 s).
-- Images viewed: 1 contact sheet (0.3/23/46/71/86/96/108/117 s). Objects are recognisable and each frame matches its line: L3 key frame (reach arrow blocked at the time lock, switch, green cmETH frame, 43 dots), T3 + 45 dots, LIBRA docs + grey dots, 6-hour clock + 23 red dots flowing right, GENIUS doc, counter + risk list "命中" + gate down + robber walking to the OTC stall.
+- 术语卡 report: `术语卡 2 张：部分支付@39.42s×3.6s，确认数@75.06s×3.6s`（无推迟、无偏短）
+- `npx hyperframes check`: passed, 0 errors. Warnings: composition_file_too_large (generated), title subtitle line_unread (segbase title card), 3 × dead_stretch (3.4–7.2 s during the letter walk; 52.4–59.0 s around the L11 key frame, which already has label bumps).
+- `layout_lint`: 版面检查通过.
+- Images viewed: 2 contact sheets (10 frames: 0.5, 6, 18.5, 34, 57.5, 66, 78, 85, 92, 112.8 s).
 
-## Deviations / notes
-- Event and source share one card: the source is a second line inside the card, faded in at the line the BRIEF names. Card tops are staggered 120–136 px so check doesn't flag them as stacked.
-- L13: there's no padlock in the law corner, so "锁打开" is shown as the 58 teal dots turning grey and hollow, labelled "冻结解除". "解除冻结" slides over "临时限制令".
-- L6 padlock is a new local lock dropped onto the middle attacker address plate (zb(-450,215)); the layout's LOCK_B locks are not placed.
-- Local positions: engineer za(-520,-120), "执法请求" doc zb(1000,150) (faded out at L14 before the 6-hour clock appears).
-- Hero coins (A), out-coins (B), C coins, car plate and the C sign are not placed in this segment.
+Camera path: flowAC → L0 intakeA → L8 scaleA (local, scale close-up) → L13 intakeA → L15 A (zone wide, so the finality signal is in frame for 回滚) → L18 checksR (local: checks on the right, code card A on the left) → L24–L25 checksA.
 
-## Unresolved
-- I didn't read seg2's final state, so exit labels or coin states from seg2's last frame may not match exactly. The crossfade and title card cover the first 1.6 s.
+First frame: B/C key objects from flowAC (signs, cold/warm/3 hot safes, ledger, shield, rack, HSM) are placed so the title card is not over an empty grid. seg2's end-state overlays (red attack boxes) are not reproduced; the crossfade and title card cover that.
+
+Deviations from BRIEF:
+- L14 "grey machine silhouette" for the forged event is omitted; shown as a label swap over the magnifier (来源 ? → 没查来源合约).
+- L25 "new chain silhouette beside `chain`" → chain isn't in checksA, so it's two keyword cards (新链 · 按它的交易模型从头设计 / struck-through 照搬以太坊的逻辑).
+- XRP readings are shown in world labels beside the scale LCD (the LCD is unreadable at this size); the diff bar goes red at L11 and green at L12.
+- Code card row 3 (实际到账) curve points to the scale diff anchor instead of checkpoint ③ (③ still lifts).
+
+Unresolved: none blocking.

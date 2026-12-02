@@ -199,7 +199,7 @@ S.build({
   terms: [
     { id: "t0", t: "区块浏览器", d: "用网页查询链上交易和余额的服务", at: w("区块浏览器", 4) },
   ],
-  end: { title: "节点、RPC 与验证者基础设施", line: "先问几家独立的节点，再签名，再入账", next: "钱包与密钥管理的安全", at: LS[11], nextAt: w("下一集", 11) },
+  end: { title: "节点、RPC 与验证者基础设施", line: "先问几家独立的节点，再签名，再入账", next: "企业级与许可链安全", at: LS[11], nextAt: w("下一集", 11) },
   js: `
       // 外部 RPC 在 seg1 已被打掉（世界状态延续）
       ["ex0", "ex1"].forEach((id) => KIT.broke(tl, id, 0.05, { badge: false, ghost: 0.35 }));

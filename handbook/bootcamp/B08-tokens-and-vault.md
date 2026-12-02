@@ -277,7 +277,7 @@ status               1 (success)
 
 额度用完后变成 0。这就是精确授权的好处。
 
-> ⚠️ 警告：很多前端默认申请无限额度。合约被攻破后，所有给过无限授权的用户都面临风险。详见 [19 用户诈骗](../chapters/19-user-scams.md) 和 [授权流程实验](../interactive/audit-approve.html)。
+> ⚠️ 警告：很多前端默认申请无限额度。合约被攻破后，所有给过无限授权的用户都面临风险。详见 [21 用户诈骗](../chapters/21-user-scams.md) 和 [授权流程实验](../interactive/audit-approve.html)。
 
 完成后按 `Ctrl+C` 关闭 anvil。
 

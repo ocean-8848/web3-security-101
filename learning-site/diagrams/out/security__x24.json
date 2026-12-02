@@ -1,0 +1,12 @@
+[
+ {
+  "after": "3.1 三类现货 DEX 运营面对比",
+  "title": "三类现货 DEX 架构的资金路径、信任边界与应急止血面",
+  "mermaid": "flowchart LR\n  U[\"用户钱包与签名器\"] --> FE[\"官方前端与报价 API<br/>5 分钟哈希与仿真哨兵\"]\n  FE -->|\"经典 AMM/CLAMM\"| R1[\"外围聚合路由<br/>CREATE2 回调校验 · 零残余\"]\n  R1 --> P1[\"不可变单池核心<br/>单池隔离 · 无开关止血靠撤权\"]\n  FE -->|\"Singleton + Hooks\"| R2[\"通用路由 + Permit2<br/>witness 绑定 · 短有效期\"]\n  R2 --> P2[\"Singleton 闪电记账核心\"]\n  P2 <-->|\"权限位审计 · 分级白名单\"| HK[\"外部 Hook 沙盒<br/>隔离 Delta 与 Gas 风险\"]\n  U -->|\"EIP-712 限价 Intent\"| OFA[\"密封 OFA / RFQ 竞价<br/>防免费期权 · 私有中继\"]\n  OFA -->|\"保证金约束与违约罚没\"| SOL[\"Solver 结算合约<br/>链上硬校验 userMinOut\"]\n  SOL --> P1\n  SOL --> P2",
+  "notes": [
+   ["flow", "用户资金分别经经典外围路由、Permit2 + Singleton Hooks 或 Intent/OFA 结算三条路径进入链上流动性，前端仿真哨兵与链上校验构成首尾防线。"],
+   ["fail", "外围路由缺少 CREATE2 回调校验、未审计 Hook 改写 Delta 或 Solver 滥用免费期权违约，都会在核心池公式毫发无损时造成用户资产与成交体验失血。"],
+   ["key", "不可变核心池没有全局暂停总闸，必须把授权暴露面压缩到单次 Permit2 签名，并提前预置路由下线、授权撤回指引与 SEAL 联动通道。"]
+  ]
+ }
+]
