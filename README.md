@@ -1,5 +1,7 @@
 # Web3 安全学习手册与学习站
 
+在线阅读：<https://ocean-8848.github.io/web3-security-101/>（`main` 每次推送由 GitHub Actions 构建并发布到 GitHub Pages）
+
 本仓库存放四部分源码：
 
 | 目录 | 内容 | 构建 |
