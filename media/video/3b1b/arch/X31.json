@@ -1,0 +1,223 @@
+{
+  "chapter": "x31",
+  "title": "钱包厂商安全：浏览器扩展、硬件与 MPC 服务",
+  "sections": {
+    "hook": "1 · 商店信任与边界",
+    "rel": "2 · 发布门禁",
+    "key": "3 · 密钥与客户端",
+    "sign": "4 · 签名界面",
+    "svc": "5 · 后端与恢复",
+    "ops": "6 · 应急与验收"
+  },
+  "slides": [
+    {
+      "scene": "hook",
+      "title": "商店上架了，谁证明它经过审批？",
+      "points": [
+        "Trust Wallet 项目方称恶意扩展 v2.68 在 2025 年 12 月 24 日上线。",
+        "截至公告涉及约 850 万美元、2,520 个地址；早期供应链关联是项目方判断。"
+      ],
+      "notes": [
+        "问听众商店徽标的证明力有多大。来源：X31 §8 案例 1，Trust Wallet 事故公告。",
+        "截至公告涉及约 850 万美元、2,520 个地址；早期供应链关联是项目方判断。"
+      ],
+      "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"110\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#58C4DD\">X31 / 01</text><text x=\"960\" y=\"177\" text-anchor=\"middle\" font-size=\"54\" font-weight=\"700\" fill=\"#e8e6df\">商店上架了，谁证明它经过审批？</text><path d=\"M110,220 L1810,220\" fill=\"none\" stroke=\"#334054\" stroke-width=\"4\"/></g><g class=\"a2\"><rect x=\"365.0\" y=\"427.0\" width=\"350\" height=\"210\" rx=\"16\" fill=\"#171d28\" stroke=\"#58C4DD\" stroke-width=\"2.5\"/><text x=\"540.0\" y=\"516\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"#58C4DD\">内部审批</text><text x=\"540.0\" y=\"573\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#acb4c5\">未批准 v2.68</text></g><g class=\"a3\"><path d=\"M724.0,532 L774.0,532\" fill=\"none\" stroke=\"#F0B90B\" stroke-width=\"4\"/><path d=\"M760.0,522 L774.0,532 L760.0,542\" fill=\"none\" stroke=\"#F0B90B\" stroke-width=\"4\"/><rect x=\"785.0\" y=\"427.0\" width=\"350\" height=\"210\" rx=\"16\" fill=\"#171d28\" stroke=\"#F0B90B\" stroke-width=\"2.5\"/><text x=\"960.0\" y=\"516\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"#F0B90B\">公开商店</text><text x=\"960.0\" y=\"573\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#acb4c5\">呈现正式渠道</text></g><g class=\"a4\"><path d=\"M1144.0,532 L1194.0,532\" fill=\"none\" stroke=\"#B48EF0\" stroke-width=\"4\"/><path d=\"M1180.0,522 L1194.0,532 L1180.0,542\" fill=\"none\" stroke=\"#B48EF0\" stroke-width=\"4\"/><rect x=\"1205.0\" y=\"427.0\" width=\"350\" height=\"210\" rx=\"16\" fill=\"#171d28\" stroke=\"#B48EF0\" stroke-width=\"2.5\"/><text x=\"1380.0\" y=\"516\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"#B48EF0\">项目方统计</text><text x=\"1380.0\" y=\"573\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#acb4c5\">2,520 个地址</text></g><g class=\"a5\"><path d=\"M290,911 L1630,911\" fill=\"none\" stroke=\"#83C167\" stroke-width=\"4\"/><text x=\"960\" y=\"982\" text-anchor=\"middle\" font-size=\"31\" font-weight=\"650\" fill=\"#83C167\">商店接受和团队批准是两份独立证据。</text></g></svg>"
+    },
+    {
+      "scene": "hook",
+      "title": "把钱包的五个安全面拆开",
+      "points": [
+        "密钥与客户端、签名界面、发布、后端及 MPC 恢复是五个不同面。",
+        "发布能改变前两者；后端权限不能自动成为签名权限。"
+      ],
+      "notes": [
+        "从四张图卡展开五个边界，第一张内部再拆为密钥与授权。",
+        "发布能改变前两者；后端权限不能自动成为签名权限。"
+      ],
+      "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"110\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#58C4DD\">X31 / 02</text><text x=\"960\" y=\"177\" text-anchor=\"middle\" font-size=\"54\" font-weight=\"700\" fill=\"#e8e6df\">把钱包的五个安全面拆开</text><path d=\"M110,220 L1810,220\" fill=\"none\" stroke=\"#334054\" stroke-width=\"4\"/></g><g class=\"a2\"><rect x=\"275.0\" y=\"293.0\" width=\"660\" height=\"214\" rx=\"16\" fill=\"#171d28\" stroke=\"#58C4DD\" stroke-width=\"2.5\"/><text x=\"605\" y=\"384\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"#58C4DD\">密钥与签名</text><text x=\"605\" y=\"441\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#acb4c5\">生成、存放和授权</text></g><g class=\"a3\"><rect x=\"985.0\" y=\"293.0\" width=\"660\" height=\"214\" rx=\"16\" fill=\"#171d28\" stroke=\"#F0B90B\" stroke-width=\"2.5\"/><text x=\"1315\" y=\"384\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"#F0B90B\">发布渠道</text><text x=\"1315\" y=\"441\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#acb4c5\">运行哪份代码</text></g><g class=\"a4\"><rect x=\"275.0\" y=\"571.0\" width=\"660\" height=\"214\" rx=\"16\" fill=\"#171d28\" stroke=\"#B48EF0\" stroke-width=\"2.5\"/><text x=\"605\" y=\"662\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"#B48EF0\">后端服务</text><text x=\"605\" y=\"719\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#acb4c5\">辅助信息和数据</text></g><g class=\"a5\"><rect x=\"985.0\" y=\"571.0\" width=\"660\" height=\"214\" rx=\"16\" fill=\"#171d28\" stroke=\"#83C167\" stroke-width=\"2.5\"/><text x=\"1315\" y=\"662\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"#83C167\">MPC 与恢复</text><text x=\"1315\" y=\"719\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#acb4c5\">份额归属和灾备</text></g><g class=\"a5\"><path d=\"M290,911 L1630,911\" fill=\"none\" stroke=\"#83C167\" stroke-width=\"4\"/><text x=\"960\" y=\"982\" text-anchor=\"middle\" font-size=\"31\" font-weight=\"650\" fill=\"#83C167\">逐项问谁能写、谁能批、谁能独立验证。</text></g></svg>"
+    },
+    {
+      "scene": "rel",
+      "title": "发布三段，凭证只能在最后一段",
+      "points": [
+        "构建不读取发版凭证；审批记录绑定提交和产物摘要。",
+        "只有受保护的发布环境可使用凭证，并回查渠道真实版本。"
+      ],
+      "notes": [
+        "沿箭头追产物，再把凭证在什么地方可见标出来。",
+        "只有受保护的发布环境可使用凭证，并回查渠道真实版本。"
+      ],
+      "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"110\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#58C4DD\">X31 / 03</text><text x=\"960\" y=\"177\" text-anchor=\"middle\" font-size=\"54\" font-weight=\"700\" fill=\"#e8e6df\">发布三段，凭证只能在最后一段</text><path d=\"M110,220 L1810,220\" fill=\"none\" stroke=\"#334054\" stroke-width=\"4\"/></g><g class=\"a2\"><rect x=\"365.0\" y=\"427.0\" width=\"350\" height=\"210\" rx=\"16\" fill=\"#171d28\" stroke=\"#58C4DD\" stroke-width=\"2.5\"/><text x=\"540.0\" y=\"516\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"#58C4DD\">构建</text><text x=\"540.0\" y=\"573\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#acb4c5\">生成产物及摘要</text></g><g class=\"a3\"><path d=\"M724.0,532 L774.0,532\" fill=\"none\" stroke=\"#F0B90B\" stroke-width=\"4\"/><path d=\"M760.0,522 L774.0,532 L760.0,542\" fill=\"none\" stroke=\"#F0B90B\" stroke-width=\"4\"/><rect x=\"785.0\" y=\"427.0\" width=\"350\" height=\"210\" rx=\"16\" fill=\"#171d28\" stroke=\"#F0B90B\" stroke-width=\"2.5\"/><text x=\"960.0\" y=\"516\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"#F0B90B\">审批</text><text x=\"960.0\" y=\"573\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#acb4c5\">独立人核对</text></g><g class=\"a4\"><path d=\"M1144.0,532 L1194.0,532\" fill=\"none\" stroke=\"#B48EF0\" stroke-width=\"4\"/><path d=\"M1180.0,522 L1194.0,532 L1180.0,542\" fill=\"none\" stroke=\"#B48EF0\" stroke-width=\"4\"/><rect x=\"1205.0\" y=\"427.0\" width=\"350\" height=\"210\" rx=\"16\" fill=\"#171d28\" stroke=\"#B48EF0\" stroke-width=\"2.5\"/><text x=\"1380.0\" y=\"516\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"#B48EF0\">发版</text><text x=\"1380.0\" y=\"573\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#acb4c5\">受保护环境</text></g><g class=\"a5\"><path d=\"M290,911 L1630,911\" fill=\"none\" stroke=\"#83C167\" stroke-width=\"4\"/><text x=\"960\" y=\"982\" text-anchor=\"middle\" font-size=\"31\" font-weight=\"650\" fill=\"#83C167\">批准的是最终送到渠道的产物，而不是文件名。</text></g></svg>"
+    },
+    {
+      "scene": "rel",
+      "title": "发布事实要能与内部意图对照",
+      "points": [
+        "独立观察商店，比较渠道实际版本与准入清单。",
+        "按渠道计时；下架不是所有设备已完成更新的证明。"
+      ],
+      "notes": [
+        "问独立观察者是否也完全依赖同一个 CI。数值是 X31 §7.1 的示例目标。",
+        "按渠道计时；下架不是所有设备已完成更新的证明。"
+      ],
+      "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"110\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#58C4DD\">X31 / 04</text><text x=\"960\" y=\"177\" text-anchor=\"middle\" font-size=\"54\" font-weight=\"700\" fill=\"#e8e6df\">发布事实要能与内部意图对照</text><path d=\"M110,220 L1810,220\" fill=\"none\" stroke=\"#334054\" stroke-width=\"4\"/></g><g class=\"a2\"><rect x=\"275.0\" y=\"293.0\" width=\"660\" height=\"214\" rx=\"16\" fill=\"#171d28\" stroke=\"#58C4DD\" stroke-width=\"2.5\"/><text x=\"605\" y=\"384\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"#58C4DD\">团队意图</text><text x=\"605\" y=\"441\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#acb4c5\">审批记录和摘要</text></g><g class=\"a3\"><rect x=\"985.0\" y=\"293.0\" width=\"660\" height=\"214\" rx=\"16\" fill=\"#171d28\" stroke=\"#F0B90B\" stroke-width=\"2.5\"/><text x=\"1315\" y=\"384\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"#F0B90B\">公开事实</text><text x=\"1315\" y=\"441\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#acb4c5\">版本与时间</text></g><g class=\"a4\"><rect x=\"275.0\" y=\"571.0\" width=\"660\" height=\"214\" rx=\"16\" fill=\"#171d28\" stroke=\"#B48EF0\" stroke-width=\"2.5\"/><text x=\"605\" y=\"662\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"#B48EF0\">不一致</text><text x=\"605\" y=\"719\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#acb4c5\">异常告警</text></g><g class=\"a5\"><rect x=\"985.0\" y=\"571.0\" width=\"660\" height=\"214\" rx=\"16\" fill=\"#171d28\" stroke=\"#83C167\" stroke-width=\"2.5\"/><text x=\"1315\" y=\"662\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"#83C167\">演练</text><text x=\"1315\" y=\"719\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#acb4c5\">按渠道计时</text></g><g class=\"a5\"><path d=\"M290,911 L1630,911\" fill=\"none\" stroke=\"#83C167\" stroke-width=\"4\"/><text x=\"960\" y=\"982\" text-anchor=\"middle\" font-size=\"31\" font-weight=\"650\" fill=\"#83C167\">示例：发现少于 15 分钟；下架或替换少于 2 小时。</text></g></svg>"
+    },
+    {
+      "scene": "rel",
+      "title": "离职清单要穿过供应链",
+      "points": [
+        "Ledger Connect Kit 恶意版本为 1.1.5–1.1.7，外部 npm 权限未在离职时移除。",
+        "当天清理外部账号；下游固定和验证已审产物。"
+      ],
+      "notes": [
+        "先问下游在运行时信任什么，再讨论撤权清单。来源：X31 §8 案例 2，Ledger 报告。",
+        "当天清理外部账号；下游固定和验证已审产物。"
+      ],
+      "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"110\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#58C4DD\">X31 / 05</text><text x=\"960\" y=\"177\" text-anchor=\"middle\" font-size=\"54\" font-weight=\"700\" fill=\"#e8e6df\">离职清单要穿过供应链</text><path d=\"M110,220 L1810,220\" fill=\"none\" stroke=\"#334054\" stroke-width=\"4\"/></g><g class=\"a2\"><rect x=\"365.0\" y=\"427.0\" width=\"350\" height=\"210\" rx=\"16\" fill=\"#171d28\" stroke=\"#58C4DD\" stroke-width=\"2.5\"/><text x=\"540.0\" y=\"516\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"#58C4DD\">内部账号</text><text x=\"540.0\" y=\"573\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#acb4c5\">人事驱动</text></g><g class=\"a3\"><path d=\"M724.0,532 L774.0,532\" fill=\"none\" stroke=\"#F0B90B\" stroke-width=\"4\"/><path d=\"M760.0,522 L774.0,532 L760.0,542\" fill=\"none\" stroke=\"#F0B90B\" stroke-width=\"4\"/><rect x=\"785.0\" y=\"427.0\" width=\"350\" height=\"210\" rx=\"16\" fill=\"#171d28\" stroke=\"#F0B90B\" stroke-width=\"2.5\"/><text x=\"960.0\" y=\"516\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"#F0B90B\">外部发布权</text><text x=\"960.0\" y=\"573\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#acb4c5\">npm 与商店</text></g><g class=\"a4\"><path d=\"M1144.0,532 L1194.0,532\" fill=\"none\" stroke=\"#B48EF0\" stroke-width=\"4\"/><path d=\"M1180.0,522 L1194.0,532 L1180.0,542\" fill=\"none\" stroke=\"#B48EF0\" stroke-width=\"4\"/><rect x=\"1205.0\" y=\"427.0\" width=\"350\" height=\"210\" rx=\"16\" fill=\"#171d28\" stroke=\"#B48EF0\" stroke-width=\"2.5\"/><text x=\"1380.0\" y=\"516\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"#B48EF0\">下游产物</text><text x=\"1380.0\" y=\"573\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#acb4c5\">锁定并验完整性</text></g><g class=\"a5\"><path d=\"M290,911 L1630,911\" fill=\"none\" stroke=\"#83C167\" stroke-width=\"4\"/><text x=\"960\" y=\"982\" text-anchor=\"middle\" font-size=\"31\" font-weight=\"650\" fill=\"#83C167\">谁能改上游包，谁就可能改变下游用户所见。</text></g></svg>"
+    },
+    {
+      "scene": "key",
+      "title": "同一核心库，不同平台可能用不同熵源",
+      "points": [
+        "生产构建要逐平台验证安全随机源；随机源失效时应停止生成。",
+        "修补新生成逻辑后，还需通知旧钱包用户迁移。"
+      ],
+      "notes": [
+        "数字不是强度目标，只描述历史边界。来源：X31 §8 案例 3，Ledger Donjon 与 NVD。",
+        "修补新生成逻辑后，还需通知旧钱包用户迁移。"
+      ],
+      "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"110\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#58C4DD\">X31 / 06</text><text x=\"960\" y=\"177\" text-anchor=\"middle\" font-size=\"54\" font-weight=\"700\" fill=\"#e8e6df\">同一核心库，不同平台可能用不同熵源</text><path d=\"M110,220 L1810,220\" fill=\"none\" stroke=\"#334054\" stroke-width=\"4\"/></g><g class=\"a2\"><rect x=\"275.0\" y=\"293.0\" width=\"660\" height=\"214\" rx=\"16\" fill=\"#171d28\" stroke=\"#58C4DD\" stroke-width=\"2.5\"/><text x=\"605\" y=\"384\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"#58C4DD\">移动原生</text><text x=\"605\" y=\"441\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#acb4c5\">系统安全随机源</text></g><g class=\"a3\"><rect x=\"985.0\" y=\"293.0\" width=\"660\" height=\"214\" rx=\"16\" fill=\"#171d28\" stroke=\"#F0B90B\" stroke-width=\"2.5\"/><text x=\"1315\" y=\"384\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"#F0B90B\">浏览器构建</text><text x=\"1315\" y=\"441\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#acb4c5\">必须另测</text></g><g class=\"a4\"><rect x=\"275.0\" y=\"571.0\" width=\"660\" height=\"214\" rx=\"16\" fill=\"#171d28\" stroke=\"#B48EF0\" stroke-width=\"2.5\"/><text x=\"605\" y=\"662\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"#B48EF0\">旧钱包</text><text x=\"605\" y=\"719\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#acb4c5\">旧种子未被更新</text></g><g class=\"a5\"><rect x=\"985.0\" y=\"571.0\" width=\"660\" height=\"214\" rx=\"16\" fill=\"#171d28\" stroke=\"#83C167\" stroke-width=\"2.5\"/><text x=\"1315\" y=\"662\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"#83C167\">受影响用户</text><text x=\"1315\" y=\"719\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#acb4c5\">核验与迁移</text></g><g class=\"a5\"><path d=\"M290,911 L1630,911\" fill=\"none\" stroke=\"#83C167\" stroke-width=\"4\"/><text x=\"960\" y=\"982\" text-anchor=\"middle\" font-size=\"31\" font-weight=\"650\" fill=\"#83C167\">历史扩展案例只有 32 位种子，约 43 亿种。</text></g></svg>"
+    },
+    {
+      "scene": "key",
+      "title": "密钥只应走最短路径",
+      "points": [
+        "防止助记词进入日志、崩溃上报与第三方 SDK。",
+        "专用测试助记词在日志后端应零命中。"
+      ],
+      "notes": [
+        "错误路径也是数据流；只看 UI 掩码不足以证明未上报。目标见 X31 §7.1。",
+        "专用测试助记词在日志后端应零命中。"
+      ],
+      "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"110\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#58C4DD\">X31 / 07</text><text x=\"960\" y=\"177\" text-anchor=\"middle\" font-size=\"54\" font-weight=\"700\" fill=\"#e8e6df\">密钥只应走最短路径</text><path d=\"M110,220 L1810,220\" fill=\"none\" stroke=\"#334054\" stroke-width=\"4\"/></g><g class=\"a2\"><rect x=\"400.0\" y=\"240.0\" width=\"1120\" height=\"150\" rx=\"16\" fill=\"#171d28\" stroke=\"#58C4DD\" stroke-width=\"2.5\"/><text x=\"960\" y=\"299\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"#58C4DD\">生成和存放</text><text x=\"960\" y=\"356\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#acb4c5\">安全随机源、本地隔离</text></g><g class=\"a3\"><path d=\"M960,393 L960,463\" fill=\"none\" stroke=\"#F0B90B\" stroke-width=\"4\"/><path d=\"M950,449 L960,463 L970,449\" fill=\"none\" stroke=\"#F0B90B\" stroke-width=\"4\"/><rect x=\"400.0\" y=\"472.0\" width=\"1120\" height=\"150\" rx=\"16\" fill=\"#171d28\" stroke=\"#F0B90B\" stroke-width=\"2.5\"/><text x=\"960\" y=\"531\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"#F0B90B\">签名使用</text><text x=\"960\" y=\"588\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#acb4c5\">最短存活时间</text></g><g class=\"a4\"><path d=\"M960,625 L960,695\" fill=\"none\" stroke=\"#B48EF0\" stroke-width=\"4\"/><path d=\"M950,681 L960,695 L970,681\" fill=\"none\" stroke=\"#B48EF0\" stroke-width=\"4\"/><rect x=\"400.0\" y=\"704.0\" width=\"1120\" height=\"150\" rx=\"16\" fill=\"#171d28\" stroke=\"#B48EF0\" stroke-width=\"2.5\"/><text x=\"960\" y=\"763\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"#B48EF0\">事故采集</text><text x=\"960\" y=\"820\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#acb4c5\">敏感材料不可外流</text></g><g class=\"a5\"><path d=\"M290,911 L1630,911\" fill=\"none\" stroke=\"#83C167\" stroke-width=\"4\"/><text x=\"960\" y=\"982\" text-anchor=\"middle\" font-size=\"31\" font-weight=\"650\" fill=\"#83C167\">脱敏验收要去遥测和崩溃日志最终落点核验。</text></g></svg>"
+    },
+    {
+      "scene": "sign",
+      "title": "屏幕如何把签名翻译成人能判断的内容",
+      "points": [
+        "界面显示关键字段，并明确区分一次转账与长期授权。",
+        "确认和签名必须对应同一份请求。"
+      ],
+      "notes": [
+        "先讲字节，再讲语义，再讲用户的决定；不展示恶意请求构造。",
+        "确认和签名必须对应同一份请求。"
+      ],
+      "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"110\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#58C4DD\">X31 / 08</text><text x=\"960\" y=\"177\" text-anchor=\"middle\" font-size=\"54\" font-weight=\"700\" fill=\"#e8e6df\">屏幕如何把签名翻译成人能判断的内容</text><path d=\"M110,220 L1810,220\" fill=\"none\" stroke=\"#334054\" stroke-width=\"4\"/></g><g class=\"a2\"><rect x=\"365.0\" y=\"427.0\" width=\"350\" height=\"210\" rx=\"16\" fill=\"#171d28\" stroke=\"#58C4DD\" stroke-width=\"2.5\"/><text x=\"540.0\" y=\"516\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"#58C4DD\">原始请求</text><text x=\"540.0\" y=\"573\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#acb4c5\">链、地址与方法</text></g><g class=\"a3\"><path d=\"M724.0,532 L774.0,532\" fill=\"none\" stroke=\"#F0B90B\" stroke-width=\"4\"/><path d=\"M760.0,522 L774.0,532 L760.0,542\" fill=\"none\" stroke=\"#F0B90B\" stroke-width=\"4\"/><rect x=\"785.0\" y=\"427.0\" width=\"350\" height=\"210\" rx=\"16\" fill=\"#171d28\" stroke=\"#F0B90B\" stroke-width=\"2.5\"/><text x=\"960.0\" y=\"516\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"#F0B90B\">解码结构</text><text x=\"960.0\" y=\"573\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#acb4c5\">资产和权限变化</text></g><g class=\"a4\"><path d=\"M1144.0,532 L1194.0,532\" fill=\"none\" stroke=\"#B48EF0\" stroke-width=\"4\"/><path d=\"M1180.0,522 L1194.0,532 L1180.0,542\" fill=\"none\" stroke=\"#B48EF0\" stroke-width=\"4\"/><rect x=\"1205.0\" y=\"427.0\" width=\"350\" height=\"210\" rx=\"16\" fill=\"#171d28\" stroke=\"#B48EF0\" stroke-width=\"2.5\"/><text x=\"1380.0\" y=\"516\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"#B48EF0\">用户确认</text><text x=\"1380.0\" y=\"573\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#acb4c5\">绑定实际签名字节</text></g><g class=\"a5\"><path d=\"M290,911 L1630,911\" fill=\"none\" stroke=\"#83C167\" stroke-width=\"4\"/><text x=\"960\" y=\"982\" text-anchor=\"middle\" font-size=\"31\" font-weight=\"650\" fill=\"#83C167\">图标和标签不能代替真实地址与权限。</text></g></svg>"
+    },
+    {
+      "scene": "sign",
+      "title": "模拟不能把未知变成安全",
+      "points": [
+        "模拟受 RPC、状态和时间差影响；失败需要显式展示。",
+        "用受控回放验证正常、未知与模拟故障的决策。"
+      ],
+      "notes": [
+        "逐格揭示，让听众比较高风险与不确定的处理逻辑。",
+        "用受控回放验证正常、未知与模拟故障的决策。"
+      ],
+      "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"110\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#58C4DD\">X31 / 09</text><text x=\"960\" y=\"177\" text-anchor=\"middle\" font-size=\"54\" font-weight=\"700\" fill=\"#e8e6df\">模拟不能把未知变成安全</text><path d=\"M110,220 L1810,220\" fill=\"none\" stroke=\"#334054\" stroke-width=\"4\"/></g><g class=\"a2\"><rect x=\"275.0\" y=\"293.0\" width=\"660\" height=\"214\" rx=\"16\" fill=\"#171d28\" stroke=\"#58C4DD\" stroke-width=\"2.5\"/><text x=\"605\" y=\"384\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"#58C4DD\">可解释</text><text x=\"605\" y=\"441\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#acb4c5\">展示变化</text></g><g class=\"a3\"><rect x=\"985.0\" y=\"293.0\" width=\"660\" height=\"214\" rx=\"16\" fill=\"#171d28\" stroke=\"#F0B90B\" stroke-width=\"2.5\"/><text x=\"1315\" y=\"384\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"#F0B90B\">高风险</text><text x=\"1315\" y=\"441\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#acb4c5\">解释并警示</text></g><g class=\"a4\"><rect x=\"275.0\" y=\"571.0\" width=\"660\" height=\"214\" rx=\"16\" fill=\"#171d28\" stroke=\"#B48EF0\" stroke-width=\"2.5\"/><text x=\"605\" y=\"662\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"#B48EF0\">无法解码</text><text x=\"605\" y=\"719\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#acb4c5\">默认阻断策略</text></g><g class=\"a5\"><rect x=\"985.0\" y=\"571.0\" width=\"660\" height=\"214\" rx=\"16\" fill=\"#171d28\" stroke=\"#83C167\" stroke-width=\"2.5\"/><text x=\"1315\" y=\"662\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"#83C167\">模拟失败</text><text x=\"1315\" y=\"719\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#acb4c5\">标明不确定</text></g><g class=\"a5\"><path d=\"M290,911 L1630,911\" fill=\"none\" stroke=\"#83C167\" stroke-width=\"4\"/><text x=\"960\" y=\"982\" text-anchor=\"middle\" font-size=\"31\" font-weight=\"650\" fill=\"#83C167\">模拟是补充证据，不能覆盖默认保护。</text></g></svg>"
+    },
+    {
+      "scene": "sign",
+      "title": "硬件钱包把核对放到独立屏幕",
+      "points": [
+        "独立屏对宿主显示二次核对；固件更新验证来源与签名。",
+        "用受控测试请求检查两端所见是否对应实际签名字节。"
+      ],
+      "notes": [
+        "把厂商渠道、可信屏和用户核对逐项拆开。",
+        "用受控测试请求检查两端所见是否对应实际签名字节。"
+      ],
+      "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"110\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#58C4DD\">X31 / 10</text><text x=\"960\" y=\"177\" text-anchor=\"middle\" font-size=\"54\" font-weight=\"700\" fill=\"#e8e6df\">硬件钱包把核对放到独立屏幕</text><path d=\"M110,220 L1810,220\" fill=\"none\" stroke=\"#334054\" stroke-width=\"4\"/></g><g class=\"a2\"><rect x=\"365.0\" y=\"427.0\" width=\"350\" height=\"210\" rx=\"16\" fill=\"#171d28\" stroke=\"#58C4DD\" stroke-width=\"2.5\"/><text x=\"540.0\" y=\"516\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"#58C4DD\">宿主应用</text><text x=\"540.0\" y=\"573\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#acb4c5\">提供请求</text></g><g class=\"a3\"><path d=\"M724.0,532 L774.0,532\" fill=\"none\" stroke=\"#F0B90B\" stroke-width=\"4\"/><path d=\"M760.0,522 L774.0,532 L760.0,542\" fill=\"none\" stroke=\"#F0B90B\" stroke-width=\"4\"/><rect x=\"785.0\" y=\"427.0\" width=\"350\" height=\"210\" rx=\"16\" fill=\"#171d28\" stroke=\"#F0B90B\" stroke-width=\"2.5\"/><text x=\"960.0\" y=\"516\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"#F0B90B\">设备屏幕</text><text x=\"960.0\" y=\"573\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#acb4c5\">展示关键字段</text></g><g class=\"a4\"><path d=\"M1144.0,532 L1194.0,532\" fill=\"none\" stroke=\"#B48EF0\" stroke-width=\"4\"/><path d=\"M1180.0,522 L1194.0,532 L1180.0,542\" fill=\"none\" stroke=\"#B48EF0\" stroke-width=\"4\"/><rect x=\"1205.0\" y=\"427.0\" width=\"350\" height=\"210\" rx=\"16\" fill=\"#171d28\" stroke=\"#B48EF0\" stroke-width=\"2.5\"/><text x=\"1380.0\" y=\"516\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"#B48EF0\">设备签名</text><text x=\"1380.0\" y=\"573\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#acb4c5\">只签确认的内容</text></g><g class=\"a5\"><path d=\"M290,911 L1630,911\" fill=\"none\" stroke=\"#83C167\" stroke-width=\"4\"/><text x=\"960\" y=\"982\" text-anchor=\"middle\" font-size=\"31\" font-weight=\"650\" fill=\"#83C167\">设备无法解释请求时，不默认盲签。</text></g></svg>"
+    },
+    {
+      "scene": "svc",
+      "title": "RPC 和通知有没有权替用户行动？",
+      "points": [
+        "限制辅助服务看到的数据，助记词不得进入通知或模拟。",
+        "云备份要说明加密、责任主体和恢复所需条件。"
+      ],
+      "notes": [
+        "同一个后端品牌可能同时提供多种能力，逐格核对而不是统一放权。",
+        "云备份要说明加密、责任主体和恢复所需条件。"
+      ],
+      "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"110\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#58C4DD\">X31 / 11</text><text x=\"960\" y=\"177\" text-anchor=\"middle\" font-size=\"54\" font-weight=\"700\" fill=\"#e8e6df\">RPC 和通知有没有权替用户行动？</text><path d=\"M110,220 L1810,220\" fill=\"none\" stroke=\"#334054\" stroke-width=\"4\"/></g><g class=\"a2\"><rect x=\"275.0\" y=\"293.0\" width=\"660\" height=\"214\" rx=\"16\" fill=\"#171d28\" stroke=\"#58C4DD\" stroke-width=\"2.5\"/><text x=\"605\" y=\"384\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"#58C4DD\">RPC</text><text x=\"605\" y=\"441\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#acb4c5\">链上视角</text></g><g class=\"a3\"><rect x=\"985.0\" y=\"293.0\" width=\"660\" height=\"214\" rx=\"16\" fill=\"#171d28\" stroke=\"#F0B90B\" stroke-width=\"2.5\"/><text x=\"1315\" y=\"384\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"#F0B90B\">模拟</text><text x=\"1315\" y=\"441\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#acb4c5\">估计状态变化</text></g><g class=\"a4\"><rect x=\"275.0\" y=\"571.0\" width=\"660\" height=\"214\" rx=\"16\" fill=\"#171d28\" stroke=\"#B48EF0\" stroke-width=\"2.5\"/><text x=\"605\" y=\"662\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"#B48EF0\">通知</text><text x=\"605\" y=\"719\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#acb4c5\">仅最低必要数据</text></g><g class=\"a5\"><rect x=\"985.0\" y=\"571.0\" width=\"660\" height=\"214\" rx=\"16\" fill=\"#171d28\" stroke=\"#83C167\" stroke-width=\"2.5\"/><text x=\"1315\" y=\"662\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"#83C167\">云备份</text><text x=\"1315\" y=\"719\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#acb4c5\">加密及恢复责任</text></g><g class=\"a5\"><path d=\"M290,911 L1630,911\" fill=\"none\" stroke=\"#83C167\" stroke-width=\"4\"/><text x=\"960\" y=\"982\" text-anchor=\"middle\" font-size=\"31\" font-weight=\"650\" fill=\"#83C167\">任何辅助服务都不因一条响应获得代签权。</text></g></svg>"
+    },
+    {
+      "scene": "svc",
+      "title": "MPC 要验证实现，也要验证恢复",
+      "points": [
+        "BitForge 说明实际实现可能偏离论文。",
+        "确认版本与修复，验证份额归属、可用性和恢复审批。"
+      ],
+      "notes": [
+        "讨论具体版本与审核证据，不展开漏洞机制。来源：X31 §8 案例 4，Fireblocks 2023 年披露。",
+        "确认版本与修复，验证份额归属、可用性和恢复审批。"
+      ],
+      "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"110\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#58C4DD\">X31 / 12</text><text x=\"960\" y=\"177\" text-anchor=\"middle\" font-size=\"54\" font-weight=\"700\" fill=\"#e8e6df\">MPC 要验证实现，也要验证恢复</text><path d=\"M110,220 L1810,220\" fill=\"none\" stroke=\"#334054\" stroke-width=\"4\"/></g><g class=\"a2\"><rect x=\"365.0\" y=\"427.0\" width=\"350\" height=\"210\" rx=\"16\" fill=\"#171d28\" stroke=\"#58C4DD\" stroke-width=\"2.5\"/><text x=\"540.0\" y=\"516\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"#58C4DD\">参与方</text><text x=\"540.0\" y=\"573\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#acb4c5\">份额独立持有</text></g><g class=\"a3\"><path d=\"M724.0,532 L774.0,532\" fill=\"none\" stroke=\"#F0B90B\" stroke-width=\"4\"/><path d=\"M760.0,522 L774.0,532 L760.0,542\" fill=\"none\" stroke=\"#F0B90B\" stroke-width=\"4\"/><rect x=\"785.0\" y=\"427.0\" width=\"350\" height=\"210\" rx=\"16\" fill=\"#171d28\" stroke=\"#F0B90B\" stroke-width=\"2.5\"/><text x=\"960.0\" y=\"516\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"#F0B90B\">协议实现</text><text x=\"960.0\" y=\"573\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#acb4c5\">检查失败分支</text></g><g class=\"a4\"><path d=\"M1144.0,532 L1194.0,532\" fill=\"none\" stroke=\"#B48EF0\" stroke-width=\"4\"/><path d=\"M1180.0,522 L1194.0,532 L1180.0,542\" fill=\"none\" stroke=\"#B48EF0\" stroke-width=\"4\"/><rect x=\"1205.0\" y=\"427.0\" width=\"350\" height=\"210\" rx=\"16\" fill=\"#171d28\" stroke=\"#B48EF0\" stroke-width=\"2.5\"/><text x=\"1380.0\" y=\"516\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"#B48EF0\">恢复演练</text><text x=\"1380.0\" y=\"573\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#acb4c5\">复原预期控制</text></g><g class=\"a5\"><path d=\"M290,911 L1630,911\" fill=\"none\" stroke=\"#83C167\" stroke-width=\"4\"/><text x=\"960\" y=\"982\" text-anchor=\"middle\" font-size=\"31\" font-weight=\"650\" fill=\"#83C167\">协议名字不是审计证明，备份也不应变成万能钥匙。</text></g></svg>"
+    },
+    {
+      "scene": "ops",
+      "title": "异常发布后先限制扩散，再处理旧版本",
+      "points": [
+        "保全实际版本、发现时间、产物证据和审批记录。",
+        "按渠道替换版本；通知受影响用户如何核验与迁移。"
+      ],
+      "notes": [
+        "用发布、安全、公关三个值班位串起最初响应，不在公告索取助记词。",
+        "按渠道替换版本；通知受影响用户如何核验与迁移。"
+      ],
+      "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"110\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#58C4DD\">X31 / 13</text><text x=\"960\" y=\"177\" text-anchor=\"middle\" font-size=\"54\" font-weight=\"700\" fill=\"#e8e6df\">异常发布后先限制扩散，再处理旧版本</text><path d=\"M110,220 L1810,220\" fill=\"none\" stroke=\"#334054\" stroke-width=\"4\"/></g><g class=\"a2\"><rect x=\"400.0\" y=\"240.0\" width=\"1120\" height=\"150\" rx=\"16\" fill=\"#171d28\" stroke=\"#58C4DD\" stroke-width=\"2.5\"/><text x=\"960\" y=\"299\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"#58C4DD\">控制发版</text><text x=\"960\" y=\"356\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#acb4c5\">吊销凭证并暂停</text></g><g class=\"a3\"><path d=\"M960,393 L960,463\" fill=\"none\" stroke=\"#F0B90B\" stroke-width=\"4\"/><path d=\"M950,449 L960,463 L970,449\" fill=\"none\" stroke=\"#F0B90B\" stroke-width=\"4\"/><rect x=\"400.0\" y=\"472.0\" width=\"1120\" height=\"150\" rx=\"16\" fill=\"#171d28\" stroke=\"#F0B90B\" stroke-width=\"2.5\"/><text x=\"960\" y=\"531\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"#F0B90B\">定影响范围</text><text x=\"960\" y=\"588\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#acb4c5\">核对渠道版本和用户</text></g><g class=\"a4\"><path d=\"M960,625 L960,695\" fill=\"none\" stroke=\"#B48EF0\" stroke-width=\"4\"/><path d=\"M950,681 L960,695 L970,681\" fill=\"none\" stroke=\"#B48EF0\" stroke-width=\"4\"/><rect x=\"400.0\" y=\"704.0\" width=\"1120\" height=\"150\" rx=\"16\" fill=\"#171d28\" stroke=\"#B48EF0\" stroke-width=\"2.5\"/><text x=\"960\" y=\"763\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"#B48EF0\">恢复通知</text><text x=\"960\" y=\"820\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#acb4c5\">从可信渠道发送</text></g><g class=\"a5\"><path d=\"M290,911 L1630,911\" fill=\"none\" stroke=\"#83C167\" stroke-width=\"4\"/><text x=\"960\" y=\"982\" text-anchor=\"middle\" font-size=\"31\" font-weight=\"650\" fill=\"#83C167\">回滚无法收回已暴露的数据或保护仍运行旧版的设备。</text></g></svg>"
+    },
+    {
+      "scene": "ops",
+      "title": "季度演练要留下可查证的结果",
+      "points": [
+        "真实动作限测试渠道，不把未批准版本推给正式用户。",
+        "记录发现、下架或替换、未覆盖渠道与整改责任人。"
+      ],
+      "notes": [
+        "区分值班桌面演练和真实渠道演练。来源：X31 §7.3。",
+        "记录发现、下架或替换、未覆盖渠道与整改责任人。"
+      ],
+      "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"110\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#58C4DD\">X31 / 14</text><text x=\"960\" y=\"177\" text-anchor=\"middle\" font-size=\"54\" font-weight=\"700\" fill=\"#e8e6df\">季度演练要留下可查证的结果</text><path d=\"M110,220 L1810,220\" fill=\"none\" stroke=\"#334054\" stroke-width=\"4\"/></g><g class=\"a2\"><rect x=\"275.0\" y=\"293.0\" width=\"660\" height=\"214\" rx=\"16\" fill=\"#171d28\" stroke=\"#58C4DD\" stroke-width=\"2.5\"/><text x=\"605\" y=\"384\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"#58C4DD\">离职账号</text><text x=\"605\" y=\"441\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#acb4c5\">对照渠道清单</text></g><g class=\"a3\"><rect x=\"985.0\" y=\"293.0\" width=\"660\" height=\"214\" rx=\"16\" fill=\"#171d28\" stroke=\"#F0B90B\" stroke-width=\"2.5\"/><text x=\"1315\" y=\"384\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"#F0B90B\">签名回放</text><text x=\"1315\" y=\"441\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#acb4c5\">核对默认策略</text></g><g class=\"a4\"><rect x=\"275.0\" y=\"571.0\" width=\"660\" height=\"214\" rx=\"16\" fill=\"#171d28\" stroke=\"#B48EF0\" stroke-width=\"2.5\"/><text x=\"605\" y=\"662\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"#B48EF0\">发布异常</text><text x=\"605\" y=\"719\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#acb4c5\">测试渠道计时</text></g><g class=\"a5\"><rect x=\"985.0\" y=\"571.0\" width=\"660\" height=\"214\" rx=\"16\" fill=\"#171d28\" stroke=\"#83C167\" stroke-width=\"2.5\"/><text x=\"1315\" y=\"662\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"#83C167\">MPC 恢复</text><text x=\"1315\" y=\"719\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#acb4c5\">复核分片归属</text></g><g class=\"a5\"><path d=\"M290,911 L1630,911\" fill=\"none\" stroke=\"#83C167\" stroke-width=\"4\"/><text x=\"960\" y=\"982\" text-anchor=\"middle\" font-size=\"31\" font-weight=\"650\" fill=\"#83C167\">示例节奏：季度 30 分钟桌面演练，半年一次真实动作。</text></g></svg>"
+    },
+    {
+      "scene": "ops",
+      "title": "最后三问：谁能发版、签名、恢复？",
+      "points": [
+        "渠道对照、受控回放、恢复记录是三类证据。",
+        "证据缺失应标记为未证实，不能用商店标志或 MPC 名称代替。"
+      ],
+      "notes": [
+        "回扣开场，邀请听众把关键证据交给不同角色独立复核。",
+        "证据缺失应标记为未证实，不能用商店标志或 MPC 名称代替。"
+      ],
+      "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"110\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#58C4DD\">X31 / 15</text><text x=\"960\" y=\"177\" text-anchor=\"middle\" font-size=\"54\" font-weight=\"700\" fill=\"#e8e6df\">最后三问：谁能发版、签名、恢复？</text><path d=\"M110,220 L1810,220\" fill=\"none\" stroke=\"#334054\" stroke-width=\"4\"/></g><g class=\"a2\"><rect x=\"365.0\" y=\"427.0\" width=\"350\" height=\"210\" rx=\"16\" fill=\"#171d28\" stroke=\"#58C4DD\" stroke-width=\"2.5\"/><text x=\"540.0\" y=\"516\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"#58C4DD\">可验证发布</text><text x=\"540.0\" y=\"573\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#acb4c5\">渠道与审批相符</text></g><g class=\"a3\"><path d=\"M724.0,532 L774.0,532\" fill=\"none\" stroke=\"#F0B90B\" stroke-width=\"4\"/><path d=\"M760.0,522 L774.0,532 L760.0,542\" fill=\"none\" stroke=\"#F0B90B\" stroke-width=\"4\"/><rect x=\"785.0\" y=\"427.0\" width=\"350\" height=\"210\" rx=\"16\" fill=\"#171d28\" stroke=\"#F0B90B\" stroke-width=\"2.5\"/><text x=\"960.0\" y=\"516\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"#F0B90B\">可理解签名</text><text x=\"960.0\" y=\"573\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#acb4c5\">界面与字节相符</text></g><g class=\"a4\"><path d=\"M1144.0,532 L1194.0,532\" fill=\"none\" stroke=\"#B48EF0\" stroke-width=\"4\"/><path d=\"M1180.0,522 L1194.0,532 L1180.0,542\" fill=\"none\" stroke=\"#B48EF0\" stroke-width=\"4\"/><rect x=\"1205.0\" y=\"427.0\" width=\"350\" height=\"210\" rx=\"16\" fill=\"#171d28\" stroke=\"#B48EF0\" stroke-width=\"2.5\"/><text x=\"1380.0\" y=\"516\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"#B48EF0\">可验证恢复</text><text x=\"1380.0\" y=\"573\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"500\" fill=\"#acb4c5\">责任与演练相符</text></g><g class=\"a5\"><path d=\"M290,911 L1630,911\" fill=\"none\" stroke=\"#83C167\" stroke-width=\"4\"/><text x=\"960\" y=\"982\" text-anchor=\"middle\" font-size=\"31\" font-weight=\"650\" fill=\"#83C167\">钱包的承诺要能被用户、审计和当班分别验证。</text></g></svg>"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "商店出现未经批准的扩展版本，值班先做什么，何时算恢复？",
+      "a": "保全渠道和产物证据，冻结发版并撤销可疑凭证，按渠道对照受影响版本。恢复时验证公开版与批准产物一致，还要通知仍使用旧版或需要迁移的用户。"
+    },
+    {
+      "q": "浏览器构建的随机源已更换，为什么不能判定旧钱包随之安全？",
+      "a": "新逻辑只影响以后生成的密钥。按平台与版本定位旧钱包，经可信渠道指导迁移，并逐平台测试新生产构建。"
+    },
+    {
+      "q": "模拟超时，硬件显示未知授权，该用什么证据验收？",
+      "a": "受控回放核对原始请求、设备所见、策略决定和实际签名，确认模拟失败不会被表示为安全，未知授权不会默认盲签。"
+    }
+  ]
+}

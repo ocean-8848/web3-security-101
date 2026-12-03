@@ -1,0 +1,225 @@
+{
+  "chapter": "x32",
+  "title": "托管机构安全：隔离、保险、审计与机构客户",
+  "sections": {
+    "hook": "1 · 余额、归属和控制",
+    "seg": "2 · 隔离模型",
+    "auth": "3 · 签名与审批",
+    "ledger": "4 · 独立对账",
+    "recover": "5 · 灾备和合同",
+    "assure": "6 · 审计、保险与值班"
+  },
+  "slides": [
+    {
+      "scene": "hook",
+      "title": "账上有钱，钱包却无法访问",
+      "points": [
+        "Prime Trust 发现部分旧钱包无法访问，媒体估计缺口约 8,200 万至 8,300 万美元。",
+        "余额、归属、控制权，三项缺一不可。"
+      ],
+      "notes": [
+        "让听众先区分看得到余额和能移动余额",
+        "法院申请未解释失去访问的原因",
+        "来源：X32 §8.1，媒体引述内华达监管法院申请"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"112\" text-anchor=\"middle\" fill=\"#58c4dd\" font-size=\"27\">X32 / 01</text><text x=\"960\" y=\"181\" text-anchor=\"middle\" fill=\"#e8e6df\" font-size=\"54\">账上有钱，钱包却无法访问</text><path d=\"M100 218 L1820 218\" stroke=\"#394257\" stroke-width=\"4\" fill=\"none\"/></g><g class=\"a2\"><rect x=\"376.0\" y=\"424.0\" width=\"330\" height=\"212\" rx=\"18\" fill=\"#171c27\" stroke=\"#58c4dd\" stroke-width=\"3\"/><text x=\"541.0\" y=\"512\" text-anchor=\"middle\" fill=\"#58c4dd\" font-size=\"36\">账本</text><text x=\"541.0\" y=\"569\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">记录客户权利</text></g><g class=\"a3\"><path d=\"M715.0 530 L785.0 530 m-13 -10 l13 10 -13 10\" stroke=\"#f0b90b\" stroke-width=\"4\" fill=\"none\"/><rect x=\"795.0\" y=\"424.0\" width=\"330\" height=\"212\" rx=\"18\" fill=\"#171c27\" stroke=\"#f0b90b\" stroke-width=\"3\"/><text x=\"960.0\" y=\"512\" text-anchor=\"middle\" fill=\"#f0b90b\" font-size=\"36\">链上钱包</text><text x=\"960.0\" y=\"569\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">余额可能可见</text></g><g class=\"a4\"><path d=\"M1134.0 530 L1204.0 530 m-13 -10 l13 10 -13 10\" stroke=\"#b48ef0\" stroke-width=\"4\" fill=\"none\"/><rect x=\"1214.0\" y=\"424.0\" width=\"330\" height=\"212\" rx=\"18\" fill=\"#171c27\" stroke=\"#b48ef0\" stroke-width=\"3\"/><text x=\"1379.0\" y=\"512\" text-anchor=\"middle\" fill=\"#b48ef0\" font-size=\"36\">签名控制</text><text x=\"1379.0\" y=\"569\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">需要恢复证明</text></g><g class=\"a5\"><path d=\"M290 915 L1630 915\" stroke=\"#83c167\" stroke-width=\"4\" fill=\"none\"/><text x=\"960\" y=\"980\" text-anchor=\"middle\" fill=\"#83c167\" font-size=\"32\">余额、归属、控制权，三项缺一不可。</text></g></svg>"
+    },
+    {
+      "scene": "hook",
+      "title": "隔离要在三个地方分别成立",
+      "points": [
+        "技术、财务、法律团队分别出具可独立核验的证据。",
+        "专属地址不自动等于法律隔离。"
+      ],
+      "notes": [
+        "检查地址、账本分配和法律权益如何对应",
+        "MiCA 第 75 条是 X32 §3.4 的辖区例子，不能直接外推"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"112\" text-anchor=\"middle\" fill=\"#58c4dd\" font-size=\"27\">X32 / 02</text><text x=\"960\" y=\"181\" text-anchor=\"middle\" fill=\"#e8e6df\" font-size=\"54\">隔离要在三个地方分别成立</text><path d=\"M100 218 L1820 218\" stroke=\"#394257\" stroke-width=\"4\" fill=\"none\"/></g><g class=\"a2\"><rect x=\"282.0\" y=\"292.5\" width=\"640\" height=\"205\" rx=\"18\" fill=\"#171c27\" stroke=\"#58c4dd\" stroke-width=\"3\"/><text x=\"602\" y=\"377\" text-anchor=\"middle\" fill=\"#58c4dd\" font-size=\"36\">账本隔离</text><text x=\"602\" y=\"434\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">逐客户记权利</text></g><g class=\"a3\"><rect x=\"998.0\" y=\"292.5\" width=\"640\" height=\"205\" rx=\"18\" fill=\"#171c27\" stroke=\"#f0b90b\" stroke-width=\"3\"/><text x=\"1318\" y=\"377\" text-anchor=\"middle\" fill=\"#f0b90b\" font-size=\"36\">链上隔离</text><text x=\"1318\" y=\"434\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">客户资产与自有分开</text></g><g class=\"a4\"><rect x=\"282.0\" y=\"562.5\" width=\"640\" height=\"205\" rx=\"18\" fill=\"#171c27\" stroke=\"#b48ef0\" stroke-width=\"3\"/><text x=\"602\" y=\"647\" text-anchor=\"middle\" fill=\"#b48ef0\" font-size=\"36\">法律隔离</text><text x=\"602\" y=\"704\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">明确债权与破产安排</text></g><g class=\"a5\"><rect x=\"998.0\" y=\"562.5\" width=\"640\" height=\"205\" rx=\"18\" fill=\"#171c27\" stroke=\"#83c167\" stroke-width=\"3\"/><text x=\"1318\" y=\"647\" text-anchor=\"middle\" fill=\"#83c167\" font-size=\"36\">控制证明</text><text x=\"1318\" y=\"704\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">明确签名与恢复</text></g><g class=\"a5\"><path d=\"M290 915 L1630 915\" stroke=\"#83c167\" stroke-width=\"4\" fill=\"none\"/><text x=\"960\" y=\"980\" text-anchor=\"middle\" fill=\"#83c167\" font-size=\"32\">专属地址不自动等于法律隔离。</text></g></svg>"
+    },
+    {
+      "scene": "seg",
+      "title": "四种托管模型改变了谁能动钱",
+      "points": [
+        "综合账户依赖内部份额；专属地址仍可能共享管理员。",
+        "越独立，越需要独立恢复与交接流程。"
+      ],
+      "notes": [
+        "对比地址可见性与签名权限的区别",
+        "客户参与要验证签名门限的真实约束以及恢复过程中是否仍需客户参与"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"112\" text-anchor=\"middle\" fill=\"#58c4dd\" font-size=\"27\">X32 / 03</text><text x=\"960\" y=\"181\" text-anchor=\"middle\" fill=\"#e8e6df\" font-size=\"54\">四种托管模型改变了谁能动钱</text><path d=\"M100 218 L1820 218\" stroke=\"#394257\" stroke-width=\"4\" fill=\"none\"/></g><g class=\"a2\"><rect x=\"282.0\" y=\"292.5\" width=\"640\" height=\"205\" rx=\"18\" fill=\"#171c27\" stroke=\"#58c4dd\" stroke-width=\"3\"/><text x=\"602\" y=\"377\" text-anchor=\"middle\" fill=\"#58c4dd\" font-size=\"36\">综合账户</text><text x=\"602\" y=\"434\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">地址共用，内部记账</text></g><g class=\"a3\"><rect x=\"998.0\" y=\"292.5\" width=\"640\" height=\"205\" rx=\"18\" fill=\"#171c27\" stroke=\"#f0b90b\" stroke-width=\"3\"/><text x=\"1318\" y=\"377\" text-anchor=\"middle\" fill=\"#f0b90b\" font-size=\"36\">客户独立地址</text><text x=\"1318\" y=\"434\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">地址独立，统一管钥</text></g><g class=\"a4\"><rect x=\"282.0\" y=\"562.5\" width=\"640\" height=\"205\" rx=\"18\" fill=\"#171c27\" stroke=\"#b48ef0\" stroke-width=\"3\"/><text x=\"602\" y=\"647\" text-anchor=\"middle\" fill=\"#b48ef0\" font-size=\"36\">独立密钥金库</text><text x=\"602\" y=\"704\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">策略和份额可隔离</text></g><g class=\"a5\"><rect x=\"998.0\" y=\"562.5\" width=\"640\" height=\"205\" rx=\"18\" fill=\"#171c27\" stroke=\"#83c167\" stroke-width=\"3\"/><text x=\"1318\" y=\"647\" text-anchor=\"middle\" fill=\"#83c167\" font-size=\"36\">客户参与签名</text><text x=\"1318\" y=\"704\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">托管方不能单签</text></g><g class=\"a5\"><path d=\"M290 915 L1630 915\" stroke=\"#83c167\" stroke-width=\"4\" fill=\"none\"/><text x=\"960\" y=\"980\" text-anchor=\"middle\" fill=\"#83c167\" font-size=\"32\">越独立，越需要独立恢复与交接流程。</text></g></svg>"
+    },
+    {
+      "scene": "auth",
+      "title": "一次提币，门户只负责接收请求",
+      "points": [
+        "客户与托管策略共同约束实际的链、地址、资产与金额。",
+        "门户显示正常，不能代替签名前验证。"
+      ],
+      "notes": [
+        "问每个组件能不能越权替代下一步",
+        "签名层不能直接接受门户调用，广播结果交独立对账流程核对"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"112\" text-anchor=\"middle\" fill=\"#58c4dd\" font-size=\"27\">X32 / 04</text><text x=\"960\" y=\"181\" text-anchor=\"middle\" fill=\"#e8e6df\" font-size=\"54\">一次提币，门户只负责接收请求</text><path d=\"M100 218 L1820 218\" stroke=\"#394257\" stroke-width=\"4\" fill=\"none\"/></g><g class=\"a2\"><rect x=\"166.5\" y=\"424.0\" width=\"330\" height=\"212\" rx=\"18\" fill=\"#171c27\" stroke=\"#58c4dd\" stroke-width=\"3\"/><text x=\"331.5\" y=\"512\" text-anchor=\"middle\" fill=\"#58c4dd\" font-size=\"36\">客户门户</text><text x=\"331.5\" y=\"569\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">认证客户与设备</text></g><g class=\"a3\"><path d=\"M505.5 530 L575.5 530 m-13 -10 l13 10 -13 10\" stroke=\"#f0b90b\" stroke-width=\"4\" fill=\"none\"/><rect x=\"585.5\" y=\"424.0\" width=\"330\" height=\"212\" rx=\"18\" fill=\"#171c27\" stroke=\"#f0b90b\" stroke-width=\"3\"/><text x=\"750.5\" y=\"512\" text-anchor=\"middle\" fill=\"#f0b90b\" font-size=\"36\">审批工单</text><text x=\"750.5\" y=\"569\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">确认请求与意图</text></g><g class=\"a4\"><path d=\"M924.5 530 L994.5 530 m-13 -10 l13 10 -13 10\" stroke=\"#b48ef0\" stroke-width=\"4\" fill=\"none\"/><rect x=\"1004.5\" y=\"424.0\" width=\"330\" height=\"212\" rx=\"18\" fill=\"#171c27\" stroke=\"#b48ef0\" stroke-width=\"3\"/><text x=\"1169.5\" y=\"512\" text-anchor=\"middle\" fill=\"#b48ef0\" font-size=\"36\">策略引擎</text><text x=\"1169.5\" y=\"569\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">读取原始交易</text></g><g class=\"a5\"><path d=\"M1343.5 530 L1413.5 530 m-13 -10 l13 10 -13 10\" stroke=\"#83c167\" stroke-width=\"4\" fill=\"none\"/><rect x=\"1423.5\" y=\"424.0\" width=\"330\" height=\"212\" rx=\"18\" fill=\"#171c27\" stroke=\"#83c167\" stroke-width=\"3\"/><text x=\"1588.5\" y=\"512\" text-anchor=\"middle\" fill=\"#83c167\" font-size=\"36\">签名层</text><text x=\"1588.5\" y=\"569\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">只接受策略放行</text></g><g class=\"a5\"><path d=\"M290 915 L1630 915\" stroke=\"#83c167\" stroke-width=\"4\" fill=\"none\"/><text x=\"960\" y=\"980\" text-anchor=\"middle\" fill=\"#83c167\" font-size=\"32\">门户显示正常，不能代替签名前验证。</text></g></svg>"
+    },
+    {
+      "scene": "auth",
+      "title": "白名单变更与使用不能同时生效",
+      "points": [
+        "运营无权直接写客户策略，策略放宽需单独审批和延时。",
+        "告警示例：策略放宽后 24 小时内发现大额提币。"
+      ],
+      "notes": [
+        "区分冷却期与关联告警时间窗",
+        "24 小时来自 X32 §7.2，是告警例子，不等于标准冷却期"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"112\" text-anchor=\"middle\" fill=\"#58c4dd\" font-size=\"27\">X32 / 05</text><text x=\"960\" y=\"181\" text-anchor=\"middle\" fill=\"#e8e6df\" font-size=\"54\">白名单变更与使用不能同时生效</text><path d=\"M100 218 L1820 218\" stroke=\"#394257\" stroke-width=\"4\" fill=\"none\"/></g><g class=\"a2\"><rect x=\"166.5\" y=\"424.0\" width=\"330\" height=\"212\" rx=\"18\" fill=\"#171c27\" stroke=\"#58c4dd\" stroke-width=\"3\"/><text x=\"331.5\" y=\"512\" text-anchor=\"middle\" fill=\"#58c4dd\" font-size=\"36\">独立申请</text><text x=\"331.5\" y=\"569\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">留下变更理由</text></g><g class=\"a3\"><path d=\"M505.5 530 L575.5 530 m-13 -10 l13 10 -13 10\" stroke=\"#f0b90b\" stroke-width=\"4\" fill=\"none\"/><rect x=\"585.5\" y=\"424.0\" width=\"330\" height=\"212\" rx=\"18\" fill=\"#171c27\" stroke=\"#f0b90b\" stroke-width=\"3\"/><text x=\"750.5\" y=\"512\" text-anchor=\"middle\" fill=\"#f0b90b\" font-size=\"36\">第二人批准</text><text x=\"750.5\" y=\"569\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">核对政策版本</text></g><g class=\"a4\"><path d=\"M924.5 530 L994.5 530 m-13 -10 l13 10 -13 10\" stroke=\"#b48ef0\" stroke-width=\"4\" fill=\"none\"/><rect x=\"1004.5\" y=\"424.0\" width=\"330\" height=\"212\" rx=\"18\" fill=\"#171c27\" stroke=\"#b48ef0\" stroke-width=\"3\"/><text x=\"1169.5\" y=\"512\" text-anchor=\"middle\" fill=\"#b48ef0\" font-size=\"36\">冷却窗口</text><text x=\"1169.5\" y=\"569\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">拒绝提前使用</text></g><g class=\"a5\"><path d=\"M1343.5 530 L1413.5 530 m-13 -10 l13 10 -13 10\" stroke=\"#83c167\" stroke-width=\"4\" fill=\"none\"/><rect x=\"1423.5\" y=\"424.0\" width=\"330\" height=\"212\" rx=\"18\" fill=\"#171c27\" stroke=\"#83c167\" stroke-width=\"3\"/><text x=\"1588.5\" y=\"512\" text-anchor=\"middle\" fill=\"#83c167\" font-size=\"36\">正式启用</text><text x=\"1588.5\" y=\"569\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">核对并保留证据</text></g><g class=\"a5\"><path d=\"M290 915 L1630 915\" stroke=\"#83c167\" stroke-width=\"4\" fill=\"none\"/><text x=\"960\" y=\"980\" text-anchor=\"middle\" fill=\"#83c167\" font-size=\"32\">告警示例：策略放宽后 24 小时内发现大额提币。</text></g></svg>"
+    },
+    {
+      "scene": "auth",
+      "title": "两顶帽子不能交给同一个人",
+      "points": [
+        "用受控负例验证系统能拒绝单人同时承担互斥角色。",
+        "互斥角色按真实身份检查，不只比对显示名。"
+      ],
+      "notes": [
+        "把正式和紧急流程分别拆开",
+        "需要看同一工单的真实审批主体和签名日志，防止共享账号掩盖角色叠加"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"112\" text-anchor=\"middle\" fill=\"#58c4dd\" font-size=\"27\">X32 / 06</text><text x=\"960\" y=\"181\" text-anchor=\"middle\" fill=\"#e8e6df\" font-size=\"54\">两顶帽子不能交给同一个人</text><path d=\"M100 218 L1820 218\" stroke=\"#394257\" stroke-width=\"4\" fill=\"none\"/></g><g class=\"a2\"><rect x=\"282.0\" y=\"292.5\" width=\"640\" height=\"205\" rx=\"18\" fill=\"#171c27\" stroke=\"#58c4dd\" stroke-width=\"3\"/><text x=\"602\" y=\"377\" text-anchor=\"middle\" fill=\"#58c4dd\" font-size=\"36\">客户发起人</text><text x=\"602\" y=\"434\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">提出业务需求</text></g><g class=\"a3\"><rect x=\"998.0\" y=\"292.5\" width=\"640\" height=\"205\" rx=\"18\" fill=\"#171c27\" stroke=\"#f0b90b\" stroke-width=\"3\"/><text x=\"1318\" y=\"377\" text-anchor=\"middle\" fill=\"#f0b90b\" font-size=\"36\">客户审批人</text><text x=\"1318\" y=\"434\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">复核业务意图</text></g><g class=\"a4\"><rect x=\"282.0\" y=\"562.5\" width=\"640\" height=\"205\" rx=\"18\" fill=\"#171c27\" stroke=\"#b48ef0\" stroke-width=\"3\"/><text x=\"602\" y=\"647\" text-anchor=\"middle\" fill=\"#b48ef0\" font-size=\"36\">托管审批人</text><text x=\"602\" y=\"704\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">复核服务规则</text></g><g class=\"a5\"><rect x=\"998.0\" y=\"562.5\" width=\"640\" height=\"205\" rx=\"18\" fill=\"#171c27\" stroke=\"#83c167\" stroke-width=\"3\"/><text x=\"1318\" y=\"647\" text-anchor=\"middle\" fill=\"#83c167\" font-size=\"36\">签名操作人</text><text x=\"1318\" y=\"704\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">执行已批准操作</text></g><g class=\"a5\"><path d=\"M290 915 L1630 915\" stroke=\"#83c167\" stroke-width=\"4\" fill=\"none\"/><text x=\"960\" y=\"980\" text-anchor=\"middle\" fill=\"#83c167\" font-size=\"32\">互斥角色按真实身份检查，不只比对显示名。</text></g></svg>"
+    },
+    {
+      "scene": "ledger",
+      "title": "每日对账：确认资产减客户应付",
+      "points": [
+        "账本和独立链上来源对齐后比较客户份额；负差异需排查。",
+        "同一币种、同一网络、同一截止点；在途单列。"
+      ],
+      "notes": [
+        "这是课堂算术示例，不是实际金额",
+        "未终结的交易单独追踪",
+        "不得动用另一客户资金去填平缺口"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"112\" text-anchor=\"middle\" fill=\"#58c4dd\" font-size=\"27\">X32 / 07</text><text x=\"960\" y=\"181\" text-anchor=\"middle\" fill=\"#e8e6df\" font-size=\"54\">每日对账：确认资产减客户应付</text><path d=\"M100 218 L1820 218\" stroke=\"#394257\" stroke-width=\"4\" fill=\"none\"/></g><g class=\"a2\"><rect x=\"376.0\" y=\"424.0\" width=\"330\" height=\"212\" rx=\"18\" fill=\"#171c27\" stroke=\"#58c4dd\" stroke-width=\"3\"/><text x=\"541.0\" y=\"512\" text-anchor=\"middle\" fill=\"#58c4dd\" font-size=\"36\">40 单位</text><text x=\"541.0\" y=\"569\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">示例：确认资产</text></g><g class=\"a3\"><text x=\"750.0\" y=\"546\" text-anchor=\"middle\" fill=\"#f0b90b\" font-size=\"54\">−</text><rect x=\"795.0\" y=\"424.0\" width=\"330\" height=\"212\" rx=\"18\" fill=\"#171c27\" stroke=\"#f0b90b\" stroke-width=\"3\"/><text x=\"960.0\" y=\"512\" text-anchor=\"middle\" fill=\"#f0b90b\" font-size=\"36\">42 单位</text><text x=\"960.0\" y=\"569\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">示例：客户应付</text></g><g class=\"a4\"><text x=\"1169.0\" y=\"546\" text-anchor=\"middle\" fill=\"#f0b90b\" font-size=\"54\">=</text><rect x=\"1214.0\" y=\"424.0\" width=\"330\" height=\"212\" rx=\"18\" fill=\"#171c27\" stroke=\"#b48ef0\" stroke-width=\"3\"/><text x=\"1379.0\" y=\"512\" text-anchor=\"middle\" fill=\"#b48ef0\" font-size=\"36\">−2 单位</text><text x=\"1379.0\" y=\"569\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">负差异，升级</text></g><g class=\"a5\"><path d=\"M290 915 L1630 915\" stroke=\"#83c167\" stroke-width=\"4\" fill=\"none\"/><text x=\"960\" y=\"980\" text-anchor=\"middle\" fill=\"#83c167\" font-size=\"32\">同一币种、同一网络、同一截止点；在途单列。</text></g></svg>"
+    },
+    {
+      "scene": "ledger",
+      "title": "总账为零，归属仍可能错位",
+      "points": [
+        "每个托管地址需匹配归属和账本；未归属地址应升级。",
+        "总额只能验证总量，逐户对账才能验证分配。"
+      ],
+      "notes": [
+        "正负五相消不等于两条异常消失",
+        "在综合账户中要独立检查分配规则和流水"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"112\" text-anchor=\"middle\" fill=\"#58c4dd\" font-size=\"27\">X32 / 08</text><text x=\"960\" y=\"181\" text-anchor=\"middle\" fill=\"#e8e6df\" font-size=\"54\">总账为零，归属仍可能错位</text><path d=\"M100 218 L1820 218\" stroke=\"#394257\" stroke-width=\"4\" fill=\"none\"/></g><g class=\"a2\"><rect x=\"282.0\" y=\"292.5\" width=\"640\" height=\"205\" rx=\"18\" fill=\"#171c27\" stroke=\"#58c4dd\" stroke-width=\"3\"/><text x=\"602\" y=\"377\" text-anchor=\"middle\" fill=\"#58c4dd\" font-size=\"36\">客户 A</text><text x=\"602\" y=\"434\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">示例：多记 5 单位</text></g><g class=\"a3\"><rect x=\"998.0\" y=\"292.5\" width=\"640\" height=\"205\" rx=\"18\" fill=\"#171c27\" stroke=\"#f0b90b\" stroke-width=\"3\"/><text x=\"1318\" y=\"377\" text-anchor=\"middle\" fill=\"#f0b90b\" font-size=\"36\">客户 B</text><text x=\"1318\" y=\"434\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">示例：少记 5 单位</text></g><g class=\"a4\"><rect x=\"282.0\" y=\"562.5\" width=\"640\" height=\"205\" rx=\"18\" fill=\"#171c27\" stroke=\"#b48ef0\" stroke-width=\"3\"/><text x=\"602\" y=\"647\" text-anchor=\"middle\" fill=\"#b48ef0\" font-size=\"36\">整体差异</text><text x=\"602\" y=\"704\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">表面为零</text></g><g class=\"a5\"><rect x=\"998.0\" y=\"562.5\" width=\"640\" height=\"205\" rx=\"18\" fill=\"#171c27\" stroke=\"#83c167\" stroke-width=\"3\"/><text x=\"1318\" y=\"647\" text-anchor=\"middle\" fill=\"#83c167\" font-size=\"36\">逐户核对</text><text x=\"1318\" y=\"704\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">保留两个异常</text></g><g class=\"a5\"><path d=\"M290 915 L1630 915\" stroke=\"#83c167\" stroke-width=\"4\" fill=\"none\"/><text x=\"960\" y=\"980\" text-anchor=\"middle\" fill=\"#83c167\" font-size=\"32\">总额只能验证总量，逐户对账才能验证分配。</text></g></svg>"
+    },
+    {
+      "scene": "recover",
+      "title": "备份不等于恢复：要重新拿回控制",
+      "points": [
+        "在隔离环境执行恢复并记录用时、见证与可核验结果。",
+        "示例目标：间隔少于 12 个月，用时少于 72 小时。"
+      ],
+      "notes": [
+        "仅出示备份清单不能证明恢复成功",
+        "示例目标来自 X32 §7.1"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"112\" text-anchor=\"middle\" fill=\"#58c4dd\" font-size=\"27\">X32 / 09</text><text x=\"960\" y=\"181\" text-anchor=\"middle\" fill=\"#e8e6df\" font-size=\"54\">备份不等于恢复：要重新拿回控制</text><path d=\"M100 218 L1820 218\" stroke=\"#394257\" stroke-width=\"4\" fill=\"none\"/></g><g class=\"a2\"><rect x=\"420.0\" y=\"236.0\" width=\"1080\" height=\"144\" rx=\"18\" fill=\"#171c27\" stroke=\"#58c4dd\" stroke-width=\"3\"/><text x=\"960\" y=\"290\" text-anchor=\"middle\" fill=\"#58c4dd\" font-size=\"36\">仪式建档</text><text x=\"960\" y=\"347\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">密钥、版本、保管人</text></g><g class=\"a3\"><path d=\"M960 385 L960 458 m-10 -13 l10 13 10 -13\" stroke=\"#f0b90b\" stroke-width=\"4\" fill=\"none\"/><rect x=\"420.0\" y=\"468.0\" width=\"1080\" height=\"144\" rx=\"18\" fill=\"#171c27\" stroke=\"#f0b90b\" stroke-width=\"3\"/><text x=\"960\" y=\"522\" text-anchor=\"middle\" fill=\"#f0b90b\" font-size=\"36\">恢复授权</text><text x=\"960\" y=\"579\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">存放与审批分离</text></g><g class=\"a4\"><path d=\"M960 617 L960 690 m-10 -13 l10 13 10 -13\" stroke=\"#b48ef0\" stroke-width=\"4\" fill=\"none\"/><rect x=\"420.0\" y=\"700.0\" width=\"1080\" height=\"144\" rx=\"18\" fill=\"#171c27\" stroke=\"#b48ef0\" stroke-width=\"3\"/><text x=\"960\" y=\"754\" text-anchor=\"middle\" fill=\"#b48ef0\" font-size=\"36\">现场演练</text><text x=\"960\" y=\"811\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">验证能控制原地址</text></g><g class=\"a5\"><path d=\"M290 915 L1630 915\" stroke=\"#83c167\" stroke-width=\"4\" fill=\"none\"/><text x=\"960\" y=\"980\" text-anchor=\"middle\" fill=\"#83c167\" font-size=\"32\">示例目标：间隔少于 12 个月，用时少于 72 小时。</text></g></svg>"
+    },
+    {
+      "scene": "recover",
+      "title": "备份责任空白时，双方可能都以为对方做了",
+      "points": [
+        "在合同写清对象、存放、审批、验证和服务终止后的交接。",
+        "StakeHound 诉称涉及 38,178 ETH；备份责任有争议。"
+      ],
+      "notes": [
+        "双方对备份义务说法不同，不能把诉称当判决",
+        "来源：X32 §8.2 梳理的媒体报道，章内未找到结案结果"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"112\" text-anchor=\"middle\" fill=\"#58c4dd\" font-size=\"27\">X32 / 10</text><text x=\"960\" y=\"181\" text-anchor=\"middle\" fill=\"#e8e6df\" font-size=\"54\">备份责任空白时，双方可能都以为对方做了</text><path d=\"M100 218 L1820 218\" stroke=\"#394257\" stroke-width=\"4\" fill=\"none\"/></g><g class=\"a2\"><rect x=\"376.0\" y=\"424.0\" width=\"330\" height=\"212\" rx=\"18\" fill=\"#171c27\" stroke=\"#58c4dd\" stroke-width=\"3\"/><text x=\"541.0\" y=\"512\" text-anchor=\"middle\" fill=\"#58c4dd\" font-size=\"36\">合同约定</text><text x=\"541.0\" y=\"569\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">谁负责哪份材料</text></g><g class=\"a3\"><path d=\"M715.0 530 L785.0 530 m-13 -10 l13 10 -13 10\" stroke=\"#f0b90b\" stroke-width=\"4\" fill=\"none\"/><rect x=\"795.0\" y=\"424.0\" width=\"330\" height=\"212\" rx=\"18\" fill=\"#171c27\" stroke=\"#f0b90b\" stroke-width=\"3\"/><text x=\"960.0\" y=\"512\" text-anchor=\"middle\" fill=\"#f0b90b\" font-size=\"36\">灾备演练</text><text x=\"960.0\" y=\"569\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">实测承诺</text></g><g class=\"a4\"><path d=\"M1134.0 530 L1204.0 530 m-13 -10 l13 10 -13 10\" stroke=\"#b48ef0\" stroke-width=\"4\" fill=\"none\"/><rect x=\"1214.0\" y=\"424.0\" width=\"330\" height=\"212\" rx=\"18\" fill=\"#171c27\" stroke=\"#b48ef0\" stroke-width=\"3\"/><text x=\"1379.0\" y=\"512\" text-anchor=\"middle\" fill=\"#b48ef0\" font-size=\"36\">退出路径</text><text x=\"1379.0\" y=\"569\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">核验迁移能力</text></g><g class=\"a5\"><path d=\"M290 915 L1630 915\" stroke=\"#83c167\" stroke-width=\"4\" fill=\"none\"/><text x=\"960\" y=\"980\" text-anchor=\"middle\" fill=\"#83c167\" font-size=\"32\">StakeHound 诉称涉及 38,178 ETH；备份责任有争议。</text></g></svg>"
+    },
+    {
+      "scene": "assure",
+      "title": "SOC 报告不能替代链上和账本证据",
+      "points": [
+        "审阅期间、范围、抽样例外与上游服务处理方式。",
+        "能从报告封面看到的，远少于需要验收的。"
+      ],
+      "notes": [
+        "一个报告可能没涵盖你在用的签名组件",
+        "抽取例外的整改记录，再回到链、账、恢复三组独立证据"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"112\" text-anchor=\"middle\" fill=\"#58c4dd\" font-size=\"27\">X32 / 11</text><text x=\"960\" y=\"181\" text-anchor=\"middle\" fill=\"#e8e6df\" font-size=\"54\">SOC 报告不能替代链上和账本证据</text><path d=\"M100 218 L1820 218\" stroke=\"#394257\" stroke-width=\"4\" fill=\"none\"/></g><g class=\"a2\"><rect x=\"282.0\" y=\"292.5\" width=\"640\" height=\"205\" rx=\"18\" fill=\"#171c27\" stroke=\"#58c4dd\" stroke-width=\"3\"/><text x=\"602\" y=\"377\" text-anchor=\"middle\" fill=\"#58c4dd\" font-size=\"36\">报告期间</text><text x=\"602\" y=\"434\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">设计或持续运行</text></g><g class=\"a3\"><rect x=\"998.0\" y=\"292.5\" width=\"640\" height=\"205\" rx=\"18\" fill=\"#171c27\" stroke=\"#f0b90b\" stroke-width=\"3\"/><text x=\"1318\" y=\"377\" text-anchor=\"middle\" fill=\"#f0b90b\" font-size=\"36\">涵盖范围</text><text x=\"1318\" y=\"434\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">实体、产品和链</text></g><g class=\"a4\"><rect x=\"282.0\" y=\"562.5\" width=\"640\" height=\"205\" rx=\"18\" fill=\"#171c27\" stroke=\"#b48ef0\" stroke-width=\"3\"/><text x=\"602\" y=\"647\" text-anchor=\"middle\" fill=\"#b48ef0\" font-size=\"36\">例外与上游</text><text x=\"602\" y=\"704\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">跟踪排除和整改</text></g><g class=\"a5\"><rect x=\"998.0\" y=\"562.5\" width=\"640\" height=\"205\" rx=\"18\" fill=\"#171c27\" stroke=\"#83c167\" stroke-width=\"3\"/><text x=\"1318\" y=\"647\" text-anchor=\"middle\" fill=\"#83c167\" font-size=\"36\">客户义务</text><text x=\"1318\" y=\"704\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">自身要做的检查</text></g><g class=\"a5\"><path d=\"M290 915 L1630 915\" stroke=\"#83c167\" stroke-width=\"4\" fill=\"none\"/><text x=\"960\" y=\"980\" text-anchor=\"middle\" fill=\"#83c167\" font-size=\"32\">能从报告封面看到的，远少于需要验收的。</text></g></svg>"
+    },
+    {
+      "scene": "assure",
+      "title": "保险赔谁、赔什么、赔多少？",
+      "points": [
+        "核对热钱包、密钥丢失、内部人和第三方事件的覆盖条款。",
+        "总保额不等于单客户到账额。"
+      ],
+      "notes": [
+        "先翻保单定义，再看除外、索赔期限和赔付顺位",
+        "保险不替代隔离或恢复"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"112\" text-anchor=\"middle\" fill=\"#58c4dd\" font-size=\"27\">X32 / 12</text><text x=\"960\" y=\"181\" text-anchor=\"middle\" fill=\"#e8e6df\" font-size=\"54\">保险赔谁、赔什么、赔多少？</text><path d=\"M100 218 L1820 218\" stroke=\"#394257\" stroke-width=\"4\" fill=\"none\"/></g><g class=\"a2\"><rect x=\"376.0\" y=\"424.0\" width=\"330\" height=\"212\" rx=\"18\" fill=\"#171c27\" stroke=\"#58c4dd\" stroke-width=\"3\"/><text x=\"541.0\" y=\"512\" text-anchor=\"middle\" fill=\"#58c4dd\" font-size=\"36\">受保对象</text><text x=\"541.0\" y=\"569\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">法人和资产范围</text></g><g class=\"a3\"><path d=\"M715.0 530 L785.0 530 m-13 -10 l13 10 -13 10\" stroke=\"#f0b90b\" stroke-width=\"4\" fill=\"none\"/><rect x=\"795.0\" y=\"424.0\" width=\"330\" height=\"212\" rx=\"18\" fill=\"#171c27\" stroke=\"#f0b90b\" stroke-width=\"3\"/><text x=\"960.0\" y=\"512\" text-anchor=\"middle\" fill=\"#f0b90b\" font-size=\"36\">赔付触发</text><text x=\"960.0\" y=\"569\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">险种和除外</text></g><g class=\"a4\"><path d=\"M1134.0 530 L1204.0 530 m-13 -10 l13 10 -13 10\" stroke=\"#b48ef0\" stroke-width=\"4\" fill=\"none\"/><rect x=\"1214.0\" y=\"424.0\" width=\"330\" height=\"212\" rx=\"18\" fill=\"#171c27\" stroke=\"#b48ef0\" stroke-width=\"3\"/><text x=\"1379.0\" y=\"512\" text-anchor=\"middle\" fill=\"#b48ef0\" font-size=\"36\">赔付限额</text><text x=\"1379.0\" y=\"569\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">上限、免赔与共享</text></g><g class=\"a5\"><path d=\"M290 915 L1630 915\" stroke=\"#83c167\" stroke-width=\"4\" fill=\"none\"/><text x=\"960\" y=\"980\" text-anchor=\"middle\" fill=\"#83c167\" font-size=\"32\">总保额不等于单客户到账额。</text></g></svg>"
+    },
+    {
+      "scene": "assure",
+      "title": "上游失效时，不能为可用性跳过审批",
+      "points": [
+        "签名、RPC、云和支持工具是不同类型的上游依赖。",
+        "按供应商依赖图预先标出替代路径与恢复条件。"
+      ],
+      "notes": [
+        "X32 §8.4 的 Coinbase 案例提醒支持工具也是信任边界",
+        "核对受影响的是隐私、提币还是签名控制"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"112\" text-anchor=\"middle\" fill=\"#58c4dd\" font-size=\"27\">X32 / 13</text><text x=\"960\" y=\"181\" text-anchor=\"middle\" fill=\"#e8e6df\" font-size=\"54\">上游失效时，不能为可用性跳过审批</text><path d=\"M100 218 L1820 218\" stroke=\"#394257\" stroke-width=\"4\" fill=\"none\"/></g><g class=\"a2\"><rect x=\"282.0\" y=\"292.5\" width=\"640\" height=\"205\" rx=\"18\" fill=\"#171c27\" stroke=\"#58c4dd\" stroke-width=\"3\"/><text x=\"602\" y=\"377\" text-anchor=\"middle\" fill=\"#58c4dd\" font-size=\"36\">签名服务</text><text x=\"602\" y=\"434\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">冻结受影响路径</text></g><g class=\"a3\"><rect x=\"998.0\" y=\"292.5\" width=\"640\" height=\"205\" rx=\"18\" fill=\"#171c27\" stroke=\"#f0b90b\" stroke-width=\"3\"/><text x=\"1318\" y=\"377\" text-anchor=\"middle\" fill=\"#f0b90b\" font-size=\"36\">独立链源</text><text x=\"1318\" y=\"434\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">核验状态与确认</text></g><g class=\"a4\"><rect x=\"282.0\" y=\"562.5\" width=\"640\" height=\"205\" rx=\"18\" fill=\"#171c27\" stroke=\"#b48ef0\" stroke-width=\"3\"/><text x=\"602\" y=\"647\" text-anchor=\"middle\" fill=\"#b48ef0\" font-size=\"36\">支持工具</text><text x=\"602\" y=\"704\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">限制导出和访问</text></g><g class=\"a5\"><rect x=\"998.0\" y=\"562.5\" width=\"640\" height=\"205\" rx=\"18\" fill=\"#171c27\" stroke=\"#83c167\" stroke-width=\"3\"/><text x=\"1318\" y=\"647\" text-anchor=\"middle\" fill=\"#83c167\" font-size=\"36\">客户联系人</text><text x=\"1318\" y=\"704\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">按约定时限通报</text></g><g class=\"a5\"><path d=\"M290 915 L1630 915\" stroke=\"#83c167\" stroke-width=\"4\" fill=\"none\"/><text x=\"960\" y=\"980\" text-anchor=\"middle\" fill=\"#83c167\" font-size=\"32\">按供应商依赖图预先标出替代路径与恢复条件。</text></g></svg>"
+    },
+    {
+      "scene": "assure",
+      "title": "值班最先要抓住三类异常",
+      "points": [
+        "章内示例：差异升级少于 4 小时，单人转出路径为零。",
+        "客户通报值班位要记下通知到达时间。"
+      ],
+      "notes": [
+        "告警应链接到原始证据和负责人",
+        "数值为 X32 §7 的示例，不是适用于各业务的监管时限"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"112\" text-anchor=\"middle\" fill=\"#58c4dd\" font-size=\"27\">X32 / 14</text><text x=\"960\" y=\"181\" text-anchor=\"middle\" fill=\"#e8e6df\" font-size=\"54\">值班最先要抓住三类异常</text><path d=\"M100 218 L1820 218\" stroke=\"#394257\" stroke-width=\"4\" fill=\"none\"/></g><g class=\"a2\"><rect x=\"420.0\" y=\"236.0\" width=\"1080\" height=\"144\" rx=\"18\" fill=\"#171c27\" stroke=\"#58c4dd\" stroke-width=\"3\"/><text x=\"960\" y=\"290\" text-anchor=\"middle\" fill=\"#58c4dd\" font-size=\"36\">负差异</text><text x=\"960\" y=\"347\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">保全账本与链上快照</text></g><g class=\"a3\"><path d=\"M960 385 L960 458 m-10 -13 l10 13 10 -13\" stroke=\"#f0b90b\" stroke-width=\"4\" fill=\"none\"/><rect x=\"420.0\" y=\"468.0\" width=\"1080\" height=\"144\" rx=\"18\" fill=\"#171c27\" stroke=\"#f0b90b\" stroke-width=\"3\"/><text x=\"960\" y=\"522\" text-anchor=\"middle\" fill=\"#f0b90b\" font-size=\"36\">未归属地址</text><text x=\"960\" y=\"579\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">隔离路径并排查</text></g><g class=\"a4\"><path d=\"M960 617 L960 690 m-10 -13 l10 13 10 -13\" stroke=\"#b48ef0\" stroke-width=\"4\" fill=\"none\"/><rect x=\"420.0\" y=\"700.0\" width=\"1080\" height=\"144\" rx=\"18\" fill=\"#171c27\" stroke=\"#b48ef0\" stroke-width=\"3\"/><text x=\"960\" y=\"754\" text-anchor=\"middle\" fill=\"#b48ef0\" font-size=\"36\">角色冲突</text><text x=\"960\" y=\"811\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">核对审批与签名人</text></g><g class=\"a5\"><path d=\"M290 915 L1630 915\" stroke=\"#83c167\" stroke-width=\"4\" fill=\"none\"/><text x=\"960\" y=\"980\" text-anchor=\"middle\" fill=\"#83c167\" font-size=\"32\">客户通报值班位要记下通知到达时间。</text></g></svg>"
+    },
+    {
+      "scene": "assure",
+      "title": "验收托管：从账本一路问到退出",
+      "points": [
+        "客户要求逐户对账、恢复演练、角色矩阵与合同证据。",
+        "客户退出和托管商破产都要当作验收场景。"
+      ],
+      "notes": [
+        "回到开场，一张余额截图没有解释为什么客户提不出钱",
+        "明确各类证据只证明其覆盖的范围"
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"112\" text-anchor=\"middle\" fill=\"#58c4dd\" font-size=\"27\">X32 / 15</text><text x=\"960\" y=\"181\" text-anchor=\"middle\" fill=\"#e8e6df\" font-size=\"54\">验收托管：从账本一路问到退出</text><path d=\"M100 218 L1820 218\" stroke=\"#394257\" stroke-width=\"4\" fill=\"none\"/></g><g class=\"a2\"><rect x=\"376.0\" y=\"424.0\" width=\"330\" height=\"212\" rx=\"18\" fill=\"#171c27\" stroke=\"#58c4dd\" stroke-width=\"3\"/><text x=\"541.0\" y=\"512\" text-anchor=\"middle\" fill=\"#58c4dd\" font-size=\"36\">对得上</text><text x=\"541.0\" y=\"569\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">链、账、归属相符</text></g><g class=\"a3\"><path d=\"M715.0 530 L785.0 530 m-13 -10 l13 10 -13 10\" stroke=\"#f0b90b\" stroke-width=\"4\" fill=\"none\"/><rect x=\"795.0\" y=\"424.0\" width=\"330\" height=\"212\" rx=\"18\" fill=\"#171c27\" stroke=\"#f0b90b\" stroke-width=\"3\"/><text x=\"960.0\" y=\"512\" text-anchor=\"middle\" fill=\"#f0b90b\" font-size=\"36\">拿得回</text><text x=\"960.0\" y=\"569\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">恢复可实测</text></g><g class=\"a4\"><path d=\"M1134.0 530 L1204.0 530 m-13 -10 l13 10 -13 10\" stroke=\"#b48ef0\" stroke-width=\"4\" fill=\"none\"/><rect x=\"1214.0\" y=\"424.0\" width=\"330\" height=\"212\" rx=\"18\" fill=\"#171c27\" stroke=\"#b48ef0\" stroke-width=\"3\"/><text x=\"1379.0\" y=\"512\" text-anchor=\"middle\" fill=\"#b48ef0\" font-size=\"36\">分得开</text><text x=\"1379.0\" y=\"569\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">客户权益隔离</text></g><g class=\"a5\"><path d=\"M290 915 L1630 915\" stroke=\"#83c167\" stroke-width=\"4\" fill=\"none\"/><text x=\"960\" y=\"980\" text-anchor=\"middle\" fill=\"#83c167\" font-size=\"32\">客户退出和托管商破产都要当作验收场景。</text></g></svg>"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "托管商为每个客户显示专属地址，却使用同一签名控制和恢复人员。这证明了什么，缺什么？",
+      "a": "专属地址可支持链上归属核验，但不证明签名隔离、独立恢复或破产隔离。核对门限、恢复权、客户账本和法律文件。"
+    },
+    {
+      "q": "日终核对发现某客户差 2 单位，但总量无差异，值班怎么办？",
+      "a": "以同一截止点核对币种、链和客户归属，单列在途，升级负差异并保全证据。不得拿另一客户资产补账。"
+    },
+    {
+      "q": "供应商有 SOC 和保险，却不给恢复演练。如何验收？",
+      "a": "核查报告范围、期间、例外和保险条款。仍要明确合同备份责任、恢复分权及实际恢复证据，不能用证书替代恢复测试。"
+    }
+  ]
+}

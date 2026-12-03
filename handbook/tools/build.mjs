@@ -192,6 +192,12 @@ const DECKS = [];
     if (b3.includes(n)) { d['3b1b'] = `decks/3b1b/ch${n}.html`; ALIASES['d' + o] = sid; }
     DECKS.push(d);
   }
+  const archB3 = fs.existsSync(path.join(MEDIA, 'decks/3b1b')) ? fs.readdirSync(path.join(MEDIA, 'decks/3b1b')).filter(f => /^x\d\d\.html$/.test(f)).sort() : [];
+  for (const f of archB3) {
+    const sid = f.slice(0, 3);
+    if (!docs[sid]) throw new Error('deck ' + f + ' has no chapter ' + sid);
+    DECKS.push({ id: sid, '3b1b': `decks/3b1b/${f}` });
+  }
 }
 // Parse interactive/index.html so #labs inside the SPA stays 100% in sync with index.html (groups, chapter badges, descriptions, tags).
 const LAB_META = new Map();

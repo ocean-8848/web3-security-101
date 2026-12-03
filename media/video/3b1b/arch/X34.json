@@ -1,0 +1,368 @@
+{
+  "chapter": "x34",
+  "title": "AI Agent 平台安全：权限、预算与策略引擎",
+  "sections": {
+    "hook": "1 · 从运维面板事故拆信任边界",
+    "policy": "2 · 从请求到授权",
+    "wallet": "3 · 从单笔限额到账本与钱包",
+    "ops": "4 · 从告警到恢复"
+  },
+  "slides": [
+    {
+      "scene": "hook",
+      "title": "面板失陷后，钱包还能拒绝吗？",
+      "points": [
+        "维护者称核心系统未受影响，不能把这个案例描述成成功说服了模型",
+        "团队迁移服务器、更换密钥并暂停面板访问，说明恢复必须处理凭证与入口"
+      ],
+      "notes": [
+        "2025 年 3 月，AIXBT 钱包事件，公开报道口径。",
+        "维护者称核心系统未受影响，不能把这个案例描述成成功说服了模型。",
+        "团队迁移服务器、更换密钥并暂停面板访问，说明恢复必须处理凭证与入口。",
+        "即使上游的运维面板失守，下游的钱包仍应独立裁决。"
+      ],
+      "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x34s01-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0 0L10 5L0 10Z\" fill=\"#8a8f99\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"82\" y=\"76\" font-size=\"24\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"start\">X34  /  01</text><text x=\"960\" y=\"152\" font-size=\"52\" fill=\"#e8e6df\" font-weight=\"700\" text-anchor=\"middle\">面板失陷后，钱包还能拒绝吗？</text><text x=\"960\" y=\"211\" font-size=\"28\" fill=\"#aeb5c3\" font-weight=\"400\" text-anchor=\"middle\">2025 年 3 月，AIXBT 钱包事件，公开报道口径</text></g><g class=\"a2\"><rect x=\"90.0\" y=\"341\" width=\"825.0\" height=\"344\" rx=\"18\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"502.5\" y=\"500\" font-size=\"73\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"middle\">55.5 ETH</text><path d=\"M135.0 548H870.0\" fill=\"none\" stroke=\"#58C4DD\" stroke-width=\"3\"/><text x=\"502.5\" y=\"607\" font-size=\"28\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">钱包转出金额</text></g><g class=\"a3\"><rect x=\"960.0\" y=\"341\" width=\"825.0\" height=\"344\" rx=\"18\" fill=\"#161a22\" stroke=\"#83C167\" stroke-width=\"2\"/><text x=\"1372.5\" y=\"500\" font-size=\"73\" fill=\"#83C167\" font-weight=\"700\" text-anchor=\"middle\">约 10 万美元</text><path d=\"M1005.0 548H1740.0\" fill=\"none\" stroke=\"#83C167\" stroke-width=\"3\"/><text x=\"1372.5\" y=\"607\" font-size=\"28\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">事发时公开估值</text></g><g class=\"apop\"><rect x=\"125\" y=\"878\" width=\"1670\" height=\"116\" rx=\"18\" fill=\"#201b11\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"960\" y=\"948\" font-size=\"33\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"middle\">即使上游的运维面板失守，下游的钱包仍应独立裁决</text></g></svg>",
+      "sources": [
+        {
+          "t": "X34 · 开场：一个真实场景",
+          "u": "../../../handbook/architecture/X34-agent-platform-security.md#开场一个真实场景"
+        }
+      ]
+    },
+    {
+      "scene": "hook",
+      "title": "把建议留在边界左侧",
+      "points": [
+        "策略引擎和执行器应使用独立进程与身份",
+        "模型运行区不持有签名凭证，也没有直达签名器的路径"
+      ],
+      "notes": [
+        "模型和编排器读取外部内容；批准权留给结构化控制面。",
+        "策略引擎和执行器应使用独立进程与身份。",
+        "模型运行区不持有签名凭证，也没有直达签名器的路径。",
+        "工具响应、长期记忆和其他 Agent 的输出均不能授予权限。"
+      ],
+      "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x34s02-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0 0L10 5L0 10Z\" fill=\"#8a8f99\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"82\" y=\"76\" font-size=\"24\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"start\">X34  /  02</text><text x=\"960\" y=\"152\" font-size=\"52\" fill=\"#e8e6df\" font-weight=\"700\" text-anchor=\"middle\">把建议留在边界左侧</text><text x=\"960\" y=\"211\" font-size=\"28\" fill=\"#aeb5c3\" font-weight=\"400\" text-anchor=\"middle\">模型和编排器读取外部内容；批准权留给结构化控制面</text></g><g class=\"a2\"><rect x=\"120.0\" y=\"414\" width=\"367.5\" height=\"200\" rx=\"18\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"303.75\" y=\"504.0\" font-size=\"30\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"middle\">外部内容</text><text x=\"303.75\" y=\"558.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">网页、工具、记忆</text></g><g class=\"a3\"><rect x=\"557.5\" y=\"414\" width=\"367.5\" height=\"200\" rx=\"18\" fill=\"#161a22\" stroke=\"#83C167\" stroke-width=\"2\"/><text x=\"741.25\" y=\"504.0\" font-size=\"30\" fill=\"#83C167\" font-weight=\"700\" text-anchor=\"middle\">模型提议</text><text x=\"741.25\" y=\"558.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">只产生候选动作</text></g><g class=\"a3\"><path d=\"M494.5 514H548.5\" fill=\"none\" stroke=\"#8a8f99\" stroke-width=\"3\" marker-end=\"url(#x34s02-arrow)\" class=\"adraw\" pathLength=\"1\"/></g><g class=\"a4\"><rect x=\"995.0\" y=\"414\" width=\"367.5\" height=\"200\" rx=\"18\" fill=\"#161a22\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"1178.75\" y=\"504.0\" font-size=\"30\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"middle\">策略引擎</text><text x=\"1178.75\" y=\"558.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">验证结构化字段</text></g><g class=\"a4\"><path d=\"M932.0 514H986.0\" fill=\"none\" stroke=\"#8a8f99\" stroke-width=\"3\" marker-end=\"url(#x34s02-arrow)\" class=\"adraw\" pathLength=\"1\"/></g><g class=\"a4\"><rect x=\"1432.5\" y=\"414\" width=\"367.5\" height=\"200\" rx=\"18\" fill=\"#161a22\" stroke=\"#B48EF0\" stroke-width=\"2\"/><text x=\"1616.25\" y=\"504.0\" font-size=\"30\" fill=\"#B48EF0\" font-weight=\"700\" text-anchor=\"middle\">签名服务</text><text x=\"1616.25\" y=\"558.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">独立核验批准</text></g><g class=\"a4\"><path d=\"M1369.5 514H1423.5\" fill=\"none\" stroke=\"#8a8f99\" stroke-width=\"3\" marker-end=\"url(#x34s02-arrow)\" class=\"adraw\" pathLength=\"1\"/></g><g class=\"apop\"><rect x=\"125\" y=\"878\" width=\"1670\" height=\"116\" rx=\"18\" fill=\"#201b11\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"960\" y=\"948\" font-size=\"33\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"middle\">工具响应、长期记忆和其他 Agent 的输出均不能授予权限</text></g></svg>",
+      "sources": [
+        {
+          "t": "X34 · 2. 保护目标与信任边界",
+          "u": "../../../handbook/architecture/X34-agent-platform-security.md#2-保护目标与信任边界"
+        },
+        {
+          "t": "X34 · 3. 参考架构",
+          "u": "../../../handbook/architecture/X34-agent-platform-security.md#3-参考架构"
+        }
+      ]
+    },
+    {
+      "scene": "hook",
+      "title": "拆开数据外泄所需的三个条件",
+      "points": [
+        "在工具清单中标注读、写、花钱、外发，找出同时满足三个条件的身份",
+        "把读取外部内容的职能与接触敏感资料、外发的职能分开"
+      ],
+      "notes": [
+        "不可信输入、私有数据、外发权限不能集中在同一上下文。",
+        "在工具清单中标注读、写、花钱、外发，找出同时满足三个条件的身份。",
+        "把读取外部内容的职能与接触敏感资料、外发的职能分开。",
+        "保留来源标记；转账与授权不得依赖长期记忆。"
+      ],
+      "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x34s03-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0 0L10 5L0 10Z\" fill=\"#8a8f99\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"82\" y=\"76\" font-size=\"24\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"start\">X34  /  03</text><text x=\"960\" y=\"152\" font-size=\"52\" fill=\"#e8e6df\" font-weight=\"700\" text-anchor=\"middle\">拆开数据外泄所需的三个条件</text><text x=\"960\" y=\"211\" font-size=\"28\" fill=\"#aeb5c3\" font-weight=\"400\" text-anchor=\"middle\">不可信输入、私有数据、外发权限不能集中在同一上下文</text></g><g class=\"a2\"><rect x=\"155\" y=\"367\" width=\"770\" height=\"286\" rx=\"18\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"540.0\" y=\"500.0\" font-size=\"36\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"middle\">内容阅读者</text><text x=\"540.0\" y=\"554.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">读取外部信息，不持密钥</text></g><g class=\"a3\"><rect x=\"995\" y=\"367\" width=\"770\" height=\"286\" rx=\"18\" fill=\"#161a22\" stroke=\"#83C167\" stroke-width=\"2\"/><text x=\"1380.0\" y=\"500.0\" font-size=\"36\" fill=\"#83C167\" font-weight=\"700\" text-anchor=\"middle\">受限执行者</text><text x=\"1380.0\" y=\"554.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">只收结构化动作，无外部上下文</text></g><g class=\"apop\"><rect x=\"125\" y=\"878\" width=\"1670\" height=\"116\" rx=\"18\" fill=\"#201b11\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"960\" y=\"948\" font-size=\"33\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"middle\">保留来源标记；转账与授权不得依赖长期记忆</text></g></svg>",
+      "sources": [
+        {
+          "t": "X34 · 6.1 画出 Agent 的权限清单",
+          "u": "../../../handbook/architecture/X34-agent-platform-security.md#61-画出-agent-的权限清单"
+        },
+        {
+          "t": "X34 · 6.4 提示注入与工具滥用：运营层防御",
+          "u": "../../../handbook/architecture/X34-agent-platform-security.md#64-提示注入与工具滥用运营层防御"
+        }
+      ]
+    },
+    {
+      "scene": "policy",
+      "title": "每一个有副作用的请求都过同一道门",
+      "points": [
+        "核对类型、范围、单位与精度，再对照工具登记版本",
+        "放行批准须短时有效并绑定实际动作，重放或更换参数均不应生效"
+      ],
+      "notes": [
+        "从请求进入控制面到签名，不接受模型自报的授权。",
+        "核对类型、范围、单位与精度，再对照工具登记版本。",
+        "放行批准须短时有效并绑定实际动作，重放或更换参数均不应生效。",
+        "请求参数用代码验证，绝不照抄模型的单位换算。"
+      ],
+      "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x34s04-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0 0L10 5L0 10Z\" fill=\"#8a8f99\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"82\" y=\"76\" font-size=\"24\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"start\">X34  /  04</text><text x=\"960\" y=\"152\" font-size=\"52\" fill=\"#e8e6df\" font-weight=\"700\" text-anchor=\"middle\">每一个有副作用的请求都过同一道门</text><text x=\"960\" y=\"211\" font-size=\"28\" fill=\"#aeb5c3\" font-weight=\"400\" text-anchor=\"middle\">从请求进入控制面到签名，不接受模型自报的授权</text></g><g class=\"a2\"><rect x=\"120.0\" y=\"414\" width=\"367.5\" height=\"200\" rx=\"18\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"303.75\" y=\"504.0\" font-size=\"30\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"middle\">认证请求</text><text x=\"303.75\" y=\"558.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">绑定会话和工具</text></g><g class=\"a3\"><rect x=\"557.5\" y=\"414\" width=\"367.5\" height=\"200\" rx=\"18\" fill=\"#161a22\" stroke=\"#83C167\" stroke-width=\"2\"/><text x=\"741.25\" y=\"504.0\" font-size=\"30\" fill=\"#83C167\" font-weight=\"700\" text-anchor=\"middle\">结构校验</text><text x=\"741.25\" y=\"558.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">链、资产、金额、目标</text></g><g class=\"a3\"><path d=\"M494.5 514H548.5\" fill=\"none\" stroke=\"#8a8f99\" stroke-width=\"3\" marker-end=\"url(#x34s04-arrow)\" class=\"adraw\" pathLength=\"1\"/></g><g class=\"a4\"><rect x=\"995.0\" y=\"414\" width=\"367.5\" height=\"200\" rx=\"18\" fill=\"#161a22\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"1178.75\" y=\"504.0\" font-size=\"30\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"middle\">独立决策</text><text x=\"1178.75\" y=\"558.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">校验预算与策略</text></g><g class=\"a4\"><path d=\"M932.0 514H986.0\" fill=\"none\" stroke=\"#8a8f99\" stroke-width=\"3\" marker-end=\"url(#x34s04-arrow)\" class=\"adraw\" pathLength=\"1\"/></g><g class=\"a4\"><rect x=\"1432.5\" y=\"414\" width=\"367.5\" height=\"200\" rx=\"18\" fill=\"#161a22\" stroke=\"#B48EF0\" stroke-width=\"2\"/><text x=\"1616.25\" y=\"504.0\" font-size=\"30\" fill=\"#B48EF0\" font-weight=\"700\" text-anchor=\"middle\">签名核验</text><text x=\"1616.25\" y=\"558.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">批准绑定实际交易</text></g><g class=\"a4\"><path d=\"M1369.5 514H1423.5\" fill=\"none\" stroke=\"#8a8f99\" stroke-width=\"3\" marker-end=\"url(#x34s04-arrow)\" class=\"adraw\" pathLength=\"1\"/></g><g class=\"apop\"><rect x=\"125\" y=\"878\" width=\"1670\" height=\"116\" rx=\"18\" fill=\"#201b11\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"960\" y=\"948\" font-size=\"33\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"middle\">请求参数用代码验证，绝不照抄模型的单位换算</text></g></svg>",
+      "sources": [
+        {
+          "t": "X34 · 3.2 一次工具调用的数据流",
+          "u": "../../../handbook/architecture/X34-agent-platform-security.md#32-一次工具调用的数据流"
+        },
+        {
+          "t": "X34 · 4. 控制清单",
+          "u": "../../../handbook/architecture/X34-agent-platform-security.md#4-控制清单"
+        }
+      ]
+    },
+    {
+      "scene": "policy",
+      "title": "把裁决分成拒绝、审核与放行",
+      "points": [
+        "向新地址付款前，应先完成白名单变更流程",
+        "确认目标、链、实际金额及授权范围后，签名器仍要核验批准和有效期"
+      ],
+      "notes": [
+        "人工确认不能豁免硬限制，默认拒绝缺省权限。",
+        "向新地址付款前，应先完成白名单变更流程。",
+        "确认目标、链、实际金额及授权范围后，签名器仍要核验批准和有效期。",
+        "人工看到的是解码后的交易；审批界面不能只展示模型摘要。"
+      ],
+      "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x34s05-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0 0L10 5L0 10Z\" fill=\"#8a8f99\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"82\" y=\"76\" font-size=\"24\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"start\">X34  /  05</text><text x=\"960\" y=\"152\" font-size=\"52\" fill=\"#e8e6df\" font-weight=\"700\" text-anchor=\"middle\">把裁决分成拒绝、审核与放行</text><text x=\"960\" y=\"211\" font-size=\"28\" fill=\"#aeb5c3\" font-weight=\"400\" text-anchor=\"middle\">人工确认不能豁免硬限制，默认拒绝缺省权限</text></g><g class=\"a2\"><rect x=\"96\" y=\"414\" width=\"440\" height=\"190\" rx=\"18\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"316.0\" y=\"499.0\" font-size=\"36\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"middle\">结构化动作</text><text x=\"316.0\" y=\"553.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">已绑定会话</text></g><g class=\"a3\"><path d=\"M546 509H840V316.0H1158\" fill=\"none\" stroke=\"#8a8f99\" stroke-width=\"3\" marker-end=\"url(#x34s05-arrow)\" class=\"adraw\" pathLength=\"1\"/></g><g class=\"a3\"><rect x=\"1170\" y=\"246.0\" width=\"650\" height=\"140\" rx=\"18\" fill=\"#161a22\" stroke=\"#83C167\" stroke-width=\"2\"/><text x=\"1495.0\" y=\"306.0\" font-size=\"36\" fill=\"#83C167\" font-weight=\"700\" text-anchor=\"middle\">可放行</text><text x=\"1495.0\" y=\"360.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">满足白名单与限额</text></g><g class=\"a4\"><path d=\"M546 509H840V499.33333333333337H1158\" fill=\"none\" stroke=\"#8a8f99\" stroke-width=\"3\" marker-end=\"url(#x34s05-arrow)\" class=\"adraw\" pathLength=\"1\"/></g><g class=\"a4\"><rect x=\"1170\" y=\"429.33333333333337\" width=\"650\" height=\"140\" rx=\"18\" fill=\"#161a22\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"1495.0\" y=\"489.33333333333337\" font-size=\"36\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"middle\">转人工</text><text x=\"1495.0\" y=\"543.3333333333334\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">大额或权限变更</text></g><g class=\"a4\"><path d=\"M546 509H840V682.6666666666667H1158\" fill=\"none\" stroke=\"#8a8f99\" stroke-width=\"3\" marker-end=\"url(#x34s05-arrow)\" class=\"adraw\" pathLength=\"1\"/></g><g class=\"a4\"><rect x=\"1170\" y=\"612.6666666666667\" width=\"650\" height=\"140\" rx=\"18\" fill=\"#161a22\" stroke=\"#FC6255\" stroke-width=\"2\"/><text x=\"1495.0\" y=\"672.6666666666667\" font-size=\"36\" fill=\"#FC6255\" font-weight=\"700\" text-anchor=\"middle\">终止</text><text x=\"1495.0\" y=\"726.6666666666667\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">未知工具或超过硬上限</text></g><g class=\"apop\"><rect x=\"125\" y=\"878\" width=\"1670\" height=\"116\" rx=\"18\" fill=\"#201b11\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"960\" y=\"948\" font-size=\"33\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"middle\">人工看到的是解码后的交易；审批界面不能只展示模型摘要</text></g></svg>",
+      "sources": [
+        {
+          "t": "X34 · 4. 控制清单",
+          "u": "../../../handbook/architecture/X34-agent-platform-security.md#4-控制清单"
+        },
+        {
+          "t": "X34 · 6.2 策略文件（示例）",
+          "u": "../../../handbook/architecture/X34-agent-platform-security.md#62-策略文件示例"
+        }
+      ]
+    },
+    {
+      "scene": "policy",
+      "title": "MCP 工具上线也需要发布门禁",
+      "points": [
+        "把工具返回值始终当数据，不能注入系统指令位置",
+        "登记表对账覆盖生产 MCP 服务，变更需复核并回放"
+      ],
+      "notes": [
+        "工具的名称或描述不能自己扩大权限。",
+        "把工具返回值始终当数据，不能注入系统指令位置。",
+        "登记表对账覆盖生产 MCP 服务，变更需复核并回放。",
+        "工具身份可信，也不代表它返回的自然语言可信。"
+      ],
+      "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x34s06-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0 0L10 5L0 10Z\" fill=\"#8a8f99\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"82\" y=\"76\" font-size=\"24\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"start\">X34  /  06</text><text x=\"960\" y=\"152\" font-size=\"52\" fill=\"#e8e6df\" font-weight=\"700\" text-anchor=\"middle\">MCP 工具上线也需要发布门禁</text><text x=\"960\" y=\"211\" font-size=\"28\" fill=\"#aeb5c3\" font-weight=\"400\" text-anchor=\"middle\">工具的名称或描述不能自己扩大权限</text></g><g class=\"a2\"><rect x=\"151\" y=\"271\" width=\"1618\" height=\"108\" rx=\"18\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"201\" y=\"336.0\" font-size=\"28\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"start\">01</text><text x=\"328\" y=\"336.0\" font-size=\"34\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"start\">登记来源</text><text x=\"904\" y=\"335.0\" font-size=\"28\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"start\">负责人、允许用途、实际权限</text></g><g class=\"a3\"><rect x=\"151\" y=\"395\" width=\"1618\" height=\"108\" rx=\"18\" fill=\"#161a22\" stroke=\"#83C167\" stroke-width=\"2\"/><text x=\"201\" y=\"460.0\" font-size=\"28\" fill=\"#83C167\" font-weight=\"700\" text-anchor=\"start\">02</text><text x=\"328\" y=\"460.0\" font-size=\"34\" fill=\"#83C167\" font-weight=\"700\" text-anchor=\"start\">固定版本</text><text x=\"904\" y=\"459.0\" font-size=\"28\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"start\">工具版本与哈希可核对</text></g><g class=\"a4\"><rect x=\"151\" y=\"519\" width=\"1618\" height=\"108\" rx=\"18\" fill=\"#161a22\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"201\" y=\"584.0\" font-size=\"28\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"start\">03</text><text x=\"328\" y=\"584.0\" font-size=\"34\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"start\">隔离出站</text><text x=\"904\" y=\"583.0\" font-size=\"28\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"start\">每个工具使用最小权限与凭证</text></g><g class=\"a4\"><rect x=\"151\" y=\"643\" width=\"1618\" height=\"108\" rx=\"18\" fill=\"#161a22\" stroke=\"#B48EF0\" stroke-width=\"2\"/><text x=\"201\" y=\"708.0\" font-size=\"28\" fill=\"#B48EF0\" font-weight=\"700\" text-anchor=\"start\">04</text><text x=\"328\" y=\"708.0\" font-size=\"34\" fill=\"#B48EF0\" font-weight=\"700\" text-anchor=\"start\">有变更重审</text><text x=\"904\" y=\"707.0\" font-size=\"28\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"start\">不允许生产运行时自动注册</text></g><g class=\"apop\"><rect x=\"125\" y=\"878\" width=\"1670\" height=\"116\" rx=\"18\" fill=\"#201b11\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"960\" y=\"948\" font-size=\"33\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"middle\">工具身份可信，也不代表它返回的自然语言可信</text></g></svg>",
+      "sources": [
+        {
+          "t": "X34 · 4. 控制清单",
+          "u": "../../../handbook/architecture/X34-agent-platform-security.md#4-控制清单"
+        },
+        {
+          "t": "X34 · 6.7 供应链：MCP 服务、插件、模型供应商",
+          "u": "../../../handbook/architecture/X34-agent-platform-security.md#67-供应链mcp-服务插件模型供应商"
+        }
+      ]
+    },
+    {
+      "scene": "wallet",
+      "title": "单笔不大，不等于总敞口不大",
+      "points": [
+        "示例中超过 100 美元需人工确认，新收款方冷静期 24 小时",
+        "平台预算和钱包侧额度要分别验收，避免仅依赖单实例计数"
+      ],
+      "notes": [
+        "X34 示例策略以美元计，不是推荐生产阈值。",
+        "示例中超过 100 美元需人工确认，新收款方冷静期 24 小时。",
+        "平台预算和钱包侧额度要分别验收，避免仅依赖单实例计数。",
+        "四级额度同时约束请求；任一硬上限都不能被人工确认抹去。"
+      ],
+      "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x34s07-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0 0L10 5L0 10Z\" fill=\"#8a8f99\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"82\" y=\"76\" font-size=\"24\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"start\">X34  /  07</text><text x=\"960\" y=\"152\" font-size=\"52\" fill=\"#e8e6df\" font-weight=\"700\" text-anchor=\"middle\">单笔不大，不等于总敞口不大</text><text x=\"960\" y=\"211\" font-size=\"28\" fill=\"#aeb5c3\" font-weight=\"400\" text-anchor=\"middle\">X34 示例策略以美元计，不是推荐生产阈值</text></g><g class=\"a2\"><rect x=\"522\" y=\"677\" width=\"880\" height=\"111\" rx=\"18\" fill=\"#161a22\" stroke=\"#B48EF0\" stroke-width=\"2\"/><text x=\"558\" y=\"746\" font-size=\"51\" fill=\"#B48EF0\" font-weight=\"700\" text-anchor=\"start\">20,000</text><text x=\"1022\" y=\"739\" font-size=\"31\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"start\">全平台每日</text></g><g class=\"a3\"><rect x=\"407\" y=\"542\" width=\"1110\" height=\"111\" rx=\"18\" fill=\"#161a22\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"443\" y=\"611\" font-size=\"51\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"start\">3,000</text><text x=\"1137\" y=\"604\" font-size=\"31\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"start\">每个 Agent 每周</text><path d=\"M960 520V538\" fill=\"none\" stroke=\"#8a8f99\" stroke-width=\"3\" marker-end=\"url(#x34s07-arrow)\" class=\"adraw\" pathLength=\"1\"/></g><g class=\"a4\"><rect x=\"292\" y=\"407\" width=\"1340\" height=\"111\" rx=\"18\" fill=\"#161a22\" stroke=\"#83C167\" stroke-width=\"2\"/><text x=\"328\" y=\"476\" font-size=\"51\" fill=\"#83C167\" font-weight=\"700\" text-anchor=\"start\">1,000</text><text x=\"1252\" y=\"469\" font-size=\"31\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"start\">每个 Agent 每日</text><path d=\"M960 385V403\" fill=\"none\" stroke=\"#8a8f99\" stroke-width=\"3\" marker-end=\"url(#x34s07-arrow)\" class=\"adraw\" pathLength=\"1\"/></g><g class=\"a4\"><rect x=\"177\" y=\"272\" width=\"1570\" height=\"111\" rx=\"18\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"213\" y=\"341\" font-size=\"51\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"start\">200</text><text x=\"1367\" y=\"334\" font-size=\"31\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"start\">每笔上限</text><path d=\"M960 250V268\" fill=\"none\" stroke=\"#8a8f99\" stroke-width=\"3\" marker-end=\"url(#x34s07-arrow)\" class=\"adraw\" pathLength=\"1\"/></g><g class=\"apop\"><rect x=\"125\" y=\"878\" width=\"1670\" height=\"116\" rx=\"18\" fill=\"#201b11\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"960\" y=\"948\" font-size=\"33\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"middle\">四级额度同时约束请求；任一硬上限都不能被人工确认抹去</text></g></svg>",
+      "sources": [
+        {
+          "t": "X34 · 6.2 策略文件（示例）",
+          "u": "../../../handbook/architecture/X34-agent-platform-security.md#62-策略文件示例"
+        }
+      ]
+    },
+    {
+      "scene": "wallet",
+      "title": "并发额度要先占用，再执行",
+      "points": [
+        "按钱包或用户汇总实际支出与未结算占用，防止两个实例同时花同一份余额",
+        "超时不等于交易失败，释放前需核对链上状态"
+      ],
+      "notes": [
+        "示例：只剩一笔额度时，两份同时到达的请求不能各自放行。",
+        "按钱包或用户汇总实际支出与未结算占用，防止两个实例同时花同一份余额。",
+        "超时不等于交易失败，释放前需核对链上状态。",
+        "把多实例对账当成预算的一部分，不能只统计历史成功额。"
+      ],
+      "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x34s08-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0 0L10 5L0 10Z\" fill=\"#8a8f99\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"82\" y=\"76\" font-size=\"24\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"start\">X34  /  08</text><text x=\"960\" y=\"152\" font-size=\"52\" fill=\"#e8e6df\" font-weight=\"700\" text-anchor=\"middle\">并发额度要先占用，再执行</text><text x=\"960\" y=\"211\" font-size=\"28\" fill=\"#aeb5c3\" font-weight=\"400\" text-anchor=\"middle\">示例：只剩一笔额度时，两份同时到达的请求不能各自放行</text></g><g class=\"a2\"><rect x=\"120.0\" y=\"414\" width=\"367.5\" height=\"200\" rx=\"18\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"303.75\" y=\"504.0\" font-size=\"30\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"middle\">查可用余额</text><text x=\"303.75\" y=\"558.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">计入未结算占用</text></g><g class=\"a3\"><rect x=\"557.5\" y=\"414\" width=\"367.5\" height=\"200\" rx=\"18\" fill=\"#161a22\" stroke=\"#83C167\" stroke-width=\"2\"/><text x=\"741.25\" y=\"504.0\" font-size=\"30\" fill=\"#83C167\" font-weight=\"700\" text-anchor=\"middle\">原子预留</text><text x=\"741.25\" y=\"558.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">同一账本分配额度</text></g><g class=\"a3\"><path d=\"M494.5 514H548.5\" fill=\"none\" stroke=\"#8a8f99\" stroke-width=\"3\" marker-end=\"url(#x34s08-arrow)\" class=\"adraw\" pathLength=\"1\"/></g><g class=\"a4\"><rect x=\"995.0\" y=\"414\" width=\"367.5\" height=\"200\" rx=\"18\" fill=\"#161a22\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"1178.75\" y=\"504.0\" font-size=\"30\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"middle\">执行入账</text><text x=\"1178.75\" y=\"558.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">用实际结果核销</text></g><g class=\"a4\"><path d=\"M932.0 514H986.0\" fill=\"none\" stroke=\"#8a8f99\" stroke-width=\"3\" marker-end=\"url(#x34s08-arrow)\" class=\"adraw\" pathLength=\"1\"/></g><g class=\"a4\"><rect x=\"1432.5\" y=\"414\" width=\"367.5\" height=\"200\" rx=\"18\" fill=\"#161a22\" stroke=\"#B48EF0\" stroke-width=\"2\"/><text x=\"1616.25\" y=\"504.0\" font-size=\"30\" fill=\"#B48EF0\" font-weight=\"700\" text-anchor=\"middle\">失败释放</text><text x=\"1616.25\" y=\"558.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">先确认请求最终态</text></g><g class=\"a4\"><path d=\"M1369.5 514H1423.5\" fill=\"none\" stroke=\"#8a8f99\" stroke-width=\"3\" marker-end=\"url(#x34s08-arrow)\" class=\"adraw\" pathLength=\"1\"/></g><g class=\"apop\"><rect x=\"125\" y=\"878\" width=\"1670\" height=\"116\" rx=\"18\" fill=\"#201b11\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"960\" y=\"948\" font-size=\"33\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"middle\">把多实例对账当成预算的一部分，不能只统计历史成功额</text></g></svg>",
+      "sources": [
+        {
+          "t": "X34 · 4. 控制清单",
+          "u": "../../../handbook/architecture/X34-agent-platform-security.md#4-控制清单"
+        },
+        {
+          "t": "X34 · 6.2 策略文件（示例）",
+          "u": "../../../handbook/architecture/X34-agent-platform-security.md#62-策略文件示例"
+        }
+      ]
+    },
+    {
+      "scene": "wallet",
+      "title": "钱包层是第二道独立门",
+      "points": [
+        "主账户密钥不得进入模型运行环境",
+        "单独验证授权过期、累计额度、撤销传播及签名服务仍拒绝已撤销会话"
+      ],
+      "notes": [
+        "即使策略服务误配，会话密钥仍不能动主金库。",
+        "主账户密钥不得进入模型运行环境。",
+        "单独验证授权过期、累计额度、撤销传播及签名服务仍拒绝已撤销会话。",
+        "每个 Agent 使用独立钱包或受限会话密钥。"
+      ],
+      "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x34s09-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0 0L10 5L0 10Z\" fill=\"#8a8f99\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"82\" y=\"76\" font-size=\"24\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"start\">X34  /  09</text><text x=\"960\" y=\"152\" font-size=\"52\" fill=\"#e8e6df\" font-weight=\"700\" text-anchor=\"middle\">钱包层是第二道独立门</text><text x=\"960\" y=\"211\" font-size=\"28\" fill=\"#aeb5c3\" font-weight=\"400\" text-anchor=\"middle\">即使策略服务误配，会话密钥仍不能动主金库</text></g><g class=\"a2\"><rect x=\"155\" y=\"367\" width=\"770\" height=\"286\" rx=\"18\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"540.0\" y=\"500.0\" font-size=\"36\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"middle\">长期主账户</text><text x=\"540.0\" y=\"554.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">保留撤钥与恢复权限</text></g><g class=\"a3\"><rect x=\"995\" y=\"367\" width=\"770\" height=\"286\" rx=\"18\" fill=\"#161a22\" stroke=\"#83C167\" stroke-width=\"2\"/><text x=\"1380.0\" y=\"500.0\" font-size=\"36\" fill=\"#83C167\" font-weight=\"700\" text-anchor=\"middle\">短期 Session Key</text><text x=\"1380.0\" y=\"554.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">限定目标、函数、额度和期限</text></g><g class=\"apop\"><rect x=\"125\" y=\"878\" width=\"1670\" height=\"116\" rx=\"18\" fill=\"#201b11\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"960\" y=\"948\" font-size=\"33\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"middle\">每个 Agent 使用独立钱包或受限会话密钥</text></g></svg>",
+      "sources": [
+        {
+          "t": "X34 · 4. 控制清单",
+          "u": "../../../handbook/architecture/X34-agent-platform-security.md#4-控制清单"
+        },
+        {
+          "t": "X34 · 6.3 钱包层限制：Session Key 与链上限制",
+          "u": "../../../handbook/architecture/X34-agent-platform-security.md#63-钱包层限制session-key-与链上限制"
+        }
+      ]
+    },
+    {
+      "scene": "ops",
+      "title": "可回放日志必须能接上链上事实",
+      "points": [
+        "关联请求、决策与执行结果，抽样追溯并避免在日志写入密钥或敏感明文",
+        "业务管理员不能删除日志"
+      ],
+      "notes": [
+        "把业务轨迹与凭证、隐私分开存放。",
+        "关联请求、决策与执行结果，抽样追溯并避免在日志写入密钥或敏感明文。",
+        "业务管理员不能删除日志。",
+        "日志能回答「谁请求、谁批准、链上实际发生了什么」。"
+      ],
+      "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x34s10-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0 0L10 5L0 10Z\" fill=\"#8a8f99\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"82\" y=\"76\" font-size=\"24\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"start\">X34  /  10</text><text x=\"960\" y=\"152\" font-size=\"52\" fill=\"#e8e6df\" font-weight=\"700\" text-anchor=\"middle\">可回放日志必须能接上链上事实</text><text x=\"960\" y=\"211\" font-size=\"28\" fill=\"#aeb5c3\" font-weight=\"400\" text-anchor=\"middle\">把业务轨迹与凭证、隐私分开存放</text></g><g class=\"a2\"><rect x=\"120.0\" y=\"414\" width=\"367.5\" height=\"200\" rx=\"18\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"303.75\" y=\"504.0\" font-size=\"30\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"middle\">请求</text><text x=\"303.75\" y=\"558.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">关联 ID 与会话身份</text></g><g class=\"a3\"><rect x=\"557.5\" y=\"414\" width=\"367.5\" height=\"200\" rx=\"18\" fill=\"#161a22\" stroke=\"#83C167\" stroke-width=\"2\"/><text x=\"741.25\" y=\"504.0\" font-size=\"30\" fill=\"#83C167\" font-weight=\"700\" text-anchor=\"middle\">决策</text><text x=\"741.25\" y=\"558.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">记录规则版本和理由</text></g><g class=\"a3\"><path d=\"M494.5 514H548.5\" fill=\"none\" stroke=\"#8a8f99\" stroke-width=\"3\" marker-end=\"url(#x34s10-arrow)\" class=\"adraw\" pathLength=\"1\"/></g><g class=\"a4\"><rect x=\"995.0\" y=\"414\" width=\"367.5\" height=\"200\" rx=\"18\" fill=\"#161a22\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"1178.75\" y=\"504.0\" font-size=\"30\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"middle\">执行</text><text x=\"1178.75\" y=\"558.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">记录返回值或交易哈希</text></g><g class=\"a4\"><path d=\"M932.0 514H986.0\" fill=\"none\" stroke=\"#8a8f99\" stroke-width=\"3\" marker-end=\"url(#x34s10-arrow)\" class=\"adraw\" pathLength=\"1\"/></g><g class=\"a4\"><rect x=\"1432.5\" y=\"414\" width=\"367.5\" height=\"200\" rx=\"18\" fill=\"#161a22\" stroke=\"#B48EF0\" stroke-width=\"2\"/><text x=\"1616.25\" y=\"504.0\" font-size=\"30\" fill=\"#B48EF0\" font-weight=\"700\" text-anchor=\"middle\">独立审计</text><text x=\"1616.25\" y=\"558.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">只追加，受限访问</text></g><g class=\"a4\"><path d=\"M1369.5 514H1423.5\" fill=\"none\" stroke=\"#8a8f99\" stroke-width=\"3\" marker-end=\"url(#x34s10-arrow)\" class=\"adraw\" pathLength=\"1\"/></g><g class=\"apop\"><rect x=\"125\" y=\"878\" width=\"1670\" height=\"116\" rx=\"18\" fill=\"#201b11\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"960\" y=\"948\" font-size=\"33\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"middle\">日志能回答「谁请求、谁批准、链上实际发生了什么」</text></g></svg>",
+      "sources": [
+        {
+          "t": "X34 · 4. 控制清单",
+          "u": "../../../handbook/architecture/X34-agent-platform-security.md#4-控制清单"
+        },
+        {
+          "t": "X34 · 6.5 审计日志格式",
+          "u": "../../../handbook/architecture/X34-agent-platform-security.md#65-审计日志格式"
+        }
+      ]
+    },
+    {
+      "scene": "ops",
+      "title": "把回放记录变成发布证据",
+      "points": [
+        "比较规则版本的决策差异，标注哪些变化在预期内",
+        "若新策略使原本拒绝的动作放行，先审查而非直接推广"
+      ],
+      "notes": [
+        "版本库双人审批；先影子对比再放量。",
+        "比较规则版本的决策差异，标注哪些变化在预期内。",
+        "若新策略使原本拒绝的动作放行，先审查而非直接推广。",
+        "检查拒绝率、实际敞口与审计覆盖，不以模型演示代替回放。"
+      ],
+      "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x34s11-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0 0L10 5L0 10Z\" fill=\"#8a8f99\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"82\" y=\"76\" font-size=\"24\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"start\">X34  /  11</text><text x=\"960\" y=\"152\" font-size=\"52\" fill=\"#e8e6df\" font-weight=\"700\" text-anchor=\"middle\">把回放记录变成发布证据</text><text x=\"960\" y=\"211\" font-size=\"28\" fill=\"#aeb5c3\" font-weight=\"400\" text-anchor=\"middle\">版本库双人审批；先影子对比再放量</text></g><g class=\"a2\"><rect x=\"151\" y=\"271\" width=\"1618\" height=\"108\" rx=\"18\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"201\" y=\"336.0\" font-size=\"28\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"start\">01</text><text x=\"328\" y=\"336.0\" font-size=\"34\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"start\">正常动作</text><text x=\"904\" y=\"335.0\" font-size=\"28\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"start\">旧版与新版预期都能放行</text></g><g class=\"a3\"><rect x=\"151\" y=\"395\" width=\"1618\" height=\"108\" rx=\"18\" fill=\"#161a22\" stroke=\"#83C167\" stroke-width=\"2\"/><text x=\"201\" y=\"460.0\" font-size=\"28\" fill=\"#83C167\" font-weight=\"700\" text-anchor=\"start\">02</text><text x=\"328\" y=\"460.0\" font-size=\"34\" fill=\"#83C167\" font-weight=\"700\" text-anchor=\"start\">拒绝样本</text><text x=\"904\" y=\"459.0\" font-size=\"28\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"start\">未知工具、超额或错误单位</text></g><g class=\"a4\"><rect x=\"151\" y=\"519\" width=\"1618\" height=\"108\" rx=\"18\" fill=\"#161a22\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"201\" y=\"584.0\" font-size=\"28\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"start\">03</text><text x=\"328\" y=\"584.0\" font-size=\"34\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"start\">人工路径</text><text x=\"904\" y=\"583.0\" font-size=\"28\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"start\">解码内容与批准对象一致</text></g><g class=\"a4\"><rect x=\"151\" y=\"643\" width=\"1618\" height=\"108\" rx=\"18\" fill=\"#161a22\" stroke=\"#B48EF0\" stroke-width=\"2\"/><text x=\"201\" y=\"708.0\" font-size=\"28\" fill=\"#B48EF0\" font-weight=\"700\" text-anchor=\"start\">04</text><text x=\"328\" y=\"708.0\" font-size=\"34\" fill=\"#B48EF0\" font-weight=\"700\" text-anchor=\"start\">暂停路径</text><text x=\"904\" y=\"707.0\" font-size=\"28\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"start\">链上签名受影响并有回执</text></g><g class=\"apop\"><rect x=\"125\" y=\"878\" width=\"1670\" height=\"116\" rx=\"18\" fill=\"#201b11\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"960\" y=\"948\" font-size=\"33\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"middle\">检查拒绝率、实际敞口与审计覆盖，不以模型演示代替回放</text></g></svg>",
+      "sources": [
+        {
+          "t": "X34 · 6.6 策略引擎的运营：变更、回放、红队",
+          "u": "../../../handbook/architecture/X34-agent-platform-security.md#66-策略引擎的运营变更回放红队"
+        },
+        {
+          "t": "X34 · 7. 运营：指标、告警、值班、演练、季度节奏",
+          "u": "../../../handbook/architecture/X34-agent-platform-security.md#7-运营指标告警值班演练季度节奏"
+        }
+      ]
+    },
+    {
+      "scene": "ops",
+      "title": "暂停不是一个只能全关的按钮",
+      "points": [
+        "停止工作队列只挡新增请求，仍要检查在途请求及签名服务",
+        "按 Agent、用户、工具和全平台四级演练并计时"
+      ],
+      "notes": [
+        "不同范围的异常应考虑最窄有效隔离。",
+        "停止工作队列只挡新增请求，仍要检查在途请求及签名服务。",
+        "按 Agent、用户、工具和全平台四级演练并计时。",
+        "验证暂停已抵达执行端；关闭界面不等于停止签名。"
+      ],
+      "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x34s12-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0 0L10 5L0 10Z\" fill=\"#8a8f99\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"82\" y=\"76\" font-size=\"24\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"start\">X34  /  12</text><text x=\"960\" y=\"152\" font-size=\"52\" fill=\"#e8e6df\" font-weight=\"700\" text-anchor=\"middle\">暂停不是一个只能全关的按钮</text><text x=\"960\" y=\"211\" font-size=\"28\" fill=\"#aeb5c3\" font-weight=\"400\" text-anchor=\"middle\">不同范围的异常应考虑最窄有效隔离</text></g><g class=\"a2\"><rect x=\"96\" y=\"414\" width=\"440\" height=\"190\" rx=\"18\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"316.0\" y=\"499.0\" font-size=\"36\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"middle\">控制面暂停</text><text x=\"316.0\" y=\"553.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">由独立身份控制</text></g><g class=\"a3\"><path d=\"M546 509H840V316.0H1158\" fill=\"none\" stroke=\"#8a8f99\" stroke-width=\"3\" marker-end=\"url(#x34s12-arrow)\" class=\"adraw\" pathLength=\"1\"/></g><g class=\"a3\"><rect x=\"1170\" y=\"246.0\" width=\"650\" height=\"140\" rx=\"18\" fill=\"#161a22\" stroke=\"#83C167\" stroke-width=\"2\"/><text x=\"1495.0\" y=\"306.0\" font-size=\"36\" fill=\"#83C167\" font-weight=\"700\" text-anchor=\"middle\">仅工具</text><text x=\"1495.0\" y=\"360.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">单个插件或供应方</text></g><g class=\"a4\"><path d=\"M546 509H840V499.33333333333337H1158\" fill=\"none\" stroke=\"#8a8f99\" stroke-width=\"3\" marker-end=\"url(#x34s12-arrow)\" class=\"adraw\" pathLength=\"1\"/></g><g class=\"a4\"><rect x=\"1170\" y=\"429.33333333333337\" width=\"650\" height=\"140\" rx=\"18\" fill=\"#161a22\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"1495.0\" y=\"489.33333333333337\" font-size=\"36\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"middle\">用户或 Agent</text><text x=\"1495.0\" y=\"543.3333333333334\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">独立会话或钱包</text></g><g class=\"a4\"><path d=\"M546 509H840V682.6666666666667H1158\" fill=\"none\" stroke=\"#8a8f99\" stroke-width=\"3\" marker-end=\"url(#x34s12-arrow)\" class=\"adraw\" pathLength=\"1\"/></g><g class=\"a4\"><rect x=\"1170\" y=\"612.6666666666667\" width=\"650\" height=\"140\" rx=\"18\" fill=\"#161a22\" stroke=\"#FC6255\" stroke-width=\"2\"/><text x=\"1495.0\" y=\"672.6666666666667\" font-size=\"36\" fill=\"#FC6255\" font-weight=\"700\" text-anchor=\"middle\">全平台</text><text x=\"1495.0\" y=\"726.6666666666667\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">影响无法可靠定界</text></g><g class=\"apop\"><rect x=\"125\" y=\"878\" width=\"1670\" height=\"116\" rx=\"18\" fill=\"#201b11\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"960\" y=\"948\" font-size=\"33\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"middle\">验证暂停已抵达执行端；关闭界面不等于停止签名</text></g></svg>",
+      "sources": [
+        {
+          "t": "X34 · 4. 控制清单",
+          "u": "../../../handbook/architecture/X34-agent-platform-security.md#4-控制清单"
+        },
+        {
+          "t": "X34 · 6.9 事故应急：暂停 Agent、撤销 Session Key、冻结预算",
+          "u": "../../../handbook/architecture/X34-agent-platform-security.md#69-事故应急暂停-agent撤销-session-key冻结预算"
+        }
+      ]
+    },
+    {
+      "scene": "ops",
+      "title": "事故流程：停、撤、冻、核",
+      "points": [
+        "确认暂停时间、链上撤销回执与冻结预算的作用范围，区分已经签出或已落链的动作",
+        "修复原因和验证结果需进入交班记录"
+      ],
+      "notes": [
+        "30 分钟桌面演练的交付物是可查验证据。",
+        "确认暂停时间、链上撤销回执与冻结预算的作用范围，区分已经签出或已落链的动作。",
+        "修复原因和验证结果需进入交班记录。",
+        "恢复前审查凭证、重放拒绝记录，再分批解封。"
+      ],
+      "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x34s13-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0 0L10 5L0 10Z\" fill=\"#8a8f99\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"82\" y=\"76\" font-size=\"24\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"start\">X34  /  13</text><text x=\"960\" y=\"152\" font-size=\"52\" fill=\"#e8e6df\" font-weight=\"700\" text-anchor=\"middle\">事故流程：停、撤、冻、核</text><text x=\"960\" y=\"211\" font-size=\"28\" fill=\"#aeb5c3\" font-weight=\"400\" text-anchor=\"middle\">30 分钟桌面演练的交付物是可查验证据</text></g><g class=\"a2\"><rect x=\"120.0\" y=\"414\" width=\"367.5\" height=\"200\" rx=\"18\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"303.75\" y=\"504.0\" font-size=\"30\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"middle\">暂停入口</text><text x=\"303.75\" y=\"558.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">阻断新增写请求</text></g><g class=\"a3\"><rect x=\"557.5\" y=\"414\" width=\"367.5\" height=\"200\" rx=\"18\" fill=\"#161a22\" stroke=\"#83C167\" stroke-width=\"2\"/><text x=\"741.25\" y=\"504.0\" font-size=\"30\" fill=\"#83C167\" font-weight=\"700\" text-anchor=\"middle\">撤销会话</text><text x=\"741.25\" y=\"558.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">确认链上撤销</text></g><g class=\"a3\"><path d=\"M494.5 514H548.5\" fill=\"none\" stroke=\"#8a8f99\" stroke-width=\"3\" marker-end=\"url(#x34s13-arrow)\" class=\"adraw\" pathLength=\"1\"/></g><g class=\"a4\"><rect x=\"995.0\" y=\"414\" width=\"367.5\" height=\"200\" rx=\"18\" fill=\"#161a22\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"1178.75\" y=\"504.0\" font-size=\"30\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"middle\">冻结预算</text><text x=\"1178.75\" y=\"558.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">锁住新增占用</text></g><g class=\"a4\"><path d=\"M932.0 514H986.0\" fill=\"none\" stroke=\"#8a8f99\" stroke-width=\"3\" marker-end=\"url(#x34s13-arrow)\" class=\"adraw\" pathLength=\"1\"/></g><g class=\"a4\"><rect x=\"1432.5\" y=\"414\" width=\"367.5\" height=\"200\" rx=\"18\" fill=\"#161a22\" stroke=\"#B48EF0\" stroke-width=\"2\"/><text x=\"1616.25\" y=\"504.0\" font-size=\"30\" fill=\"#B48EF0\" font-weight=\"700\" text-anchor=\"middle\">核对影响</text><text x=\"1616.25\" y=\"558.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">余额、交易、待执行队列</text></g><g class=\"a4\"><path d=\"M1369.5 514H1423.5\" fill=\"none\" stroke=\"#8a8f99\" stroke-width=\"3\" marker-end=\"url(#x34s13-arrow)\" class=\"adraw\" pathLength=\"1\"/></g><g class=\"apop\"><rect x=\"125\" y=\"878\" width=\"1670\" height=\"116\" rx=\"18\" fill=\"#201b11\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"960\" y=\"948\" font-size=\"33\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"middle\">恢复前审查凭证、重放拒绝记录，再分批解封</text></g></svg>",
+      "sources": [
+        {
+          "t": "X34 · 6.9 事故应急：暂停 Agent、撤销 Session Key、冻结预算",
+          "u": "../../../handbook/architecture/X34-agent-platform-security.md#69-事故应急暂停-agent撤销-session-key冻结预算"
+        },
+        {
+          "t": "X34 · 7. 运营：指标、告警、值班、演练、季度节奏",
+          "u": "../../../handbook/architecture/X34-agent-platform-security.md#7-运营指标告警值班演练季度节奏"
+        }
+      ]
+    },
+    {
+      "scene": "ops",
+      "title": "回到 AIXBT：损失上限靠什么成立？",
+      "points": [
+        "这是反事实推演，不是对实际事故的重新定损",
+        "若授权本身能够被上游修改、存在旁路或无法合计并行支出，假设就不成立"
+      ],
+      "notes": [
+        "假设每日 0.5 ETH 与收款白名单确实独立强制。",
+        "这是反事实推演，不是对实际事故的重新定损。",
+        "若授权本身能够被上游修改、存在旁路或无法合计并行支出，假设就不成立。",
+        "把安全目标写成可验收的最坏敞口，不写成「模型会拒绝」。"
+      ],
+      "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x34s14-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0 0L10 5L0 10Z\" fill=\"#8a8f99\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"82\" y=\"76\" font-size=\"24\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"start\">X34  /  14</text><text x=\"960\" y=\"152\" font-size=\"52\" fill=\"#e8e6df\" font-weight=\"700\" text-anchor=\"middle\">回到 AIXBT：损失上限靠什么成立？</text><text x=\"960\" y=\"211\" font-size=\"28\" fill=\"#aeb5c3\" font-weight=\"400\" text-anchor=\"middle\">假设每日 0.5 ETH 与收款白名单确实独立强制</text></g><g class=\"a2\"><rect x=\"155\" y=\"367\" width=\"770\" height=\"286\" rx=\"18\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"540.0\" y=\"500.0\" font-size=\"36\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"middle\">白名单拒绝</text><text x=\"540.0\" y=\"554.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">不在名单上的目的地不放行</text></g><g class=\"a3\"><rect x=\"995\" y=\"367\" width=\"770\" height=\"286\" rx=\"18\" fill=\"#161a22\" stroke=\"#83C167\" stroke-width=\"2\"/><text x=\"1380.0\" y=\"500.0\" font-size=\"36\" fill=\"#83C167\" font-weight=\"700\" text-anchor=\"middle\">限额兜底</text><text x=\"1380.0\" y=\"554.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">允许目的地也受剩余额度约束</text></g><g class=\"apop\"><rect x=\"125\" y=\"878\" width=\"1670\" height=\"116\" rx=\"18\" fill=\"#201b11\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"960\" y=\"948\" font-size=\"33\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"middle\">把安全目标写成可验收的最坏敞口，不写成「模型会拒绝」</text></g></svg>",
+      "sources": [
+        {
+          "t": "X34 · 开场：一个真实场景",
+          "u": "../../../handbook/architecture/X34-agent-platform-security.md#开场一个真实场景"
+        },
+        {
+          "t": "X34 · 4. 控制清单",
+          "u": "../../../handbook/architecture/X34-agent-platform-security.md#4-控制清单"
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": "模型对请求做安全判断后，签名器能否直接执行？",
+      "a": "不能。策略引擎独立验证结构化动作并签发绑定实际交易的批准，签名器还须验证批准和钱包限制。"
+    },
+    {
+      "q": "每笔限额 200 美元能限制整个平台同日支出吗？",
+      "a": "不能。还需要共享预算账本的每日与累计限额，原子预留并核销，再由独立钱包限制兜底。"
+    },
+    {
+      "q": "暂停执行入口后，怎样确认资金控制真的有效？",
+      "a": "核对签名服务拒绝、会话密钥撤销回执与预算冻结，并排查已签或在途动作。"
+    }
+  ]
+}

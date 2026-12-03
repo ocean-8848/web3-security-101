@@ -1,0 +1,390 @@
+{
+  "chapter": "x36",
+  "title": "预测市场安全运营：条件代币、争议与预言机结算",
+  "sections": {
+    "hook": "1 · 结果正确性与资金守恒是两件事",
+    "rules": "2 · 规则卡与裁决状态机",
+    "ledger": "3 · 条件代币与订单结算",
+    "ops": "4 · 监控、暂停与争议响应"
+  },
+  "slides": [
+    {
+      "scene": "hook",
+      "title": "合约按规则付款，结果就一定对吗？",
+      "points": [
+        "市场最终按「是」兑付",
+        "有用户称大额 UMA 持有者起决定作用，这一归因属于公开报道与用户说法",
+        "平台称结算过早，但未退款"
+      ],
+      "notes": [
+        "2025 年 3 月 Polymarket 乌克兰矿产协议市场，公开报道口径。",
+        "市场最终按「是」兑付。",
+        "有用户称大额 UMA 持有者起决定作用，这一归因属于公开报道与用户说法。",
+        "平台称结算过早，但未退款。",
+        "撮合与结算可按设计运行，现实事实仍可能被误判。"
+      ],
+      "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x36s01-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0 0L10 5L0 10Z\" fill=\"#8a8f99\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"82\" y=\"76\" font-size=\"24\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"start\">X36  /  01</text><text x=\"960\" y=\"152\" font-size=\"52\" fill=\"#e8e6df\" font-weight=\"700\" text-anchor=\"middle\">合约按规则付款，结果就一定对吗？</text><text x=\"960\" y=\"211\" font-size=\"28\" fill=\"#aeb5c3\" font-weight=\"400\" text-anchor=\"middle\">2025 年 3 月 Polymarket 乌克兰矿产协议市场，公开报道口径</text></g><g class=\"a2\"><rect x=\"90.0\" y=\"341\" width=\"825.0\" height=\"344\" rx=\"18\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"502.5\" y=\"500\" font-size=\"73\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"middle\">约 700 万美元</text><path d=\"M135.0 548H870.0\" fill=\"none\" stroke=\"#58C4DD\" stroke-width=\"3\"/><text x=\"502.5\" y=\"607\" font-size=\"28\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">报道中的市场规模</text></g><g class=\"a3\"><rect x=\"960.0\" y=\"341\" width=\"825.0\" height=\"344\" rx=\"18\" fill=\"#161a22\" stroke=\"#83C167\" stroke-width=\"2\"/><text x=\"1372.5\" y=\"500\" font-size=\"73\" fill=\"#83C167\" font-weight=\"700\" text-anchor=\"middle\">约 9% → 100%</text><path d=\"M1005.0 548H1740.0\" fill=\"none\" stroke=\"#83C167\" stroke-width=\"3\"/><text x=\"1372.5\" y=\"607\" font-size=\"28\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">当时报道的「是」概率变化</text></g><g class=\"apop\"><rect x=\"125\" y=\"878\" width=\"1670\" height=\"116\" rx=\"18\" fill=\"#201b11\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"960\" y=\"948\" font-size=\"33\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"middle\">撮合与结算可按设计运行，现实事实仍可能被误判</text></g></svg>",
+      "sources": [
+        {
+          "t": "X36 · 开场：一个真实场景",
+          "u": "../../../handbook/architecture/X36-prediction-markets-ops.md#开场一个真实场景"
+        },
+        {
+          "t": "X36 · 案例 1：Polymarket 乌克兰矿产协议市场（2025 年 3 月，Polygon）——大户投票左右争议结算",
+          "u": "../../../handbook/architecture/X36-prediction-markets-ops.md#案例-1polymarket-乌克兰矿产协议市场2025-年-3-月polygon大户投票左右争议结算"
+        }
+      ]
+    },
+    {
+      "scene": "hook",
+      "title": "用两条线读预测市场",
+      "points": [
+        "CTF 接收明确的兑付向量，不直接判断新闻内容",
+        "撮合员只能提交符合用户签名的订单，不能代用户签字或改判"
+      ],
+      "notes": [
+        "交易和证据可能都走链下，但它们产出不同的授权。",
+        "CTF 接收明确的兑付向量，不直接判断新闻内容。",
+        "撮合员只能提交符合用户签名的订单，不能代用户签字或改判。",
+        "价格不是裁决，裁决也不是管理员支付指令。"
+      ],
+      "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x36s02-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0 0L10 5L0 10Z\" fill=\"#8a8f99\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"82\" y=\"76\" font-size=\"24\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"start\">X36  /  02</text><text x=\"960\" y=\"152\" font-size=\"52\" fill=\"#e8e6df\" font-weight=\"700\" text-anchor=\"middle\">用两条线读预测市场</text><text x=\"960\" y=\"211\" font-size=\"28\" fill=\"#aeb5c3\" font-weight=\"400\" text-anchor=\"middle\">交易和证据可能都走链下，但它们产出不同的授权</text></g><g class=\"a2\"><rect x=\"155\" y=\"367\" width=\"770\" height=\"286\" rx=\"18\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"540.0\" y=\"500.0\" font-size=\"36\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"middle\">事实裁决</text><text x=\"540.0\" y=\"554.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">现实证据 → 提议 → 仲裁</text></g><g class=\"a3\"><rect x=\"995\" y=\"367\" width=\"770\" height=\"286\" rx=\"18\" fill=\"#161a22\" stroke=\"#83C167\" stroke-width=\"2\"/><text x=\"1380.0\" y=\"500.0\" font-size=\"36\" fill=\"#83C167\" font-weight=\"700\" text-anchor=\"middle\">资金结算</text><text x=\"1380.0\" y=\"554.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">签名订单 → 份额 → 兑付</text></g><g class=\"apop\"><rect x=\"125\" y=\"878\" width=\"1670\" height=\"116\" rx=\"18\" fill=\"#201b11\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"960\" y=\"948\" font-size=\"33\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"middle\">价格不是裁决，裁决也不是管理员支付指令</text></g></svg>",
+      "sources": [
+        {
+          "t": "X36 · 2. 保护目标与信任边界",
+          "u": "../../../handbook/architecture/X36-prediction-markets-ops.md#2-保护目标与信任边界"
+        },
+        {
+          "t": "X36 · 3.2 条件代币（CTF）、NegRisk 与链下 CLOB 架构",
+          "u": "../../../handbook/architecture/X36-prediction-markets-ops.md#32-条件代币ctfnegrisk-与链下-clob-架构"
+        }
+      ]
+    },
+    {
+      "scene": "rules",
+      "title": "规则卡要让没有持仓的人也能得出同一答案",
+      "points": [
+        "邀请非起草人独立盲测未签署、框架声明、签署后撤销等场景",
+        "一旦发现理解分歧就返工，保存规则原文与链上哈希"
+      ],
+      "notes": [
+        "以签署类事件作例：标题只是摘要，裁决只认上链锚定版本。",
+        "邀请非起草人独立盲测未签署、框架声明、签署后撤销等场景。",
+        "一旦发现理解分歧就返工，保存规则原文与链上哈希。",
+        "规则开盘后不修改；如需改词，双审后另开市场。"
+      ],
+      "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x36s03-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0 0L10 5L0 10Z\" fill=\"#8a8f99\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"82\" y=\"76\" font-size=\"24\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"start\">X36  /  03</text><text x=\"960\" y=\"152\" font-size=\"52\" fill=\"#e8e6df\" font-weight=\"700\" text-anchor=\"middle\">规则卡要让没有持仓的人也能得出同一答案</text><text x=\"960\" y=\"211\" font-size=\"28\" fill=\"#aeb5c3\" font-weight=\"400\" text-anchor=\"middle\">以签署类事件作例：标题只是摘要，裁决只认上链锚定版本</text></g><g class=\"a2\"><rect x=\"151\" y=\"271\" width=\"1618\" height=\"108\" rx=\"18\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"201\" y=\"336.0\" font-size=\"28\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"start\">01</text><text x=\"328\" y=\"336.0\" font-size=\"34\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"start\">事件定义</text><text x=\"904\" y=\"335.0\" font-size=\"28\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"start\">区分正式签署、框架声明与谈判</text></g><g class=\"a3\"><rect x=\"151\" y=\"395\" width=\"1618\" height=\"108\" rx=\"18\" fill=\"#161a22\" stroke=\"#83C167\" stroke-width=\"2\"/><text x=\"201\" y=\"460.0\" font-size=\"28\" fill=\"#83C167\" font-weight=\"700\" text-anchor=\"start\">02</text><text x=\"328\" y=\"460.0\" font-size=\"34\" fill=\"#83C167\" font-weight=\"700\" text-anchor=\"start\">证据来源</text><text x=\"904\" y=\"459.0\" font-size=\"28\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"start\">写明主来源和备用来源</text></g><g class=\"a4\"><rect x=\"151\" y=\"519\" width=\"1618\" height=\"108\" rx=\"18\" fill=\"#161a22\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"201\" y=\"584.0\" font-size=\"28\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"start\">03</text><text x=\"328\" y=\"584.0\" font-size=\"34\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"start\">截止时间</text><text x=\"904\" y=\"583.0\" font-size=\"28\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"start\">明确 UTC 与边界时刻</text></g><g class=\"a4\"><rect x=\"151\" y=\"643\" width=\"1618\" height=\"108\" rx=\"18\" fill=\"#161a22\" stroke=\"#B48EF0\" stroke-width=\"2\"/><text x=\"201\" y=\"708.0\" font-size=\"28\" fill=\"#B48EF0\" font-weight=\"700\" text-anchor=\"start\">04</text><text x=\"328\" y=\"708.0\" font-size=\"34\" fill=\"#B48EF0\" font-weight=\"700\" text-anchor=\"start\">例外与作废</text><text x=\"904\" y=\"707.0\" font-size=\"28\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"start\">约定取消、冲突和作废兑付比例</text></g><g class=\"apop\"><rect x=\"125\" y=\"878\" width=\"1670\" height=\"116\" rx=\"18\" fill=\"#201b11\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"960\" y=\"948\" font-size=\"33\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"middle\">规则开盘后不修改；如需改词，双审后另开市场</text></g></svg>",
+      "sources": [
+        {
+          "t": "X36 · 4. 控制清单",
+          "u": "../../../handbook/architecture/X36-prediction-markets-ops.md#4-控制清单"
+        },
+        {
+          "t": "X36 · 6.1 市场规则卡：让结果可独立裁决",
+          "u": "../../../handbook/architecture/X36-prediction-markets-ops.md#61-市场规则卡让结果可独立裁决"
+        }
+      ]
+    },
+    {
+      "scene": "rules",
+      "title": "从草稿到待结算，每一步都有权推动的人",
+      "points": [
+        "同时核对主备来源、UTC 截止与条件 ID",
+        "若市场已经开放，不通过临时配置去改动用户原先接受的结算条件"
+      ],
+      "notes": [
+        "先锁规则再开放交易；事件或截止时间将市场推进到待结算。",
+        "同时核对主备来源、UTC 截止与条件 ID。",
+        "若市场已经开放，不通过临时配置去改动用户原先接受的结算条件。",
+        "交易停了，不代表提议值已经确定。"
+      ],
+      "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x36s04-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0 0L10 5L0 10Z\" fill=\"#8a8f99\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"82\" y=\"76\" font-size=\"24\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"start\">X36  /  04</text><text x=\"960\" y=\"152\" font-size=\"52\" fill=\"#e8e6df\" font-weight=\"700\" text-anchor=\"middle\">从草稿到待结算，每一步都有权推动的人</text><text x=\"960\" y=\"211\" font-size=\"28\" fill=\"#aeb5c3\" font-weight=\"400\" text-anchor=\"middle\">先锁规则再开放交易；事件或截止时间将市场推进到待结算</text></g><g class=\"a2\"><rect x=\"120.0\" y=\"414\" width=\"367.5\" height=\"200\" rx=\"18\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"303.75\" y=\"504.0\" font-size=\"30\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"middle\">草稿</text><text x=\"303.75\" y=\"558.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">运营起草规则卡</text></g><g class=\"a3\"><rect x=\"557.5\" y=\"414\" width=\"367.5\" height=\"200\" rx=\"18\" fill=\"#161a22\" stroke=\"#83C167\" stroke-width=\"2\"/><text x=\"741.25\" y=\"504.0\" font-size=\"30\" fill=\"#83C167\" font-weight=\"700\" text-anchor=\"middle\">审核</text><text x=\"741.25\" y=\"558.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">双人批准及锚定</text></g><g class=\"a3\"><path d=\"M494.5 514H548.5\" fill=\"none\" stroke=\"#8a8f99\" stroke-width=\"3\" marker-end=\"url(#x36s04-arrow)\" class=\"adraw\" pathLength=\"1\"/></g><g class=\"a4\"><rect x=\"995.0\" y=\"414\" width=\"367.5\" height=\"200\" rx=\"18\" fill=\"#161a22\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"1178.75\" y=\"504.0\" font-size=\"30\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"middle\">开放</text><text x=\"1178.75\" y=\"558.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">接受合规签名订单</text></g><g class=\"a4\"><path d=\"M932.0 514H986.0\" fill=\"none\" stroke=\"#8a8f99\" stroke-width=\"3\" marker-end=\"url(#x36s04-arrow)\" class=\"adraw\" pathLength=\"1\"/></g><g class=\"a4\"><rect x=\"1432.5\" y=\"414\" width=\"367.5\" height=\"200\" rx=\"18\" fill=\"#161a22\" stroke=\"#B48EF0\" stroke-width=\"2\"/><text x=\"1616.25\" y=\"504.0\" font-size=\"30\" fill=\"#B48EF0\" font-weight=\"700\" text-anchor=\"middle\">待结算</text><text x=\"1616.25\" y=\"558.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">等待具名结果提议</text></g><g class=\"a4\"><path d=\"M1369.5 514H1423.5\" fill=\"none\" stroke=\"#8a8f99\" stroke-width=\"3\" marker-end=\"url(#x36s04-arrow)\" class=\"adraw\" pathLength=\"1\"/></g><g class=\"apop\"><rect x=\"125\" y=\"878\" width=\"1670\" height=\"116\" rx=\"18\" fill=\"#201b11\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"960\" y=\"948\" font-size=\"33\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"middle\">交易停了，不代表提议值已经确定</text></g></svg>",
+      "sources": [
+        {
+          "t": "X36 · 3.1 预测市场的生命周期状态机",
+          "u": "../../../handbook/architecture/X36-prediction-markets-ops.md#31-预测市场的生命周期状态机"
+        },
+        {
+          "t": "X36 · 3.3 组件职责与变更权限表",
+          "u": "../../../handbook/architecture/X36-prediction-markets-ops.md#33-组件职责与变更权限表"
+        }
+      ]
+    },
+    {
+      "scene": "rules",
+      "title": "乐观式预言机：无人反对才走快路",
+      "points": [
+        "不同协议处理争议轮次不同，某些配置首轮复提再次争议才终裁",
+        "始终查当前部署参数，不能把本页状态示意当默认协议配置"
+      ],
+      "notes": [
+        "提议有保证金和挑战窗口，清楚展示剩余时间。",
+        "不同协议处理争议轮次不同，某些配置首轮复提再次争议才终裁。",
+        "始终查当前部署参数，不能把本页状态示意当默认协议配置。",
+        "无人反对不是事实证明；要有持续盯盘与可用挑战者。"
+      ],
+      "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x36s05-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0 0L10 5L0 10Z\" fill=\"#8a8f99\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"82\" y=\"76\" font-size=\"24\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"start\">X36  /  05</text><text x=\"960\" y=\"152\" font-size=\"52\" fill=\"#e8e6df\" font-weight=\"700\" text-anchor=\"middle\">乐观式预言机：无人反对才走快路</text><text x=\"960\" y=\"211\" font-size=\"28\" fill=\"#aeb5c3\" font-weight=\"400\" text-anchor=\"middle\">提议有保证金和挑战窗口，清楚展示剩余时间</text></g><g class=\"a2\"><rect x=\"96\" y=\"414\" width=\"440\" height=\"190\" rx=\"18\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"316.0\" y=\"499.0\" font-size=\"36\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"middle\">已提议</text><text x=\"316.0\" y=\"553.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">押金与时钟开始</text></g><g class=\"a3\"><path d=\"M546 509H840V316.0H1158\" fill=\"none\" stroke=\"#8a8f99\" stroke-width=\"3\" marker-end=\"url(#x36s05-arrow)\" class=\"adraw\" pathLength=\"1\"/></g><g class=\"a3\"><rect x=\"1170\" y=\"246.0\" width=\"650\" height=\"140\" rx=\"18\" fill=\"#161a22\" stroke=\"#83C167\" stroke-width=\"2\"/><text x=\"1495.0\" y=\"306.0\" font-size=\"36\" fill=\"#83C167\" font-weight=\"700\" text-anchor=\"middle\">期满无异议</text><text x=\"1495.0\" y=\"360.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">按协议生效</text></g><g class=\"a4\"><path d=\"M546 509H840V499.33333333333337H1158\" fill=\"none\" stroke=\"#8a8f99\" stroke-width=\"3\" marker-end=\"url(#x36s05-arrow)\" class=\"adraw\" pathLength=\"1\"/></g><g class=\"a4\"><rect x=\"1170\" y=\"429.33333333333337\" width=\"650\" height=\"140\" rx=\"18\" fill=\"#161a22\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"1495.0\" y=\"489.33333333333337\" font-size=\"36\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"middle\">有人挑战</text><text x=\"1495.0\" y=\"543.3333333333334\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">在时限内质押争议</text></g><g class=\"a4\"><path d=\"M546 509H840V682.6666666666667H1158\" fill=\"none\" stroke=\"#8a8f99\" stroke-width=\"3\" marker-end=\"url(#x36s05-arrow)\" class=\"adraw\" pathLength=\"1\"/></g><g class=\"a4\"><rect x=\"1170\" y=\"612.6666666666667\" width=\"650\" height=\"140\" rx=\"18\" fill=\"#161a22\" stroke=\"#FC6255\" stroke-width=\"2\"/><text x=\"1495.0\" y=\"672.6666666666667\" font-size=\"36\" fill=\"#FC6255\" font-weight=\"700\" text-anchor=\"middle\">终裁或作废</text><text x=\"1495.0\" y=\"726.6666666666667\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">依协议及事前规则</text></g><g class=\"apop\"><rect x=\"125\" y=\"878\" width=\"1670\" height=\"116\" rx=\"18\" fill=\"#201b11\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"960\" y=\"948\" font-size=\"33\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"middle\">无人反对不是事实证明；要有持续盯盘与可用挑战者</text></g></svg>",
+      "sources": [
+        {
+          "t": "X36 · 3.1 预测市场的生命周期状态机",
+          "u": "../../../handbook/architecture/X36-prediction-markets-ops.md#31-预测市场的生命周期状态机"
+        },
+        {
+          "t": "X36 · 6.2 乐观式预言机、分级保证金与鲸鱼投票防护",
+          "u": "../../../handbook/architecture/X36-prediction-markets-ops.md#62-乐观式预言机分级保证金与鲸鱼投票防护"
+        }
+      ]
+    },
+    {
+      "scene": "rules",
+      "title": "高额市场不能只提高提议人的押金",
+      "points": [
+        "结合未平仓量估计风险敞口，不把保证金面额等同真实争议成本",
+        "高额市场延长时间、公示冲突或采用事前预设的复核，不临时指定赢家"
+      ],
+      "notes": [
+        "用市场敞口、挑战成本与终裁独立性一起做上线门禁。",
+        "结合未平仓量估计风险敞口，不把保证金面额等同真实争议成本。",
+        "高额市场延长时间、公示冲突或采用事前预设的复核，不临时指定赢家。",
+        "市场敞口可能超过裁决安全能力时，先限流动性或暂缓。"
+      ],
+      "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x36s06-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0 0L10 5L0 10Z\" fill=\"#8a8f99\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"82\" y=\"76\" font-size=\"24\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"start\">X36  /  06</text><text x=\"960\" y=\"152\" font-size=\"52\" fill=\"#e8e6df\" font-weight=\"700\" text-anchor=\"middle\">高额市场不能只提高提议人的押金</text><text x=\"960\" y=\"211\" font-size=\"28\" fill=\"#aeb5c3\" font-weight=\"400\" text-anchor=\"middle\">用市场敞口、挑战成本与终裁独立性一起做上线门禁</text></g><g class=\"a2\"><rect x=\"155\" y=\"367\" width=\"770\" height=\"286\" rx=\"18\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"540.0\" y=\"500.0\" font-size=\"36\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"middle\">资金可承受</text><text x=\"540.0\" y=\"554.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">保证金分档，挑战者有值班和资金</text></g><g class=\"a3\"><rect x=\"995\" y=\"367\" width=\"770\" height=\"286\" rx=\"18\" fill=\"#161a22\" stroke=\"#83C167\" stroke-width=\"2\"/><text x=\"1380.0\" y=\"500.0\" font-size=\"36\" fill=\"#83C167\" font-weight=\"700\" text-anchor=\"middle\">裁决可审计</text><text x=\"1380.0\" y=\"554.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">公示利益冲突与理由，按预设流程复核</text></g><g class=\"apop\"><rect x=\"125\" y=\"878\" width=\"1670\" height=\"116\" rx=\"18\" fill=\"#201b11\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"960\" y=\"948\" font-size=\"33\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"middle\">市场敞口可能超过裁决安全能力时，先限流动性或暂缓</text></g></svg>",
+      "sources": [
+        {
+          "t": "X36 · 4. 控制清单",
+          "u": "../../../handbook/architecture/X36-prediction-markets-ops.md#4-控制清单"
+        },
+        {
+          "t": "X36 · 6.2 乐观式预言机、分级保证金与鲸鱼投票防护",
+          "u": "../../../handbook/architecture/X36-prediction-markets-ops.md#62-乐观式预言机分级保证金与鲸鱼投票防护"
+        }
+      ]
+    },
+    {
+      "scene": "ledger",
+      "title": "1 USDC 能拆成两枚份额，但不能兑出两美元",
+      "points": [
+        "单独持有 YES 或 NO 不能按完整集合合并",
+        "正常与作废都要核对按兑付向量计量的未赎回负债"
+      ],
+      "notes": [
+        "同一条件下完整的一组结果才对应一单位抵押。",
+        "单独持有 YES 或 NO 不能按完整集合合并。",
+        "正常与作废都要核对按兑付向量计量的未赎回负债。",
+        "正常裁决时胜方每枚兑 1，败方兑 0；作废按预先公布的向量。"
+      ],
+      "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x36s07-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0 0L10 5L0 10Z\" fill=\"#8a8f99\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"82\" y=\"76\" font-size=\"24\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"start\">X36  /  07</text><text x=\"960\" y=\"152\" font-size=\"52\" fill=\"#e8e6df\" font-weight=\"700\" text-anchor=\"middle\">1 USDC 能拆成两枚份额，但不能兑出两美元</text><text x=\"960\" y=\"211\" font-size=\"28\" fill=\"#aeb5c3\" font-weight=\"400\" text-anchor=\"middle\">同一条件下完整的一组结果才对应一单位抵押</text></g><g class=\"a2\"><rect x=\"115\" y=\"380\" width=\"448\" height=\"244\" rx=\"18\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"339\" y=\"499\" font-size=\"65\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"middle\">1 USDC</text><text x=\"339\" y=\"558\" font-size=\"27\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">存入或成套合并取回</text></g><g class=\"a3\"><path d=\"M582 465H1120\" fill=\"none\" stroke=\"#8a8f99\" stroke-width=\"3\" marker-end=\"url(#x36s07-arrow)\" class=\"adraw\" pathLength=\"1\"/><text x=\"852\" y=\"423\" font-size=\"34\" fill=\"#83C167\" font-weight=\"700\" text-anchor=\"middle\">拆分</text><path d=\"M1120 567H582\" fill=\"none\" stroke=\"#8a8f99\" stroke-width=\"3\" marker-end=\"url(#x36s07-arrow)\" class=\"adraw\" pathLength=\"1\"/><text x=\"852\" y=\"631\" font-size=\"34\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"middle\">成套合并</text></g><g class=\"a4\"><circle cx=\"1300\" cy=\"518\" r=\"133\" fill=\"#161a22\" stroke=\"#83C167\" stroke-width=\"3\"/><text x=\"1300\" y=\"537\" font-size=\"55\" fill=\"#83C167\" font-weight=\"700\" text-anchor=\"middle\">1 YES</text><circle cx=\"1615\" cy=\"518\" r=\"133\" fill=\"#161a22\" stroke=\"#B48EF0\" stroke-width=\"3\"/><text x=\"1615\" y=\"537\" font-size=\"55\" fill=\"#B48EF0\" font-weight=\"700\" text-anchor=\"middle\">1 NO</text><text x=\"1457\" y=\"742\" font-size=\"29\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">同一条件 · 同一完整集合</text></g><g class=\"apop\"><rect x=\"125\" y=\"878\" width=\"1670\" height=\"116\" rx=\"18\" fill=\"#201b11\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"960\" y=\"948\" font-size=\"33\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"middle\">正常裁决时胜方每枚兑 1，败方兑 0；作废按预先公布的向量</text></g></svg>",
+      "sources": [
+        {
+          "t": "X36 · 1. 一句话理解",
+          "u": "../../../handbook/architecture/X36-prediction-markets-ops.md#1-一句话理解"
+        },
+        {
+          "t": "X36 · 3.2 条件代币（CTF）、NegRisk 与链下 CLOB 架构",
+          "u": "../../../handbook/architecture/X36-prediction-markets-ops.md#32-条件代币ctfnegrisk-与链下-clob-架构"
+        },
+        {
+          "t": "X36 · 6.3 CTF 守恒校验与暂停授权矩阵",
+          "u": "../../../handbook/architecture/X36-prediction-markets-ops.md#63-ctf-守恒校验与暂停授权矩阵"
+        }
+      ]
+    },
+    {
+      "scene": "ledger",
+      "title": "作废是正式终态，不是退回原交易价",
+      "points": [
+        "市场规则须事前约定触发条件与兑付向量，演练作废后两边份额能实际赎回",
+        "每份持仓的盈亏取决于取得成本"
+      ],
+      "notes": [
+        "示例规则：YES 与 NO 平分抵押品。",
+        "市场规则须事前约定触发条件与兑付向量，演练作废后两边份额能实际赎回。",
+        "每份持仓的盈亏取决于取得成本。",
+        "清楚区分「NO 生效」和「市场无效」。"
+      ],
+      "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x36s08-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0 0L10 5L0 10Z\" fill=\"#8a8f99\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"82\" y=\"76\" font-size=\"24\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"start\">X36  /  08</text><text x=\"960\" y=\"152\" font-size=\"52\" fill=\"#e8e6df\" font-weight=\"700\" text-anchor=\"middle\">作废是正式终态，不是退回原交易价</text><text x=\"960\" y=\"211\" font-size=\"28\" fill=\"#aeb5c3\" font-weight=\"400\" text-anchor=\"middle\">示例规则：YES 与 NO 平分抵押品</text></g><g class=\"a2\"><rect x=\"155\" y=\"367\" width=\"770\" height=\"286\" rx=\"18\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"540.0\" y=\"500.0\" font-size=\"36\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"middle\">1 YES → 0.50 USDC</text><text x=\"540.0\" y=\"554.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">按份额核算，不追溯买入价</text></g><g class=\"a3\"><rect x=\"995\" y=\"367\" width=\"770\" height=\"286\" rx=\"18\" fill=\"#161a22\" stroke=\"#83C167\" stroke-width=\"2\"/><text x=\"1380.0\" y=\"500.0\" font-size=\"36\" fill=\"#83C167\" font-weight=\"700\" text-anchor=\"middle\">1 NO → 0.50 USDC</text><text x=\"1380.0\" y=\"554.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">完整一组仍兑付 1 USDC</text></g><g class=\"apop\"><rect x=\"125\" y=\"878\" width=\"1670\" height=\"116\" rx=\"18\" fill=\"#201b11\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"960\" y=\"948\" font-size=\"33\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"middle\">清楚区分「NO 生效」和「市场无效」</text></g></svg>",
+      "sources": [
+        {
+          "t": "X36 · 3.1 预测市场的生命周期状态机",
+          "u": "../../../handbook/architecture/X36-prediction-markets-ops.md#31-预测市场的生命周期状态机"
+        },
+        {
+          "t": "X36 · 4. 控制清单",
+          "u": "../../../handbook/architecture/X36-prediction-markets-ops.md#4-控制清单"
+        },
+        {
+          "t": "X36 · 6.1 市场规则卡：让结果可独立裁决",
+          "u": "../../../handbook/architecture/X36-prediction-markets-ops.md#61-市场规则卡让结果可独立裁决"
+        }
+      ]
+    },
+    {
+      "scene": "ledger",
+      "title": "NegRisk 复用抵押的前提是结果空间封闭",
+      "points": [
+        "等效关系要求 B、C 严格互斥并覆盖 A 不发生时的合法结果",
+        "如果有 Other 或未命名槽位，必须按事前定义纳入核验"
+      ],
+      "notes": [
+        "三个互斥且完备选项中，NO A 等效于其余结果的 YES 组合。",
+        "等效关系要求 B、C 严格互斥并覆盖 A 不发生时的合法结果。",
+        "如果有 Other 或未命名槽位，必须按事前定义纳入核验。",
+        "锁定选项集合和 condition ID；不能开盘后随意增删槽位。"
+      ],
+      "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x36s09-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0 0L10 5L0 10Z\" fill=\"#8a8f99\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"82\" y=\"76\" font-size=\"24\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"start\">X36  /  09</text><text x=\"960\" y=\"152\" font-size=\"52\" fill=\"#e8e6df\" font-weight=\"700\" text-anchor=\"middle\">NegRisk 复用抵押的前提是结果空间封闭</text><text x=\"960\" y=\"211\" font-size=\"28\" fill=\"#aeb5c3\" font-weight=\"400\" text-anchor=\"middle\">三个互斥且完备选项中，NO A 等效于其余结果的 YES 组合</text></g><g class=\"a2\"><rect x=\"96\" y=\"414\" width=\"440\" height=\"190\" rx=\"18\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"316.0\" y=\"499.0\" font-size=\"36\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"middle\">NO A</text><text x=\"316.0\" y=\"553.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">A 不发生</text></g><g class=\"a3\"><path d=\"M546 509H840V316.0H1158\" fill=\"none\" stroke=\"#8a8f99\" stroke-width=\"3\" marker-end=\"url(#x36s09-arrow)\" class=\"adraw\" pathLength=\"1\"/></g><g class=\"a3\"><rect x=\"1170\" y=\"246.0\" width=\"650\" height=\"140\" rx=\"18\" fill=\"#161a22\" stroke=\"#83C167\" stroke-width=\"2\"/><text x=\"1495.0\" y=\"306.0\" font-size=\"36\" fill=\"#83C167\" font-weight=\"700\" text-anchor=\"middle\">YES B</text><text x=\"1495.0\" y=\"360.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">若 B 实现则兑付</text></g><g class=\"a4\"><path d=\"M546 509H840V591.0H1158\" fill=\"none\" stroke=\"#8a8f99\" stroke-width=\"3\" marker-end=\"url(#x36s09-arrow)\" class=\"adraw\" pathLength=\"1\"/></g><g class=\"a4\"><rect x=\"1170\" y=\"521.0\" width=\"650\" height=\"140\" rx=\"18\" fill=\"#161a22\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"1495.0\" y=\"581.0\" font-size=\"36\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"middle\">YES C</text><text x=\"1495.0\" y=\"635.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">若 C 实现则兑付</text></g><g class=\"apop\"><rect x=\"125\" y=\"878\" width=\"1670\" height=\"116\" rx=\"18\" fill=\"#201b11\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"960\" y=\"948\" font-size=\"33\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"middle\">锁定选项集合和 condition ID；不能开盘后随意增删槽位</text></g></svg>",
+      "sources": [
+        {
+          "t": "X36 · 3.2 条件代币（CTF）、NegRisk 与链下 CLOB 架构",
+          "u": "../../../handbook/architecture/X36-prediction-markets-ops.md#32-条件代币ctfnegrisk-与链下-clob-架构"
+        },
+        {
+          "t": "X36 · 4. 控制清单",
+          "u": "../../../handbook/architecture/X36-prediction-markets-ops.md#4-控制清单"
+        }
+      ]
+    },
+    {
+      "scene": "ledger",
+      "title": "订单可以离线签，撤单必须有链上出口",
+      "points": [
+        "根据协议使用链上取消哈希或递增 nonce",
+        "上线演练要在撮合服务离线时检查撤单可达性，并核对取消结果"
+      ],
+      "notes": [
+        "撮合可暂停；用户应仍能自行作废未成交挂单。",
+        "根据协议使用链上取消哈希或递增 nonce。",
+        "上线演练要在撮合服务离线时检查撤单可达性，并核对取消结果。",
+        "API 返回「撤单成功」不能替代链上有效的撤销状态。"
+      ],
+      "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x36s10-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0 0L10 5L0 10Z\" fill=\"#8a8f99\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"82\" y=\"76\" font-size=\"24\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"start\">X36  /  10</text><text x=\"960\" y=\"152\" font-size=\"52\" fill=\"#e8e6df\" font-weight=\"700\" text-anchor=\"middle\">订单可以离线签，撤单必须有链上出口</text><text x=\"960\" y=\"211\" font-size=\"28\" fill=\"#aeb5c3\" font-weight=\"400\" text-anchor=\"middle\">撮合可暂停；用户应仍能自行作废未成交挂单</text></g><g class=\"a2\"><rect x=\"120.0\" y=\"414\" width=\"367.5\" height=\"200\" rx=\"18\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"303.75\" y=\"504.0\" font-size=\"30\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"middle\">用户签名</text><text x=\"303.75\" y=\"558.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">域、标的、数量、期限</text></g><g class=\"a3\"><rect x=\"557.5\" y=\"414\" width=\"367.5\" height=\"200\" rx=\"18\" fill=\"#161a22\" stroke=\"#83C167\" stroke-width=\"2\"/><text x=\"741.25\" y=\"504.0\" font-size=\"30\" fill=\"#83C167\" font-weight=\"700\" text-anchor=\"middle\">链下撮合</text><text x=\"741.25\" y=\"558.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">查买卖适配</text></g><g class=\"a3\"><path d=\"M494.5 514H548.5\" fill=\"none\" stroke=\"#8a8f99\" stroke-width=\"3\" marker-end=\"url(#x36s10-arrow)\" class=\"adraw\" pathLength=\"1\"/></g><g class=\"a4\"><rect x=\"995.0\" y=\"414\" width=\"367.5\" height=\"200\" rx=\"18\" fill=\"#161a22\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"1178.75\" y=\"504.0\" font-size=\"30\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"middle\">链上交割</text><text x=\"1178.75\" y=\"558.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">验签、额度、nonce</text></g><g class=\"a4\"><path d=\"M932.0 514H986.0\" fill=\"none\" stroke=\"#8a8f99\" stroke-width=\"3\" marker-end=\"url(#x36s10-arrow)\" class=\"adraw\" pathLength=\"1\"/></g><g class=\"a4\"><rect x=\"1432.5\" y=\"414\" width=\"367.5\" height=\"200\" rx=\"18\" fill=\"#161a22\" stroke=\"#B48EF0\" stroke-width=\"2\"/><text x=\"1616.25\" y=\"504.0\" font-size=\"30\" fill=\"#B48EF0\" font-weight=\"700\" text-anchor=\"middle\">独立验收</text><text x=\"1616.25\" y=\"558.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">链上取消后旧单不可用</text></g><g class=\"a4\"><path d=\"M1369.5 514H1423.5\" fill=\"none\" stroke=\"#8a8f99\" stroke-width=\"3\" marker-end=\"url(#x36s10-arrow)\" class=\"adraw\" pathLength=\"1\"/></g><g class=\"apop\"><rect x=\"125\" y=\"878\" width=\"1670\" height=\"116\" rx=\"18\" fill=\"#201b11\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"960\" y=\"948\" font-size=\"33\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"middle\">API 返回「撤单成功」不能替代链上有效的撤销状态</text></g></svg>",
+      "sources": [
+        {
+          "t": "X36 · 3.2 条件代币（CTF）、NegRisk 与链下 CLOB 架构",
+          "u": "../../../handbook/architecture/X36-prediction-markets-ops.md#32-条件代币ctfnegrisk-与链下-clob-架构"
+        },
+        {
+          "t": "X36 · 4. 控制清单",
+          "u": "../../../handbook/architecture/X36-prediction-markets-ops.md#4-控制清单"
+        }
+      ]
+    },
+    {
+      "scene": "ledger",
+      "title": "独立对账：用抵押品覆盖未赎回负债",
+      "points": [
+        "理论负债中已结算部分应按实际兑付比例计量，包括作废",
+        "合并与赎回后扣除相应负债，避免跨合约重复计数"
+      ],
+      "notes": [
+        "以同一区块高度、同一资产单位和同一市场范围核对。",
+        "理论负债中已结算部分应按实际兑付比例计量，包括作废。",
+        "合并与赎回后扣除相应负债，避免跨合约重复计数。",
+        "低于应锁仓额立即告警；先确认数据，再按权限隔离资金流。"
+      ],
+      "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x36s11-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0 0L10 5L0 10Z\" fill=\"#8a8f99\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"82\" y=\"76\" font-size=\"24\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"start\">X36  /  11</text><text x=\"960\" y=\"152\" font-size=\"52\" fill=\"#e8e6df\" font-weight=\"700\" text-anchor=\"middle\">独立对账：用抵押品覆盖未赎回负债</text><text x=\"960\" y=\"211\" font-size=\"28\" fill=\"#aeb5c3\" font-weight=\"400\" text-anchor=\"middle\">以同一区块高度、同一资产单位和同一市场范围核对</text></g><g class=\"a2\"><rect x=\"155\" y=\"367\" width=\"770\" height=\"286\" rx=\"18\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"540.0\" y=\"500.0\" font-size=\"36\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"middle\">实际锁仓</text><text x=\"540.0\" y=\"554.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">核对协议指定保管合约</text></g><g class=\"a3\"><rect x=\"995\" y=\"367\" width=\"770\" height=\"286\" rx=\"18\" fill=\"#161a22\" stroke=\"#83C167\" stroke-width=\"2\"/><text x=\"1380.0\" y=\"500.0\" font-size=\"36\" fill=\"#83C167\" font-weight=\"700\" text-anchor=\"middle\">理论负债</text><text x=\"1380.0\" y=\"554.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">未合并完整集 + 待兑份额</text></g><g class=\"apop\"><rect x=\"125\" y=\"878\" width=\"1670\" height=\"116\" rx=\"18\" fill=\"#201b11\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"960\" y=\"948\" font-size=\"33\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"middle\">低于应锁仓额立即告警；先确认数据，再按权限隔离资金流</text></g></svg>",
+      "sources": [
+        {
+          "t": "X36 · 6.3 CTF 守恒校验与暂停授权矩阵",
+          "u": "../../../handbook/architecture/X36-prediction-markets-ops.md#63-ctf-守恒校验与暂停授权矩阵"
+        },
+        {
+          "t": "X36 · 7.1 核心监控告警表（示例）",
+          "u": "../../../handbook/architecture/X36-prediction-markets-ops.md#71-核心监控告警表示例"
+        }
+      ]
+    },
+    {
+      "scene": "ops",
+      "title": "监控警报应提前于终裁或兑付",
+      "points": [
+        "告警要记录每个来源时戳、剩余挑战时间及人工复核结果",
+        "历史回放需检查误报，合规披露按事前流程"
+      ],
+      "notes": [
+        "示例运营节奏须本地演练，不代表通用协议参数。",
+        "告警要记录每个来源时戳、剩余挑战时间及人工复核结果。",
+        "历史回放需检查误报，合规披露按事前流程。",
+        "异常建仓和地址聚类是调查线索，不能直接判违规。"
+      ],
+      "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x36s12-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0 0L10 5L0 10Z\" fill=\"#8a8f99\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"82\" y=\"76\" font-size=\"24\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"start\">X36  /  12</text><text x=\"960\" y=\"152\" font-size=\"52\" fill=\"#e8e6df\" font-weight=\"700\" text-anchor=\"middle\">监控警报应提前于终裁或兑付</text><text x=\"960\" y=\"211\" font-size=\"28\" fill=\"#aeb5c3\" font-weight=\"400\" text-anchor=\"middle\">示例运营节奏须本地演练，不代表通用协议参数</text></g><g class=\"a2\"><rect x=\"151\" y=\"271.0\" width=\"1618\" height=\"99.0\" rx=\"18\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"201\" y=\"331.5\" font-size=\"28\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"start\">01</text><text x=\"328\" y=\"331.5\" font-size=\"34\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"start\">主来源与提议不符</text><text x=\"904\" y=\"330.5\" font-size=\"28\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"start\">5 分钟内核验；决定是否具名挑战</text></g><g class=\"a3\"><rect x=\"151\" y=\"386.0\" width=\"1618\" height=\"99.0\" rx=\"18\" fill=\"#161a22\" stroke=\"#83C167\" stroke-width=\"2\"/><text x=\"201\" y=\"446.5\" font-size=\"28\" fill=\"#83C167\" font-weight=\"700\" text-anchor=\"start\">02</text><text x=\"328\" y=\"446.5\" font-size=\"34\" fill=\"#83C167\" font-weight=\"700\" text-anchor=\"start\">锁仓低于理论负债</text><text x=\"904\" y=\"445.5\" font-size=\"28\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"start\">P0，安全与合约负责人核账</text></g><g class=\"a4\"><rect x=\"151\" y=\"501.0\" width=\"1618\" height=\"99.0\" rx=\"18\" fill=\"#161a22\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"201\" y=\"561.5\" font-size=\"28\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"start\">03</text><text x=\"328\" y=\"561.5\" font-size=\"34\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"start\">票权或持仓过度集中</text><text x=\"904\" y=\"560.5\" font-size=\"28\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"start\">联看投票与历史持仓</text></g><g class=\"a4\"><rect x=\"151\" y=\"616.0\" width=\"1618\" height=\"99.0\" rx=\"18\" fill=\"#161a22\" stroke=\"#B48EF0\" stroke-width=\"2\"/><text x=\"201\" y=\"676.5\" font-size=\"28\" fill=\"#B48EF0\" font-weight=\"700\" text-anchor=\"start\">04</text><text x=\"328\" y=\"676.5\" font-size=\"34\" fill=\"#B48EF0\" font-weight=\"700\" text-anchor=\"start\">临近结算异常建仓</text><text x=\"904\" y=\"675.5\" font-size=\"28\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"start\">保全成交与关联证据</text></g><g class=\"a4\"><rect x=\"151\" y=\"731.0\" width=\"1618\" height=\"99.0\" rx=\"18\" fill=\"#161a22\" stroke=\"#FC6255\" stroke-width=\"2\"/><text x=\"201\" y=\"791.5\" font-size=\"28\" fill=\"#FC6255\" font-weight=\"700\" text-anchor=\"start\">05</text><text x=\"328\" y=\"791.5\" font-size=\"34\" fill=\"#FC6255\" font-weight=\"700\" text-anchor=\"start\">撤单或交割异常</text><text x=\"904\" y=\"790.5\" font-size=\"28\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"start\">核查链上撤单通道并公告</text></g><g class=\"apop\"><rect x=\"125\" y=\"878\" width=\"1670\" height=\"116\" rx=\"18\" fill=\"#201b11\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"960\" y=\"948\" font-size=\"33\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"middle\">异常建仓和地址聚类是调查线索，不能直接判违规</text></g></svg>",
+      "sources": [
+        {
+          "t": "X36 · 6.4 结算前内幕建仓与操纵监控",
+          "u": "../../../handbook/architecture/X36-prediction-markets-ops.md#64-结算前内幕建仓与操纵监控"
+        },
+        {
+          "t": "X36 · 7.1 核心监控告警表（示例）",
+          "u": "../../../handbook/architecture/X36-prediction-markets-ops.md#71-核心监控告警表示例"
+        }
+      ]
+    },
+    {
+      "scene": "ops",
+      "title": "把暂停权与裁决权放在不同角色",
+      "points": [
+        "区分链下撮合暂停、指定市场兑付冻结、预言机终裁",
+        "权限矩阵和负向测试必须证明守护者不能写入任意裁决"
+      ],
+      "notes": [
+        "应急可冻资金流，但按预公布规则处理结果。",
+        "区分链下撮合暂停、指定市场兑付冻结、预言机终裁。",
+        "权限矩阵和负向测试必须证明守护者不能写入任意裁决。",
+        "暂停会自动过期；长期处理经事前授权流程并公开记录。"
+      ],
+      "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x36s13-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0 0L10 5L0 10Z\" fill=\"#8a8f99\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"82\" y=\"76\" font-size=\"24\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"start\">X36  /  13</text><text x=\"960\" y=\"152\" font-size=\"52\" fill=\"#e8e6df\" font-weight=\"700\" text-anchor=\"middle\">把暂停权与裁决权放在不同角色</text><text x=\"960\" y=\"211\" font-size=\"28\" fill=\"#aeb5c3\" font-weight=\"400\" text-anchor=\"middle\">应急可冻资金流，但按预公布规则处理结果</text></g><g class=\"a2\"><rect x=\"96\" y=\"414\" width=\"440\" height=\"190\" rx=\"18\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"316.0\" y=\"499.0\" font-size=\"36\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"middle\">守护者</text><text x=\"316.0\" y=\"553.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">按权限和时限执行</text></g><g class=\"a3\"><path d=\"M546 509H840V316.0H1158\" fill=\"none\" stroke=\"#8a8f99\" stroke-width=\"3\" marker-end=\"url(#x36s13-arrow)\" class=\"adraw\" pathLength=\"1\"/></g><g class=\"a3\"><rect x=\"1170\" y=\"246.0\" width=\"650\" height=\"140\" rx=\"18\" fill=\"#161a22\" stroke=\"#83C167\" stroke-width=\"2\"/><text x=\"1495.0\" y=\"306.0\" font-size=\"36\" fill=\"#83C167\" font-weight=\"700\" text-anchor=\"middle\">停撮合</text><text x=\"1495.0\" y=\"360.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">保持链上自主撤单</text></g><g class=\"a4\"><path d=\"M546 509H840V499.33333333333337H1158\" fill=\"none\" stroke=\"#8a8f99\" stroke-width=\"3\" marker-end=\"url(#x36s13-arrow)\" class=\"adraw\" pathLength=\"1\"/></g><g class=\"a4\"><rect x=\"1170\" y=\"429.33333333333337\" width=\"650\" height=\"140\" rx=\"18\" fill=\"#161a22\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"1495.0\" y=\"489.33333333333337\" font-size=\"36\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"middle\">冻兑付</text><text x=\"1495.0\" y=\"543.3333333333334\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">限定市场、期限和公告</text></g><g class=\"a4\"><path d=\"M546 509H840V682.6666666666667H1158\" fill=\"none\" stroke=\"#8a8f99\" stroke-width=\"3\" marker-end=\"url(#x36s13-arrow)\" class=\"adraw\" pathLength=\"1\"/></g><g class=\"a4\"><rect x=\"1170\" y=\"612.6666666666667\" width=\"650\" height=\"140\" rx=\"18\" fill=\"#161a22\" stroke=\"#FC6255\" stroke-width=\"2\"/><text x=\"1495.0\" y=\"672.6666666666667\" font-size=\"36\" fill=\"#FC6255\" font-weight=\"700\" text-anchor=\"middle\">改判</text><text x=\"1495.0\" y=\"726.6666666666667\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">禁止运营者单方写入</text></g><g class=\"apop\"><rect x=\"125\" y=\"878\" width=\"1670\" height=\"116\" rx=\"18\" fill=\"#201b11\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"960\" y=\"948\" font-size=\"33\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"middle\">暂停会自动过期；长期处理经事前授权流程并公开记录</text></g></svg>",
+      "sources": [
+        {
+          "t": "X36 · 3.3 组件职责与变更权限表",
+          "u": "../../../handbook/architecture/X36-prediction-markets-ops.md#33-组件职责与变更权限表"
+        },
+        {
+          "t": "X36 · 6.3 CTF 守恒校验与暂停授权矩阵",
+          "u": "../../../handbook/architecture/X36-prediction-markets-ops.md#63-ctf-守恒校验与暂停授权矩阵"
+        }
+      ]
+    },
+    {
+      "scene": "ops",
+      "title": "30 分钟争议演练：证据先行，按钟决策",
+      "points": [
+        "为挑战者、安保和市场运营分别指定责任，追踪从告警到具名争议的耗时",
+        "公告区分已知事实、待核查关联和下一次更新"
+      ],
+      "notes": [
+        "注入情景：提议与主来源不符，随后观察到票权集中。",
+        "为挑战者、安保和市场运营分别指定责任，追踪从告警到具名争议的耗时。",
+        "公告区分已知事实、待核查关联和下一次更新。",
+        "回到开场：守住预先约定的裁决过程，不临时挑赢家。"
+      ],
+      "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x36s14-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0 0L10 5L0 10Z\" fill=\"#8a8f99\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"82\" y=\"76\" font-size=\"24\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"start\">X36  /  14</text><text x=\"960\" y=\"152\" font-size=\"52\" fill=\"#e8e6df\" font-weight=\"700\" text-anchor=\"middle\">30 分钟争议演练：证据先行，按钟决策</text><text x=\"960\" y=\"211\" font-size=\"28\" fill=\"#aeb5c3\" font-weight=\"400\" text-anchor=\"middle\">注入情景：提议与主来源不符，随后观察到票权集中</text></g><g class=\"a2\"><rect x=\"120.0\" y=\"414\" width=\"367.5\" height=\"200\" rx=\"18\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"303.75\" y=\"504.0\" font-size=\"30\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"middle\">复核证据</text><text x=\"303.75\" y=\"558.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">原文、哈希、UTC 时间</text></g><g class=\"a3\"><rect x=\"557.5\" y=\"414\" width=\"367.5\" height=\"200\" rx=\"18\" fill=\"#161a22\" stroke=\"#83C167\" stroke-width=\"2\"/><text x=\"741.25\" y=\"504.0\" font-size=\"30\" fill=\"#83C167\" font-weight=\"700\" text-anchor=\"middle\">保护窗口</text><text x=\"741.25\" y=\"558.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">通知具名挑战者</text></g><g class=\"a3\"><path d=\"M494.5 514H548.5\" fill=\"none\" stroke=\"#8a8f99\" stroke-width=\"3\" marker-end=\"url(#x36s14-arrow)\" class=\"adraw\" pathLength=\"1\"/></g><g class=\"a4\"><rect x=\"995.0\" y=\"414\" width=\"367.5\" height=\"200\" rx=\"18\" fill=\"#161a22\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"1178.75\" y=\"504.0\" font-size=\"30\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"middle\">限定冻结</text><text x=\"1178.75\" y=\"558.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">仅按授权矩阵</text></g><g class=\"a4\"><path d=\"M932.0 514H986.0\" fill=\"none\" stroke=\"#8a8f99\" stroke-width=\"3\" marker-end=\"url(#x36s14-arrow)\" class=\"adraw\" pathLength=\"1\"/></g><g class=\"a4\"><rect x=\"1432.5\" y=\"414\" width=\"367.5\" height=\"200\" rx=\"18\" fill=\"#161a22\" stroke=\"#B48EF0\" stroke-width=\"2\"/><text x=\"1616.25\" y=\"504.0\" font-size=\"30\" fill=\"#B48EF0\" font-weight=\"700\" text-anchor=\"middle\">公布复盘</text><text x=\"1616.25\" y=\"558.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">保全决策与撤单状态</text></g><g class=\"a4\"><path d=\"M1369.5 514H1423.5\" fill=\"none\" stroke=\"#8a8f99\" stroke-width=\"3\" marker-end=\"url(#x36s14-arrow)\" class=\"adraw\" pathLength=\"1\"/></g><g class=\"apop\"><rect x=\"125\" y=\"878\" width=\"1670\" height=\"116\" rx=\"18\" fill=\"#201b11\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"960\" y=\"948\" font-size=\"33\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"middle\">回到开场：守住预先约定的裁决过程，不临时挑赢家</text></g></svg>",
+      "sources": [
+        {
+          "t": "X36 · 7.1 核心监控告警表（示例）",
+          "u": "../../../handbook/architecture/X36-prediction-markets-ops.md#71-核心监控告警表示例"
+        },
+        {
+          "t": "X36 · 7.2 值班、演练与季度节奏",
+          "u": "../../../handbook/architecture/X36-prediction-markets-ops.md#72-值班演练与季度节奏"
+        },
+        {
+          "t": "X36 · 案例 1：Polymarket 乌克兰矿产协议市场（2025 年 3 月，Polygon）——大户投票左右争议结算",
+          "u": "../../../handbook/architecture/X36-prediction-markets-ops.md#案例-1polymarket-乌克兰矿产协议市场2025-年-3-月polygon大户投票左右争议结算"
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": "条件代币一共铸出 1 YES 和 1 NO，为什么不需要锁定 2 USDC？",
+      "a": "它们是一份抵押品拆成的完整结果集。正常终裁仅胜方兑 1；作废时按预先约定比例兑付，整组总兑付仍为 1 USDC。"
+    },
+    {
+      "q": "市场关闭 API 后，怎样确保一份旧签名订单不能继续成交？",
+      "a": "使用协议支持的链上取消或递增 nonce，确认链上变更生效，并验证旧订单不能再通过交割校验。"
+    },
+    {
+      "q": "监控发现提议疑似错误，守护者能直接写入另一个结果吗？",
+      "a": "不能。应核查证据、通知具名挑战者并按照预设权限暂停，裁决仍走公开的预言机和事先公布的争议流程。"
+    }
+  ]
+}

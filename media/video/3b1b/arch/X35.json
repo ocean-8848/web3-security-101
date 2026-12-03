@@ -1,0 +1,382 @@
+{
+  "chapter": "x35",
+  "title": "NFT 与 GameFi 运营安全：铸造、市场与游戏经济",
+  "sections": {
+    "hook": "1 · 从锁仓事故认识运营边界",
+    "release": "2 · 铸造到揭示：验证状态与公平性",
+    "assets": "3 · 市场授权、游戏结算与经济",
+    "ops": "4 · 发行门禁与应急"
+  },
+  "slides": [
+    {
+      "scene": "hook",
+      "title": "没有资金流出，为什么仍损失整场募资？",
+      "points": [
+        "拍卖按照统一终价退回差额，退款之后团队方能提取收入",
+        "公开报道显示状态卡死导致资金无法按预期离开合约"
+      ],
+      "notes": [
+        "2022 年 4 月 AkuDreams 拍卖，公开报道口径。",
+        "拍卖按照统一终价退回差额，退款之后团队方能提取收入。",
+        "公开报道显示状态卡死导致资金无法按预期离开合约。",
+        "状态机卡死也是资金事故，成功铸造不等于发行成功。"
+      ],
+      "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x35s01-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0 0L10 5L0 10Z\" fill=\"#8a8f99\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"82\" y=\"76\" font-size=\"24\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"start\">X35  /  01</text><text x=\"960\" y=\"152\" font-size=\"52\" fill=\"#e8e6df\" font-weight=\"700\" text-anchor=\"middle\">没有资金流出，为什么仍损失整场募资？</text><text x=\"960\" y=\"211\" font-size=\"28\" fill=\"#aeb5c3\" font-weight=\"400\" text-anchor=\"middle\">2022 年 4 月 AkuDreams 拍卖，公开报道口径</text></g><g class=\"a2\"><rect x=\"90.0\" y=\"341\" width=\"825.0\" height=\"344\" rx=\"18\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"502.5\" y=\"500\" font-size=\"73\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"middle\">约 11,539 ETH</text><path d=\"M135.0 548H870.0\" fill=\"none\" stroke=\"#58C4DD\" stroke-width=\"3\"/><text x=\"502.5\" y=\"607\" font-size=\"28\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">被锁在拍卖合约</text></g><g class=\"a3\"><rect x=\"960.0\" y=\"341\" width=\"825.0\" height=\"344\" rx=\"18\" fill=\"#161a22\" stroke=\"#83C167\" stroke-width=\"2\"/><text x=\"1372.5\" y=\"500\" font-size=\"73\" fill=\"#83C167\" font-weight=\"700\" text-anchor=\"middle\">约 3,400 万美元</text><path d=\"M1005.0 548H1740.0\" fill=\"none\" stroke=\"#83C167\" stroke-width=\"3\"/><text x=\"1372.5\" y=\"607\" font-size=\"28\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">事发时公开估值</text></g><g class=\"apop\"><rect x=\"125\" y=\"878\" width=\"1670\" height=\"116\" rx=\"18\" fill=\"#201b11\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"960\" y=\"948\" font-size=\"33\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"middle\">状态机卡死也是资金事故，成功铸造不等于发行成功</text></g></svg>",
+      "sources": [
+        {
+          "t": "X35 · 开场：一个真实场景",
+          "u": "../../../handbook/architecture/X35-nft-gamefi-ops.md#开场一个真实场景"
+        },
+        {
+          "t": "X35 · 案例 2：AkuDreams 退款卡死（2022 年 4 月，以太坊）",
+          "u": "../../../handbook/architecture/X35-nft-gamefi-ops.md#案例-2akudreams-退款卡死2022-年-4-月以太坊"
+        }
+      ]
+    },
+    {
+      "scene": "hook",
+      "title": "资产与信任经过五条链路",
+      "points": [
+        "资金和授权流向链上合约，项目官网与社区公告负责告诉用户去哪里签名",
+        "这两种路径需要独立核验"
+      ],
+      "notes": [
+        "官方沟通横跨其余四条；公告链接不证明交易安全。",
+        "资金和授权流向链上合约，项目官网与社区公告负责告诉用户去哪里签名。",
+        "这两种路径需要独立核验。",
+        "五条链路分别指定负责人、验收证据与暂停范围。"
+      ],
+      "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x35s02-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0 0L10 5L0 10Z\" fill=\"#8a8f99\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"82\" y=\"76\" font-size=\"24\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"start\">X35  /  02</text><text x=\"960\" y=\"152\" font-size=\"52\" fill=\"#e8e6df\" font-weight=\"700\" text-anchor=\"middle\">资产与信任经过五条链路</text><text x=\"960\" y=\"211\" font-size=\"28\" fill=\"#aeb5c3\" font-weight=\"400\" text-anchor=\"middle\">官方沟通横跨其余四条；公告链接不证明交易安全</text></g><g class=\"a2\"><rect x=\"120.0\" y=\"414\" width=\"280.0\" height=\"200\" rx=\"18\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"260.0\" y=\"504.0\" font-size=\"30\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"middle\">铸造</text><text x=\"260.0\" y=\"558.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">资格与价格</text></g><g class=\"a3\"><rect x=\"470.0\" y=\"414\" width=\"280.0\" height=\"200\" rx=\"18\" fill=\"#161a22\" stroke=\"#83C167\" stroke-width=\"2\"/><text x=\"610.0\" y=\"504.0\" font-size=\"30\" fill=\"#83C167\" font-weight=\"700\" text-anchor=\"middle\">揭示</text><text x=\"610.0\" y=\"558.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">编号匹配属性</text></g><g class=\"a3\"><path d=\"M407.0 514H461.0\" fill=\"none\" stroke=\"#8a8f99\" stroke-width=\"3\" marker-end=\"url(#x35s02-arrow)\" class=\"adraw\" pathLength=\"1\"/></g><g class=\"a4\"><rect x=\"820.0\" y=\"414\" width=\"280.0\" height=\"200\" rx=\"18\" fill=\"#161a22\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"960.0\" y=\"504.0\" font-size=\"30\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"middle\">市场</text><text x=\"960.0\" y=\"558.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">订单与授权</text></g><g class=\"a4\"><path d=\"M757.0 514H811.0\" fill=\"none\" stroke=\"#8a8f99\" stroke-width=\"3\" marker-end=\"url(#x35s02-arrow)\" class=\"adraw\" pathLength=\"1\"/></g><g class=\"a4\"><rect x=\"1170.0\" y=\"414\" width=\"280.0\" height=\"200\" rx=\"18\" fill=\"#161a22\" stroke=\"#B48EF0\" stroke-width=\"2\"/><text x=\"1310.0\" y=\"504.0\" font-size=\"30\" fill=\"#B48EF0\" font-weight=\"700\" text-anchor=\"middle\">游戏</text><text x=\"1310.0\" y=\"558.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">链下判定、链上结算</text></g><g class=\"a4\"><path d=\"M1107.0 514H1161.0\" fill=\"none\" stroke=\"#8a8f99\" stroke-width=\"3\" marker-end=\"url(#x35s02-arrow)\" class=\"adraw\" pathLength=\"1\"/></g><g class=\"a4\"><rect x=\"1520.0\" y=\"414\" width=\"280.0\" height=\"200\" rx=\"18\" fill=\"#161a22\" stroke=\"#FC6255\" stroke-width=\"2\"/><text x=\"1660.0\" y=\"504.0\" font-size=\"30\" fill=\"#FC6255\" font-weight=\"700\" text-anchor=\"middle\">沟通</text><text x=\"1660.0\" y=\"558.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">公告与恢复指引</text></g><g class=\"a4\"><path d=\"M1457.0 514H1511.0\" fill=\"none\" stroke=\"#8a8f99\" stroke-width=\"3\" marker-end=\"url(#x35s02-arrow)\" class=\"adraw\" pathLength=\"1\"/></g><g class=\"apop\"><rect x=\"125\" y=\"878\" width=\"1670\" height=\"116\" rx=\"18\" fill=\"#201b11\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"960\" y=\"948\" font-size=\"33\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"middle\">五条链路分别指定负责人、验收证据与暂停范围</text></g></svg>",
+      "sources": [
+        {
+          "t": "X35 · 2. 保护目标与信任边界",
+          "u": "../../../handbook/architecture/X35-nft-gamefi-ops.md#2-保护目标与信任边界"
+        },
+        {
+          "t": "X35 · 3.1 五条链路与职责",
+          "u": "../../../handbook/architecture/X35-nft-gamefi-ops.md#31-五条链路与职责"
+        }
+      ]
+    },
+    {
+      "scene": "release",
+      "title": "用满额测试证明募资能走完",
+      "points": [
+        "分离退款、提取和暂停路径，验证保留退款负债同时不阻塞可提收入",
+        "覆盖满额参与、全量退款再提取，并保存测试账务"
+      ],
+      "notes": [
+        "用主网规模验收正常路径，也覆盖暂停时的安全出口。",
+        "分离退款、提取和暂停路径，验证保留退款负债同时不阻塞可提收入。",
+        "覆盖满额参与、全量退款再提取，并保存测试账务。",
+        "退款领取者的失败不能把整个销售状态机锁死。"
+      ],
+      "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x35s03-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0 0L10 5L0 10Z\" fill=\"#8a8f99\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"82\" y=\"76\" font-size=\"24\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"start\">X35  /  03</text><text x=\"960\" y=\"152\" font-size=\"52\" fill=\"#e8e6df\" font-weight=\"700\" text-anchor=\"middle\">用满额测试证明募资能走完</text><text x=\"960\" y=\"211\" font-size=\"28\" fill=\"#aeb5c3\" font-weight=\"400\" text-anchor=\"middle\">用主网规模验收正常路径，也覆盖暂停时的安全出口</text></g><g class=\"a2\"><rect x=\"120.0\" y=\"414\" width=\"367.5\" height=\"200\" rx=\"18\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"303.75\" y=\"504.0\" font-size=\"30\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"middle\">售卖结束</text><text x=\"303.75\" y=\"558.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">冻结成交状态</text></g><g class=\"a3\"><rect x=\"557.5\" y=\"414\" width=\"367.5\" height=\"200\" rx=\"18\" fill=\"#161a22\" stroke=\"#83C167\" stroke-width=\"2\"/><text x=\"741.25\" y=\"504.0\" font-size=\"30\" fill=\"#83C167\" font-weight=\"700\" text-anchor=\"middle\">用户退款</text><text x=\"741.25\" y=\"558.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">独立领取多付差额</text></g><g class=\"a3\"><path d=\"M494.5 514H548.5\" fill=\"none\" stroke=\"#8a8f99\" stroke-width=\"3\" marker-end=\"url(#x35s03-arrow)\" class=\"adraw\" pathLength=\"1\"/></g><g class=\"a4\"><rect x=\"995.0\" y=\"414\" width=\"367.5\" height=\"200\" rx=\"18\" fill=\"#161a22\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"1178.75\" y=\"504.0\" font-size=\"30\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"middle\">提取收入</text><text x=\"1178.75\" y=\"558.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">进入登记的多签</text></g><g class=\"a4\"><path d=\"M932.0 514H986.0\" fill=\"none\" stroke=\"#8a8f99\" stroke-width=\"3\" marker-end=\"url(#x35s03-arrow)\" class=\"adraw\" pathLength=\"1\"/></g><g class=\"a4\"><rect x=\"1432.5\" y=\"414\" width=\"367.5\" height=\"200\" rx=\"18\" fill=\"#161a22\" stroke=\"#B48EF0\" stroke-width=\"2\"/><text x=\"1616.25\" y=\"504.0\" font-size=\"30\" fill=\"#B48EF0\" font-weight=\"700\" text-anchor=\"middle\">账务核对</text><text x=\"1616.25\" y=\"558.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">收入加剩余退款负债</text></g><g class=\"a4\"><path d=\"M1369.5 514H1423.5\" fill=\"none\" stroke=\"#8a8f99\" stroke-width=\"3\" marker-end=\"url(#x35s03-arrow)\" class=\"adraw\" pathLength=\"1\"/></g><g class=\"apop\"><rect x=\"125\" y=\"878\" width=\"1670\" height=\"116\" rx=\"18\" fill=\"#201b11\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"960\" y=\"948\" font-size=\"33\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"middle\">退款领取者的失败不能把整个销售状态机锁死</text></g></svg>",
+      "sources": [
+        {
+          "t": "X35 · 4. 控制清单",
+          "u": "../../../handbook/architecture/X35-nft-gamefi-ops.md#4-控制清单"
+        },
+        {
+          "t": "X35 · 6.1 发行就绪门禁（可直接改写）",
+          "u": "../../../handbook/architecture/X35-nft-gamefi-ops.md#61-发行就绪门禁可直接改写"
+        }
+      ]
+    },
+    {
+      "scene": "release",
+      "title": "白名单只授予一次、有限的资格",
+      "points": [
+        "如果使用签名白名单，观察签名者角色能否在变更后被撤销",
+        "接收者回调之前更新配额，合约仍需独立限制总量"
+      ],
+      "notes": [
+        "三种登记模型不同，都需要在执行端验证额度。",
+        "如果使用签名白名单，观察签名者角色能否在变更后被撤销。",
+        "接收者回调之前更新配额，合约仍需独立限制总量。",
+        "已使用、过期或域不符的资格都应在验收中被拒绝。"
+      ],
+      "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x35s04-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0 0L10 5L0 10Z\" fill=\"#8a8f99\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"82\" y=\"76\" font-size=\"24\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"start\">X35  /  04</text><text x=\"960\" y=\"152\" font-size=\"52\" fill=\"#e8e6df\" font-weight=\"700\" text-anchor=\"middle\">白名单只授予一次、有限的资格</text><text x=\"960\" y=\"211\" font-size=\"28\" fill=\"#aeb5c3\" font-weight=\"400\" text-anchor=\"middle\">三种登记模型不同，都需要在执行端验证额度</text></g><g class=\"a2\"><rect x=\"151\" y=\"271\" width=\"1618\" height=\"108\" rx=\"18\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"201\" y=\"336.0\" font-size=\"28\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"start\">01</text><text x=\"328\" y=\"336.0\" font-size=\"34\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"start\">Merkle 证明</text><text x=\"904\" y=\"335.0\" font-size=\"28\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"start\">预先承诺地址和额度，登记已领取</text></g><g class=\"a3\"><rect x=\"151\" y=\"395\" width=\"1618\" height=\"108\" rx=\"18\" fill=\"#161a22\" stroke=\"#83C167\" stroke-width=\"2\"/><text x=\"201\" y=\"460.0\" font-size=\"28\" fill=\"#83C167\" font-weight=\"700\" text-anchor=\"start\">02</text><text x=\"328\" y=\"460.0\" font-size=\"34\" fill=\"#83C167\" font-weight=\"700\" text-anchor=\"start\">EIP-712 签名</text><text x=\"904\" y=\"459.0\" font-size=\"28\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"start\">绑定链、合约、地址、数量、期限和 nonce</text></g><g class=\"a4\"><rect x=\"151\" y=\"519\" width=\"1618\" height=\"108\" rx=\"18\" fill=\"#161a22\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"201\" y=\"584.0\" font-size=\"28\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"start\">03</text><text x=\"328\" y=\"584.0\" font-size=\"34\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"start\">链上登记</text><text x=\"904\" y=\"583.0\" font-size=\"28\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"start\">直接核验名册与单址配额</text></g><g class=\"a4\"><rect x=\"151\" y=\"643\" width=\"1618\" height=\"108\" rx=\"18\" fill=\"#161a22\" stroke=\"#B48EF0\" stroke-width=\"2\"/><text x=\"201\" y=\"708.0\" font-size=\"28\" fill=\"#B48EF0\" font-weight=\"700\" text-anchor=\"start\">04</text><text x=\"328\" y=\"708.0\" font-size=\"34\" fill=\"#B48EF0\" font-weight=\"700\" text-anchor=\"start\">执行顺序</text><text x=\"904\" y=\"707.0\" font-size=\"28\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"start\">先登记已用凭证和铸造计数，再调用外部接收者</text></g><g class=\"apop\"><rect x=\"125\" y=\"878\" width=\"1670\" height=\"116\" rx=\"18\" fill=\"#201b11\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"960\" y=\"948\" font-size=\"33\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"middle\">已使用、过期或域不符的资格都应在验收中被拒绝</text></g></svg>",
+      "sources": [
+        {
+          "t": "X35 · 3.2 铸造合约的几种白名单做法",
+          "u": "../../../handbook/architecture/X35-nft-gamefi-ops.md#32-铸造合约的几种白名单做法"
+        },
+        {
+          "t": "X35 · 4. 控制清单",
+          "u": "../../../handbook/architecture/X35-nft-gamefi-ops.md#4-控制清单"
+        }
+      ]
+    },
+    {
+      "scene": "release",
+      "title": "揭示的关键是先承诺，再确定分配",
+      "points": [
+        "提交揭示需预案应对不揭示，VRF 也需检查服务可用性",
+        "揭示前从存储索引和文件名等处复查稀有度是否被泄露"
+      ],
+      "notes": [
+        "内容完整性和随机公平性由不同控件证明。",
+        "提交揭示需预案应对不揭示，VRF 也需检查服务可用性。",
+        "揭示前从存储索引和文件名等处复查稀有度是否被泄露。",
+        "内容哈希不能替代随机性；验收也要覆盖延迟或无响应。"
+      ],
+      "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x35s05-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0 0L10 5L0 10Z\" fill=\"#8a8f99\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"82\" y=\"76\" font-size=\"24\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"start\">X35  /  05</text><text x=\"960\" y=\"152\" font-size=\"52\" fill=\"#e8e6df\" font-weight=\"700\" text-anchor=\"middle\">揭示的关键是先承诺，再确定分配</text><text x=\"960\" y=\"211\" font-size=\"28\" fill=\"#aeb5c3\" font-weight=\"400\" text-anchor=\"middle\">内容完整性和随机公平性由不同控件证明</text></g><g class=\"a2\"><rect x=\"120.0\" y=\"414\" width=\"367.5\" height=\"200\" rx=\"18\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"303.75\" y=\"504.0\" font-size=\"30\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"middle\">发行前承诺</text><text x=\"303.75\" y=\"558.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">固定清单和规则</text></g><g class=\"a3\"><rect x=\"557.5\" y=\"414\" width=\"367.5\" height=\"200\" rx=\"18\" fill=\"#161a22\" stroke=\"#83C167\" stroke-width=\"2\"/><text x=\"741.25\" y=\"504.0\" font-size=\"30\" fill=\"#83C167\" font-weight=\"700\" text-anchor=\"middle\">结束铸造</text><text x=\"741.25\" y=\"558.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">关掉领取窗口</text></g><g class=\"a3\"><path d=\"M494.5 514H548.5\" fill=\"none\" stroke=\"#8a8f99\" stroke-width=\"3\" marker-end=\"url(#x35s05-arrow)\" class=\"adraw\" pathLength=\"1\"/></g><g class=\"a4\"><rect x=\"995.0\" y=\"414\" width=\"367.5\" height=\"200\" rx=\"18\" fill=\"#161a22\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"1178.75\" y=\"504.0\" font-size=\"30\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"middle\">确定种子</text><text x=\"1178.75\" y=\"558.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">预设承诺揭示或 VRF</text></g><g class=\"a4\"><path d=\"M932.0 514H986.0\" fill=\"none\" stroke=\"#8a8f99\" stroke-width=\"3\" marker-end=\"url(#x35s05-arrow)\" class=\"adraw\" pathLength=\"1\"/></g><g class=\"a4\"><rect x=\"1432.5\" y=\"414\" width=\"367.5\" height=\"200\" rx=\"18\" fill=\"#161a22\" stroke=\"#B48EF0\" stroke-width=\"2\"/><text x=\"1616.25\" y=\"504.0\" font-size=\"30\" fill=\"#B48EF0\" font-weight=\"700\" text-anchor=\"middle\">公开验证</text><text x=\"1616.25\" y=\"558.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">公布映射与内容哈希</text></g><g class=\"a4\"><path d=\"M1369.5 514H1423.5\" fill=\"none\" stroke=\"#8a8f99\" stroke-width=\"3\" marker-end=\"url(#x35s05-arrow)\" class=\"adraw\" pathLength=\"1\"/></g><g class=\"apop\"><rect x=\"125\" y=\"878\" width=\"1670\" height=\"116\" rx=\"18\" fill=\"#201b11\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"960\" y=\"948\" font-size=\"33\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"middle\">内容哈希不能替代随机性；验收也要覆盖延迟或无响应</text></g></svg>",
+      "sources": [
+        {
+          "t": "X35 · 6.3 随机与揭示：三种做法比较",
+          "u": "../../../handbook/architecture/X35-nft-gamefi-ops.md#63-随机与揭示三种做法比较"
+        },
+        {
+          "t": "X35 · 6.7 元数据与存储",
+          "u": "../../../handbook/architecture/X35-nft-gamefi-ops.md#67-元数据与存储"
+        }
+      ]
+    },
+    {
+      "scene": "release",
+      "title": "内容哈希证明“没改”，固定存储保证“还在”",
+      "points": [
+        "同一份内容可用独立网关复查",
+        "记录谁能改变 tokenURI，变更后从用户看到的入口独立重新验证"
+      ],
+      "notes": [
+        "tokenURI 连到链外；需单独检查可核验性与可取回性。",
+        "同一份内容可用独立网关复查。",
+        "记录谁能改变 tokenURI，变更后从用户看到的入口独立重新验证。",
+        "可变元数据应明确登记更新权、时间锁与公告责任。"
+      ],
+      "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x35s06-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0 0L10 5L0 10Z\" fill=\"#8a8f99\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"82\" y=\"76\" font-size=\"24\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"start\">X35  /  06</text><text x=\"960\" y=\"152\" font-size=\"52\" fill=\"#e8e6df\" font-weight=\"700\" text-anchor=\"middle\">内容哈希证明“没改”，固定存储保证“还在”</text><text x=\"960\" y=\"211\" font-size=\"28\" fill=\"#aeb5c3\" font-weight=\"400\" text-anchor=\"middle\">tokenURI 连到链外；需单独检查可核验性与可取回性</text></g><g class=\"a2\"><rect x=\"155\" y=\"367\" width=\"770\" height=\"286\" rx=\"18\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"540.0\" y=\"500.0\" font-size=\"36\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"middle\">内容寻址</text><text x=\"540.0\" y=\"554.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">按摘要确认图片与属性</text></g><g class=\"a3\"><rect x=\"995\" y=\"367\" width=\"770\" height=\"286\" rx=\"18\" fill=\"#161a22\" stroke=\"#83C167\" stroke-width=\"2\"/><text x=\"1380.0\" y=\"500.0\" font-size=\"36\" fill=\"#83C167\" font-weight=\"700\" text-anchor=\"middle\">持续可用</text><text x=\"1380.0\" y=\"554.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">固定存储并验证备用网关</text></g><g class=\"apop\"><rect x=\"125\" y=\"878\" width=\"1670\" height=\"116\" rx=\"18\" fill=\"#201b11\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"960\" y=\"948\" font-size=\"33\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"middle\">可变元数据应明确登记更新权、时间锁与公告责任</text></g></svg>",
+      "sources": [
+        {
+          "t": "X35 · 6.7 元数据与存储",
+          "u": "../../../handbook/architecture/X35-nft-gamefi-ops.md#67-元数据与存储"
+        }
+      ]
+    },
+    {
+      "scene": "assets",
+      "title": "签名页首先解释哪些资产可被动用",
+      "points": [
+        "提醒用户核对域名与钱包解码，不把核验责任全推给用户",
+        "市场订单须校验链、市场、签名有效期和取消状态"
+      ],
+      "notes": [
+        "区分身份签名、市场订单签名和链上资产授权。",
+        "提醒用户核对域名与钱包解码，不把核验责任全推给用户。",
+        "市场订单须校验链、市场、签名有效期和取消状态。",
+        "铸造或白名单登记不应要求全局 NFT 授权。"
+      ],
+      "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x35s07-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0 0L10 5L0 10Z\" fill=\"#8a8f99\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"82\" y=\"76\" font-size=\"24\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"start\">X35  /  07</text><text x=\"960\" y=\"152\" font-size=\"52\" fill=\"#e8e6df\" font-weight=\"700\" text-anchor=\"middle\">签名页首先解释哪些资产可被动用</text><text x=\"960\" y=\"211\" font-size=\"28\" fill=\"#aeb5c3\" font-weight=\"400\" text-anchor=\"middle\">区分身份签名、市场订单签名和链上资产授权</text></g><g class=\"a2\"><rect x=\"155\" y=\"367\" width=\"770\" height=\"286\" rx=\"18\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"540.0\" y=\"500.0\" font-size=\"36\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"middle\">订单意图</text><text x=\"540.0\" y=\"554.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">核对价格、标的、有效期</text></g><g class=\"a3\"><rect x=\"995\" y=\"367\" width=\"770\" height=\"286\" rx=\"18\" fill=\"#161a22\" stroke=\"#83C167\" stroke-width=\"2\"/><text x=\"1380.0\" y=\"500.0\" font-size=\"36\" fill=\"#83C167\" font-weight=\"700\" text-anchor=\"middle\">资产授权</text><text x=\"1380.0\" y=\"554.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">核对操作者与代币范围</text></g><g class=\"apop\"><rect x=\"125\" y=\"878\" width=\"1670\" height=\"116\" rx=\"18\" fill=\"#201b11\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"960\" y=\"948\" font-size=\"33\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"middle\">铸造或白名单登记不应要求全局 NFT 授权</text></g></svg>",
+      "sources": [
+        {
+          "t": "X35 · 6.4 授权与市场",
+          "u": "../../../handbook/architecture/X35-nft-gamefi-ops.md#64-授权与市场"
+        },
+        {
+          "t": "X35 · 6.10 订单签名与市场授权",
+          "u": "../../../handbook/architecture/X35-nft-gamefi-ops.md#610-订单签名与市场授权"
+        }
+      ]
+    },
+    {
+      "scene": "assets",
+      "title": "从游戏结果到链上结算，信任逐层收紧",
+      "points": [
+        "NFT-12 的验收示例对同一测试请求重复 100 次，预期只生效一次",
+        "铸币热权限不能直接绕过每日额度"
+      ],
+      "notes": [
+        "服务端是结果权威；热钱包仅能提交受限请求。",
+        "NFT-12 的验收示例对同一测试请求重复 100 次，预期只生效一次。",
+        "铸币热权限不能直接绕过每日额度。",
+        "同一个结算事件只应生效一次；链上上限独立生效。"
+      ],
+      "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x35s08-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0 0L10 5L0 10Z\" fill=\"#8a8f99\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"82\" y=\"76\" font-size=\"24\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"start\">X35  /  08</text><text x=\"960\" y=\"152\" font-size=\"52\" fill=\"#e8e6df\" font-weight=\"700\" text-anchor=\"middle\">从游戏结果到链上结算，信任逐层收紧</text><text x=\"960\" y=\"211\" font-size=\"28\" fill=\"#aeb5c3\" font-weight=\"400\" text-anchor=\"middle\">服务端是结果权威；热钱包仅能提交受限请求</text></g><g class=\"a2\"><rect x=\"120.0\" y=\"414\" width=\"367.5\" height=\"200\" rx=\"18\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"303.75\" y=\"504.0\" font-size=\"30\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"middle\">客户端</text><text x=\"303.75\" y=\"558.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">上报输入，不判战果</text></g><g class=\"a3\"><rect x=\"557.5\" y=\"414\" width=\"367.5\" height=\"200\" rx=\"18\" fill=\"#161a22\" stroke=\"#83C167\" stroke-width=\"2\"/><text x=\"741.25\" y=\"504.0\" font-size=\"30\" fill=\"#83C167\" font-weight=\"700\" text-anchor=\"middle\">服务端</text><text x=\"741.25\" y=\"558.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">验证结果与奖励</text></g><g class=\"a3\"><path d=\"M494.5 514H548.5\" fill=\"none\" stroke=\"#8a8f99\" stroke-width=\"3\" marker-end=\"url(#x35s08-arrow)\" class=\"adraw\" pathLength=\"1\"/></g><g class=\"a4\"><rect x=\"995.0\" y=\"414\" width=\"367.5\" height=\"200\" rx=\"18\" fill=\"#161a22\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"1178.75\" y=\"504.0\" font-size=\"30\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"middle\">受限结算</text><text x=\"1178.75\" y=\"558.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">频率、幂等键、额度</text></g><g class=\"a4\"><path d=\"M932.0 514H986.0\" fill=\"none\" stroke=\"#8a8f99\" stroke-width=\"3\" marker-end=\"url(#x35s08-arrow)\" class=\"adraw\" pathLength=\"1\"/></g><g class=\"a4\"><rect x=\"1432.5\" y=\"414\" width=\"367.5\" height=\"200\" rx=\"18\" fill=\"#161a22\" stroke=\"#B48EF0\" stroke-width=\"2\"/><text x=\"1616.25\" y=\"504.0\" font-size=\"30\" fill=\"#B48EF0\" font-weight=\"700\" text-anchor=\"middle\">链上合约</text><text x=\"1616.25\" y=\"558.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">校验角色与每日上限</text></g><g class=\"a4\"><path d=\"M1369.5 514H1423.5\" fill=\"none\" stroke=\"#8a8f99\" stroke-width=\"3\" marker-end=\"url(#x35s08-arrow)\" class=\"adraw\" pathLength=\"1\"/></g><g class=\"apop\"><rect x=\"125\" y=\"878\" width=\"1670\" height=\"116\" rx=\"18\" fill=\"#201b11\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"960\" y=\"948\" font-size=\"33\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"middle\">同一个结算事件只应生效一次；链上上限独立生效</text></g></svg>",
+      "sources": [
+        {
+          "t": "X35 · 4. 控制清单",
+          "u": "../../../handbook/architecture/X35-nft-gamefi-ops.md#4-控制清单"
+        },
+        {
+          "t": "X35 · 6.5 游戏服务器与链的边界",
+          "u": "../../../handbook/architecture/X35-nft-gamefi-ops.md#65-游戏服务器与链的边界"
+        }
+      ]
+    },
+    {
+      "scene": "assets",
+      "title": "游戏经济也是可对账的库存",
+      "points": [
+        "同时看绝对净流入、产消比、单地址占比和铸造速度",
+        "消耗为零的窗口应另行标记，不能默认比值正常"
+      ],
+      "notes": [
+        "不要只看币价；先对齐结算窗口和统计口径。",
+        "同时看绝对净流入、产消比、单地址占比和铸造速度。",
+        "消耗为零的窗口应另行标记，不能默认比值正常。",
+        "产出异常与消耗下滑都可能造成净增发。"
+      ],
+      "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x35s09-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0 0L10 5L0 10Z\" fill=\"#8a8f99\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"82\" y=\"76\" font-size=\"24\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"start\">X35  /  09</text><text x=\"960\" y=\"152\" font-size=\"52\" fill=\"#e8e6df\" font-weight=\"700\" text-anchor=\"middle\">游戏经济也是可对账的库存</text><text x=\"960\" y=\"211\" font-size=\"28\" fill=\"#aeb5c3\" font-weight=\"400\" text-anchor=\"middle\">不要只看币价；先对齐结算窗口和统计口径</text></g><g class=\"a2\"><rect x=\"113\" y=\"304\" width=\"425\" height=\"155\" rx=\"18\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"325.5\" y=\"371.5\" font-size=\"36\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"middle\">水龙头</text><text x=\"325.5\" y=\"425.5\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">任务、奖励、掉落</text></g><g class=\"a4\"><rect x=\"1382\" y=\"682\" width=\"425\" height=\"155\" rx=\"18\" fill=\"#161a22\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"1594.5\" y=\"749.5\" font-size=\"36\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"middle\">水槽</text><text x=\"1594.5\" y=\"803.5\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">升级、合成、消耗</text></g><g class=\"a3\"><path d=\"M541 380H662V455H750\" fill=\"none\" stroke=\"#58C4DD\" stroke-width=\"3\" marker-end=\"url(#x35s09-arrow)\" class=\"adraw\" pathLength=\"1\"/><path d=\"M739 405V732Q739 764 771 764H1149Q1181 764 1181 732V405\" fill=\"none\" stroke=\"#58C4DD\" stroke-width=\"3\"/><rect x=\"751\" y=\"578\" width=\"418\" height=\"174\" rx=\"8\" fill=\"#162c36\" stroke=\"#58C4DD\" stroke-width=\"2\"/><path d=\"M754 577H1166\" fill=\"none\" stroke=\"#58C4DD\" stroke-width=\"3\"/><text x=\"960\" y=\"510\" font-size=\"42\" fill=\"#83C167\" font-weight=\"700\" text-anchor=\"middle\">流通库存</text><text x=\"960\" y=\"675\" font-size=\"30\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">总产出 − 总消耗</text></g><g class=\"a4\"><path d=\"M1185 721H1261V759H1373\" fill=\"none\" stroke=\"#F0B90B\" stroke-width=\"3\" marker-end=\"url(#x35s09-arrow)\" class=\"adraw\" pathLength=\"1\"/></g><g class=\"apop\"><rect x=\"125\" y=\"878\" width=\"1670\" height=\"116\" rx=\"18\" fill=\"#201b11\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"960\" y=\"948\" font-size=\"33\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"middle\">产出异常与消耗下滑都可能造成净增发</text></g></svg>",
+      "sources": [
+        {
+          "t": "X35 · 6.6 经济监控：水龙头与水槽",
+          "u": "../../../handbook/architecture/X35-nft-gamefi-ops.md#66-经济监控水龙头与水槽"
+        },
+        {
+          "t": "X35 · 6.8 游戏经济：把\"通胀\"当成安全问题",
+          "u": "../../../handbook/architecture/X35-nft-gamefi-ops.md#68-游戏经济把通胀当成安全问题"
+        }
+      ]
+    },
+    {
+      "scene": "assets",
+      "title": "桥与升级权限不应承接游戏热钱包的风险",
+      "points": [
+        "变更前后对照实现、管理员、铸币角色和接收金库",
+        "保护验证者密钥并限制紧急守护者为暂停能力"
+      ],
+      "notes": [
+        "区分日常结算、资产桥验证与治理升级三种身份。",
+        "变更前后对照实现、管理员、铸币角色和接收金库。",
+        "保护验证者密钥并限制紧急守护者为暂停能力。",
+        "单个开发者不能独立合并并部署生产实现。"
+      ],
+      "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x35s10-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0 0L10 5L0 10Z\" fill=\"#8a8f99\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"82\" y=\"76\" font-size=\"24\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"start\">X35  /  10</text><text x=\"960\" y=\"152\" font-size=\"52\" fill=\"#e8e6df\" font-weight=\"700\" text-anchor=\"middle\">桥与升级权限不应承接游戏热钱包的风险</text><text x=\"960\" y=\"211\" font-size=\"28\" fill=\"#aeb5c3\" font-weight=\"400\" text-anchor=\"middle\">区分日常结算、资产桥验证与治理升级三种身份</text></g><g class=\"a2\"><rect x=\"155\" y=\"367\" width=\"770\" height=\"286\" rx=\"18\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"540.0\" y=\"500.0\" font-size=\"36\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"middle\">热执行身份</text><text x=\"540.0\" y=\"554.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">低额度、可撤销</text></g><g class=\"a3\"><rect x=\"995\" y=\"367\" width=\"770\" height=\"286\" rx=\"18\" fill=\"#161a22\" stroke=\"#83C167\" stroke-width=\"2\"/><text x=\"1380.0\" y=\"500.0\" font-size=\"36\" fill=\"#83C167\" font-weight=\"700\" text-anchor=\"middle\">治理与桥权限</text><text x=\"1380.0\" y=\"554.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">独立保管、多人审批</text></g><g class=\"apop\"><rect x=\"125\" y=\"878\" width=\"1670\" height=\"116\" rx=\"18\" fill=\"#201b11\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"960\" y=\"948\" font-size=\"33\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"middle\">单个开发者不能独立合并并部署生产实现</text></g></svg>",
+      "sources": [
+        {
+          "t": "X35 · 4. 控制清单",
+          "u": "../../../handbook/architecture/X35-nft-gamefi-ops.md#4-控制清单"
+        },
+        {
+          "t": "X35 · 6.2 用 `cast` 核对链上权限",
+          "u": "../../../handbook/architecture/X35-nft-gamefi-ops.md#62-用-cast-核对链上权限"
+        },
+        {
+          "t": "X35 · 案例 5：Ronin 与 Axie Infinity（2022 年 3 月）",
+          "u": "../../../handbook/architecture/X35-nft-gamefi-ops.md#案例-5ronin-与-axie-infinity2022-年-3-月"
+        }
+      ]
+    },
+    {
+      "scene": "ops",
+      "title": "从五类监控找到该停的那一段",
+      "points": [
+        "可用发售页哈希、权限快照、结算事件与链上余额支持响应",
+        "同一告警指定责任人和备用联系人，并排练转交"
+      ],
+      "notes": [
+        "将每条告警连到一项证据、责任人与处置开关。",
+        "可用发售页哈希、权限快照、结算事件与链上余额支持响应。",
+        "同一告警指定责任人和备用联系人，并排练转交。",
+        "观察阈值用历史基线校准；先复核再决定暂停边界。"
+      ],
+      "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x35s11-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0 0L10 5L0 10Z\" fill=\"#8a8f99\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"82\" y=\"76\" font-size=\"24\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"start\">X35  /  11</text><text x=\"960\" y=\"152\" font-size=\"52\" fill=\"#e8e6df\" font-weight=\"700\" text-anchor=\"middle\">从五类监控找到该停的那一段</text><text x=\"960\" y=\"211\" font-size=\"28\" fill=\"#aeb5c3\" font-weight=\"400\" text-anchor=\"middle\">将每条告警连到一项证据、责任人与处置开关</text></g><g class=\"a2\"><rect x=\"151\" y=\"271.0\" width=\"1618\" height=\"99.0\" rx=\"18\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"201\" y=\"331.5\" font-size=\"28\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"start\">01</text><text x=\"328\" y=\"331.5\" font-size=\"34\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"start\">销售流程</text><text x=\"904\" y=\"330.5\" font-size=\"28\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"start\">退款积压与进度停滞</text></g><g class=\"a3\"><rect x=\"151\" y=\"386.0\" width=\"1618\" height=\"99.0\" rx=\"18\" fill=\"#161a22\" stroke=\"#83C167\" stroke-width=\"2\"/><text x=\"201\" y=\"446.5\" font-size=\"28\" fill=\"#83C167\" font-weight=\"700\" text-anchor=\"start\">02</text><text x=\"328\" y=\"446.5\" font-size=\"34\" fill=\"#83C167\" font-weight=\"700\" text-anchor=\"start\">渠道完整性</text><text x=\"904\" y=\"445.5\" font-size=\"28\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"start\">不是已核验的域名或构建</text></g><g class=\"a4\"><rect x=\"151\" y=\"501.0\" width=\"1618\" height=\"99.0\" rx=\"18\" fill=\"#161a22\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"201\" y=\"561.5\" font-size=\"28\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"start\">03</text><text x=\"328\" y=\"561.5\" font-size=\"34\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"start\">签名异常</text><text x=\"904\" y=\"560.5\" font-size=\"28\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"start\">授权范围突然扩大</text></g><g class=\"a4\"><rect x=\"151\" y=\"616.0\" width=\"1618\" height=\"99.0\" rx=\"18\" fill=\"#161a22\" stroke=\"#B48EF0\" stroke-width=\"2\"/><text x=\"201\" y=\"676.5\" font-size=\"28\" fill=\"#B48EF0\" font-weight=\"700\" text-anchor=\"start\">04</text><text x=\"328\" y=\"676.5\" font-size=\"34\" fill=\"#B48EF0\" font-weight=\"700\" text-anchor=\"start\">结算异常</text><text x=\"904\" y=\"675.5\" font-size=\"28\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"start\">重复请求或铸造速度突增</text></g><g class=\"a4\"><rect x=\"151\" y=\"731.0\" width=\"1618\" height=\"99.0\" rx=\"18\" fill=\"#161a22\" stroke=\"#FC6255\" stroke-width=\"2\"/><text x=\"201\" y=\"791.5\" font-size=\"28\" fill=\"#FC6255\" font-weight=\"700\" text-anchor=\"start\">05</text><text x=\"328\" y=\"791.5\" font-size=\"34\" fill=\"#FC6255\" font-weight=\"700\" text-anchor=\"start\">通胀集中</text><text x=\"904\" y=\"790.5\" font-size=\"28\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"start\">产消失衡或少数地址占比异常</text></g><g class=\"apop\"><rect x=\"125\" y=\"878\" width=\"1670\" height=\"116\" rx=\"18\" fill=\"#201b11\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"960\" y=\"948\" font-size=\"33\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"middle\">观察阈值用历史基线校准；先复核再决定暂停边界</text></g></svg>",
+      "sources": [
+        {
+          "t": "X35 · 6.6 经济监控：水龙头与水槽",
+          "u": "../../../handbook/architecture/X35-nft-gamefi-ops.md#66-经济监控水龙头与水槽"
+        },
+        {
+          "t": "X35 · 7. 运营：指标、告警、值班、演练、季度节奏",
+          "u": "../../../handbook/architecture/X35-nft-gamefi-ops.md#7-运营指标告警值班演练季度节奏"
+        },
+        {
+          "t": "X35 · 7.1 告警规则",
+          "u": "../../../handbook/architecture/X35-nft-gamefi-ops.md#71-告警规则"
+        }
+      ]
+    },
+    {
+      "scene": "ops",
+      "title": "用三次门禁阻止「带病开卖」",
+      "points": [
+        "紧急暂停权应覆盖铸造、交易、游戏结算和桥，并按模块分离",
+        "上线决定要记录谁批准、缺项及关闭条件"
+      ],
+      "notes": [
+        "章节给出的发布节奏；每项都要附证据链接。",
+        "紧急暂停权应覆盖铸造、交易、游戏结算和桥，并按模块分离。",
+        "上线决定要记录谁批准、缺项及关闭条件。",
+        "高危未修、压测未过、多签不符或暂停未验收：暂缓发行。"
+      ],
+      "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x35s12-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0 0L10 5L0 10Z\" fill=\"#8a8f99\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"82\" y=\"76\" font-size=\"24\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"start\">X35  /  12</text><text x=\"960\" y=\"152\" font-size=\"52\" fill=\"#e8e6df\" font-weight=\"700\" text-anchor=\"middle\">用三次门禁阻止「带病开卖」</text><text x=\"960\" y=\"211\" font-size=\"28\" fill=\"#aeb5c3\" font-weight=\"400\" text-anchor=\"middle\">章节给出的发布节奏；每项都要附证据链接</text></g><g class=\"a2\"><rect x=\"90.0\" y=\"341\" width=\"535.0\" height=\"344\" rx=\"18\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"357.5\" y=\"500\" font-size=\"73\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"middle\">提前 7 天</text><path d=\"M135.0 548H580.0\" fill=\"none\" stroke=\"#58C4DD\" stroke-width=\"3\"/><text x=\"357.5\" y=\"607\" font-size=\"28\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">审计复测与满额演练</text></g><g class=\"a3\"><rect x=\"670.0\" y=\"341\" width=\"535.0\" height=\"344\" rx=\"18\" fill=\"#161a22\" stroke=\"#83C167\" stroke-width=\"2\"/><text x=\"937.5\" y=\"500\" font-size=\"73\" fill=\"#83C167\" font-weight=\"700\" text-anchor=\"middle\">提前 1 天</text><path d=\"M715.0 548H1160.0\" fill=\"none\" stroke=\"#83C167\" stroke-width=\"3\"/><text x=\"937.5\" y=\"607\" font-size=\"28\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">合约角色与收款对照</text></g><g class=\"a4\"><rect x=\"1250.0\" y=\"341\" width=\"535.0\" height=\"344\" rx=\"18\" fill=\"#161a22\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"1517.5\" y=\"500\" font-size=\"73\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"middle\">提前 1 小时</text><path d=\"M1295.0 548H1740.0\" fill=\"none\" stroke=\"#F0B90B\" stroke-width=\"3\"/><text x=\"1517.5\" y=\"607\" font-size=\"28\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">值班、暂停、渠道核验</text></g><g class=\"apop\"><rect x=\"125\" y=\"878\" width=\"1670\" height=\"116\" rx=\"18\" fill=\"#201b11\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"960\" y=\"948\" font-size=\"33\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"middle\">高危未修、压测未过、多签不符或暂停未验收：暂缓发行</text></g></svg>",
+      "sources": [
+        {
+          "t": "X35 · 4. 控制清单",
+          "u": "../../../handbook/architecture/X35-nft-gamefi-ops.md#4-控制清单"
+        },
+        {
+          "t": "X35 · 6.1 发行就绪门禁（可直接改写）",
+          "u": "../../../handbook/architecture/X35-nft-gamefi-ops.md#61-发行就绪门禁可直接改写"
+        }
+      ]
+    },
+    {
+      "scene": "ops",
+      "title": "30 分钟桌面推演，三次突发选择",
+      "points": [
+        "记录宣布暂停到实际生效的时间，用独立来源复核公告。资金赔付须按事前治理流程决定，不能由值班人员承诺"
+      ],
+      "notes": [
+        "目标：选对暂停层、保存证据并发布已核实信息。",
+        "记录宣布暂停到实际生效的时间，用独立来源复核公告。资金赔付须按事前治理流程决定，不能由值班人员承诺。",
+        "把「何时宣布恢复」也放进推演：复核链上、前端与渠道证据。"
+      ],
+      "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x35s13-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0 0L10 5L0 10Z\" fill=\"#8a8f99\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"82\" y=\"76\" font-size=\"24\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"start\">X35  /  13</text><text x=\"960\" y=\"152\" font-size=\"52\" fill=\"#e8e6df\" font-weight=\"700\" text-anchor=\"middle\">30 分钟桌面推演，三次突发选择</text><text x=\"960\" y=\"211\" font-size=\"28\" fill=\"#aeb5c3\" font-weight=\"400\" text-anchor=\"middle\">目标：选对暂停层、保存证据并发布已核实信息</text></g><g class=\"a2\"><rect x=\"96\" y=\"414\" width=\"440\" height=\"190\" rx=\"18\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"316.0\" y=\"499.0\" font-size=\"36\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"middle\">发行作战室</text><text x=\"316.0\" y=\"553.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">安全、合约、社区</text></g><g class=\"a3\"><path d=\"M546 509H840V316.0H1158\" fill=\"none\" stroke=\"#8a8f99\" stroke-width=\"3\" marker-end=\"url(#x35s13-arrow)\" class=\"adraw\" pathLength=\"1\"/></g><g class=\"a3\"><rect x=\"1170\" y=\"246.0\" width=\"650\" height=\"140\" rx=\"18\" fill=\"#161a22\" stroke=\"#83C167\" stroke-width=\"2\"/><text x=\"1495.0\" y=\"306.0\" font-size=\"36\" fill=\"#83C167\" font-weight=\"700\" text-anchor=\"middle\">退款停滞</text><text x=\"1495.0\" y=\"360.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">暂停新增风险，核账</text></g><g class=\"a4\"><path d=\"M546 509H840V499.33333333333337H1158\" fill=\"none\" stroke=\"#8a8f99\" stroke-width=\"3\" marker-end=\"url(#x35s13-arrow)\" class=\"adraw\" pathLength=\"1\"/></g><g class=\"a4\"><rect x=\"1170\" y=\"429.33333333333337\" width=\"650\" height=\"140\" rx=\"18\" fill=\"#161a22\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"1495.0\" y=\"489.33333333333337\" font-size=\"36\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"middle\">官方渠道失控</text><text x=\"1495.0\" y=\"543.3333333333334\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">启用独立公告渠道</text></g><g class=\"a4\"><path d=\"M546 509H840V682.6666666666667H1158\" fill=\"none\" stroke=\"#8a8f99\" stroke-width=\"3\" marker-end=\"url(#x35s13-arrow)\" class=\"adraw\" pathLength=\"1\"/></g><g class=\"a4\"><rect x=\"1170\" y=\"612.6666666666667\" width=\"650\" height=\"140\" rx=\"18\" fill=\"#161a22\" stroke=\"#FC6255\" stroke-width=\"2\"/><text x=\"1495.0\" y=\"672.6666666666667\" font-size=\"36\" fill=\"#FC6255\" font-weight=\"700\" text-anchor=\"middle\">异常授权</text><text x=\"1495.0\" y=\"726.6666666666667\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">停前端并给撤销指引</text></g><g class=\"apop\"><rect x=\"125\" y=\"878\" width=\"1670\" height=\"116\" rx=\"18\" fill=\"#201b11\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"960\" y=\"948\" font-size=\"33\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"middle\">把「何时宣布恢复」也放进推演：复核链上、前端与渠道证据</text></g></svg>",
+      "sources": [
+        {
+          "t": "X35 · 7.2 值班与演练",
+          "u": "../../../handbook/architecture/X35-nft-gamefi-ops.md#72-值班与演练"
+        },
+        {
+          "t": "X35 · 7.4 推演剧本：发行日三个注入（30 分钟）",
+          "u": "../../../handbook/architecture/X35-nft-gamefi-ops.md#74-推演剧本发行日三个注入30-分钟"
+        }
+      ]
+    },
+    {
+      "scene": "ops",
+      "title": "回到 AkuDreams：上线前，缺的是什么证据？",
+      "points": [
+        "审计记录不能代替端到端验收",
+        "合约门禁与值班门禁分开记录，缺少硬性证据时不用赶发行时间"
+      ],
+      "notes": [
+        "铸造、退款、提取和暂停都要验收到终态。",
+        "审计记录不能代替端到端验收。",
+        "合约门禁与值班门禁分开记录，缺少硬性证据时不用赶发行时间。",
+        "发布门禁的目标是让流程在真实规模下可收尾。"
+      ],
+      "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x35s14-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0 0L10 5L0 10Z\" fill=\"#8a8f99\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"82\" y=\"76\" font-size=\"24\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"start\">X35  /  14</text><text x=\"960\" y=\"152\" font-size=\"52\" fill=\"#e8e6df\" font-weight=\"700\" text-anchor=\"middle\">回到 AkuDreams：上线前，缺的是什么证据？</text><text x=\"960\" y=\"211\" font-size=\"28\" fill=\"#aeb5c3\" font-weight=\"400\" text-anchor=\"middle\">铸造、退款、提取和暂停都要验收到终态</text></g><g class=\"a2\"><rect x=\"155\" y=\"367\" width=\"770\" height=\"286\" rx=\"18\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"540.0\" y=\"500.0\" font-size=\"36\" fill=\"#58C4DD\" font-weight=\"700\" text-anchor=\"middle\">发行证据</text><text x=\"540.0\" y=\"554.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">满额通过，退款债务对账</text></g><g class=\"a3\"><rect x=\"995\" y=\"367\" width=\"770\" height=\"286\" rx=\"18\" fill=\"#161a22\" stroke=\"#83C167\" stroke-width=\"2\"/><text x=\"1380.0\" y=\"500.0\" font-size=\"36\" fill=\"#83C167\" font-weight=\"700\" text-anchor=\"middle\">处置证据</text><text x=\"1380.0\" y=\"554.0\" font-size=\"25\" fill=\"#e8e6df\" font-weight=\"400\" text-anchor=\"middle\">独立暂停、链上确认、公告</text></g><g class=\"apop\"><rect x=\"125\" y=\"878\" width=\"1670\" height=\"116\" rx=\"18\" fill=\"#201b11\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"960\" y=\"948\" font-size=\"33\" fill=\"#F0B90B\" font-weight=\"700\" text-anchor=\"middle\">发布门禁的目标是让流程在真实规模下可收尾</text></g></svg>",
+      "sources": [
+        {
+          "t": "X35 · 开场：一个真实场景",
+          "u": "../../../handbook/architecture/X35-nft-gamefi-ops.md#开场一个真实场景"
+        },
+        {
+          "t": "X35 · 6.1 发行就绪门禁（可直接改写）",
+          "u": "../../../handbook/architecture/X35-nft-gamefi-ops.md#61-发行就绪门禁可直接改写"
+        },
+        {
+          "t": "X35 · 7.4 推演剧本：发行日三个注入（30 分钟）",
+          "u": "../../../handbook/architecture/X35-nft-gamefi-ops.md#74-推演剧本发行日三个注入30-分钟"
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": "所有 NFT 已铸完，但未演练满额退款和提取，可以发行吗？",
+      "a": "应暂缓。用满额数据验收退款负债、提取收入及独立暂停路径，并保存测试与对账证据。"
+    },
+    {
+      "q": "内容哈希能证明稀有度分配公平，或者保证图片长期可下载吗？",
+      "a": "都不能。哈希用于验证内容不变；分配公平依赖承诺和随机机制；可下载性依赖固定存储和备用网关等措施。"
+    },
+    {
+      "q": "服务端结算请求被重复接收时，链上要验证什么？",
+      "a": "同一幂等标识只能结算一次，并独立检查提交角色、当日额度与适用的暂停状态。"
+    }
+  ]
+}

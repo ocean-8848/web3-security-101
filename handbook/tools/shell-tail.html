@@ -331,7 +331,11 @@ const slides = (() => {
   const HINT = { skeuo: '拟物化：每页直接显示结论画面，点「▶ 看过程」（P）看推导；点画面或按 → 翻页，N 看讲稿，F 全屏。', '3b1b': '3b1b 风格：每页一个想法，配要点和讲稿，最后 3 道自测题；点画面或按 → 翻页，N 看讲稿，Z 放大，F 全屏。' };
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const store = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v); } catch (e) { return null; } };
-  sel.innerHTML = decks.map(d => `<option value="${d.id}">${esc(docs[d.id].title)}</option>`).join('');
+  const knowDecks = decks.filter(d => !/^x\d\d$/.test(d.id)), archDecks = decks.filter(d => /^x\d\d$/.test(d.id));
+  const opt = d => `<option value="${d.id}">${esc(docs[d.id].title)}</option>`;
+  sel.innerHTML = archDecks.length
+    ? `<optgroup label="Web3 安全知识 (${knowDecks.length})">${knowDecks.map(opt).join('')}</optgroup><optgroup label="Web3 架构与运营安全 (${archDecks.length})">${archDecks.map(opt).join('')}</optgroup>`
+    : decks.map(opt).join('');
   let cur = null, start = null, style = store('deckStyle') || 'skeuo', lastFocus = null;
   function load(id, st) {
     const d = byId[id]; if (!d) return;
