@@ -1,223 +1,665 @@
 {
-  "chapter": "x39",
-  "title": "隐私协议与混币器：合规、检测与运营安全",
-  "sections": {
-    "part1": "1 · 破题",
-    "part2": "2 · 机制",
-    "part3": "3 · 运营",
-    "part4": "4 · 接收",
-    "part5": "5 · 法务"
+ "chapter": "x39",
+ "title": "隐私协议与混币器：合规、检测与运营安全",
+ "sections": {
+  "hook": "1 · 破题：一笔隐私池来源的充值",
+  "mech": "2 · 机制：四类协议与信任边界",
+  "reg": "7 · 监管摆动与运营方边界",
+  "ctrl": "控制清单与分级落地",
+  "tiers": "5 · 接收方分层：T0–T3",
+  "case": "6 · 案件流转与规则回放",
+  "silent": "3 · 静默缺陷：池总量不变式",
+  "gov": "4 · 治理：提案哈希与四步法",
+  "ops": "可选披露、前端与运营",
+  "answer": "8 · 回到核心问题：成立条件"
+ },
+ "slides": [
+  {
+   "scene": "hook",
+   "title": "开场：一笔来自隐私池的 50 ETH 充值",
+   "points": [
+    "告警来自上游第二跳的隐私池提款地址，不是用户本人直接从池里提款。",
+    "用户给出了合法解释，但接收方看不到池内部。"
+   ],
+   "notes": [
+    "想象你是交易所合规官，周二早上弹出这条告警。用户是老客户，KYC 齐全，充了 50 ETH，往上追两跳是某个隐私池的提款地址。",
+    "他在工单里说这是年终奖，公司要求不暴露工资地址，这在现实里完全说得通。问题是你手里只有池子入口和出口两端的数据，池内发生了什么你看不见。"
+   ],
+   "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x39s01-g\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#F0B90B\"/></marker><marker id=\"x39s01-n\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#8a8f99\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"120\" text-anchor=\"middle\" font-size=\"48\" font-weight=\"700\" fill=\"#e8e6df\">周二早上：一笔 50 ETH 充值告警</text><text x=\"960\" y=\"180\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">老用户 · 已 KYC · 上游第二跳是隐私池</text><line x1=\"660\" y1=\"210\" x2=\"1260\" y2=\"210\" stroke=\"#6b6f7a\" stroke-width=\"2\"/></g><g class=\"a2\"><rect x=\"110\" y=\"300\" width=\"360\" height=\"170\" rx=\"14\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"290.0\" y=\"379.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#58C4DD\">隐私池</text><text x=\"290.0\" y=\"423.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">提款地址</text></g><g class=\"a2\"><rect x=\"620\" y=\"300\" width=\"300\" height=\"170\" rx=\"14\" fill=\"#161a22\" stroke=\"#8a8f99\" stroke-width=\"2\"/><text x=\"770.0\" y=\"379.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#8a8f99\">中间地址</text><text x=\"770.0\" y=\"423.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">第 1 跳</text></g><g class=\"a2\"><rect x=\"1070\" y=\"300\" width=\"320\" height=\"170\" rx=\"14\" fill=\"#1b1626\" stroke=\"#B48EF0\" stroke-width=\"2\"/><text x=\"1230.0\" y=\"379.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#B48EF0\">用户钱包</text><text x=\"1230.0\" y=\"423.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">已 KYC</text></g><g class=\"a3\"><rect x=\"1540\" y=\"300\" width=\"280\" height=\"170\" rx=\"14\" fill=\"#211d10\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"1680.0\" y=\"379.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#F0B90B\">交易所</text><text x=\"1680.0\" y=\"423.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">充入 50 ETH</text></g><path d=\"M 475 385 L 610 385\" stroke=\"#8a8f99\" stroke-width=\"4\" fill=\"none\" marker-end=\"url(#x39s01-n)\" pathLength=\"1\" class=\"adraw\"/><path d=\"M 925 385 L 1060 385\" stroke=\"#8a8f99\" stroke-width=\"4\" fill=\"none\" marker-end=\"url(#x39s01-n)\" pathLength=\"1\" class=\"adraw\"/><path d=\"M 1395 385 L 1530 385\" stroke=\"#F0B90B\" stroke-width=\"4\" fill=\"none\" marker-end=\"url(#x39s01-g)\" pathLength=\"1\" class=\"adraw\"/><g class=\"apop\"><rect x=\"1500\" y=\"530\" width=\"360\" height=\"90\" rx=\"14\" fill=\"#211315\" stroke=\"#FC6255\" stroke-width=\"2\"/><text x=\"1680\" y=\"588\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FC6255\">⚠ 告警：hops = 2</text></g><g class=\"a4\"><rect x=\"560\" y=\"680\" width=\"800\" height=\"150\" rx=\"14\" fill=\"#1b1626\" stroke=\"#B48EF0\" stroke-width=\"2\"/><text x=\"960.0\" y=\"749.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#B48EF0\">用户工单：“这是年终奖”</text><text x=\"960.0\" y=\"793.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">公司要求不暴露工资地址</text></g><g class=\"a4\"><text x=\"960\" y=\"920\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FF9F43\">接收方只看得到池的两端，看不到池内：判断只能基于两端证据</text></g></svg>",
+   "sources": [
+    {
+     "t": "X39 隐私协议运营",
+     "u": "../../index.html#x39"
+    }
+   ],
+   "covers": [
+    "开场"
+   ]
   },
-  "slides": [
+  {
+   "scene": "hook",
+   "title": "核心问题：拒收、放行，还是分层",
+   "points": [
+    "拒收与放行两种极端都不理想。",
+    "成熟做法按“辖区状态 → 来源证据 → 额度观察期”的顺序分层判断。"
+   ],
+   "notes": [
+    "直接拒收会误伤大量合法隐私用途，还可能把客户推向完全没有审查的渠道。直接放行，又忽略了这类来源里被盗币洗白的真实占比。",
+    "所以这章真正要回答的是：接收方怎样把“来源于隐私协议”这个事实，变成分层、可解释、事后能复盘的风控决定。顺序很重要，先问辖区，再问证据，最后才谈额度。"
+   ],
+   "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x39s02-gr\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#83C167\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"120\" text-anchor=\"middle\" font-size=\"48\" font-weight=\"700\" fill=\"#e8e6df\">拒收、放行，还是第三条路？</text><text x=\"960\" y=\"180\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">两种极端都把风险推到你看不到的地方</text><line x1=\"660\" y1=\"210\" x2=\"1260\" y2=\"210\" stroke=\"#6b6f7a\" stroke-width=\"2\"/></g><g class=\"a2\"><rect x=\"110\" y=\"280\" width=\"480\" height=\"200\" rx=\"14\" fill=\"#211315\" stroke=\"#FC6255\" stroke-width=\"2\"/><text x=\"350.0\" y=\"374.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FC6255\">直接拒收</text><text x=\"350.0\" y=\"418.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">一刀切伤合法隐私</text></g><g class=\"a2\"><rect x=\"1330\" y=\"280\" width=\"480\" height=\"200\" rx=\"14\" fill=\"#211315\" stroke=\"#FC6255\" stroke-width=\"2\"/><text x=\"1570.0\" y=\"374.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FC6255\">直接放行</text><text x=\"1570.0\" y=\"418.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">忽略被盗币洗白</text></g><g class=\"a3\"><rect x=\"720\" y=\"280\" width=\"480\" height=\"200\" rx=\"14\" fill=\"#132015\" stroke=\"#83C167\" stroke-width=\"2\"/><text x=\"960.0\" y=\"374.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#83C167\">分层处理</text><text x=\"960.0\" y=\"418.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">可调整 · 可审计</text></g><path d=\"M 960 490 L 960 580\" stroke=\"#83C167\" stroke-width=\"4\" fill=\"none\" marker-end=\"url(#x39s02-gr)\" pathLength=\"1\" class=\"adraw\"/><g class=\"a3\"><rect x=\"160\" y=\"600\" width=\"500\" height=\"140\" rx=\"14\" fill=\"#22190f\" stroke=\"#FF9F43\" stroke-width=\"2\"/><text x=\"410.0\" y=\"664.0\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#FF9F43\">① 辖区状态？</text><text x=\"410.0\" y=\"708.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">制裁 / 禁止 / 未明确</text></g><g class=\"a3\"><rect x=\"710\" y=\"600\" width=\"500\" height=\"140\" rx=\"14\" fill=\"#1b1626\" stroke=\"#B48EF0\" stroke-width=\"2\"/><text x=\"960.0\" y=\"664.0\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#B48EF0\">② 来源证据？</text><text x=\"960.0\" y=\"708.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">可核对材料</text></g><g class=\"a3\"><rect x=\"1260\" y=\"600\" width=\"500\" height=\"140\" rx=\"14\" fill=\"#211d10\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"1510.0\" y=\"664.0\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#F0B90B\">③ 额度与观察期</text><text x=\"1510.0\" y=\"708.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">最后才定</text></g><g class=\"a4\"><text x=\"960\" y=\"860\" text-anchor=\"middle\" font-size=\"34\" font-weight=\"700\" fill=\"#FF9F43\">核心问题：怎样把“来自隐私协议”变成可解释的决定？</text></g></svg>",
+   "sources": [
     {
-      "scene": "part1",
-      "title": "50 ETH 入金：该问来源，还是先下结论",
-      "points": [
-        "交易所收到信号：教学场景：50 ETH。",
-        "确认适用政策：辖区、名单与证据。",
-        "审核与申诉：最小披露并留痕。"
-      ],
-      "notes": [
-        "X39 开场是教学情境；金额与隐私标签本身不能证明违法。",
-        "把支付隐私需求与制裁、被盗资金等可核验风险分开。不能以单个标签自动认定客户或资金的性质。"
-      ],
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><defs><marker id=\"x39s01-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M1 1 L9 5 L1 9 Z\" fill=\"#a5adba\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"100\" y=\"90\" fill=\"#58C4DD\" text-anchor=\"start\" font-size=\"24\" font-weight=\"700\">X39  /  破题  /  01</text><text x=\"100\" y=\"164\" fill=\"#e8e6df\" text-anchor=\"start\" font-size=\"48\" font-weight=\"700\">50 ETH 入金：该问来源，还是先下结论</text><path d=\"M100 196 H1820\" stroke=\"#303b4b\" stroke-width=\"2\"/></g><g class=\"a2\"><rect x=\"100\" y=\"360\" width=\"536\" height=\"250\" rx=\"16\" stroke=\"#58C4DD\" fill=\"#151d28\" stroke-width=\"2\"/><circle cx=\"368\" cy=\"418\" r=\"30\" fill=\"#0f1117\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"368\" y=\"427\" fill=\"#58C4DD\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\">01</text><text x=\"368\" y=\"492\" fill=\"#58C4DD\" text-anchor=\"middle\" font-size=\"31\" font-weight=\"700\">交易所收到信号</text><text x=\"368\" y=\"545\" fill=\"#e8e6df\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"400\">教学场景：50 ETH</text></g><g class=\"a3\"><path d=\"M642 485 H684\" fill=\"none\" stroke=\"#a5adba\" stroke-width=\"4\" marker-end=\"url(#x39s01-arrow)\" pathLength=\"1\" class=\"adraw\"/><rect x=\"692\" y=\"360\" width=\"536\" height=\"250\" rx=\"16\" stroke=\"#B48EF0\" fill=\"#151d28\" stroke-width=\"2\"/><circle cx=\"960\" cy=\"418\" r=\"30\" fill=\"#0f1117\" stroke=\"#B48EF0\" stroke-width=\"2\"/><text x=\"960\" y=\"427\" fill=\"#B48EF0\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\">02</text><text x=\"960\" y=\"492\" fill=\"#B48EF0\" text-anchor=\"middle\" font-size=\"31\" font-weight=\"700\">确认适用政策</text><text x=\"960\" y=\"545\" fill=\"#e8e6df\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"400\">辖区、名单与证据</text></g><g class=\"a4\"><path d=\"M1234 485 H1276\" fill=\"none\" stroke=\"#a5adba\" stroke-width=\"4\" marker-end=\"url(#x39s01-arrow)\" pathLength=\"1\" class=\"adraw\"/><rect x=\"1284\" y=\"360\" width=\"536\" height=\"250\" rx=\"16\" stroke=\"#FF9F43\" fill=\"#151d28\" stroke-width=\"2\"/><circle cx=\"1552\" cy=\"418\" r=\"30\" fill=\"#0f1117\" stroke=\"#FF9F43\" stroke-width=\"2\"/><text x=\"1552\" y=\"427\" fill=\"#FF9F43\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\">03</text><text x=\"1552\" y=\"492\" fill=\"#FF9F43\" text-anchor=\"middle\" font-size=\"31\" font-weight=\"700\">审核与申诉</text><text x=\"1552\" y=\"545\" fill=\"#e8e6df\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"400\">最小披露并留痕</text></g><g class=\"apop\"><rect x=\"100\" y=\"832\" width=\"1720\" height=\"145\" rx=\"16\" stroke=\"#F0B90B\" fill=\"#221f16\" stroke-width=\"2\"/><text x=\"140\" y=\"880\" fill=\"#F0B90B\" text-anchor=\"start\" font-size=\"24\" font-weight=\"700\">关键判断</text><text x=\"140\" y=\"935\" fill=\"#e8e6df\" text-anchor=\"start\" font-size=\"28\" font-weight=\"400\">X39 开场是教学情境；金额与隐私标签本身不能证明违法。</text></g></svg>"
-    },
-    {
-      "scene": "part2",
-      "title": "四种机制改变的是“谁能看见什么”",
-      "points": [
-        "混币池：公开池的进出边界，关联在池内断开。 屏蔽池：池内用证明更新状态，公开可见范围因设计而异。",
-        "默认隐私链：协议层保护交易字段，链上视野更有限。 带关联集的池：可证明满足集合条件，集合不等于法律结论。",
-        "先明确观察者和边界，再谈隐私效果与可用证据。"
-      ],
-      "notes": [
-        "先明确观察者和边界，再谈隐私效果与可用证据。",
-        "比较保护对象、信任依赖和面向接收方的可见性。描述机制不提供转移路径或绕开筛查的方法。"
-      ],
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><defs><marker id=\"x39s02-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M1 1 L9 5 L1 9 Z\" fill=\"#a5adba\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"100\" y=\"90\" fill=\"#58C4DD\" text-anchor=\"start\" font-size=\"24\" font-weight=\"700\">X39  /  机制  /  02</text><text x=\"100\" y=\"164\" fill=\"#e8e6df\" text-anchor=\"start\" font-size=\"48\" font-weight=\"700\">四种机制改变的是“谁能看见什么”</text><path d=\"M100 196 H1820\" stroke=\"#303b4b\" stroke-width=\"2\"/></g><g class=\"a2\"><rect x=\"100\" y=\"258\" width=\"1720\" height=\"112\" rx=\"16\" stroke=\"#303b4b\" fill=\"#151d28\" stroke-width=\"2\"/><rect x=\"112\" y=\"268\" width=\"480\" height=\"92\" rx=\"16\" stroke=\"#58C4DD\" fill=\"#101722\" stroke-width=\"2\"/><text x=\"155\" y=\"331\" fill=\"#58C4DD\" text-anchor=\"start\" font-size=\"24\" font-weight=\"700\">01</text><text x=\"209\" y=\"331\" fill=\"#58C4DD\" text-anchor=\"start\" font-size=\"31\" font-weight=\"700\">混币池</text><text x=\"644\" y=\"331\" fill=\"#e8e6df\" text-anchor=\"start\" font-size=\"30\" font-weight=\"400\">公开池的进出边界</text><path d=\"M1160 282 v64\" stroke=\"#303b4b\" stroke-width=\"2\"/><text x=\"1210\" y=\"331\" fill=\"#a5adba\" text-anchor=\"start\" font-size=\"28\" font-weight=\"400\">关联在池内断开</text></g><g class=\"a3\"><rect x=\"100\" y=\"400\" width=\"1720\" height=\"112\" rx=\"16\" stroke=\"#303b4b\" fill=\"#151d28\" stroke-width=\"2\"/><rect x=\"112\" y=\"410\" width=\"480\" height=\"92\" rx=\"16\" stroke=\"#B48EF0\" fill=\"#101722\" stroke-width=\"2\"/><text x=\"155\" y=\"473\" fill=\"#B48EF0\" text-anchor=\"start\" font-size=\"24\" font-weight=\"700\">02</text><text x=\"209\" y=\"473\" fill=\"#B48EF0\" text-anchor=\"start\" font-size=\"31\" font-weight=\"700\">屏蔽池</text><text x=\"644\" y=\"473\" fill=\"#e8e6df\" text-anchor=\"start\" font-size=\"30\" font-weight=\"400\">池内用证明更新状态</text><path d=\"M1160 424 v64\" stroke=\"#303b4b\" stroke-width=\"2\"/><text x=\"1210\" y=\"473\" fill=\"#a5adba\" text-anchor=\"start\" font-size=\"28\" font-weight=\"400\">公开可见范围因设计而异</text></g><g class=\"a4\"><rect x=\"100\" y=\"542\" width=\"1720\" height=\"112\" rx=\"16\" stroke=\"#303b4b\" fill=\"#151d28\" stroke-width=\"2\"/><rect x=\"112\" y=\"552\" width=\"480\" height=\"92\" rx=\"16\" stroke=\"#FF9F43\" fill=\"#101722\" stroke-width=\"2\"/><text x=\"155\" y=\"615\" fill=\"#FF9F43\" text-anchor=\"start\" font-size=\"24\" font-weight=\"700\">03</text><text x=\"209\" y=\"615\" fill=\"#FF9F43\" text-anchor=\"start\" font-size=\"31\" font-weight=\"700\">默认隐私链</text><text x=\"644\" y=\"615\" fill=\"#e8e6df\" text-anchor=\"start\" font-size=\"30\" font-weight=\"400\">协议层保护交易字段</text><path d=\"M1160 566 v64\" stroke=\"#303b4b\" stroke-width=\"2\"/><text x=\"1210\" y=\"615\" fill=\"#a5adba\" text-anchor=\"start\" font-size=\"28\" font-weight=\"400\">链上视野更有限</text></g><g class=\"a4\"><rect x=\"100\" y=\"684\" width=\"1720\" height=\"112\" rx=\"16\" stroke=\"#303b4b\" fill=\"#151d28\" stroke-width=\"2\"/><rect x=\"112\" y=\"694\" width=\"480\" height=\"92\" rx=\"16\" stroke=\"#83C167\" fill=\"#101722\" stroke-width=\"2\"/><text x=\"155\" y=\"757\" fill=\"#83C167\" text-anchor=\"start\" font-size=\"24\" font-weight=\"700\">04</text><text x=\"209\" y=\"757\" fill=\"#83C167\" text-anchor=\"start\" font-size=\"31\" font-weight=\"700\">带关联集的池</text><text x=\"644\" y=\"757\" fill=\"#e8e6df\" text-anchor=\"start\" font-size=\"30\" font-weight=\"400\">可证明满足集合条件</text><path d=\"M1160 708 v64\" stroke=\"#303b4b\" stroke-width=\"2\"/><text x=\"1210\" y=\"757\" fill=\"#a5adba\" text-anchor=\"start\" font-size=\"28\" font-weight=\"400\">集合不等于法律结论</text></g><g class=\"apop\"><rect x=\"100\" y=\"832\" width=\"1720\" height=\"145\" rx=\"16\" stroke=\"#F0B90B\" fill=\"#221f16\" stroke-width=\"2\"/><text x=\"140\" y=\"880\" fill=\"#F0B90B\" text-anchor=\"start\" font-size=\"24\" font-weight=\"700\">关键判断</text><text x=\"140\" y=\"935\" fill=\"#e8e6df\" text-anchor=\"start\" font-size=\"28\" font-weight=\"400\">先明确观察者和边界，再谈隐私效果与可用证据。</text></g></svg>"
-    },
-    {
-      "scene": "part2",
-      "title": "零知识证明保证的是写进规则的命题",
-      "points": [
-        "私密输入：不交给接收方。",
-        "公开命题：声明可验证的条件。",
-        "验证结果：成立不等于合法来源。"
-      ],
-      "notes": [
-        "证据的解释范围由命题、输入绑定与实现决定。",
-        "证明验证通过不能替代尽调；不正确的电路可能证明错误命题。运营方应验证规范、实现、发布产物与合约匹配。"
-      ],
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><defs><marker id=\"x39s03-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M1 1 L9 5 L1 9 Z\" fill=\"#a5adba\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"100\" y=\"90\" fill=\"#58C4DD\" text-anchor=\"start\" font-size=\"24\" font-weight=\"700\">X39  /  机制  /  03</text><text x=\"100\" y=\"164\" fill=\"#e8e6df\" text-anchor=\"start\" font-size=\"48\" font-weight=\"700\">零知识证明保证的是写进规则的命题</text><path d=\"M100 196 H1820\" stroke=\"#303b4b\" stroke-width=\"2\"/></g><g class=\"a2\"><rect x=\"100\" y=\"360\" width=\"536\" height=\"250\" rx=\"16\" stroke=\"#58C4DD\" fill=\"#151d28\" stroke-width=\"2\"/><circle cx=\"368\" cy=\"418\" r=\"30\" fill=\"#0f1117\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"368\" y=\"427\" fill=\"#58C4DD\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\">01</text><text x=\"368\" y=\"492\" fill=\"#58C4DD\" text-anchor=\"middle\" font-size=\"31\" font-weight=\"700\">私密输入</text><text x=\"368\" y=\"545\" fill=\"#e8e6df\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"400\">不交给接收方</text></g><g class=\"a3\"><path d=\"M642 485 H684\" fill=\"none\" stroke=\"#a5adba\" stroke-width=\"4\" marker-end=\"url(#x39s03-arrow)\" pathLength=\"1\" class=\"adraw\"/><rect x=\"692\" y=\"360\" width=\"536\" height=\"250\" rx=\"16\" stroke=\"#B48EF0\" fill=\"#151d28\" stroke-width=\"2\"/><circle cx=\"960\" cy=\"418\" r=\"30\" fill=\"#0f1117\" stroke=\"#B48EF0\" stroke-width=\"2\"/><text x=\"960\" y=\"427\" fill=\"#B48EF0\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\">02</text><text x=\"960\" y=\"492\" fill=\"#B48EF0\" text-anchor=\"middle\" font-size=\"31\" font-weight=\"700\">公开命题</text><text x=\"960\" y=\"545\" fill=\"#e8e6df\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"400\">声明可验证的条件</text></g><g class=\"a4\"><path d=\"M1234 485 H1276\" fill=\"none\" stroke=\"#a5adba\" stroke-width=\"4\" marker-end=\"url(#x39s03-arrow)\" pathLength=\"1\" class=\"adraw\"/><rect x=\"1284\" y=\"360\" width=\"536\" height=\"250\" rx=\"16\" stroke=\"#FF9F43\" fill=\"#151d28\" stroke-width=\"2\"/><circle cx=\"1552\" cy=\"418\" r=\"30\" fill=\"#0f1117\" stroke=\"#FF9F43\" stroke-width=\"2\"/><text x=\"1552\" y=\"427\" fill=\"#FF9F43\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\">03</text><text x=\"1552\" y=\"492\" fill=\"#FF9F43\" text-anchor=\"middle\" font-size=\"31\" font-weight=\"700\">验证结果</text><text x=\"1552\" y=\"545\" fill=\"#e8e6df\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"400\">成立不等于合法来源</text></g><g class=\"apop\"><rect x=\"100\" y=\"832\" width=\"1720\" height=\"145\" rx=\"16\" stroke=\"#F0B90B\" fill=\"#221f16\" stroke-width=\"2\"/><text x=\"140\" y=\"880\" fill=\"#F0B90B\" text-anchor=\"start\" font-size=\"24\" font-weight=\"700\">关键判断</text><text x=\"140\" y=\"935\" fill=\"#e8e6df\" text-anchor=\"start\" font-size=\"28\" font-weight=\"400\">证据的解释范围由命题、输入绑定与实现决定。</text></g></svg>"
-    },
-    {
-      "scene": "part2",
-      "title": "关联集有证据价值，也有第三方依赖",
-      "points": [
-        "策展规则：来源标准与版本。",
-        "成员证明：声明集合成员资格。",
-        "接收方审阅：核验适用性与时效。"
-      ],
-      "notes": [
-        "关联集不是“合法性证明”，更不能代替法定制裁筛查。",
-        "要审计列表的更新、偏差、申诉和可用性：错纳与错拒都会造成问题。集合被缩小时还要评估对用户隐私的影响。"
-      ],
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><defs><marker id=\"x39s04-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M1 1 L9 5 L1 9 Z\" fill=\"#a5adba\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"100\" y=\"90\" fill=\"#58C4DD\" text-anchor=\"start\" font-size=\"24\" font-weight=\"700\">X39  /  机制  /  04</text><text x=\"100\" y=\"164\" fill=\"#e8e6df\" text-anchor=\"start\" font-size=\"48\" font-weight=\"700\">关联集有证据价值，也有第三方依赖</text><path d=\"M100 196 H1820\" stroke=\"#303b4b\" stroke-width=\"2\"/></g><g class=\"a2\"><rect x=\"100\" y=\"360\" width=\"536\" height=\"250\" rx=\"16\" stroke=\"#58C4DD\" fill=\"#151d28\" stroke-width=\"2\"/><circle cx=\"368\" cy=\"418\" r=\"30\" fill=\"#0f1117\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"368\" y=\"427\" fill=\"#58C4DD\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\">01</text><text x=\"368\" y=\"492\" fill=\"#58C4DD\" text-anchor=\"middle\" font-size=\"31\" font-weight=\"700\">策展规则</text><text x=\"368\" y=\"545\" fill=\"#e8e6df\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"400\">来源标准与版本</text></g><g class=\"a3\"><path d=\"M642 485 H684\" fill=\"none\" stroke=\"#a5adba\" stroke-width=\"4\" marker-end=\"url(#x39s04-arrow)\" pathLength=\"1\" class=\"adraw\"/><rect x=\"692\" y=\"360\" width=\"536\" height=\"250\" rx=\"16\" stroke=\"#B48EF0\" fill=\"#151d28\" stroke-width=\"2\"/><circle cx=\"960\" cy=\"418\" r=\"30\" fill=\"#0f1117\" stroke=\"#B48EF0\" stroke-width=\"2\"/><text x=\"960\" y=\"427\" fill=\"#B48EF0\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\">02</text><text x=\"960\" y=\"492\" fill=\"#B48EF0\" text-anchor=\"middle\" font-size=\"31\" font-weight=\"700\">成员证明</text><text x=\"960\" y=\"545\" fill=\"#e8e6df\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"400\">声明集合成员资格</text></g><g class=\"a4\"><path d=\"M1234 485 H1276\" fill=\"none\" stroke=\"#a5adba\" stroke-width=\"4\" marker-end=\"url(#x39s04-arrow)\" pathLength=\"1\" class=\"adraw\"/><rect x=\"1284\" y=\"360\" width=\"536\" height=\"250\" rx=\"16\" stroke=\"#FF9F43\" fill=\"#151d28\" stroke-width=\"2\"/><circle cx=\"1552\" cy=\"418\" r=\"30\" fill=\"#0f1117\" stroke=\"#FF9F43\" stroke-width=\"2\"/><text x=\"1552\" y=\"427\" fill=\"#FF9F43\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\">03</text><text x=\"1552\" y=\"492\" fill=\"#FF9F43\" text-anchor=\"middle\" font-size=\"31\" font-weight=\"700\">接收方审阅</text><text x=\"1552\" y=\"545\" fill=\"#e8e6df\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"400\">核验适用性与时效</text></g><g class=\"apop\"><rect x=\"100\" y=\"832\" width=\"1720\" height=\"145\" rx=\"16\" stroke=\"#F0B90B\" fill=\"#221f16\" stroke-width=\"2\"/><text x=\"140\" y=\"880\" fill=\"#F0B90B\" text-anchor=\"start\" font-size=\"24\" font-weight=\"700\">关键判断</text><text x=\"140\" y=\"935\" fill=\"#e8e6df\" text-anchor=\"start\" font-size=\"28\" font-weight=\"400\">关联集不是“合法性证明”，更不能代替法定制裁筛查。</text></g></svg>"
-    },
-    {
-      "scene": "part3",
-      "title": "协议链路上的四条治理边界",
-      "points": [
-        "证明系统：电路与验证器，绑定版本并独立审计。 合约治理：升级、暂停与恢复，权限最小化。",
-        "前端与中继：发布、筛查与日志，责任分别登记。 可选披露：视图密钥和访问证据，按范围授权。",
-        "池不可变不代表域名、应用、服务和持钥权限也不可控。"
-      ],
-      "notes": [
-        "池不可变不代表域名、应用、服务和持钥权限也不可控。",
-        "为每一层分别维护责任人和技术控制清单；监管判断由法务按实际提供的服务与辖区进行。"
-      ],
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><defs><marker id=\"x39s05-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M1 1 L9 5 L1 9 Z\" fill=\"#a5adba\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"100\" y=\"90\" fill=\"#58C4DD\" text-anchor=\"start\" font-size=\"24\" font-weight=\"700\">X39  /  运营  /  05</text><text x=\"100\" y=\"164\" fill=\"#e8e6df\" text-anchor=\"start\" font-size=\"48\" font-weight=\"700\">协议链路上的四条治理边界</text><path d=\"M100 196 H1820\" stroke=\"#303b4b\" stroke-width=\"2\"/></g><g class=\"a2\"><rect x=\"100\" y=\"258\" width=\"1720\" height=\"112\" rx=\"16\" stroke=\"#303b4b\" fill=\"#151d28\" stroke-width=\"2\"/><rect x=\"112\" y=\"268\" width=\"480\" height=\"92\" rx=\"16\" stroke=\"#58C4DD\" fill=\"#101722\" stroke-width=\"2\"/><text x=\"155\" y=\"331\" fill=\"#58C4DD\" text-anchor=\"start\" font-size=\"24\" font-weight=\"700\">01</text><text x=\"209\" y=\"331\" fill=\"#58C4DD\" text-anchor=\"start\" font-size=\"31\" font-weight=\"700\">证明系统</text><text x=\"644\" y=\"331\" fill=\"#e8e6df\" text-anchor=\"start\" font-size=\"30\" font-weight=\"400\">电路与验证器</text><path d=\"M1160 282 v64\" stroke=\"#303b4b\" stroke-width=\"2\"/><text x=\"1210\" y=\"331\" fill=\"#a5adba\" text-anchor=\"start\" font-size=\"28\" font-weight=\"400\">绑定版本并独立审计</text></g><g class=\"a3\"><rect x=\"100\" y=\"400\" width=\"1720\" height=\"112\" rx=\"16\" stroke=\"#303b4b\" fill=\"#151d28\" stroke-width=\"2\"/><rect x=\"112\" y=\"410\" width=\"480\" height=\"92\" rx=\"16\" stroke=\"#B48EF0\" fill=\"#101722\" stroke-width=\"2\"/><text x=\"155\" y=\"473\" fill=\"#B48EF0\" text-anchor=\"start\" font-size=\"24\" font-weight=\"700\">02</text><text x=\"209\" y=\"473\" fill=\"#B48EF0\" text-anchor=\"start\" font-size=\"31\" font-weight=\"700\">合约治理</text><text x=\"644\" y=\"473\" fill=\"#e8e6df\" text-anchor=\"start\" font-size=\"30\" font-weight=\"400\">升级、暂停与恢复</text><path d=\"M1160 424 v64\" stroke=\"#303b4b\" stroke-width=\"2\"/><text x=\"1210\" y=\"473\" fill=\"#a5adba\" text-anchor=\"start\" font-size=\"28\" font-weight=\"400\">权限最小化</text></g><g class=\"a4\"><rect x=\"100\" y=\"542\" width=\"1720\" height=\"112\" rx=\"16\" stroke=\"#303b4b\" fill=\"#151d28\" stroke-width=\"2\"/><rect x=\"112\" y=\"552\" width=\"480\" height=\"92\" rx=\"16\" stroke=\"#FF9F43\" fill=\"#101722\" stroke-width=\"2\"/><text x=\"155\" y=\"615\" fill=\"#FF9F43\" text-anchor=\"start\" font-size=\"24\" font-weight=\"700\">03</text><text x=\"209\" y=\"615\" fill=\"#FF9F43\" text-anchor=\"start\" font-size=\"31\" font-weight=\"700\">前端与中继</text><text x=\"644\" y=\"615\" fill=\"#e8e6df\" text-anchor=\"start\" font-size=\"30\" font-weight=\"400\">发布、筛查与日志</text><path d=\"M1160 566 v64\" stroke=\"#303b4b\" stroke-width=\"2\"/><text x=\"1210\" y=\"615\" fill=\"#a5adba\" text-anchor=\"start\" font-size=\"28\" font-weight=\"400\">责任分别登记</text></g><g class=\"a4\"><rect x=\"100\" y=\"684\" width=\"1720\" height=\"112\" rx=\"16\" stroke=\"#303b4b\" fill=\"#151d28\" stroke-width=\"2\"/><rect x=\"112\" y=\"694\" width=\"480\" height=\"92\" rx=\"16\" stroke=\"#83C167\" fill=\"#101722\" stroke-width=\"2\"/><text x=\"155\" y=\"757\" fill=\"#83C167\" text-anchor=\"start\" font-size=\"24\" font-weight=\"700\">04</text><text x=\"209\" y=\"757\" fill=\"#83C167\" text-anchor=\"start\" font-size=\"31\" font-weight=\"700\">可选披露</text><text x=\"644\" y=\"757\" fill=\"#e8e6df\" text-anchor=\"start\" font-size=\"30\" font-weight=\"400\">视图密钥和访问证据</text><path d=\"M1160 708 v64\" stroke=\"#303b4b\" stroke-width=\"2\"/><text x=\"1210\" y=\"757\" fill=\"#a5adba\" text-anchor=\"start\" font-size=\"28\" font-weight=\"400\">按范围授权</text></g><g class=\"apop\"><rect x=\"100\" y=\"832\" width=\"1720\" height=\"145\" rx=\"16\" stroke=\"#F0B90B\" fill=\"#221f16\" stroke-width=\"2\"/><text x=\"140\" y=\"880\" fill=\"#F0B90B\" text-anchor=\"start\" font-size=\"24\" font-weight=\"700\">关键判断</text><text x=\"140\" y=\"935\" fill=\"#e8e6df\" text-anchor=\"start\" font-size=\"28\" font-weight=\"400\">池不可变不代表域名、应用、服务和持钥权限也不可控。</text></g></svg>"
-    },
-    {
-      "scene": "part3",
-      "title": "余额不变式能报警，不能证明没错",
-      "points": [
-        "核定记录：分资产汇总进出。",
-        "对账验证：核对保存量与账面差额。",
-        "异常处置：保全证据与限定范围。"
-      ],
-      "notes": [
-        "X39 PRV-2：简单模型中累计存入减累计提出不得为负。",
-        "生产口径要处理期初、费用与其他授权变动。总量未越界不代表每项权利都正确，仍需独立电路审计与差分测试。"
-      ],
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><defs><marker id=\"x39s06-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M1 1 L9 5 L1 9 Z\" fill=\"#a5adba\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"100\" y=\"90\" fill=\"#58C4DD\" text-anchor=\"start\" font-size=\"24\" font-weight=\"700\">X39  /  运营  /  06</text><text x=\"100\" y=\"164\" fill=\"#e8e6df\" text-anchor=\"start\" font-size=\"48\" font-weight=\"700\">余额不变式能报警，不能证明没错</text><path d=\"M100 196 H1820\" stroke=\"#303b4b\" stroke-width=\"2\"/></g><g class=\"a2\"><rect x=\"100\" y=\"360\" width=\"536\" height=\"250\" rx=\"16\" stroke=\"#58C4DD\" fill=\"#151d28\" stroke-width=\"2\"/><circle cx=\"368\" cy=\"418\" r=\"30\" fill=\"#0f1117\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"368\" y=\"427\" fill=\"#58C4DD\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\">01</text><text x=\"368\" y=\"492\" fill=\"#58C4DD\" text-anchor=\"middle\" font-size=\"31\" font-weight=\"700\">核定记录</text><text x=\"368\" y=\"545\" fill=\"#e8e6df\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"400\">分资产汇总进出</text></g><g class=\"a3\"><path d=\"M642 485 H684\" fill=\"none\" stroke=\"#a5adba\" stroke-width=\"4\" marker-end=\"url(#x39s06-arrow)\" pathLength=\"1\" class=\"adraw\"/><rect x=\"692\" y=\"360\" width=\"536\" height=\"250\" rx=\"16\" stroke=\"#B48EF0\" fill=\"#151d28\" stroke-width=\"2\"/><circle cx=\"960\" cy=\"418\" r=\"30\" fill=\"#0f1117\" stroke=\"#B48EF0\" stroke-width=\"2\"/><text x=\"960\" y=\"427\" fill=\"#B48EF0\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\">02</text><text x=\"960\" y=\"492\" fill=\"#B48EF0\" text-anchor=\"middle\" font-size=\"31\" font-weight=\"700\">对账验证</text><text x=\"960\" y=\"545\" fill=\"#e8e6df\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"400\">核对保存量与账面差额</text></g><g class=\"a4\"><path d=\"M1234 485 H1276\" fill=\"none\" stroke=\"#a5adba\" stroke-width=\"4\" marker-end=\"url(#x39s06-arrow)\" pathLength=\"1\" class=\"adraw\"/><rect x=\"1284\" y=\"360\" width=\"536\" height=\"250\" rx=\"16\" stroke=\"#FF9F43\" fill=\"#151d28\" stroke-width=\"2\"/><circle cx=\"1552\" cy=\"418\" r=\"30\" fill=\"#0f1117\" stroke=\"#FF9F43\" stroke-width=\"2\"/><text x=\"1552\" y=\"427\" fill=\"#FF9F43\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\">03</text><text x=\"1552\" y=\"492\" fill=\"#FF9F43\" text-anchor=\"middle\" font-size=\"31\" font-weight=\"700\">异常处置</text><text x=\"1552\" y=\"545\" fill=\"#e8e6df\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"400\">保全证据与限定范围</text></g><g class=\"apop\"><rect x=\"100\" y=\"832\" width=\"1720\" height=\"145\" rx=\"16\" stroke=\"#F0B90B\" fill=\"#221f16\" stroke-width=\"2\"/><text x=\"140\" y=\"880\" fill=\"#F0B90B\" text-anchor=\"start\" font-size=\"24\" font-weight=\"700\">关键判断</text><text x=\"140\" y=\"935\" fill=\"#e8e6df\" text-anchor=\"start\" font-size=\"28\" font-weight=\"400\">X39 PRV-2：简单模型中累计存入减累计提出不得为负。</text></g></svg>"
-    },
-    {
-      "scene": "part3",
-      "title": "视图密钥不是可以转发的普通附件",
-      "points": [
-        "披露授权：定义目的与可见范围。",
-        "受控核验：最小权限与访问留痕。",
-        "生命周期：到期、撤权和删除。"
-      ],
-      "notes": [
-        "可选择披露不等于默认收集全部历史或私密输入。",
-        "必要时只收所需凭据，不要求提交私钥或助记词。分别记录谁看过什么、何时自动到期与哪类证据可被删除。"
-      ],
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><defs><marker id=\"x39s07-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M1 1 L9 5 L1 9 Z\" fill=\"#a5adba\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"100\" y=\"90\" fill=\"#58C4DD\" text-anchor=\"start\" font-size=\"24\" font-weight=\"700\">X39  /  运营  /  07</text><text x=\"100\" y=\"164\" fill=\"#e8e6df\" text-anchor=\"start\" font-size=\"48\" font-weight=\"700\">视图密钥不是可以转发的普通附件</text><path d=\"M100 196 H1820\" stroke=\"#303b4b\" stroke-width=\"2\"/></g><g class=\"a2\"><rect x=\"100\" y=\"360\" width=\"536\" height=\"250\" rx=\"16\" stroke=\"#58C4DD\" fill=\"#151d28\" stroke-width=\"2\"/><circle cx=\"368\" cy=\"418\" r=\"30\" fill=\"#0f1117\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"368\" y=\"427\" fill=\"#58C4DD\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\">01</text><text x=\"368\" y=\"492\" fill=\"#58C4DD\" text-anchor=\"middle\" font-size=\"31\" font-weight=\"700\">披露授权</text><text x=\"368\" y=\"545\" fill=\"#e8e6df\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"400\">定义目的与可见范围</text></g><g class=\"a3\"><path d=\"M642 485 H684\" fill=\"none\" stroke=\"#a5adba\" stroke-width=\"4\" marker-end=\"url(#x39s07-arrow)\" pathLength=\"1\" class=\"adraw\"/><rect x=\"692\" y=\"360\" width=\"536\" height=\"250\" rx=\"16\" stroke=\"#B48EF0\" fill=\"#151d28\" stroke-width=\"2\"/><circle cx=\"960\" cy=\"418\" r=\"30\" fill=\"#0f1117\" stroke=\"#B48EF0\" stroke-width=\"2\"/><text x=\"960\" y=\"427\" fill=\"#B48EF0\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\">02</text><text x=\"960\" y=\"492\" fill=\"#B48EF0\" text-anchor=\"middle\" font-size=\"31\" font-weight=\"700\">受控核验</text><text x=\"960\" y=\"545\" fill=\"#e8e6df\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"400\">最小权限与访问留痕</text></g><g class=\"a4\"><path d=\"M1234 485 H1276\" fill=\"none\" stroke=\"#a5adba\" stroke-width=\"4\" marker-end=\"url(#x39s07-arrow)\" pathLength=\"1\" class=\"adraw\"/><rect x=\"1284\" y=\"360\" width=\"536\" height=\"250\" rx=\"16\" stroke=\"#FF9F43\" fill=\"#151d28\" stroke-width=\"2\"/><circle cx=\"1552\" cy=\"418\" r=\"30\" fill=\"#0f1117\" stroke=\"#FF9F43\" stroke-width=\"2\"/><text x=\"1552\" y=\"427\" fill=\"#FF9F43\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\">03</text><text x=\"1552\" y=\"492\" fill=\"#FF9F43\" text-anchor=\"middle\" font-size=\"31\" font-weight=\"700\">生命周期</text><text x=\"1552\" y=\"545\" fill=\"#e8e6df\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"400\">到期、撤权和删除</text></g><g class=\"apop\"><rect x=\"100\" y=\"832\" width=\"1720\" height=\"145\" rx=\"16\" stroke=\"#F0B90B\" fill=\"#221f16\" stroke-width=\"2\"/><text x=\"140\" y=\"880\" fill=\"#F0B90B\" text-anchor=\"start\" font-size=\"24\" font-weight=\"700\">关键判断</text><text x=\"140\" y=\"935\" fill=\"#e8e6df\" text-anchor=\"start\" font-size=\"28\" font-weight=\"400\">可选择披露不等于默认收集全部历史或私密输入。</text></g></svg>"
-    },
-    {
-      "scene": "part3",
-      "title": "前端和中继的风险，不能靠合约审计消除",
-      "points": [
-        "前端：域名与构建产物，审批、回滚和发布证据。",
-        "中继：可用性和日志责任，最少采集并限制访问。",
-        "治理：参数和验证器变更，时间锁和独立校验。"
-      ],
-      "notes": [
-        "PRV-3/4/5 把用户接触面、基础设施和链上变更分开验收。",
-        "冻结故障发布不是冻结底层资金。应急手册须明确每层技术上能做什么，并给用户只读可验证的状态公告。"
-      ],
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><defs><marker id=\"x39s08-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M1 1 L9 5 L1 9 Z\" fill=\"#a5adba\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"100\" y=\"90\" fill=\"#58C4DD\" text-anchor=\"start\" font-size=\"24\" font-weight=\"700\">X39  /  运营  /  08</text><text x=\"100\" y=\"164\" fill=\"#e8e6df\" text-anchor=\"start\" font-size=\"48\" font-weight=\"700\">前端和中继的风险，不能靠合约审计消除</text><path d=\"M100 196 H1820\" stroke=\"#303b4b\" stroke-width=\"2\"/></g><g class=\"a2\"><rect x=\"100\" y=\"300\" width=\"1720\" height=\"112\" rx=\"16\" stroke=\"#303b4b\" fill=\"#151d28\" stroke-width=\"2\"/><rect x=\"112\" y=\"310\" width=\"480\" height=\"92\" rx=\"16\" stroke=\"#58C4DD\" fill=\"#101722\" stroke-width=\"2\"/><text x=\"155\" y=\"373\" fill=\"#58C4DD\" text-anchor=\"start\" font-size=\"24\" font-weight=\"700\">01</text><text x=\"209\" y=\"373\" fill=\"#58C4DD\" text-anchor=\"start\" font-size=\"31\" font-weight=\"700\">前端</text><text x=\"644\" y=\"373\" fill=\"#e8e6df\" text-anchor=\"start\" font-size=\"30\" font-weight=\"400\">域名与构建产物</text><path d=\"M1160 324 v64\" stroke=\"#303b4b\" stroke-width=\"2\"/><text x=\"1210\" y=\"373\" fill=\"#a5adba\" text-anchor=\"start\" font-size=\"28\" font-weight=\"400\">审批、回滚和发布证据</text></g><g class=\"a3\"><rect x=\"100\" y=\"442\" width=\"1720\" height=\"112\" rx=\"16\" stroke=\"#303b4b\" fill=\"#151d28\" stroke-width=\"2\"/><rect x=\"112\" y=\"452\" width=\"480\" height=\"92\" rx=\"16\" stroke=\"#B48EF0\" fill=\"#101722\" stroke-width=\"2\"/><text x=\"155\" y=\"515\" fill=\"#B48EF0\" text-anchor=\"start\" font-size=\"24\" font-weight=\"700\">02</text><text x=\"209\" y=\"515\" fill=\"#B48EF0\" text-anchor=\"start\" font-size=\"31\" font-weight=\"700\">中继</text><text x=\"644\" y=\"515\" fill=\"#e8e6df\" text-anchor=\"start\" font-size=\"30\" font-weight=\"400\">可用性和日志责任</text><path d=\"M1160 466 v64\" stroke=\"#303b4b\" stroke-width=\"2\"/><text x=\"1210\" y=\"515\" fill=\"#a5adba\" text-anchor=\"start\" font-size=\"28\" font-weight=\"400\">最少采集并限制访问</text></g><g class=\"a4\"><rect x=\"100\" y=\"584\" width=\"1720\" height=\"112\" rx=\"16\" stroke=\"#303b4b\" fill=\"#151d28\" stroke-width=\"2\"/><rect x=\"112\" y=\"594\" width=\"480\" height=\"92\" rx=\"16\" stroke=\"#FF9F43\" fill=\"#101722\" stroke-width=\"2\"/><text x=\"155\" y=\"657\" fill=\"#FF9F43\" text-anchor=\"start\" font-size=\"24\" font-weight=\"700\">03</text><text x=\"209\" y=\"657\" fill=\"#FF9F43\" text-anchor=\"start\" font-size=\"31\" font-weight=\"700\">治理</text><text x=\"644\" y=\"657\" fill=\"#e8e6df\" text-anchor=\"start\" font-size=\"30\" font-weight=\"400\">参数和验证器变更</text><path d=\"M1160 608 v64\" stroke=\"#303b4b\" stroke-width=\"2\"/><text x=\"1210\" y=\"657\" fill=\"#a5adba\" text-anchor=\"start\" font-size=\"28\" font-weight=\"400\">时间锁和独立校验</text></g><g class=\"apop\"><rect x=\"100\" y=\"832\" width=\"1720\" height=\"145\" rx=\"16\" stroke=\"#F0B90B\" fill=\"#221f16\" stroke-width=\"2\"/><text x=\"140\" y=\"880\" fill=\"#F0B90B\" text-anchor=\"start\" font-size=\"24\" font-weight=\"700\">关键判断</text><text x=\"140\" y=\"935\" fill=\"#e8e6df\" text-anchor=\"start\" font-size=\"28\" font-weight=\"400\">PRV-3/4/5 把用户接触面、基础设施和链上变更分开验收。</text></g></svg>"
-    },
-    {
-      "scene": "part4",
-      "title": "接收方：先看辖区和名单，再看关联信号",
-      "points": [
-        "政策核验：法律、服务与政策版本。",
-        "证据复核：领域标签与独立来源。",
-        "动作决定：按规则报告、复核或放行。"
-      ],
-      "notes": [
-        "禁止、受限、需观察与常规四档是策略类别，不是一套通用法律规则。",
-        "合规决策应看证据置信度、客户已提供的合理材料以及适用法律。这里不公开筛查阈值或路由细节。"
-      ],
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><defs><marker id=\"x39s09-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M1 1 L9 5 L1 9 Z\" fill=\"#a5adba\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"100\" y=\"90\" fill=\"#58C4DD\" text-anchor=\"start\" font-size=\"24\" font-weight=\"700\">X39  /  接收  /  09</text><text x=\"100\" y=\"164\" fill=\"#e8e6df\" text-anchor=\"start\" font-size=\"48\" font-weight=\"700\">接收方：先看辖区和名单，再看关联信号</text><path d=\"M100 196 H1820\" stroke=\"#303b4b\" stroke-width=\"2\"/></g><g class=\"a2\"><rect x=\"100\" y=\"360\" width=\"536\" height=\"250\" rx=\"16\" stroke=\"#58C4DD\" fill=\"#151d28\" stroke-width=\"2\"/><circle cx=\"368\" cy=\"418\" r=\"30\" fill=\"#0f1117\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"368\" y=\"427\" fill=\"#58C4DD\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\">01</text><text x=\"368\" y=\"492\" fill=\"#58C4DD\" text-anchor=\"middle\" font-size=\"31\" font-weight=\"700\">政策核验</text><text x=\"368\" y=\"545\" fill=\"#e8e6df\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"400\">法律、服务与政策版本</text></g><g class=\"a3\"><path d=\"M642 485 H684\" fill=\"none\" stroke=\"#a5adba\" stroke-width=\"4\" marker-end=\"url(#x39s09-arrow)\" pathLength=\"1\" class=\"adraw\"/><rect x=\"692\" y=\"360\" width=\"536\" height=\"250\" rx=\"16\" stroke=\"#B48EF0\" fill=\"#151d28\" stroke-width=\"2\"/><circle cx=\"960\" cy=\"418\" r=\"30\" fill=\"#0f1117\" stroke=\"#B48EF0\" stroke-width=\"2\"/><text x=\"960\" y=\"427\" fill=\"#B48EF0\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\">02</text><text x=\"960\" y=\"492\" fill=\"#B48EF0\" text-anchor=\"middle\" font-size=\"31\" font-weight=\"700\">证据复核</text><text x=\"960\" y=\"545\" fill=\"#e8e6df\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"400\">领域标签与独立来源</text></g><g class=\"a4\"><path d=\"M1234 485 H1276\" fill=\"none\" stroke=\"#a5adba\" stroke-width=\"4\" marker-end=\"url(#x39s09-arrow)\" pathLength=\"1\" class=\"adraw\"/><rect x=\"1284\" y=\"360\" width=\"536\" height=\"250\" rx=\"16\" stroke=\"#FF9F43\" fill=\"#151d28\" stroke-width=\"2\"/><circle cx=\"1552\" cy=\"418\" r=\"30\" fill=\"#0f1117\" stroke=\"#FF9F43\" stroke-width=\"2\"/><text x=\"1552\" y=\"427\" fill=\"#FF9F43\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\">03</text><text x=\"1552\" y=\"492\" fill=\"#FF9F43\" text-anchor=\"middle\" font-size=\"31\" font-weight=\"700\">动作决定</text><text x=\"1552\" y=\"545\" fill=\"#e8e6df\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"400\">按规则报告、复核或放行</text></g><g class=\"apop\"><rect x=\"100\" y=\"832\" width=\"1720\" height=\"145\" rx=\"16\" stroke=\"#F0B90B\" fill=\"#221f16\" stroke-width=\"2\"/><text x=\"140\" y=\"880\" fill=\"#F0B90B\" text-anchor=\"start\" font-size=\"24\" font-weight=\"700\">关键判断</text><text x=\"140\" y=\"935\" fill=\"#e8e6df\" text-anchor=\"start\" font-size=\"28\" font-weight=\"400\">禁止、受限、需观察与常规四档是策略类别，不是一套通用法律规则。</text></g></svg>"
-    },
-    {
-      "scene": "part4",
-      "title": "证据分层：已确认事实与推断不能混写",
-      "points": [
-        "强证据：与适用名单核验一致，依法升级给合规。",
-        "辅助证据：供应商标注和关联推断，标注置信度并复核。",
-        "反证材料：可核验来源与权属，记录为何采信或不采信。"
-      ],
-      "notes": [
-        "系统给的是信号，政策和证据才决定处置。",
-        "同一结果可能由多个数据商复用同一来源，不能当作独立印证。保留纠错、复核和申诉机制以降低误拒。"
-      ],
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><defs><marker id=\"x39s10-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M1 1 L9 5 L1 9 Z\" fill=\"#a5adba\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"100\" y=\"90\" fill=\"#58C4DD\" text-anchor=\"start\" font-size=\"24\" font-weight=\"700\">X39  /  接收  /  10</text><text x=\"100\" y=\"164\" fill=\"#e8e6df\" text-anchor=\"start\" font-size=\"48\" font-weight=\"700\">证据分层：已确认事实与推断不能混写</text><path d=\"M100 196 H1820\" stroke=\"#303b4b\" stroke-width=\"2\"/></g><g class=\"a2\"><rect x=\"100\" y=\"300\" width=\"1720\" height=\"112\" rx=\"16\" stroke=\"#303b4b\" fill=\"#151d28\" stroke-width=\"2\"/><rect x=\"112\" y=\"310\" width=\"480\" height=\"92\" rx=\"16\" stroke=\"#58C4DD\" fill=\"#101722\" stroke-width=\"2\"/><text x=\"155\" y=\"373\" fill=\"#58C4DD\" text-anchor=\"start\" font-size=\"24\" font-weight=\"700\">01</text><text x=\"209\" y=\"373\" fill=\"#58C4DD\" text-anchor=\"start\" font-size=\"31\" font-weight=\"700\">强证据</text><text x=\"644\" y=\"373\" fill=\"#e8e6df\" text-anchor=\"start\" font-size=\"30\" font-weight=\"400\">与适用名单核验一致</text><path d=\"M1160 324 v64\" stroke=\"#303b4b\" stroke-width=\"2\"/><text x=\"1210\" y=\"373\" fill=\"#a5adba\" text-anchor=\"start\" font-size=\"28\" font-weight=\"400\">依法升级给合规</text></g><g class=\"a3\"><rect x=\"100\" y=\"442\" width=\"1720\" height=\"112\" rx=\"16\" stroke=\"#303b4b\" fill=\"#151d28\" stroke-width=\"2\"/><rect x=\"112\" y=\"452\" width=\"480\" height=\"92\" rx=\"16\" stroke=\"#B48EF0\" fill=\"#101722\" stroke-width=\"2\"/><text x=\"155\" y=\"515\" fill=\"#B48EF0\" text-anchor=\"start\" font-size=\"24\" font-weight=\"700\">02</text><text x=\"209\" y=\"515\" fill=\"#B48EF0\" text-anchor=\"start\" font-size=\"31\" font-weight=\"700\">辅助证据</text><text x=\"644\" y=\"515\" fill=\"#e8e6df\" text-anchor=\"start\" font-size=\"30\" font-weight=\"400\">供应商标注和关联推断</text><path d=\"M1160 466 v64\" stroke=\"#303b4b\" stroke-width=\"2\"/><text x=\"1210\" y=\"515\" fill=\"#a5adba\" text-anchor=\"start\" font-size=\"28\" font-weight=\"400\">标注置信度并复核</text></g><g class=\"a4\"><rect x=\"100\" y=\"584\" width=\"1720\" height=\"112\" rx=\"16\" stroke=\"#303b4b\" fill=\"#151d28\" stroke-width=\"2\"/><rect x=\"112\" y=\"594\" width=\"480\" height=\"92\" rx=\"16\" stroke=\"#FF9F43\" fill=\"#101722\" stroke-width=\"2\"/><text x=\"155\" y=\"657\" fill=\"#FF9F43\" text-anchor=\"start\" font-size=\"24\" font-weight=\"700\">03</text><text x=\"209\" y=\"657\" fill=\"#FF9F43\" text-anchor=\"start\" font-size=\"31\" font-weight=\"700\">反证材料</text><text x=\"644\" y=\"657\" fill=\"#e8e6df\" text-anchor=\"start\" font-size=\"30\" font-weight=\"400\">可核验来源与权属</text><path d=\"M1160 608 v64\" stroke=\"#303b4b\" stroke-width=\"2\"/><text x=\"1210\" y=\"657\" fill=\"#a5adba\" text-anchor=\"start\" font-size=\"28\" font-weight=\"400\">记录为何采信或不采信</text></g><g class=\"apop\"><rect x=\"100\" y=\"832\" width=\"1720\" height=\"145\" rx=\"16\" stroke=\"#F0B90B\" fill=\"#221f16\" stroke-width=\"2\"/><text x=\"140\" y=\"880\" fill=\"#F0B90B\" text-anchor=\"start\" font-size=\"24\" font-weight=\"700\">关键判断</text><text x=\"140\" y=\"935\" fill=\"#e8e6df\" text-anchor=\"start\" font-size=\"28\" font-weight=\"400\">系统给的是信号，政策和证据才决定处置。</text></g></svg>"
-    },
-    {
-      "scene": "part4",
-      "title": "规则回放要同时量漏过、误伤和积压",
-      "points": [
-        "召回：已知正例里找出了多少，观察漏报。",
-        "误伤：确认合法案被扣留多少，观察代价。",
-        "复核延迟：积压和申诉处理时间，观察运营容量。"
-      ],
-      "notes": [
-        "影子回放用历史已标注或合成数据，不向真实用户自动施加新限制。",
-        "应有基线、规则版本、标签更新时间及复核抽样。单看召回会掩盖误报和等待成本。"
-      ],
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><defs><marker id=\"x39s11-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M1 1 L9 5 L1 9 Z\" fill=\"#a5adba\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"100\" y=\"90\" fill=\"#58C4DD\" text-anchor=\"start\" font-size=\"24\" font-weight=\"700\">X39  /  接收  /  11</text><text x=\"100\" y=\"164\" fill=\"#e8e6df\" text-anchor=\"start\" font-size=\"48\" font-weight=\"700\">规则回放要同时量漏过、误伤和积压</text><path d=\"M100 196 H1820\" stroke=\"#303b4b\" stroke-width=\"2\"/></g><g class=\"a2\"><rect x=\"100\" y=\"300\" width=\"1720\" height=\"112\" rx=\"16\" stroke=\"#303b4b\" fill=\"#151d28\" stroke-width=\"2\"/><rect x=\"112\" y=\"310\" width=\"480\" height=\"92\" rx=\"16\" stroke=\"#58C4DD\" fill=\"#101722\" stroke-width=\"2\"/><text x=\"155\" y=\"373\" fill=\"#58C4DD\" text-anchor=\"start\" font-size=\"24\" font-weight=\"700\">01</text><text x=\"209\" y=\"373\" fill=\"#58C4DD\" text-anchor=\"start\" font-size=\"31\" font-weight=\"700\">召回</text><text x=\"644\" y=\"373\" fill=\"#e8e6df\" text-anchor=\"start\" font-size=\"30\" font-weight=\"400\">已知正例里找出了多少</text><path d=\"M1160 324 v64\" stroke=\"#303b4b\" stroke-width=\"2\"/><text x=\"1210\" y=\"373\" fill=\"#a5adba\" text-anchor=\"start\" font-size=\"28\" font-weight=\"400\">观察漏报</text></g><g class=\"a3\"><rect x=\"100\" y=\"442\" width=\"1720\" height=\"112\" rx=\"16\" stroke=\"#303b4b\" fill=\"#151d28\" stroke-width=\"2\"/><rect x=\"112\" y=\"452\" width=\"480\" height=\"92\" rx=\"16\" stroke=\"#B48EF0\" fill=\"#101722\" stroke-width=\"2\"/><text x=\"155\" y=\"515\" fill=\"#B48EF0\" text-anchor=\"start\" font-size=\"24\" font-weight=\"700\">02</text><text x=\"209\" y=\"515\" fill=\"#B48EF0\" text-anchor=\"start\" font-size=\"31\" font-weight=\"700\">误伤</text><text x=\"644\" y=\"515\" fill=\"#e8e6df\" text-anchor=\"start\" font-size=\"30\" font-weight=\"400\">确认合法案被扣留多少</text><path d=\"M1160 466 v64\" stroke=\"#303b4b\" stroke-width=\"2\"/><text x=\"1210\" y=\"515\" fill=\"#a5adba\" text-anchor=\"start\" font-size=\"28\" font-weight=\"400\">观察代价</text></g><g class=\"a4\"><rect x=\"100\" y=\"584\" width=\"1720\" height=\"112\" rx=\"16\" stroke=\"#303b4b\" fill=\"#151d28\" stroke-width=\"2\"/><rect x=\"112\" y=\"594\" width=\"480\" height=\"92\" rx=\"16\" stroke=\"#FF9F43\" fill=\"#101722\" stroke-width=\"2\"/><text x=\"155\" y=\"657\" fill=\"#FF9F43\" text-anchor=\"start\" font-size=\"24\" font-weight=\"700\">03</text><text x=\"209\" y=\"657\" fill=\"#FF9F43\" text-anchor=\"start\" font-size=\"31\" font-weight=\"700\">复核延迟</text><text x=\"644\" y=\"657\" fill=\"#e8e6df\" text-anchor=\"start\" font-size=\"30\" font-weight=\"400\">积压和申诉处理时间</text><path d=\"M1160 608 v64\" stroke=\"#303b4b\" stroke-width=\"2\"/><text x=\"1210\" y=\"657\" fill=\"#a5adba\" text-anchor=\"start\" font-size=\"28\" font-weight=\"400\">观察运营容量</text></g><g class=\"apop\"><rect x=\"100\" y=\"832\" width=\"1720\" height=\"145\" rx=\"16\" stroke=\"#F0B90B\" fill=\"#221f16\" stroke-width=\"2\"/><text x=\"140\" y=\"880\" fill=\"#F0B90B\" text-anchor=\"start\" font-size=\"24\" font-weight=\"700\">关键判断</text><text x=\"140\" y=\"935\" fill=\"#e8e6df\" text-anchor=\"start\" font-size=\"28\" font-weight=\"400\">影子回放用历史已标注或合成数据，不向真实用户自动施加新限制。</text></g></svg>"
-    },
-    {
-      "scene": "part5",
-      "title": "同一个协议的监管状态会随时间变化",
-      "points": [
-        "2022-08：美国 OFAC 列名 Tornado Cash。",
-        "2025-03：美国 OFAC 撤销该列名。",
-        "独立判定：其他辖区与义务另行核验。"
-      ],
-      "notes": [
-        "事件日期见 X39 §3.1 与第 25 章 §5.3；历史快照不是实时法律意见。",
-        "把名单变更、提议、正式规则和法院裁决分别登记。撤销一项列名不代表所有其它义务都消失。"
-      ],
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><defs><marker id=\"x39s12-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M1 1 L9 5 L1 9 Z\" fill=\"#a5adba\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"100\" y=\"90\" fill=\"#58C4DD\" text-anchor=\"start\" font-size=\"24\" font-weight=\"700\">X39  /  法务  /  12</text><text x=\"100\" y=\"164\" fill=\"#e8e6df\" text-anchor=\"start\" font-size=\"48\" font-weight=\"700\">同一个协议的监管状态会随时间变化</text><path d=\"M100 196 H1820\" stroke=\"#303b4b\" stroke-width=\"2\"/></g><g class=\"a2\"><rect x=\"100\" y=\"360\" width=\"536\" height=\"250\" rx=\"16\" stroke=\"#58C4DD\" fill=\"#151d28\" stroke-width=\"2\"/><circle cx=\"368\" cy=\"418\" r=\"30\" fill=\"#0f1117\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"368\" y=\"427\" fill=\"#58C4DD\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\">01</text><text x=\"368\" y=\"492\" fill=\"#58C4DD\" text-anchor=\"middle\" font-size=\"31\" font-weight=\"700\">2022-08</text><text x=\"368\" y=\"545\" fill=\"#e8e6df\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"400\">美国 OFAC 列名 Tornado Cash</text></g><g class=\"a3\"><path d=\"M642 485 H684\" fill=\"none\" stroke=\"#a5adba\" stroke-width=\"4\" marker-end=\"url(#x39s12-arrow)\" pathLength=\"1\" class=\"adraw\"/><rect x=\"692\" y=\"360\" width=\"536\" height=\"250\" rx=\"16\" stroke=\"#B48EF0\" fill=\"#151d28\" stroke-width=\"2\"/><circle cx=\"960\" cy=\"418\" r=\"30\" fill=\"#0f1117\" stroke=\"#B48EF0\" stroke-width=\"2\"/><text x=\"960\" y=\"427\" fill=\"#B48EF0\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\">02</text><text x=\"960\" y=\"492\" fill=\"#B48EF0\" text-anchor=\"middle\" font-size=\"31\" font-weight=\"700\">2025-03</text><text x=\"960\" y=\"545\" fill=\"#e8e6df\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"400\">美国 OFAC 撤销该列名</text></g><g class=\"a4\"><path d=\"M1234 485 H1276\" fill=\"none\" stroke=\"#a5adba\" stroke-width=\"4\" marker-end=\"url(#x39s12-arrow)\" pathLength=\"1\" class=\"adraw\"/><rect x=\"1284\" y=\"360\" width=\"536\" height=\"250\" rx=\"16\" stroke=\"#FF9F43\" fill=\"#151d28\" stroke-width=\"2\"/><circle cx=\"1552\" cy=\"418\" r=\"30\" fill=\"#0f1117\" stroke=\"#FF9F43\" stroke-width=\"2\"/><text x=\"1552\" y=\"427\" fill=\"#FF9F43\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\">03</text><text x=\"1552\" y=\"492\" fill=\"#FF9F43\" text-anchor=\"middle\" font-size=\"31\" font-weight=\"700\">独立判定</text><text x=\"1552\" y=\"545\" fill=\"#e8e6df\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"400\">其他辖区与义务另行核验</text></g><g class=\"apop\"><rect x=\"100\" y=\"832\" width=\"1720\" height=\"145\" rx=\"16\" stroke=\"#F0B90B\" fill=\"#221f16\" stroke-width=\"2\"/><text x=\"140\" y=\"880\" fill=\"#F0B90B\" text-anchor=\"start\" font-size=\"24\" font-weight=\"700\">关键判断</text><text x=\"140\" y=\"935\" fill=\"#e8e6df\" text-anchor=\"start\" font-size=\"28\" font-weight=\"400\">事件日期见 X39 §3.1 与第 25 章 §5.3；历史快照不是实时法律意见。</text></g></svg>"
-    },
-    {
-      "scene": "part5",
-      "title": "规则变化演练：先核验原文，再变更产品",
-      "points": [
-        "事实确认：法务复核生效日及适用范围。",
-        "影响评估：区分新入金和既有客户。",
-        "实施与回溯：版本、通知和例外审核。"
-      ],
-      "notes": [
-        "X39 引欧盟法规 2024/1624：一般适用日期为 2027-07-10，具体义务以原文与法务为准。",
-        "同一法规对不同主体、服务和行为的影响不同。不要自动将适用条款推广到所有链上活动或所有地区。"
-      ],
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><defs><marker id=\"x39s13-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M1 1 L9 5 L1 9 Z\" fill=\"#a5adba\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"100\" y=\"90\" fill=\"#58C4DD\" text-anchor=\"start\" font-size=\"24\" font-weight=\"700\">X39  /  法务  /  13</text><text x=\"100\" y=\"164\" fill=\"#e8e6df\" text-anchor=\"start\" font-size=\"48\" font-weight=\"700\">规则变化演练：先核验原文，再变更产品</text><path d=\"M100 196 H1820\" stroke=\"#303b4b\" stroke-width=\"2\"/></g><g class=\"a2\"><rect x=\"100\" y=\"360\" width=\"536\" height=\"250\" rx=\"16\" stroke=\"#58C4DD\" fill=\"#151d28\" stroke-width=\"2\"/><circle cx=\"368\" cy=\"418\" r=\"30\" fill=\"#0f1117\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"368\" y=\"427\" fill=\"#58C4DD\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\">01</text><text x=\"368\" y=\"492\" fill=\"#58C4DD\" text-anchor=\"middle\" font-size=\"31\" font-weight=\"700\">事实确认</text><text x=\"368\" y=\"545\" fill=\"#e8e6df\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"400\">法务复核生效日及适用范围</text></g><g class=\"a3\"><path d=\"M642 485 H684\" fill=\"none\" stroke=\"#a5adba\" stroke-width=\"4\" marker-end=\"url(#x39s13-arrow)\" pathLength=\"1\" class=\"adraw\"/><rect x=\"692\" y=\"360\" width=\"536\" height=\"250\" rx=\"16\" stroke=\"#B48EF0\" fill=\"#151d28\" stroke-width=\"2\"/><circle cx=\"960\" cy=\"418\" r=\"30\" fill=\"#0f1117\" stroke=\"#B48EF0\" stroke-width=\"2\"/><text x=\"960\" y=\"427\" fill=\"#B48EF0\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\">02</text><text x=\"960\" y=\"492\" fill=\"#B48EF0\" text-anchor=\"middle\" font-size=\"31\" font-weight=\"700\">影响评估</text><text x=\"960\" y=\"545\" fill=\"#e8e6df\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"400\">区分新入金和既有客户</text></g><g class=\"a4\"><path d=\"M1234 485 H1276\" fill=\"none\" stroke=\"#a5adba\" stroke-width=\"4\" marker-end=\"url(#x39s13-arrow)\" pathLength=\"1\" class=\"adraw\"/><rect x=\"1284\" y=\"360\" width=\"536\" height=\"250\" rx=\"16\" stroke=\"#FF9F43\" fill=\"#151d28\" stroke-width=\"2\"/><circle cx=\"1552\" cy=\"418\" r=\"30\" fill=\"#0f1117\" stroke=\"#FF9F43\" stroke-width=\"2\"/><text x=\"1552\" y=\"427\" fill=\"#FF9F43\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\">03</text><text x=\"1552\" y=\"492\" fill=\"#FF9F43\" text-anchor=\"middle\" font-size=\"31\" font-weight=\"700\">实施与回溯</text><text x=\"1552\" y=\"545\" fill=\"#e8e6df\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"400\">版本、通知和例外审核</text></g><g class=\"apop\"><rect x=\"100\" y=\"832\" width=\"1720\" height=\"145\" rx=\"16\" stroke=\"#F0B90B\" fill=\"#221f16\" stroke-width=\"2\"/><text x=\"140\" y=\"880\" fill=\"#F0B90B\" text-anchor=\"start\" font-size=\"24\" font-weight=\"700\">关键判断</text><text x=\"140\" y=\"935\" fill=\"#e8e6df\" text-anchor=\"start\" font-size=\"28\" font-weight=\"400\">X39 引欧盟法规 2024/1624：一般适用日期为 2027-07-10，具体义务以原文与法务为准。</text></g></svg>"
-    },
-    {
-      "scene": "part5",
-      "title": "最终交付：一项风险，一项可解释决定",
-      "points": [
-        "接收方：决策与可申诉，记录规则、证据和复核人。",
-        "协议方：证明与服务边界，审计、披露和暂停责任。",
-        "共同要求：遇变更能调整，日期、权限和演练证据。"
-      ],
-      "notes": [
-        "保护合法隐私不妨碍合理验证来源；过度收集也会制造安全风险。",
-        "回到开场入金：事实未核实就不下定论。给出材料清单、复核渠道和最少必要的信息保留，按政策完成受控处置。"
-      ],
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><defs><marker id=\"x39s14-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M1 1 L9 5 L1 9 Z\" fill=\"#a5adba\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"100\" y=\"90\" fill=\"#58C4DD\" text-anchor=\"start\" font-size=\"24\" font-weight=\"700\">X39  /  法务  /  14</text><text x=\"100\" y=\"164\" fill=\"#e8e6df\" text-anchor=\"start\" font-size=\"48\" font-weight=\"700\">最终交付：一项风险，一项可解释决定</text><path d=\"M100 196 H1820\" stroke=\"#303b4b\" stroke-width=\"2\"/></g><g class=\"a2\"><rect x=\"100\" y=\"300\" width=\"1720\" height=\"112\" rx=\"16\" stroke=\"#303b4b\" fill=\"#151d28\" stroke-width=\"2\"/><rect x=\"112\" y=\"310\" width=\"480\" height=\"92\" rx=\"16\" stroke=\"#58C4DD\" fill=\"#101722\" stroke-width=\"2\"/><text x=\"155\" y=\"373\" fill=\"#58C4DD\" text-anchor=\"start\" font-size=\"24\" font-weight=\"700\">01</text><text x=\"209\" y=\"373\" fill=\"#58C4DD\" text-anchor=\"start\" font-size=\"31\" font-weight=\"700\">接收方</text><text x=\"644\" y=\"373\" fill=\"#e8e6df\" text-anchor=\"start\" font-size=\"30\" font-weight=\"400\">决策与可申诉</text><path d=\"M1160 324 v64\" stroke=\"#303b4b\" stroke-width=\"2\"/><text x=\"1210\" y=\"373\" fill=\"#a5adba\" text-anchor=\"start\" font-size=\"28\" font-weight=\"400\">记录规则、证据和复核人</text></g><g class=\"a3\"><rect x=\"100\" y=\"442\" width=\"1720\" height=\"112\" rx=\"16\" stroke=\"#303b4b\" fill=\"#151d28\" stroke-width=\"2\"/><rect x=\"112\" y=\"452\" width=\"480\" height=\"92\" rx=\"16\" stroke=\"#B48EF0\" fill=\"#101722\" stroke-width=\"2\"/><text x=\"155\" y=\"515\" fill=\"#B48EF0\" text-anchor=\"start\" font-size=\"24\" font-weight=\"700\">02</text><text x=\"209\" y=\"515\" fill=\"#B48EF0\" text-anchor=\"start\" font-size=\"31\" font-weight=\"700\">协议方</text><text x=\"644\" y=\"515\" fill=\"#e8e6df\" text-anchor=\"start\" font-size=\"30\" font-weight=\"400\">证明与服务边界</text><path d=\"M1160 466 v64\" stroke=\"#303b4b\" stroke-width=\"2\"/><text x=\"1210\" y=\"515\" fill=\"#a5adba\" text-anchor=\"start\" font-size=\"28\" font-weight=\"400\">审计、披露和暂停责任</text></g><g class=\"a4\"><rect x=\"100\" y=\"584\" width=\"1720\" height=\"112\" rx=\"16\" stroke=\"#303b4b\" fill=\"#151d28\" stroke-width=\"2\"/><rect x=\"112\" y=\"594\" width=\"480\" height=\"92\" rx=\"16\" stroke=\"#FF9F43\" fill=\"#101722\" stroke-width=\"2\"/><text x=\"155\" y=\"657\" fill=\"#FF9F43\" text-anchor=\"start\" font-size=\"24\" font-weight=\"700\">03</text><text x=\"209\" y=\"657\" fill=\"#FF9F43\" text-anchor=\"start\" font-size=\"31\" font-weight=\"700\">共同要求</text><text x=\"644\" y=\"657\" fill=\"#e8e6df\" text-anchor=\"start\" font-size=\"30\" font-weight=\"400\">遇变更能调整</text><path d=\"M1160 608 v64\" stroke=\"#303b4b\" stroke-width=\"2\"/><text x=\"1210\" y=\"657\" fill=\"#a5adba\" text-anchor=\"start\" font-size=\"28\" font-weight=\"400\">日期、权限和演练证据</text></g><g class=\"apop\"><rect x=\"100\" y=\"832\" width=\"1720\" height=\"145\" rx=\"16\" stroke=\"#F0B90B\" fill=\"#221f16\" stroke-width=\"2\"/><text x=\"140\" y=\"880\" fill=\"#F0B90B\" text-anchor=\"start\" font-size=\"24\" font-weight=\"700\">关键判断</text><text x=\"140\" y=\"935\" fill=\"#e8e6df\" text-anchor=\"start\" font-size=\"28\" font-weight=\"400\">保护合法隐私不妨碍合理验证来源；过度收集也会制造安全风险。</text></g></svg>"
+     "t": "X39 隐私协议运营",
+     "u": "../../index.html#x39"
     }
-  ],
-  "quiz": [
+   ],
+   "covers": [
+    "开场"
+   ]
+  },
+  {
+   "scene": "hook",
+   "title": "一句话理解：可调整、可审计的取舍",
+   "covers": [
+    "§1"
+   ],
+   "points": [
+    "隐私协议运营是在保护合法隐私与让来源可解释之间做取舍。",
+    "关联集像只给白名单车辆开的专用通道。"
+   ],
+   "notes": [
+    "先给整章一句话：隐私协议的安全运营，是在保护合法用户隐私和让资金来源可被合理解释之间，做可调整、可审计的取舍。",
+    "三个术语：混币器把多人存款汇入一个池再由不同地址提取；屏蔽池用零知识证明隐藏金额与地址；关联集是第三方策展的合法来源子集。",
+    "停车场比喻有局限：真实协议的入口、出口、中继和前端是不同运营方，法律责任各不相同。"
+   ],
+   "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x39s16-a\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#8a8f99\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"120\" text-anchor=\"middle\" font-size=\"48\" font-weight=\"700\" fill=\"#e8e6df\">隐私 ⇄ 可解释：可调整、可审计</text><text x=\"960\" y=\"180\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">停车场比喻：进去很多车，出来不一定是原来那辆｜关联集像只给白名单车辆开的专用通道</text><line x1=\"660\" y1=\"210\" x2=\"1260\" y2=\"210\" stroke=\"#6b6f7a\" stroke-width=\"2\"/></g><g class=\"a2\"><rect x=\"110\" y=\"260\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"3\"/><text x=\"366.5\" y=\"347.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#58C4DD\">混币器</text><text x=\"366.5\" y=\"391.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">汇入同一池，异地提取</text></g><g class=\"a2\"><rect x=\"703\" y=\"260\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"3\"/><text x=\"959.5\" y=\"347.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#58C4DD\">屏蔽池</text><text x=\"959.5\" y=\"391.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">零知识证明藏金额与地址</text></g><g class=\"a2\"><rect x=\"1296\" y=\"260\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#83C167\" stroke-width=\"3\"/><text x=\"1552.5\" y=\"347.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#83C167\">关联集</text><text x=\"1552.5\" y=\"391.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">策展的合法来源子集</text></g><g class=\"a3\"><rect x=\"110\" y=\"710\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#83C167\" stroke-width=\"3\"/><text x=\"366.5\" y=\"797.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#83C167\">普通车主</text><text x=\"366.5\" y=\"841.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">得到隐私保护</text></g><g class=\"a3\"><rect x=\"703\" y=\"710\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#FC6255\" stroke-width=\"3\"/><text x=\"959.5\" y=\"797.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FC6255\">赃车</text><text x=\"959.5\" y=\"841.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">同样被“藏”进池</text></g><g class=\"a3\"><rect x=\"1296\" y=\"710\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#83C167\" stroke-width=\"3\"/><text x=\"1552.5\" y=\"797.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#83C167\">专用通道</text><text x=\"1552.5\" y=\"841.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">只给白名单车辆</text></g><g class=\"a4\"><rect x=\"160\" y=\"925\" width=\"1600\" height=\"70\" rx=\"12\" fill=\"#13261a\" stroke=\"#83C167\" stroke-width=\"2\"/><text x=\"960\" y=\"972\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#83C167\">比喻局限：入口、出口、中继、前端是不同运营方</text></g></svg>",
+   "sources": [
     {
-      "q": "隐私池来源标签与用户给出的工资说明相冲突时，能否只依一个事实断言违法？",
-      "a": "不能。应确认辖区规则和证据的适用性，按最小必要原则核验来源文件，记录标签的置信度与审查结论，并提供复核或申诉。"
-    },
-    {
-      "q": "为什么一个有效的关联集证明不能替代制裁筛查？",
-      "a": "它仅证明符合特定版本集合的成员条件。集合受策展规则与更新质量影响，不能给出法律结论，也不能取代机构必须履行的筛查。"
-    },
-    {
-      "q": "一条名单状态变化后，接收方和协议方应立即自动解除全部限制吗？",
-      "a": "不应。先由法务核验原文、适用对象和生效时间，再评估其他义务及现有案件，按版本更新控制，通知受影响用户并保留复核记录。"
+     "t": "X39 隐私协议与混币器",
+     "u": "../../index.html#x39"
     }
-  ]
+   ]
+  },
+  {
+   "scene": "mech",
+   "title": "四类机制与接收方可见信息",
+   "points": [
+    "四类机制：混币池、屏蔽池、默认隐私链、带关联集的隐私池。",
+    "关联集证明是证据，不是制裁筛查的替代。"
+   ],
+   "notes": [
+    "先把隐私协议分成四类，因为每一类对接收方暴露的信息不同。混币池还能看到存取两端的时间和金额，默认隐私链往往只剩入金和出金记录。",
+    "最右一列是各自的典型风险。尤其注意关联集隐私池：Privacy Pools 和 Railgun 的 Private Proof of Innocence 都依赖受信列表提供方，文档里自己也承认这是中心化点。"
+   ],
+   "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"120\" text-anchor=\"middle\" font-size=\"48\" font-weight=\"700\" fill=\"#e8e6df\">四类隐私机制：接收方能看见什么</text><text x=\"960\" y=\"180\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">切断关联的方式不同，暴露点也不同</text><line x1=\"660\" y1=\"210\" x2=\"1260\" y2=\"210\" stroke=\"#6b6f7a\" stroke-width=\"2\"/></g><g class=\"a2\"><rect x=\"110\" y=\"250\" width=\"400\" height=\"130\" rx=\"14\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"310.0\" y=\"325.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#58C4DD\">混币池</text></g><g class=\"a2\"><rect x=\"570\" y=\"250\" width=\"620\" height=\"130\" rx=\"14\" fill=\"#161a22\" stroke=\"#e8e6df\" stroke-width=\"2\"/><text x=\"880.0\" y=\"325.0\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#e8e6df\">存取两端 · 时间 · 金额</text></g><g class=\"a2\"><rect x=\"1250\" y=\"250\" width=\"560\" height=\"130\" rx=\"14\" fill=\"#211315\" stroke=\"#FC6255\" stroke-width=\"2\"/><text x=\"1530.0\" y=\"325.0\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#FC6255\">匿名集小 → 被关联</text></g><g class=\"a2\"><rect x=\"110\" y=\"420\" width=\"400\" height=\"130\" rx=\"14\" fill=\"#1b1626\" stroke=\"#B48EF0\" stroke-width=\"2\"/><text x=\"310.0\" y=\"495.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#B48EF0\">屏蔽池</text></g><g class=\"a2\"><rect x=\"570\" y=\"420\" width=\"620\" height=\"130\" rx=\"14\" fill=\"#161a22\" stroke=\"#e8e6df\" stroke-width=\"2\"/><text x=\"880.0\" y=\"495.0\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#e8e6df\">仅进池与出池两端</text></g><g class=\"a2\"><rect x=\"1250\" y=\"420\" width=\"560\" height=\"130\" rx=\"14\" fill=\"#211315\" stroke=\"#FC6255\" stroke-width=\"2\"/><text x=\"1530.0\" y=\"495.0\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#FC6255\">证明缺陷 → 无限铸造</text></g><g class=\"a3\"><rect x=\"110\" y=\"590\" width=\"400\" height=\"130\" rx=\"14\" fill=\"#22190f\" stroke=\"#FF9F43\" stroke-width=\"2\"/><text x=\"310.0\" y=\"665.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FF9F43\">默认隐私链</text></g><g class=\"a3\"><rect x=\"570\" y=\"590\" width=\"620\" height=\"130\" rx=\"14\" fill=\"#161a22\" stroke=\"#e8e6df\" stroke-width=\"2\"/><text x=\"880.0\" y=\"665.0\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#e8e6df\">通常只有入金出金记录</text></g><g class=\"a3\"><rect x=\"1250\" y=\"590\" width=\"560\" height=\"130\" rx=\"14\" fill=\"#211315\" stroke=\"#FC6255\" stroke-width=\"2\"/><text x=\"1530.0\" y=\"665.0\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#FC6255\">上币与监管</text></g><g class=\"a3\"><rect x=\"110\" y=\"760\" width=\"400\" height=\"130\" rx=\"14\" fill=\"#132015\" stroke=\"#83C167\" stroke-width=\"2\"/><text x=\"310.0\" y=\"835.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#83C167\">关联集隐私池</text></g><g class=\"a3\"><rect x=\"570\" y=\"760\" width=\"620\" height=\"130\" rx=\"14\" fill=\"#161a22\" stroke=\"#e8e6df\" stroke-width=\"2\"/><text x=\"880.0\" y=\"835.0\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#e8e6df\">提款可带关联集证明</text></g><g class=\"a3\"><rect x=\"1250\" y=\"760\" width=\"560\" height=\"130\" rx=\"14\" fill=\"#211315\" stroke=\"#FC6255\" stroke-width=\"2\"/><text x=\"1530.0\" y=\"835.0\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#FC6255\">策展人是受信第三方</text></g><g class=\"a4\"><text x=\"810\" y=\"960\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#FF9F43\">关联集 ≠ 合法：它是策展人的判断，不是法律结论</text></g></svg>",
+   "sources": [
+    {
+     "t": "X39 §3 机制分类",
+     "u": "../../index.html#x39"
+    }
+   ],
+   "covers": [
+    "§3"
+   ]
+  },
+  {
+   "scene": "mech",
+   "title": "信任边界：证明生成、治理、列表提供方",
+   "points": [
+    "最不可信的三处：证明生成、治理与升级、筛查列表提供方。",
+    "前端与中继最中心化，也最容易被点名追责。"
+   ],
+   "notes": [
+    "这张图把协议拆成用户侧、协议侧、接收方三块。橙色是三处最弱的信任边界。",
+    "如果证明由第三方服务生成，用户的私密输入就暴露给它；治理与升级决定谁能改池合约；列表提供方决定哪些存款算合法，本身就是单点信任。交易所站在最右边，只能看见提款地址那一端。"
+   ],
+   "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x39s04-b\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#58C4DD\"/></marker><marker id=\"x39s04-g\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#F0B90B\"/></marker><marker id=\"x39s04-o\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#FF9F43\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"120\" text-anchor=\"middle\" font-size=\"48\" font-weight=\"700\" fill=\"#e8e6df\">信任边界：三处最不可信的点</text><text x=\"960\" y=\"180\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">接收方只看到池的入口与出口</text><line x1=\"660\" y1=\"210\" x2=\"1260\" y2=\"210\" stroke=\"#6b6f7a\" stroke-width=\"2\"/></g><g class=\"a2\"><rect x=\"110\" y=\"280\" width=\"340\" height=\"150\" rx=\"14\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"280.0\" y=\"365.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#58C4DD\">钱包 / 前端</text></g><g class=\"a2\"><rect x=\"110\" y=\"500\" width=\"340\" height=\"150\" rx=\"14\" fill=\"#22190f\" stroke=\"#FF9F43\" stroke-width=\"2\"/><text x=\"280.0\" y=\"569.0\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#FF9F43\">证明生成</text><text x=\"280.0\" y=\"613.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">本地或服务</text></g><g class=\"a2\"><rect x=\"700\" y=\"380\" width=\"420\" height=\"170\" rx=\"14\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"910.0\" y=\"475.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#58C4DD\">池合约</text></g><g class=\"a3\"><rect x=\"700\" y=\"640\" width=\"420\" height=\"150\" rx=\"14\" fill=\"#22190f\" stroke=\"#FF9F43\" stroke-width=\"2\"/><text x=\"910.0\" y=\"725.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FF9F43\">治理与升级</text></g><g class=\"a3\"><rect x=\"700\" y=\"180\" width=\"420\" height=\"130\" rx=\"14\" fill=\"#22190f\" stroke=\"#FF9F43\" stroke-width=\"2\"/><text x=\"910.0\" y=\"255.0\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#FF9F43\">筛查列表提供方</text></g><g class=\"a2\"><rect x=\"1380\" y=\"280\" width=\"420\" height=\"150\" rx=\"14\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"1590.0\" y=\"365.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#58C4DD\">中继 / 提款</text></g><g class=\"a2\"><rect x=\"1380\" y=\"520\" width=\"420\" height=\"150\" rx=\"14\" fill=\"#211d10\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"1590.0\" y=\"589.0\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#F0B90B\">交易所 / 托管</text><text x=\"1590.0\" y=\"633.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">只见提款地址</text></g><path d=\"M 455 355 L 690 440\" stroke=\"#58C4DD\" stroke-width=\"4\" fill=\"none\" marker-end=\"url(#x39s04-b)\" pathLength=\"1\" class=\"adraw\"/><path d=\"M 455 575 L 690 500\" stroke=\"#FF9F43\" stroke-width=\"4\" fill=\"none\" marker-end=\"url(#x39s04-o)\" pathLength=\"1\" class=\"adraw\"/><path d=\"M 1125 440 L 1370 370\" stroke=\"#58C4DD\" stroke-width=\"4\" fill=\"none\" marker-end=\"url(#x39s04-b)\" pathLength=\"1\" class=\"adraw\"/><path d=\"M 1590 435 L 1590 510\" stroke=\"#F0B90B\" stroke-width=\"4\" fill=\"none\" marker-end=\"url(#x39s04-g)\" pathLength=\"1\" class=\"adraw\"/><path d=\"M 910 635 L 910 560\" stroke=\"#FF9F43\" stroke-width=\"4\" fill=\"none\" marker-end=\"url(#x39s04-o)\" pathLength=\"1\" class=\"a3\"/><path d=\"M 910 315 L 910 370\" stroke=\"#FF9F43\" stroke-width=\"4\" fill=\"none\" stroke-dasharray=\"10 8\" marker-end=\"url(#x39s04-o)\" pathLength=\"1\" class=\"a3\"/><g class=\"a4\"><text x=\"960\" y=\"900\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#FF9F43\">证明输入外泄 · 谁能改合约 · 谁定义“合法”</text><text x=\"960\" y=\"960\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">前端与中继最中心化，也最容易被点名追责；证明默认应在本地生成</text></g></svg>",
+   "sources": [
+    {
+     "t": "X39 §2.2 信任边界",
+     "u": "../../index.html#x39"
+    }
+   ],
+   "covers": [
+    "§2"
+   ]
+  },
+  {
+   "scene": "reg",
+   "title": "监管时间线：名单与规则会摆动",
+   "points": [
+    "OFAC 名单有增有删，接收方要自动同步并保留时间点。",
+    "提议不是规则，撤回也不等于可以不设政策。"
+   ],
+   "notes": [
+    "把监管事件排到一条线上，就能看出它不是单向收紧。OFAC 2022 年 5 月制裁 Blender.io，8 月制裁 Tornado Cash，2023 年 11 月制裁 Sinbad，而 Tornado Cash 在 2025 年 3 月又被撤销。",
+    "FinCEN 2023 年 10 月的混币提议，据报道 2026 年 10 月撤回，既有反洗钱义务不变。欧盟 AMLR 主要规则 2027 年 7 月 10 日起适用。所以名单同步要自动化，还要能回答“当时它在不在名单上”。"
+   ],
+   "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"120\" text-anchor=\"middle\" font-size=\"48\" font-weight=\"700\" fill=\"#e8e6df\">监管不是单向的：名单与规则会摆动</text><text x=\"960\" y=\"180\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">截至 2026 年公开资料 · 需法务复核</text><line x1=\"660\" y1=\"210\" x2=\"1260\" y2=\"210\" stroke=\"#6b6f7a\" stroke-width=\"2\"/></g><line x1=\"130\" y1=\"470\" x2=\"1790\" y2=\"470\" stroke=\"#6b6f7a\" stroke-width=\"4\"/><g class=\"a2\"><circle cx=\"200\" cy=\"470\" r=\"14\" fill=\"#FC6255\"/><text x=\"200\" y=\"390\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#FC6255\">2022-05</text><text x=\"200\" y=\"340\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">制裁 Blender</text></g><g class=\"a2\"><circle cx=\"430\" cy=\"470\" r=\"14\" fill=\"#FC6255\"/><text x=\"430\" y=\"560\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#FC6255\">2022-08</text><text x=\"430\" y=\"610\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">制裁 TC</text></g><g class=\"a3\"><circle cx=\"660\" cy=\"470\" r=\"14\" fill=\"#FF9F43\"/><text x=\"660\" y=\"390\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#FF9F43\">2023-10</text><text x=\"660\" y=\"340\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">FinCEN 提议</text></g><g class=\"a3\"><circle cx=\"890\" cy=\"470\" r=\"14\" fill=\"#FC6255\"/><text x=\"890\" y=\"560\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#FC6255\">2023-11</text><text x=\"890\" y=\"610\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">制裁 Sinbad</text></g><g class=\"a4\"><circle cx=\"1120\" cy=\"470\" r=\"14\" fill=\"#83C167\"/><text x=\"1120\" y=\"390\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#83C167\">2025-03</text><text x=\"1120\" y=\"340\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">TC 撤销</text></g><g class=\"a4\"><circle cx=\"1380\" cy=\"470\" r=\"14\" fill=\"#83C167\"/><text x=\"1380\" y=\"560\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#83C167\">2026-10</text><text x=\"1380\" y=\"610\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">提议撤回</text></g><g class=\"apop\"><circle cx=\"1660\" cy=\"470\" r=\"14\" fill=\"#B48EF0\"/><text x=\"1660\" y=\"390\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#B48EF0\">2027-07-10</text><text x=\"1660\" y=\"340\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">AMLR 适用</text></g><g class=\"a4\"><text x=\"960\" y=\"800\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#FF9F43\">接收方：名单自动同步 · 记录“当时是否在名单上”</text><text x=\"960\" y=\"860\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">提议 ≠ 规则；撤回 ≠ 不需要政策</text></g></svg>",
+   "sources": [
+    {
+     "t": "X39 §3.1 监管版图",
+     "u": "../../index.html#x39"
+    },
+    {
+     "t": "X39 §8 案例 4–5",
+     "u": "../../index.html#x39/s-8"
+    }
+   ],
+   "covers": [
+    "§3.1",
+    "§8"
+   ]
+  },
+  {
+   "scene": "reg",
+   "title": "运营方边界与案例 3：Samourai",
+   "points": [
+    "控制权越强的层，运营方越需要成文立场。",
+    "Samourai 两名创办人 2025-11 被判 5 年与 4 年，各罚 25 万美元，上缴约 637 万美元。"
+   ],
+   "notes": [
+    "运营方常说“代码不可变，我们控制不了”，技术上也许对，但前端和中继是完全可控的，可升级合约和治理也有人持权限。",
+    "美国司法部公开信息显示，Samourai 两名创办人 2025 年 7 月认罪，11 月分别被判 5 年和 4 年，各罚 25 万美元，并上缴约 637 万美元，检方强调他们没有 KYC 和反洗钱计划。这是单个案件，各辖区不同，但足以说明不托管资产不等于没有暴露。"
+   ],
+   "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"120\" text-anchor=\"middle\" font-size=\"48\" font-weight=\"700\" fill=\"#e8e6df\">“代码不可变”不是可靠的免责假设</text><text x=\"960\" y=\"180\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">运营方逐层看控制权</text><line x1=\"660\" y1=\"210\" x2=\"1260\" y2=\"210\" stroke=\"#6b6f7a\" stroke-width=\"2\"/></g><g class=\"a2\"><rect x=\"110\" y=\"240\" width=\"700\" height=\"120\" rx=\"14\" fill=\"#132015\" stroke=\"#83C167\" stroke-width=\"2\"/><text x=\"460.0\" y=\"310.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#83C167\">不可变池合约 · 通常不能改</text></g><g class=\"a2\"><rect x=\"110\" y=\"390\" width=\"700\" height=\"120\" rx=\"14\" fill=\"#22190f\" stroke=\"#FF9F43\" stroke-width=\"2\"/><text x=\"460.0\" y=\"460.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FF9F43\">可升级合约 · 有人持权限</text></g><g class=\"a3\"><rect x=\"110\" y=\"540\" width=\"700\" height=\"120\" rx=\"14\" fill=\"#211315\" stroke=\"#FC6255\" stroke-width=\"2\"/><text x=\"460.0\" y=\"610.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FC6255\">前端 / 中继 · 完全可控</text></g><g class=\"a3\"><rect x=\"110\" y=\"690\" width=\"700\" height=\"120\" rx=\"14\" fill=\"#22190f\" stroke=\"#FF9F43\" stroke-width=\"2\"/><text x=\"460.0\" y=\"760.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FF9F43\">治理 · 受投票约束</text></g><g class=\"a4\"><rect x=\"960\" y=\"240\" width=\"850\" height=\"420\" rx=\"14\" fill=\"#211315\" stroke=\"#FC6255\" stroke-width=\"2\"/><text x=\"1385\" y=\"310\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#FC6255\">案例 3：Samourai（2025）</text><text x=\"1385\" y=\"380\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">2025-07 认罪 · 2025-11 判决</text><text x=\"1385\" y=\"450\" text-anchor=\"middle\" font-size=\"30\" fill=\"#e8e6df\">监禁 5 年 + 4 年</text><text x=\"1385\" y=\"520\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#F0B90B\">罚款 25 万 × 2 = 50 万美元</text><text x=\"1385\" y=\"590\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#F0B90B\">上缴约 637 万美元</text></g><g class=\"apop\"><text x=\"960\" y=\"800\" text-anchor=\"middle\" font-size=\"34\" font-weight=\"700\" fill=\"#FF9F43\">不托管资产 ≠ 没有监管暴露</text><text x=\"960\" y=\"860\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">上线前取得书面法律意见 · 写明适用范围与复核日期</text></g></svg>",
+   "sources": [
+    {
+     "t": "X39 §3.2 / §8 案例 3",
+     "u": "../../index.html#x39/s-8"
+    }
+   ],
+   "covers": [
+    "§3.2",
+    "§8"
+   ]
+  },
+  {
+   "scene": "ctrl",
+   "title": "控制清单：PRV-1 至 PRV-14",
+   "covers": [
+    "§4"
+   ],
+   "points": [
+    "A 是协议运营方 7 项，B 是接收方 6 项，PRV-14 法规监测两边共担。",
+    "每项控制都配一个可执行的验证方法。"
+   ],
+   "notes": [
+    "控制清单前缀 PRV，按对象分两列。协议运营方这边，P0 是审计、池总量不变式、治理哈希、立场成文和前端域名防护；P1 是视图密钥管理和应急暂停预案。",
+    "接收方这边，P0 是分级表、入口出口打标、制裁与被盗币实时筛查；P1 是来源证明流程、上币政策和决策留痕。",
+    "最后的 PRV-14 每月一次覆盖制裁、起诉、判决与新规，两边都要做。"
+   ],
+   "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x39s17-a\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#8a8f99\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"120\" text-anchor=\"middle\" font-size=\"48\" font-weight=\"700\" fill=\"#e8e6df\">PRV 控制矩阵：A 运营方 · B 接收方</text><text x=\"960\" y=\"180\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">每项都要回答：防什么、怎么验证｜每项控制都配一个可执行的验证方法</text><line x1=\"660\" y1=\"210\" x2=\"1260\" y2=\"210\" stroke=\"#6b6f7a\" stroke-width=\"2\"/></g><g class=\"a2\"><rect x=\"110\" y=\"260\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"3\"/><text x=\"366.5\" y=\"347.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#58C4DD\">A · P0</text><text x=\"366.5\" y=\"391.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">PRV-1 审计 · 2 不变式</text></g><g class=\"a2\"><rect x=\"703\" y=\"260\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"3\"/><text x=\"959.5\" y=\"347.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#58C4DD\">A · P0</text><text x=\"959.5\" y=\"391.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">3 治理哈希 · 4 立场 · 5 前端</text></g><g class=\"a2\"><rect x=\"1296\" y=\"260\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#B48EF0\" stroke-width=\"3\"/><text x=\"1552.5\" y=\"347.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#B48EF0\">A · P1</text><text x=\"1552.5\" y=\"391.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">6 视图密钥 · 7 暂停预案</text></g><g class=\"a3\"><rect x=\"110\" y=\"710\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#F0B90B\" stroke-width=\"3\"/><text x=\"366.5\" y=\"797.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#F0B90B\">B · P0</text><text x=\"366.5\" y=\"841.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">8 分级表 · 9 打标 · 10 筛查</text></g><g class=\"a3\"><rect x=\"703\" y=\"710\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#F0B90B\" stroke-width=\"3\"/><text x=\"959.5\" y=\"797.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#F0B90B\">B · P1</text><text x=\"959.5\" y=\"841.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">11 来源证明 · 12 上币政策</text></g><g class=\"a3\"><rect x=\"1296\" y=\"710\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#FF9F43\" stroke-width=\"3\"/><text x=\"1552.5\" y=\"797.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FF9F43\">A+B · P1</text><text x=\"1552.5\" y=\"841.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">13 留痕 · 14 法规月检</text></g><g class=\"a4\"><rect x=\"160\" y=\"925\" width=\"1600\" height=\"70\" rx=\"12\" fill=\"#13261a\" stroke=\"#83C167\" stroke-width=\"2\"/><text x=\"960\" y=\"972\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#83C167\">验证示例：注入超额提款，看告警与暂停</text></g></svg>",
+   "sources": [
+    {
+     "t": "X39 隐私协议与混币器",
+     "u": "../../index.html#x39"
+    }
+   ]
+  },
+  {
+   "scene": "ctrl",
+   "title": "分级落地：最小可行 → 标准 → 成熟",
+   "covers": [
+    "§5"
+   ],
+   "points": [
+    "先做最小可行：审计、池总量监控、制裁实时筛查、分级表。",
+    "人力与周期均为示例，按机构规模调整。"
+   ],
+   "notes": [
+    "分级落地给出三档。最小可行档，运营方做审计、池总量监控、前端域名防护和立场文档；接收方做制裁地址实时筛查、隐私协议分级表和人工复核，约一名工程师加一名合规、一个月。",
+    "标准档加时间锁与提案哈希复核、暂停演练、可选披露，接收方加入口出口打标、分层策略、来源证明与申诉，两到三人一个季度。",
+    "成熟档是持续形式化验证、多提供方关联集、多供应商交叉和每季度推演。"
+   ],
+   "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x39s18-a\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#8a8f99\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"120\" text-anchor=\"middle\" font-size=\"48\" font-weight=\"700\" fill=\"#e8e6df\">三档落地（人力与周期为示例）</text><text x=\"960\" y=\"180\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">左：协议运营方　右：接收方｜人力与周期均为示例，按机构规模调整</text><line x1=\"660\" y1=\"210\" x2=\"1260\" y2=\"210\" stroke=\"#6b6f7a\" stroke-width=\"2\"/></g><g class=\"a2\"><rect x=\"110\" y=\"260\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"3\"/><text x=\"366.5\" y=\"347.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#58C4DD\">最小可行</text><text x=\"366.5\" y=\"391.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">审计+池总量监控+立场</text></g><path d=\"M 629 355.0 L 695 355.0\" stroke=\"#8a8f99\" stroke-width=\"4\" fill=\"none\" marker-end=\"url(#x39s18-a)\" pathLength=\"1\" class=\"adraw\"/><g class=\"a2\"><rect x=\"703\" y=\"260\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"3\"/><text x=\"959.5\" y=\"347.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#58C4DD\">标准</text><text x=\"959.5\" y=\"391.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">时间锁+哈希复核+暂停演练</text></g><path d=\"M 1222 355.0 L 1288 355.0\" stroke=\"#8a8f99\" stroke-width=\"4\" fill=\"none\" marker-end=\"url(#x39s18-a)\" pathLength=\"1\" class=\"adraw\"/><g class=\"a2\"><rect x=\"1296\" y=\"260\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"3\"/><text x=\"1552.5\" y=\"347.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#58C4DD\">成熟</text><text x=\"1552.5\" y=\"391.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">形式化验证+多提供方</text></g><g class=\"a3\"><rect x=\"110\" y=\"710\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#F0B90B\" stroke-width=\"3\"/><text x=\"366.5\" y=\"797.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#F0B90B\">1 工程+1 合规</text><text x=\"366.5\" y=\"841.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">制裁筛查+分级表·约 1 月</text></g><path d=\"M 629 805.0 L 695 805.0\" stroke=\"#8a8f99\" stroke-width=\"4\" fill=\"none\" marker-end=\"url(#x39s18-a)\" pathLength=\"1\" class=\"adraw\"/><g class=\"a3\"><rect x=\"703\" y=\"710\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#F0B90B\" stroke-width=\"3\"/><text x=\"959.5\" y=\"797.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#F0B90B\">2–3 人</text><text x=\"959.5\" y=\"841.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">打标+分层+申诉·约 1 季</text></g><path d=\"M 1222 805.0 L 1288 805.0\" stroke=\"#8a8f99\" stroke-width=\"4\" fill=\"none\" marker-end=\"url(#x39s18-a)\" pathLength=\"1\" class=\"adraw\"/><g class=\"a3\"><rect x=\"1296\" y=\"710\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#F0B90B\" stroke-width=\"3\"/><text x=\"1552.5\" y=\"797.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#F0B90B\">4 人以上</text><text x=\"1552.5\" y=\"841.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">多供应商交叉·持续</text></g><g class=\"a4\"><rect x=\"160\" y=\"925\" width=\"1600\" height=\"70\" rx=\"12\" fill=\"#13261a\" stroke=\"#83C167\" stroke-width=\"2\"/><text x=\"960\" y=\"972\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#83C167\">先保住 P0，再逐档加控制</text></g></svg>",
+   "sources": [
+    {
+     "t": "X39 隐私协议与混币器",
+     "u": "../../index.html#x39"
+    }
+   ]
+  },
+  {
+   "scene": "tiers",
+   "title": "接收方分层策略：T0–T3",
+   "points": [
+    "T0 拒收上报，T1 暂缓人工复核，T2 限额观察，T3 放行。",
+    "高风险用户整体升一档；每次决定记录规则版本。"
+   ],
+   "notes": [
+    "这是 6.1 节策略模板画成的门。链分析给出两个信号：是否命中制裁或被盗币名单，以及隐私协议出现在上游第几跳。",
+    "跳数越少越可疑，但多跳本身是推断，结论里要标明。T0 不经人工直接处理，T1 一定进人工复核，T2 带限额和观察期入账。所有阈值都是示例，要由合规部门按风险偏好重设。"
+   ],
+   "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x39s09-g\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#F0B90B\"/></marker><marker id=\"x39s09-gr\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#83C167\"/></marker><marker id=\"x39s09-o\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#FF9F43\"/></marker><marker id=\"x39s09-r\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#FC6255\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"120\" text-anchor=\"middle\" font-size=\"48\" font-weight=\"700\" fill=\"#e8e6df\">接收方分层：T0 到 T3</text><text x=\"960\" y=\"180\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">示例策略 · 阈值由本机构合规调整</text><line x1=\"660\" y1=\"210\" x2=\"1260\" y2=\"210\" stroke=\"#6b6f7a\" stroke-width=\"2\"/></g><g class=\"a2\"><rect x=\"110\" y=\"420\" width=\"300\" height=\"200\" rx=\"14\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"260.0\" y=\"514.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#58C4DD\">链分析</text><text x=\"260.0\" y=\"558.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">筛查 + 跳数</text></g><g class=\"a2\"><rect x=\"560\" y=\"230\" width=\"560\" height=\"130\" rx=\"14\" fill=\"#211315\" stroke=\"#FC6255\" stroke-width=\"2\"/><text x=\"840.0\" y=\"289.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FC6255\">T0 禁止</text><text x=\"840.0\" y=\"333.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">制裁 / 被盗币 / 辖区禁止</text></g><g class=\"a2\"><rect x=\"1240\" y=\"230\" width=\"570\" height=\"130\" rx=\"14\" fill=\"#211315\" stroke=\"#FC6255\" stroke-width=\"2\"/><text x=\"1525.0\" y=\"305.0\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#FC6255\">拒收并上报</text></g><path d=\"M 415 520 L 550 295\" stroke=\"#FC6255\" stroke-width=\"4\" fill=\"none\" marker-end=\"url(#x39s09-r)\" pathLength=\"1\" class=\"adraw\"/><g class=\"a3\"><rect x=\"560\" y=\"400\" width=\"560\" height=\"130\" rx=\"14\" fill=\"#22190f\" stroke=\"#FF9F43\" stroke-width=\"2\"/><text x=\"840.0\" y=\"459.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FF9F43\">T1 受限</text><text x=\"840.0\" y=\"503.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">隐私池 ≤ 2 跳</text></g><g class=\"a3\"><rect x=\"1240\" y=\"400\" width=\"570\" height=\"130\" rx=\"14\" fill=\"#22190f\" stroke=\"#FF9F43\" stroke-width=\"2\"/><text x=\"1525.0\" y=\"475.0\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#FF9F43\">暂缓 · 人工复核 48h</text></g><path d=\"M 415 520 L 550 465\" stroke=\"#FF9F43\" stroke-width=\"4\" fill=\"none\" marker-end=\"url(#x39s09-o)\" pathLength=\"1\" class=\"adraw\"/><g class=\"a3\"><rect x=\"560\" y=\"570\" width=\"560\" height=\"130\" rx=\"14\" fill=\"#211d10\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"840.0\" y=\"629.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#F0B90B\">T2 监控</text><text x=\"840.0\" y=\"673.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">隐私池 ≤ 5 跳</text></g><g class=\"a3\"><rect x=\"1240\" y=\"570\" width=\"570\" height=\"130\" rx=\"14\" fill=\"#211d10\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"1525.0\" y=\"645.0\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#F0B90B\">限额 + 观察 30 天</text></g><path d=\"M 415 520 L 550 635\" stroke=\"#F0B90B\" stroke-width=\"4\" fill=\"none\" marker-end=\"url(#x39s09-g)\" pathLength=\"1\" class=\"adraw\"/><g class=\"a4\"><rect x=\"560\" y=\"740\" width=\"560\" height=\"130\" rx=\"14\" fill=\"#132015\" stroke=\"#83C167\" stroke-width=\"2\"/><text x=\"840.0\" y=\"799.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#83C167\">T3 正常</text><text x=\"840.0\" y=\"843.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">无相关暴露</text></g><g class=\"a4\"><rect x=\"1240\" y=\"740\" width=\"570\" height=\"130\" rx=\"14\" fill=\"#132015\" stroke=\"#83C167\" stroke-width=\"2\"/><text x=\"1525.0\" y=\"815.0\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#83C167\">放行</text></g><path d=\"M 415 520 L 550 805\" stroke=\"#83C167\" stroke-width=\"4\" fill=\"none\" marker-end=\"url(#x39s09-gr)\" pathLength=\"1\" class=\"adraw\"/><g class=\"apop\"><text x=\"960\" y=\"960\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FF9F43\">用户风险评级高 → 升一档 · 每次决定记录规则版本</text></g></svg>",
+   "sources": [
+    {
+     "t": "X39 §6.1 分层策略",
+     "u": "../../index.html#x39"
+    }
+   ],
+   "covers": [
+    "§6",
+    "§6.1"
+   ]
+  },
+  {
+   "scene": "tiers",
+   "title": "计算：本案归入哪一档",
+   "points": [
+    "本案上游第 2 跳是隐私池，2 ≤ 2，落在 T1。",
+    "T2 示例限额 10000 美元/天，30 天观察期最多 300000 美元。"
+   ],
+   "notes": [
+    "把开场那笔 50 ETH 代进策略。隐私池在上游第二跳，满足“两跳以内”，所以归 T1：暂缓入账，48 小时内复核给结论，SLA 达成率目标 95% 以上。",
+    "如果隐私池在第四跳，就落到 T2，按示例每天 10000 美元限额、观察 30 天，最多累计 30 万美元。用户风险评级高时整体升一档。这些数字都是模板示例，不是推荐值。"
+   ],
+   "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x39s10-g\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#F0B90B\"/></marker><marker id=\"x39s10-o\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#FF9F43\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"120\" text-anchor=\"middle\" font-size=\"48\" font-weight=\"700\" fill=\"#e8e6df\">计算：把跳数与额度算成档位</text><text x=\"960\" y=\"180\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">策略为示例 · 2026-11 版本</text><line x1=\"660\" y1=\"210\" x2=\"1260\" y2=\"210\" stroke=\"#6b6f7a\" stroke-width=\"2\"/></g><g class=\"a2\"><rect x=\"110\" y=\"260\" width=\"520\" height=\"150\" rx=\"14\" fill=\"#22190f\" stroke=\"#FF9F43\" stroke-width=\"2\"/><text x=\"370.0\" y=\"329.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FF9F43\">本案 hops = 2</text><text x=\"370.0\" y=\"373.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">2 ≤ 2 → T1</text></g><g class=\"a3\"><rect x=\"110\" y=\"470\" width=\"520\" height=\"150\" rx=\"14\" fill=\"#211d10\" stroke=\"#F0B90B\" stroke-width=\"2\"/><text x=\"370.0\" y=\"539.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#F0B90B\">另一笔 hops = 4</text><text x=\"370.0\" y=\"583.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">2 &lt; 4 ≤ 5 → T2</text></g><g class=\"a4\"><rect x=\"110\" y=\"680\" width=\"520\" height=\"150\" rx=\"14\" fill=\"#211315\" stroke=\"#FC6255\" stroke-width=\"2\"/><text x=\"370.0\" y=\"749.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FC6255\">高风险用户</text><text x=\"370.0\" y=\"793.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">T2 + 1 档 = T1</text></g><path d=\"M 635 335 L 800 335\" stroke=\"#FF9F43\" stroke-width=\"4\" fill=\"none\" marker-end=\"url(#x39s10-o)\" pathLength=\"1\" class=\"adraw\"/><path d=\"M 635 545 L 800 545\" stroke=\"#F0B90B\" stroke-width=\"4\" fill=\"none\" marker-end=\"url(#x39s10-g)\" pathLength=\"1\" class=\"a3\"/><g class=\"a2\"><text x=\"820\" y=\"320\" text-anchor=\"start\" font-size=\"30\" font-weight=\"700\" fill=\"#FF9F43\">T1：48 小时内给结论</text><text x=\"820\" y=\"370\" text-anchor=\"start\" font-size=\"28\" fill=\"#e8e6df\">SLA 达成率 ≥ 95%</text></g><g class=\"a3\"><text x=\"820\" y=\"530\" text-anchor=\"start\" font-size=\"30\" font-weight=\"700\" fill=\"#F0B90B\">T2：10000 美元/天 × 30 天</text><text x=\"820\" y=\"580\" text-anchor=\"start\" font-size=\"28\" fill=\"#e8e6df\">观察期累计上限 = 300000 美元</text></g><g class=\"a4\"><text x=\"960\" y=\"940\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FF9F43\">跳数是推断 → 结论里标“推断”与规则版本</text></g></svg>",
+   "sources": [
+    {
+     "t": "X39 §6.1 / §7 指标",
+     "u": "../../index.html#x39"
+    }
+   ],
+   "calc": true,
+   "covers": [
+    "§6.1"
+   ]
+  },
+  {
+   "scene": "tiers",
+   "title": "入口出口监控：多跳暴露查询",
+   "covers": [
+    "§6.3"
+   ],
+   "points": [
+    "对 2 跳内出现隐私协议的 KYC 充值打标，按金额排序复核。",
+    "标签来源、更新频率和已知误差必须写进文档。"
+   ],
+   "notes": [
+    "这一页把 6.3 的查询画成管道：近 7 天的充值，关联地址暴露表，只留标签类型是隐私协议、跳数不超过 2 的记录，再按美元金额降序交给复核员。",
+    "地址暴露表是链分析供应商或自建数据的物化结果，它本身是推断，所以文档要写明标签来源、更新频率和已知误差，跳数结论也要标为推断。"
+   ],
+   "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x39s19-a\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#8a8f99\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"120\" text-anchor=\"middle\" font-size=\"48\" font-weight=\"700\" fill=\"#e8e6df\">入口出口监控：充值 ⋈ 地址暴露</text><text x=\"960\" y=\"180\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">示例查询：近 7 天 · 已 KYC 用户｜标签来源、更新频率和已知误差必须写进文档</text><line x1=\"660\" y1=\"210\" x2=\"1260\" y2=\"210\" stroke=\"#6b6f7a\" stroke-width=\"2\"/></g><g class=\"a2\"><rect x=\"110\" y=\"260\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"3\"/><text x=\"366.5\" y=\"347.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#58C4DD\">deposits</text><text x=\"366.5\" y=\"391.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">近 7 天充值</text></g><path d=\"M 629 355.0 L 695 355.0\" stroke=\"#8a8f99\" stroke-width=\"4\" fill=\"none\" marker-end=\"url(#x39s19-a)\" pathLength=\"1\" class=\"adraw\"/><g class=\"a2\"><rect x=\"703\" y=\"260\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"3\"/><text x=\"959.5\" y=\"347.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#58C4DD\">JOIN exposure</text><text x=\"959.5\" y=\"391.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">按来源地址关联</text></g><path d=\"M 1222 355.0 L 1288 355.0\" stroke=\"#8a8f99\" stroke-width=\"4\" fill=\"none\" marker-end=\"url(#x39s19-a)\" pathLength=\"1\" class=\"adraw\"/><g class=\"a2\"><rect x=\"1296\" y=\"260\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#FF9F43\" stroke-width=\"3\"/><text x=\"1552.5\" y=\"347.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FF9F43\">过滤</text><text x=\"1552.5\" y=\"391.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">privacy_protocol · hops ≤ 2</text></g><g class=\"a3\"><rect x=\"110\" y=\"710\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#F0B90B\" stroke-width=\"3\"/><text x=\"366.5\" y=\"797.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#F0B90B\">排序</text><text x=\"366.5\" y=\"841.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">amount_usd 降序</text></g><path d=\"M 629 805.0 L 695 805.0\" stroke=\"#8a8f99\" stroke-width=\"4\" fill=\"none\" marker-end=\"url(#x39s19-a)\" pathLength=\"1\" class=\"adraw\"/><g class=\"a3\"><rect x=\"703\" y=\"710\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#83C167\" stroke-width=\"3\"/><text x=\"959.5\" y=\"797.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#83C167\">复核队列</text><text x=\"959.5\" y=\"841.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">按分级触发动作</text></g><path d=\"M 1222 805.0 L 1288 805.0\" stroke=\"#8a8f99\" stroke-width=\"4\" fill=\"none\" marker-end=\"url(#x39s19-a)\" pathLength=\"1\" class=\"adraw\"/><g class=\"a3\"><rect x=\"1296\" y=\"710\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#B48EF0\" stroke-width=\"3\"/><text x=\"1552.5\" y=\"797.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#B48EF0\">文档</text><text x=\"1552.5\" y=\"841.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">标签来源·频率·误差</text></g><g class=\"a4\"><rect x=\"160\" y=\"925\" width=\"1600\" height=\"70\" rx=\"12\" fill=\"#13261a\" stroke=\"#83C167\" stroke-width=\"2\"/><text x=\"960\" y=\"972\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#83C167\">多跳是推断：标签附置信度，人工复核才定论</text></g></svg>",
+   "sources": [
+    {
+     "t": "X39 隐私协议与混币器",
+     "u": "../../index.html#x39"
+    }
+   ]
+  },
+  {
+   "scene": "case",
+   "title": "T1 案件状态机",
+   "points": [
+    "暂缓 → 待材料 → 复核中 → 放行或升级法务。",
+    "超时拒收前必须通知与二次提醒；拒收后必须有申诉入口。"
+   ],
+   "notes": [
+    "T1 不是一个按钮，而是一个案件。开案后进入待材料，收到材料进入复核，材料充分就放行，存疑或高风险升级到法务。",
+    "两个容易被省掉的细节：超时未提交要有通知和二次提醒，不能静默拒收；拒收以后一定要有申诉路径，申诉成立仍能回到放行。每个状态都要写明谁负责、还剩多少时间。"
+   ],
+   "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x39s11-b\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#58C4DD\"/></marker><marker id=\"x39s11-gr\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#83C167\"/></marker><marker id=\"x39s11-o\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#FF9F43\"/></marker><marker id=\"x39s11-p\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#B48EF0\"/></marker><marker id=\"x39s11-r\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#FC6255\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"120\" text-anchor=\"middle\" font-size=\"48\" font-weight=\"700\" fill=\"#e8e6df\">T1 案件状态机：暂缓不是终点</text><text x=\"960\" y=\"180\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">每个状态都写明责任人、时限与下一步</text><line x1=\"660\" y1=\"210\" x2=\"1260\" y2=\"210\" stroke=\"#6b6f7a\" stroke-width=\"2\"/></g><g class=\"a2\"><rect x=\"160\" y=\"300\" width=\"300\" height=\"110\" rx=\"14\" fill=\"#22190f\" stroke=\"#FF9F43\" stroke-width=\"2\"/><text x=\"310.0\" y=\"365.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FF9F43\">暂缓</text></g><g class=\"a2\"><rect x=\"560\" y=\"300\" width=\"300\" height=\"110\" rx=\"14\" fill=\"#22190f\" stroke=\"#FF9F43\" stroke-width=\"2\"/><text x=\"710.0\" y=\"365.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FF9F43\">待材料</text></g><g class=\"a2\"><rect x=\"960\" y=\"300\" width=\"300\" height=\"110\" rx=\"14\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"1110.0\" y=\"365.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#58C4DD\">复核中</text></g><g class=\"a3\"><rect x=\"1460\" y=\"300\" width=\"300\" height=\"110\" rx=\"14\" fill=\"#132015\" stroke=\"#83C167\" stroke-width=\"2\"/><text x=\"1610.0\" y=\"365.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#83C167\">放行</text></g><g class=\"a3\"><rect x=\"960\" y=\"560\" width=\"300\" height=\"110\" rx=\"14\" fill=\"#1b1626\" stroke=\"#B48EF0\" stroke-width=\"2\"/><text x=\"1110.0\" y=\"625.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#B48EF0\">升级法务</text></g><g class=\"a3\"><rect x=\"560\" y=\"560\" width=\"300\" height=\"110\" rx=\"14\" fill=\"#211315\" stroke=\"#FC6255\" stroke-width=\"2\"/><text x=\"710.0\" y=\"625.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FC6255\">拒收</text></g><g class=\"a4\"><rect x=\"560\" y=\"800\" width=\"300\" height=\"110\" rx=\"14\" fill=\"#1b1626\" stroke=\"#B48EF0\" stroke-width=\"2\"/><text x=\"710.0\" y=\"865.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#B48EF0\">申诉中</text></g><path d=\"M 465 355 L 550 355\" stroke=\"#FF9F43\" stroke-width=\"4\" fill=\"none\" marker-end=\"url(#x39s11-o)\" pathLength=\"1\" class=\"adraw\"/><path d=\"M 865 355 L 950 355\" stroke=\"#58C4DD\" stroke-width=\"4\" fill=\"none\" marker-end=\"url(#x39s11-b)\" pathLength=\"1\" class=\"adraw\"/><path d=\"M 1265 355 L 1450 355\" stroke=\"#83C167\" stroke-width=\"4\" fill=\"none\" marker-end=\"url(#x39s11-gr)\" pathLength=\"1\" class=\"a3\"/><path d=\"M 1110 415 L 1110 550\" stroke=\"#B48EF0\" stroke-width=\"4\" fill=\"none\" marker-end=\"url(#x39s11-p)\" pathLength=\"1\" class=\"a3\"/><path d=\"M 710 415 L 710 550\" stroke=\"#FC6255\" stroke-width=\"4\" fill=\"none\" marker-end=\"url(#x39s11-r)\" pathLength=\"1\" class=\"a3\"/><path d=\"M 710 675 L 710 790\" stroke=\"#B48EF0\" stroke-width=\"4\" fill=\"none\" marker-end=\"url(#x39s11-p)\" pathLength=\"1\" class=\"a4\"/><g class=\"a3\"><text x=\"400\" y=\"500\" text-anchor=\"middle\" font-size=\"26\" fill=\"#FC6255\">超时未提交</text><text x=\"400\" y=\"540\" text-anchor=\"middle\" font-size=\"26\" fill=\"#FC6255\">须先通知与提醒</text></g><g class=\"a4\"><text x=\"1350\" y=\"860\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#FF9F43\">超时前二次提醒 · 不静默拒收</text><text x=\"1610\" y=\"520\" text-anchor=\"middle\" font-size=\"26\" fill=\"#83C167\">材料充分 → 放行</text><text x=\"1350\" y=\"640\" text-anchor=\"middle\" font-size=\"26\" fill=\"#B48EF0\">存疑或高风险</text><text x=\"1350\" y=\"700\" text-anchor=\"middle\" font-size=\"26\" fill=\"#B48EF0\">法务批准 / 裁定</text><text x=\"1210\" y=\"980\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">申诉成立 → 放行；维持 → 拒收</text><text x=\"1610\" y=\"470\" text-anchor=\"middle\" font-size=\"26\" fill=\"#8a8f99\">收到材料后 48 小时内给结论</text></g></svg>",
+   "sources": [
+    {
+     "t": "X39 §6.2 状态机",
+     "u": "../../index.html#x39"
+    }
+   ],
+   "covers": [
+    "§6.2"
+   ]
+  },
+  {
+   "scene": "case",
+   "title": "计算：规则回放的召回与精确",
+   "points": [
+    "召回 = TP ÷ (TP + FN)；精确 = TP ÷ (TP + FP)。",
+    "T0 召回要接近 100%，T1 误报用复核工作量衡量。"
+   ],
+   "notes": [
+    "规则上线前要用已标注的历史案例回放，章节建议先拿 10 到 20 个起步。这里的数字是示例：T0 真值 20 笔漏了 1 笔，召回 95%，对 T0 来说这还不够。",
+    "T1 那边 20 笔预测里有 5 笔误报，精确 75%，代价是 5 份人工复核和用户体验。漏报和误报代价不同，所以两档不要共用一个阈值。"
+   ],
+   "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"120\" text-anchor=\"middle\" font-size=\"48\" font-weight=\"700\" fill=\"#e8e6df\">计算：用标注数据回放召回与误报</text><text x=\"960\" y=\"180\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">示例数字 · 10–20 个历史案例起步</text><line x1=\"660\" y1=\"210\" x2=\"1260\" y2=\"210\" stroke=\"#6b6f7a\" stroke-width=\"2\"/></g><g class=\"a2\"><rect x=\"160\" y=\"260\" width=\"760\" height=\"80\" fill=\"#83C167\"/><rect x=\"920\" y=\"260\" width=\"40\" height=\"80\" fill=\"#FC6255\"/><text x=\"170\" y=\"250\" text-anchor=\"start\" font-size=\"28\" fill=\"#e8e6df\">T0 真值 20 笔（示例）：命中 19 · 漏 1</text></g><g class=\"a3\"><text x=\"1100\" y=\"300\" text-anchor=\"start\" font-size=\"34\" font-weight=\"700\" fill=\"#83C167\">召回 = 19 ÷ 20 = 95%</text><text x=\"1100\" y=\"350\" text-anchor=\"start\" font-size=\"28\" fill=\"#FC6255\">T0 要求接近 100%</text></g><g class=\"a3\"><rect x=\"160\" y=\"500\" width=\"600\" height=\"80\" fill=\"#FF9F43\"/><rect x=\"760\" y=\"500\" width=\"200\" height=\"80\" fill=\"#6b6f7a\"/><text x=\"170\" y=\"490\" text-anchor=\"start\" font-size=\"28\" fill=\"#e8e6df\">T1 预测 20 笔（示例）：真 15 · 误报 5</text></g><g class=\"a4\"><text x=\"1100\" y=\"540\" text-anchor=\"start\" font-size=\"34\" font-weight=\"700\" fill=\"#FF9F43\">精确 = 15 ÷ 20 = 75%</text><text x=\"1100\" y=\"590\" text-anchor=\"start\" font-size=\"28\" fill=\"#e8e6df\">误报 5 笔 = 复核工时</text></g><g class=\"apop\"><rect x=\"300\" y=\"720\" width=\"1320\" height=\"140\" rx=\"14\" fill=\"#22190f\" stroke=\"#FF9F43\" stroke-width=\"2\"/><text x=\"960\" y=\"785\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FF9F43\">T0 漏报 → 监管处罚 · T1 误报 → 工时与体验</text><text x=\"960\" y=\"830\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">两者目标不同，不共用一个阈值</text></g></svg>",
+   "sources": [
+    {
+     "t": "X39 §6.4 回放评估",
+     "u": "../../index.html#x39"
+    }
+   ],
+   "calc": true,
+   "covers": [
+    "§6.4"
+   ]
+  },
+  {
+   "scene": "silent",
+   "title": "案例 2：Zcash 无限伪造缺陷",
+   "points": [
+    "“能证明假命题”的缺陷没有任何外部迹象。",
+    "池总量监测是最后一道事后防线；披露要先通知受影响项目。"
+   ],
+   "notes": [
+    "普通合约出 bug，链上通常有余额异常或奇怪事件；零知识系统里能证明假命题的缺陷，可能被利用而外面毫无迹象。",
+    "Zcash 这个案例里，缺陷 2018 年 3 月被 ECC 自己的密码学家发现，2018 年 10 月 Sapling 升级后不再可利用，直到 2019 年 2 月才公开。ECC 能说没被利用，靠的就是持续监测池内总量。"
+   ],
+   "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"120\" text-anchor=\"middle\" font-size=\"48\" font-weight=\"700\" fill=\"#e8e6df\">证明系统的错误是静默的</text><text x=\"960\" y=\"180\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">Zcash Sprout 无限伪造缺陷（CVE-2019-7167）</text><line x1=\"660\" y1=\"210\" x2=\"1260\" y2=\"210\" stroke=\"#6b6f7a\" stroke-width=\"2\"/></g><line x1=\"160\" y1=\"480\" x2=\"1760\" y2=\"480\" stroke=\"#6b6f7a\" stroke-width=\"4\"/><g class=\"a2\"><circle cx=\"300\" cy=\"480\" r=\"18\" fill=\"#FC6255\"/><text x=\"300\" y=\"420\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#FC6255\">2018-03</text><text x=\"300\" y=\"560\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">ECC 发现缺陷</text></g><g class=\"a3\"><circle cx=\"960\" cy=\"480\" r=\"18\" fill=\"#83C167\"/><text x=\"960\" y=\"420\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#83C167\">2018-10</text><text x=\"960\" y=\"560\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">Sapling 升级后不可利用</text></g><g class=\"a4\"><circle cx=\"1620\" cy=\"480\" r=\"18\" fill=\"#58C4DD\"/><text x=\"1620\" y=\"420\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#58C4DD\">2019-02</text><text x=\"1620\" y=\"560\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">公开披露</text></g><g class=\"a3\"><rect x=\"400\" y=\"640\" width=\"1120\" height=\"110\" rx=\"14\" fill=\"#211315\" stroke=\"#FC6255\" stroke-width=\"2\"/><text x=\"960\" y=\"708\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FC6255\">根因：零知识证明的参数生成 · 链上无异常事件</text></g><g class=\"a4\"><text x=\"960\" y=\"870\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#83C167\">ECC：靠监测池内总量，未发现被利用迹象</text><text x=\"960\" y=\"930\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">Horizen、Komodo 被提前通知 · 先协调，再公开</text></g></svg>",
+   "sources": [
+    {
+     "t": "X39 §8 案例 2",
+     "u": "../../index.html#x39/s-8"
+    }
+   ],
+   "covers": [
+    "§8",
+    "§6.5"
+   ]
+  },
+  {
+   "scene": "silent",
+   "title": "计算：池总量不变式与暂停",
+   "points": [
+    "两条断言：余额 = 存入 − 提出 − 费用；提出累计 ≤ 存入累计。",
+    "违反即呼叫值班，由守护多签提议暂停，范围限单资产。"
+   ],
+   "notes": [
+    "这页用示例数字走一遍 PRV-2。存入累计 1000，提出 900，手续费 10，余额应该正好是 90，对得上就通过。",
+    "如果某天提出累计变成 1005，比存入还多，说明池子在凭空出币，这正是无限铸造类缺陷的外部痕迹。这时不等审计结论，先呼叫值班、由多签提议暂停这一个资产。屏蔽池金额不透明，所以这些公开量必须在设计时就留出来。"
+   ],
+   "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"120\" text-anchor=\"middle\" font-size=\"48\" font-weight=\"700\" fill=\"#e8e6df\">池总量不变式：按资产逐笔对账</text><text x=\"960\" y=\"180\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">示例数字 · 单位 ETH</text><line x1=\"660\" y1=\"210\" x2=\"1260\" y2=\"210\" stroke=\"#6b6f7a\" stroke-width=\"2\"/></g><g class=\"a2\"><rect x=\"160\" y=\"260\" width=\"1000\" height=\"80\" fill=\"#83C167\" opacity=\"0.85\"/><text x=\"170\" y=\"250\" text-anchor=\"start\" font-size=\"28\" fill=\"#83C167\">存入累计 1000（示例）</text></g><g class=\"a3\"><rect x=\"160\" y=\"420\" width=\"900\" height=\"80\" fill=\"#FF9F43\" opacity=\"0.85\"/><text x=\"170\" y=\"410\" text-anchor=\"start\" font-size=\"28\" fill=\"#FF9F43\">提出累计 900（示例）</text><rect x=\"1060\" y=\"420\" width=\"10\" height=\"80\" fill=\"#B48EF0\"/><text x=\"1090\" y=\"475\" text-anchor=\"start\" font-size=\"28\" fill=\"#B48EF0\">手续费 10</text></g><g class=\"a3\"><rect x=\"160\" y=\"580\" width=\"90\" height=\"80\" fill=\"#F0B90B\" opacity=\"0.85\"/><text x=\"270\" y=\"635\" text-anchor=\"start\" font-size=\"28\" fill=\"#F0B90B\">余额 90</text></g><g class=\"a4\"><text x=\"1500\" y=\"300\" text-anchor=\"middle\" font-size=\"34\" font-weight=\"700\" fill=\"#e8e6df\">1000 − 900 − 10 = 90</text><text x=\"1500\" y=\"380\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#83C167\">余额 = 90 ✓ 对账通过</text><text x=\"1500\" y=\"520\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FC6255\">若提出 = 1005 > 1000</text><text x=\"1500\" y=\"580\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FC6255\">提出 > 存入 ✕</text></g><g class=\"apop\"><rect x=\"1240\" y=\"700\" width=\"540\" height=\"140\" rx=\"14\" fill=\"#211315\" stroke=\"#FC6255\" stroke-width=\"2\"/><text x=\"1510\" y=\"760\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#FC6255\">呼叫值班 + 多签提议暂停</text><text x=\"1510\" y=\"805\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">范围限单资产</text></g><g class=\"a4\"><text x=\"960\" y=\"920\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FF9F43\">屏蔽池要在设计时留出可对账的公开量</text></g></svg>",
+   "sources": [
+    {
+     "t": "X39 §6.5 不变式伪代码",
+     "u": "../../index.html#x39"
+    }
+   ],
+   "calc": true,
+   "covers": [
+    "§6.5"
+   ]
+  },
+  {
+   "scene": "gov",
+   "title": "案例 1：Tornado Cash 治理劫持",
+   "points": [
+    "2023-05 的劫持发生在治理层，不在混币核心合约。",
+    "缺位的控制是“审议版本 = 执行代码”的一致性核对。"
+   ],
+   "notes": [
+    "公开报道称，攻击者提交了一个看起来和以前通过的提案逻辑相同的提案，里面藏着自毁逻辑。",
+    "通过之后，同一个地址可以换上不同代码，借此给自己分配大量治理票，拿到控制权并提走部分治理资产，报道损失约 200 万美元量级。教训很直白：核心合约再稳，治理层仍可能成为入口。"
+   ],
+   "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x39s07-r\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#FC6255\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"120\" text-anchor=\"middle\" font-size=\"48\" font-weight=\"700\" fill=\"#e8e6df\">案例 1：Tornado Cash 治理劫持</text><text x=\"960\" y=\"180\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">2023-05 · 报道损失约 200 万美元量级</text><line x1=\"660\" y1=\"210\" x2=\"1260\" y2=\"210\" stroke=\"#6b6f7a\" stroke-width=\"2\"/></g><g class=\"a2\"><rect x=\"110\" y=\"280\" width=\"440\" height=\"160\" rx=\"14\" fill=\"#132015\" stroke=\"#83C167\" stroke-width=\"2\"/><text x=\"330.0\" y=\"354.0\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#83C167\">审议版本</text><text x=\"330.0\" y=\"398.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">看似与旧提案相同</text></g><g class=\"a3\"><rect x=\"740\" y=\"280\" width=\"440\" height=\"160\" rx=\"14\" fill=\"#211315\" stroke=\"#FC6255\" stroke-width=\"2\"/><text x=\"960.0\" y=\"354.0\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#FC6255\">实际执行代码</text><text x=\"960.0\" y=\"398.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">含自毁逻辑</text></g><g class=\"a3\"><rect x=\"1370\" y=\"280\" width=\"440\" height=\"160\" rx=\"14\" fill=\"#211315\" stroke=\"#FC6255\" stroke-width=\"2\"/><text x=\"1590.0\" y=\"354.0\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#FC6255\">同地址换代码</text><text x=\"1590.0\" y=\"398.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">给自己分配治理票</text></g><path d=\"M 555 360 L 730 360\" stroke=\"#FC6255\" stroke-width=\"4\" fill=\"none\" marker-end=\"url(#x39s07-r)\" pathLength=\"1\" class=\"adraw\"/><path d=\"M 1185 360 L 1360 360\" stroke=\"#FC6255\" stroke-width=\"4\" fill=\"none\" marker-end=\"url(#x39s07-r)\" pathLength=\"1\" class=\"adraw\"/><g class=\"a4\"><rect x=\"740\" y=\"560\" width=\"440\" height=\"150\" rx=\"14\" fill=\"#211315\" stroke=\"#FC6255\" stroke-width=\"2\"/><text x=\"960.0\" y=\"629.0\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#FC6255\">取得治理控制权</text><text x=\"960.0\" y=\"673.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">提走部分治理资产</text></g><path d=\"M 1590 445 L 1190 610\" stroke=\"#FC6255\" stroke-width=\"4\" fill=\"none\" marker-end=\"url(#x39s07-r)\" pathLength=\"1\" class=\"adraw\"/><g class=\"apop\"><rect x=\"110\" y=\"560\" width=\"440\" height=\"150\" rx=\"14\" fill=\"#22190f\" stroke=\"#FF9F43\" stroke-width=\"2\"/><text x=\"330\" y=\"628\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FF9F43\">缺位的控制</text><text x=\"330\" y=\"672\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">版本 ≟ 执行代码</text></g><g class=\"a4\"><text x=\"960\" y=\"860\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#FF9F43\">不是混币器核心合约漏洞，而是治理层</text></g></svg>",
+   "sources": [
+    {
+     "t": "X39 §8 案例 1",
+     "u": "../../index.html#x39/s-8"
+    }
+   ],
+   "covers": [
+    "§8",
+    "§6.6"
+   ]
+  },
+  {
+   "scene": "gov",
+   "title": "升级与治理四步法",
+   "points": [
+    "提案固定代码哈希、时间锁、独立复核、执行后验证。",
+    "哈希不符属于立即告警。"
+   ],
+   "notes": [
+    "把案例 1 的漏洞反过来，就得到这四步。第一步让提案写明将被执行的字节码哈希，投票前后核对一致。",
+    "第二步时间锁给社区和监测方留复核窗口，第三步复核人不能是提案人，清单要专门问会不会自毁后换代码、有没有改权限、有没有转资产。最后执行完再比对一次权限和哈希。"
+   ],
+   "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x39s08-n\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#8a8f99\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"120\" text-anchor=\"middle\" font-size=\"48\" font-weight=\"700\" fill=\"#e8e6df\">升级与治理四步法（PRV-3）</text><text x=\"960\" y=\"180\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">每一步都在关掉“版本与代码不一致”</text><line x1=\"660\" y1=\"210\" x2=\"1260\" y2=\"210\" stroke=\"#6b6f7a\" stroke-width=\"2\"/></g><g class=\"a2\"><rect x=\"110\" y=\"300\" width=\"380\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"300.0\" y=\"389.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#58C4DD\">① 固定哈希</text><text x=\"300.0\" y=\"433.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">提案写明字节码哈希</text></g><path d=\"M 495 395 L 545 395\" stroke=\"#8a8f99\" stroke-width=\"4\" fill=\"none\" marker-end=\"url(#x39s08-n)\" pathLength=\"1\" class=\"adraw\"/><g class=\"a2\"><rect x=\"550\" y=\"300\" width=\"380\" height=\"190\" rx=\"14\" fill=\"#22190f\" stroke=\"#FF9F43\" stroke-width=\"2\"/><text x=\"740.0\" y=\"389.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FF9F43\">② 时间锁</text><text x=\"740.0\" y=\"433.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">给复核与监测窗口</text></g><path d=\"M 935 395 L 985 395\" stroke=\"#8a8f99\" stroke-width=\"4\" fill=\"none\" marker-end=\"url(#x39s08-n)\" pathLength=\"1\" class=\"adraw\"/><g class=\"a3\"><rect x=\"990\" y=\"300\" width=\"380\" height=\"190\" rx=\"14\" fill=\"#1b1626\" stroke=\"#B48EF0\" stroke-width=\"2\"/><text x=\"1180.0\" y=\"389.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#B48EF0\">③ 独立复核</text><text x=\"1180.0\" y=\"433.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">不由提案人复核</text></g><path d=\"M 1375 395 L 1425 395\" stroke=\"#8a8f99\" stroke-width=\"4\" fill=\"none\" marker-end=\"url(#x39s08-n)\" pathLength=\"1\" class=\"adraw\"/><g class=\"a4\"><rect x=\"1430\" y=\"300\" width=\"380\" height=\"190\" rx=\"14\" fill=\"#132015\" stroke=\"#83C167\" stroke-width=\"2\"/><text x=\"1620.0\" y=\"389.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#83C167\">④ 执行后验证</text><text x=\"1620.0\" y=\"433.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">比对权限与代码哈希</text></g><g class=\"a3\"><rect x=\"300\" y=\"600\" width=\"1320\" height=\"150\" rx=\"14\" fill=\"#1b1626\" stroke=\"#B48EF0\" stroke-width=\"2\"/><text x=\"960\" y=\"665\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#B48EF0\">复核清单：可自毁后换码？改权限？转资产？</text><text x=\"960\" y=\"715\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">任一为“是” → 退回</text></g><g class=\"a4\"><text x=\"960\" y=\"860\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#FC6255\">告警：执行代码哈希 ≠ 审议版本 → 立即</text></g></svg>",
+   "sources": [
+    {
+     "t": "X39 隐私协议运营",
+     "u": "../../index.html#x39"
+    }
+   ],
+   "covers": [
+    "§6.6"
+   ]
+  },
+  {
+   "scene": "ops",
+   "title": "可选披露：视图密钥与关联集证明",
+   "covers": [
+    "§6.7"
+   ],
+   "points": [
+    "视图密钥要分级、过期、留痕。",
+    "关联集证明是一项证据，不是通行证。"
+   ],
+   "notes": [
+    "可选披露有三件事。视图密钥让持有者查看自己的交易，用来向审计师或监管者披露，所以密钥必须分级、设过期、访问留痕，泄露视图密钥就等于泄露隐私。",
+    "关联集证明向接收方证明存款属于某合法集合而不暴露具体是哪笔，接收方只把它当一项证据。",
+    "最后要对用户透明：筛查名单从哪来，被拒绝时怎么办，退出路径以各协议官方文档为准。"
+   ],
+   "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x39s20-a\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#8a8f99\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"120\" text-anchor=\"middle\" font-size=\"48\" font-weight=\"700\" fill=\"#e8e6df\">可选披露：给出证据，而不交出全部</text><text x=\"960\" y=\"180\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">PRV-6：密钥管理与访问留痕｜关联集证明是一项证据，不是通行证</text><line x1=\"660\" y1=\"210\" x2=\"1260\" y2=\"210\" stroke=\"#6b6f7a\" stroke-width=\"2\"/></g><g class=\"a2\"><rect x=\"110\" y=\"260\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#B48EF0\" stroke-width=\"3\"/><text x=\"366.5\" y=\"347.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#B48EF0\">视图密钥</text><text x=\"366.5\" y=\"391.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">可看不可花</text></g><path d=\"M 629 355.0 L 695 355.0\" stroke=\"#8a8f99\" stroke-width=\"4\" fill=\"none\" marker-end=\"url(#x39s20-a)\" pathLength=\"1\" class=\"adraw\"/><g class=\"a2\"><rect x=\"703\" y=\"260\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#B48EF0\" stroke-width=\"3\"/><text x=\"959.5\" y=\"347.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#B48EF0\">分级 · 过期</text><text x=\"959.5\" y=\"391.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">访问留痕</text></g><path d=\"M 1222 355.0 L 1288 355.0\" stroke=\"#8a8f99\" stroke-width=\"4\" fill=\"none\" marker-end=\"url(#x39s20-a)\" pathLength=\"1\" class=\"adraw\"/><g class=\"a2\"><rect x=\"1296\" y=\"260\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#83C167\" stroke-width=\"3\"/><text x=\"1552.5\" y=\"347.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#83C167\">审计师 / 监管</text><text x=\"1552.5\" y=\"391.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">按需披露</text></g><g class=\"a3\"><rect x=\"110\" y=\"710\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#83C167\" stroke-width=\"3\"/><text x=\"366.5\" y=\"797.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#83C167\">关联集证明</text><text x=\"366.5\" y=\"841.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">属于合法集合</text></g><path d=\"M 629 805.0 L 695 805.0\" stroke=\"#8a8f99\" stroke-width=\"4\" fill=\"none\" marker-end=\"url(#x39s20-a)\" pathLength=\"1\" class=\"adraw\"/><g class=\"a3\"><rect x=\"703\" y=\"710\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#F0B90B\" stroke-width=\"3\"/><text x=\"959.5\" y=\"797.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#F0B90B\">接收方</text><text x=\"959.5\" y=\"841.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">当作一项证据</text></g><path d=\"M 1222 805.0 L 1288 805.0\" stroke=\"#8a8f99\" stroke-width=\"4\" fill=\"none\" marker-end=\"url(#x39s20-a)\" pathLength=\"1\" class=\"adraw\"/><g class=\"a3\"><rect x=\"1296\" y=\"710\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#FF9F43\" stroke-width=\"3\"/><text x=\"1552.5\" y=\"797.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FF9F43\">用户透明度</text><text x=\"1552.5\" y=\"841.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">名单来源·被拒怎么办</text></g><g class=\"a4\"><rect x=\"160\" y=\"925\" width=\"1600\" height=\"70\" rx=\"12\" fill=\"#13261a\" stroke=\"#83C167\" stroke-width=\"2\"/><text x=\"960\" y=\"972\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#83C167\">关联集证明是证据，不是通行证</text></g></svg>",
+   "sources": [
+    {
+     "t": "X39 隐私协议与混币器",
+     "u": "../../index.html#x39"
+    }
+   ]
+  },
+  {
+   "scene": "ops",
+   "title": "隐私币上币与下架评估",
+   "covers": [
+    "§6.8"
+   ],
+   "points": [
+    "上币是要不要上，来源资金是钱怎么处理，两件事分开。",
+    "下架是政策工具：提前公告、明确日期、只提不买。"
+   ],
+   "notes": [
+    "隐私币上币评估至少回答六类问题：辖区状态要有法务书面意见并按辖区开关；可见性要满足交易监测与旅行规则；可选披露要有流程和密钥责任人；链分析覆盖要有回放结果。",
+    "下架预案要有通知时限、只提不买期和最终清退方案，沟通口径要提前备好客服与公告模板。公开资料里 Kraken 对 EEA 客户停止 Monero 交易与充值给了明确日期，Binance 2024 年也下架过 Monero。"
+   ],
+   "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x39s21-a\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#8a8f99\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"120\" text-anchor=\"middle\" font-size=\"48\" font-weight=\"700\" fill=\"#e8e6df\">上币评估六问 → 下架三步</text><text x=\"960\" y=\"180\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">与 X16 资产准入流程衔接｜下架是政策工具：提前公告、明确日期、只提不买</text><line x1=\"660\" y1=\"210\" x2=\"1260\" y2=\"210\" stroke=\"#6b6f7a\" stroke-width=\"2\"/></g><g class=\"a2\"><rect x=\"110\" y=\"260\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#FF9F43\" stroke-width=\"3\"/><text x=\"366.5\" y=\"347.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FF9F43\">辖区状态</text><text x=\"366.5\" y=\"391.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">法务书面意见</text></g><path d=\"M 629 355.0 L 695 355.0\" stroke=\"#8a8f99\" stroke-width=\"4\" fill=\"none\" marker-end=\"url(#x39s21-a)\" pathLength=\"1\" class=\"adraw\"/><g class=\"a2\"><rect x=\"703\" y=\"260\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"3\"/><text x=\"959.5\" y=\"347.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#58C4DD\">可见性</text><text x=\"959.5\" y=\"391.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">地址与金额可记录</text></g><path d=\"M 1222 355.0 L 1288 355.0\" stroke=\"#8a8f99\" stroke-width=\"4\" fill=\"none\" marker-end=\"url(#x39s21-a)\" pathLength=\"1\" class=\"adraw\"/><g class=\"a2\"><rect x=\"1296\" y=\"260\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#B48EF0\" stroke-width=\"3\"/><text x=\"1552.5\" y=\"347.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#B48EF0\">可选披露</text><text x=\"1552.5\" y=\"391.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">流程+密钥责任人</text></g><g class=\"a3\"><rect x=\"110\" y=\"710\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"3\"/><text x=\"366.5\" y=\"797.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#58C4DD\">链分析能力</text><text x=\"366.5\" y=\"841.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">回放测试+局限</text></g><path d=\"M 629 805.0 L 695 805.0\" stroke=\"#8a8f99\" stroke-width=\"4\" fill=\"none\" marker-end=\"url(#x39s21-a)\" pathLength=\"1\" class=\"adraw\"/><g class=\"a3\"><rect x=\"703\" y=\"710\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#FC6255\" stroke-width=\"3\"/><text x=\"959.5\" y=\"797.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FC6255\">下架预案</text><text x=\"959.5\" y=\"841.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">通知 → 只提不买 → 清退</text></g><path d=\"M 1222 805.0 L 1288 805.0\" stroke=\"#8a8f99\" stroke-width=\"4\" fill=\"none\" marker-end=\"url(#x39s21-a)\" pathLength=\"1\" class=\"adraw\"/><g class=\"a3\"><rect x=\"1296\" y=\"710\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#83C167\" stroke-width=\"3\"/><text x=\"1552.5\" y=\"797.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#83C167\">沟通口径</text><text x=\"1552.5\" y=\"841.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">客服与公告模板</text></g><g class=\"a4\"><rect x=\"160\" y=\"925\" width=\"1600\" height=\"70\" rx=\"12\" fill=\"#13261a\" stroke=\"#83C167\" stroke-width=\"2\"/><text x=\"960\" y=\"972\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#83C167\">每次下架复盘：清退率·工单量·投诉舆情</text></g></svg>",
+   "sources": [
+    {
+     "t": "X39 隐私协议与混币器",
+     "u": "../../index.html#x39"
+    }
+   ]
+  },
+  {
+   "scene": "ops",
+   "title": "前端、中继与提款服务运营清单",
+   "covers": [
+    "§6.9"
+   ],
+   "points": [
+    "前端与中继最容易被攻击，也最容易被点名追责。",
+    "证明生成的排错日志可能泄露私密输入。"
+   ],
+   "notes": [
+    "这份清单按一次发布、一次告警、一次变更的粒度写。发布要可复现构建、哈希对外可核、第二人批准；域名用硬件密钥加锁定，DNS 变更走变更单；前端只加载固定合约地址并显示出来。",
+    "中继不接触用户私密输入，并公布故障时的自助路径。证明生成默认在用户本地，若提供云端服务要告知并最小化日志。最常被忽略的是日志字段，要在设计阶段评审并设短保留期。"
+   ],
+   "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x39s22-a\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#8a8f99\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"120\" text-anchor=\"middle\" font-size=\"48\" font-weight=\"700\" fill=\"#e8e6df\">前端与中继：按发布、告警、变更运营</text><text x=\"960\" y=\"180\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">每个环节都有可抽查的验证｜证明生成的排错日志可能泄露私密输入</text><line x1=\"660\" y1=\"210\" x2=\"1260\" y2=\"210\" stroke=\"#6b6f7a\" stroke-width=\"2\"/></g><g class=\"a2\"><rect x=\"110\" y=\"260\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"3\"/><text x=\"366.5\" y=\"347.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#58C4DD\">发布</text><text x=\"366.5\" y=\"391.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">可复现构建·哈希·二人批准</text></g><g class=\"a2\"><rect x=\"703\" y=\"260\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"3\"/><text x=\"959.5\" y=\"347.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#58C4DD\">域名 / DNS</text><text x=\"959.5\" y=\"391.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">硬件密钥+锁定+变更单</text></g><g class=\"a2\"><rect x=\"1296\" y=\"260\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"3\"/><text x=\"1552.5\" y=\"347.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#58C4DD\">合约地址</text><text x=\"1552.5\" y=\"391.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">固定加载·界面显示</text></g><g class=\"a3\"><rect x=\"110\" y=\"710\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#FF9F43\" stroke-width=\"3\"/><text x=\"366.5\" y=\"797.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FF9F43\">中继</text><text x=\"366.5\" y=\"841.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">不碰私密输入·自助路径</text></g><g class=\"a3\"><rect x=\"703\" y=\"710\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#B48EF0\" stroke-width=\"3\"/><text x=\"959.5\" y=\"797.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#B48EF0\">证明生成</text><text x=\"959.5\" y=\"841.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">默认本地·日志最小化</text></g><g class=\"a3\"><rect x=\"1296\" y=\"710\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#83C167\" stroke-width=\"3\"/><text x=\"1552.5\" y=\"797.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#83C167\">监测</text><text x=\"1552.5\" y=\"841.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">事件·提案·前端哈希</text></g><g class=\"a4\"><rect x=\"160\" y=\"925\" width=\"1600\" height=\"70\" rx=\"12\" fill=\"#13261a\" stroke=\"#83C167\" stroke-width=\"2\"/><text x=\"960\" y=\"972\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#83C167\">演练：中继不可用、注入异常事件看告警</text></g></svg>",
+   "sources": [
+    {
+     "t": "X39 隐私协议与混币器",
+     "u": "../../index.html#x39"
+    }
+   ]
+  },
+  {
+   "scene": "ops",
+   "title": "用户沟通模板：暂缓入账通知",
+   "covers": [
+    "§6.10"
+   ],
+   "points": [
+    "通知要说明原因但不指控，并给出材料、时限与申诉入口。",
+    "运营方公告要说明名单、救济、谁能改设置。"
+   ],
+   "notes": [
+    "接收方的暂缓入账通知有固定骨架：哪天充了多少、现在处于人工复核；原因是合规政策，明确写出这不代表认为您有不当行为。",
+    "然后列需要的材料，例如资金来源说明和地址归属证明；写清收到材料后多久给结论，示例是 48 小时；给出申诉入口；最后承诺只收集必需信息并说明保留期。",
+    "协议运营方的筛查立场公告则要说明名单与更新频率、被拦截怎么办、谁能改设置、监管变化时提前多久通知。"
+   ],
+   "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x39s23-a\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#8a8f99\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"120\" text-anchor=\"middle\" font-size=\"48\" font-weight=\"700\" fill=\"#e8e6df\">暂缓入账通知：六段骨架（示例）</text><text x=\"960\" y=\"180\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">不指控 · 可核对 · 可申诉｜运营方公告要说明名单、救济、谁能改设置</text><line x1=\"660\" y1=\"210\" x2=\"1260\" y2=\"210\" stroke=\"#6b6f7a\" stroke-width=\"2\"/></g><g class=\"a2\"><rect x=\"110\" y=\"260\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"3\"/><text x=\"366.5\" y=\"347.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#58C4DD\">状态</text><text x=\"366.5\" y=\"391.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">[日期] [金额] 人工复核中</text></g><path d=\"M 629 355.0 L 695 355.0\" stroke=\"#8a8f99\" stroke-width=\"4\" fill=\"none\" marker-end=\"url(#x39s23-a)\" pathLength=\"1\" class=\"adraw\"/><g class=\"a2\"><rect x=\"703\" y=\"260\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#FF9F43\" stroke-width=\"3\"/><text x=\"959.5\" y=\"347.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FF9F43\">原因</text><text x=\"959.5\" y=\"391.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">合规政策，不代表不当</text></g><path d=\"M 1222 355.0 L 1288 355.0\" stroke=\"#8a8f99\" stroke-width=\"4\" fill=\"none\" marker-end=\"url(#x39s23-a)\" pathLength=\"1\" class=\"adraw\"/><g class=\"a2\"><rect x=\"1296\" y=\"260\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#F0B90B\" stroke-width=\"3\"/><text x=\"1552.5\" y=\"347.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#F0B90B\">材料</text><text x=\"1552.5\" y=\"391.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">来源说明·地址归属</text></g><g class=\"a3\"><rect x=\"110\" y=\"710\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#83C167\" stroke-width=\"3\"/><text x=\"366.5\" y=\"797.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#83C167\">时限</text><text x=\"366.5\" y=\"841.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">收到后 48 小时（示例）</text></g><path d=\"M 629 805.0 L 695 805.0\" stroke=\"#8a8f99\" stroke-width=\"4\" fill=\"none\" marker-end=\"url(#x39s23-a)\" pathLength=\"1\" class=\"adraw\"/><g class=\"a3\"><rect x=\"703\" y=\"710\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#83C167\" stroke-width=\"3\"/><text x=\"959.5\" y=\"797.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#83C167\">申诉</text><text x=\"959.5\" y=\"841.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">[入口] 提交</text></g><path d=\"M 1222 805.0 L 1288 805.0\" stroke=\"#8a8f99\" stroke-width=\"4\" fill=\"none\" marker-end=\"url(#x39s23-a)\" pathLength=\"1\" class=\"adraw\"/><g class=\"a3\"><rect x=\"1296\" y=\"710\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#B48EF0\" stroke-width=\"3\"/><text x=\"1552.5\" y=\"797.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#B48EF0\">最小化</text><text x=\"1552.5\" y=\"841.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">只收必需·写保留期</text></g><g class=\"a4\"><rect x=\"160\" y=\"925\" width=\"1600\" height=\"70\" rx=\"12\" fill=\"#13261a\" stroke=\"#83C167\" stroke-width=\"2\"/><text x=\"960\" y=\"972\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#83C167\">运营方公告：名单·救济·谁能改·提前通知</text></g></svg>",
+   "sources": [
+    {
+     "t": "X39 隐私协议与混币器",
+     "u": "../../index.html#x39"
+    }
+   ]
+  },
+  {
+   "scene": "ops",
+   "title": "常见坑：五个落地陷阱",
+   "covers": [
+    "§6.11"
+   ],
+   "points": [
+    "只看直接来源、把标签当事实、名单靠人工同步都会漏或误判。",
+    "暂停权要多签加范围限制，证明服务外包要评估并披露。"
+   ],
+   "notes": [
+    "落地最常见的五个坑。只看直接来源，会漏掉提款后再转一两手的资金，做法是多跳暴露加时间窗，但标明推断。把链分析标签当事实，忽略聚类误差，要附置信度并人工复核。",
+    "名单更新靠人工会迟迟不生效，要写成自动任务并记录最近同步时间。单一密钥可暂停整个池是暂停权无约束，要多签、限范围、事后披露。证明服务外包不审会把用户输入暴露给第三方。"
+   ],
+   "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x39s24-a\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#8a8f99\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"120\" text-anchor=\"middle\" font-size=\"48\" font-weight=\"700\" fill=\"#e8e6df\">常见坑 → 做法</text><text x=\"960\" y=\"180\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">左红：坑　右绿：修正｜暂停权要多签加范围限制，证明服务外包要评估并披露</text><line x1=\"660\" y1=\"210\" x2=\"1260\" y2=\"210\" stroke=\"#6b6f7a\" stroke-width=\"2\"/></g><g class=\"a2\"><rect x=\"110\" y=\"260\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#FC6255\" stroke-width=\"3\"/><text x=\"366.5\" y=\"347.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FC6255\">只看直接来源</text><text x=\"366.5\" y=\"391.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">→ 多跳+时间窗，标推断</text></g><g class=\"a2\"><rect x=\"703\" y=\"260\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#FC6255\" stroke-width=\"3\"/><text x=\"959.5\" y=\"347.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FC6255\">标签当事实</text><text x=\"959.5\" y=\"391.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">→ 置信度+人工复核</text></g><g class=\"a2\"><rect x=\"1296\" y=\"260\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#FC6255\" stroke-width=\"3\"/><text x=\"1552.5\" y=\"347.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FC6255\">名单靠人工</text><text x=\"1552.5\" y=\"391.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">→ 自动同步+记时间</text></g><g class=\"a3\"><rect x=\"110\" y=\"710\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#FC6255\" stroke-width=\"3\"/><text x=\"366.5\" y=\"797.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FC6255\">暂停权无约束</text><text x=\"366.5\" y=\"841.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">→ 多签+限范围+披露</text></g><g class=\"a3\"><rect x=\"703\" y=\"710\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#FC6255\" stroke-width=\"3\"/><text x=\"959.5\" y=\"797.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FC6255\">证明服务外包</text><text x=\"959.5\" y=\"841.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">→ 默认本地，外包需评估</text></g><g class=\"a3\"><rect x=\"1296\" y=\"710\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#83C167\" stroke-width=\"3\"/><text x=\"1552.5\" y=\"797.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#83C167\">共同原则</text><text x=\"1552.5\" y=\"841.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">每个决定都可解释</text></g><g class=\"a4\"><rect x=\"160\" y=\"925\" width=\"1600\" height=\"70\" rx=\"12\" fill=\"#13261a\" stroke=\"#83C167\" stroke-width=\"2\"/><text x=\"960\" y=\"972\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#83C167\">坑都出在“以为可靠”的环节</text></g></svg>",
+   "sources": [
+    {
+     "t": "X39 隐私协议与混币器",
+     "u": "../../index.html#x39"
+    }
+   ]
+  },
+  {
+   "scene": "ops",
+   "title": "运营指标与告警",
+   "covers": [
+    "§7"
+   ],
+   "points": [
+    "指标与目标均为示例：名单同步延迟 < 1 小时，T1 SLA 达成率 ≥ 95%。",
+    "四类告警：T0 命中、池不变式、提案哈希不符立即，名单同步失败 4 小时内。"
+   ],
+   "notes": [
+    "运营这一节先看指标。制裁名单同步延迟目标小于一小时；T0 要在入账前拦截而不是事后冻结；T1 复核 SLA 达成率不低于百分之九十五，对应策略里的 48 小时；池不变式误报逐条复盘，误报多要修规则不能关告警；规则版本覆盖率 100%。",
+    "值班是合规、风控各一人加协议侧工程师一人，暂停与恢复要有明确授权人。节奏是每月法规复核、每季度监管推演、每半年暂停恢复演练。"
+   ],
+   "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x39s25-a\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#8a8f99\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"120\" text-anchor=\"middle\" font-size=\"48\" font-weight=\"700\" fill=\"#e8e6df\">指标（示例）→ 告警时限</text><text x=\"960\" y=\"180\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">值班：合规+风控+协议工程师｜四类告警：T0 命中、池不变式、提案哈希不符立即，名单同</text><line x1=\"660\" y1=\"210\" x2=\"1260\" y2=\"210\" stroke=\"#6b6f7a\" stroke-width=\"2\"/></g><g class=\"a2\"><rect x=\"110\" y=\"260\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"3\"/><text x=\"366.5\" y=\"347.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#58C4DD\">名单同步延迟</text><text x=\"366.5\" y=\"391.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">&lt; 1 小时</text></g><g class=\"a2\"><rect x=\"703\" y=\"260\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#FC6255\" stroke-width=\"3\"/><text x=\"959.5\" y=\"347.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FC6255\">T0 拦截时点</text><text x=\"959.5\" y=\"391.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">入账前</text></g><g class=\"a2\"><rect x=\"1296\" y=\"260\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#F0B90B\" stroke-width=\"3\"/><text x=\"1552.5\" y=\"347.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#F0B90B\">T1 SLA 达成</text><text x=\"1552.5\" y=\"391.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">≥ 95%</text></g><g class=\"a3\"><rect x=\"110\" y=\"710\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#83C167\" stroke-width=\"3\"/><text x=\"366.5\" y=\"797.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#83C167\">规则版本覆盖</text><text x=\"366.5\" y=\"841.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">100% 案件</text></g><g class=\"a3\"><rect x=\"703\" y=\"710\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#FC6255\" stroke-width=\"3\"/><text x=\"959.5\" y=\"797.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FC6255\">立即告警</text><text x=\"959.5\" y=\"841.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">T0·不变式·哈希不符</text></g><g class=\"a3\"><rect x=\"1296\" y=\"710\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#FF9F43\" stroke-width=\"3\"/><text x=\"1552.5\" y=\"797.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FF9F43\">4 小时内</text><text x=\"1552.5\" y=\"841.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">名单同步失败</text></g><g class=\"a4\"><rect x=\"160\" y=\"925\" width=\"1600\" height=\"70\" rx=\"12\" fill=\"#13261a\" stroke=\"#83C167\" stroke-width=\"2\"/><text x=\"960\" y=\"972\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#83C167\">节奏：月度法规复核·季度推演·半年演练</text></g></svg>",
+   "sources": [
+    {
+     "t": "X39 隐私协议与混币器",
+     "u": "../../index.html#x39"
+    }
+   ]
+  },
+  {
+   "scene": "ops",
+   "title": "演练剧本：池不变式告警（30 分钟）",
+   "covers": [
+    "§7"
+   ],
+   "points": [
+    "练的是信息不完整时决策，而不是找答案。",
+    "恢复条件由独立复核方给出，不由提出暂停的人宣布。"
+   ],
+   "notes": [
+    "这是运营方的 30 分钟剧本。注入一：对账显示累计提出比累计存入多出一小部分，没有用户投诉，链上也无明显异常。注入二：二十分钟后社区开始询问池是否有问题。注入三：审计方说需要两天才能判断是否为证明缺陷。",
+    "评分点：十五分钟内召集多签决定暂停范围，决定有书面依据，公告说清已知、未知和用户能做什么，保留全部证据，恢复条件由独立方给出。每月复盘再问一句：有没有哪个决定无法用规则版本和证据向外解释。"
+   ],
+   "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x39s26-a\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#8a8f99\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"120\" text-anchor=\"middle\" font-size=\"48\" font-weight=\"700\" fill=\"#e8e6df\">演练：提出 &gt; 存入，信息不完整</text><text x=\"960\" y=\"180\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">30 分钟 · 三次注入｜恢复条件由独立复核方给出，不由提出暂停的人宣布</text><line x1=\"660\" y1=\"210\" x2=\"1260\" y2=\"210\" stroke=\"#6b6f7a\" stroke-width=\"2\"/></g><g class=\"a2\"><rect x=\"110\" y=\"260\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#FF9F43\" stroke-width=\"3\"/><text x=\"366.5\" y=\"347.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FF9F43\">注入 1</text><text x=\"366.5\" y=\"391.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">对账异常·无投诉</text></g><path d=\"M 629 355.0 L 695 355.0\" stroke=\"#8a8f99\" stroke-width=\"4\" fill=\"none\" marker-end=\"url(#x39s26-a)\" pathLength=\"1\" class=\"adraw\"/><g class=\"a2\"><rect x=\"703\" y=\"260\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#FF9F43\" stroke-width=\"3\"/><text x=\"959.5\" y=\"347.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FF9F43\">注入 2</text><text x=\"959.5\" y=\"391.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">20 分钟后社区询问</text></g><path d=\"M 1222 355.0 L 1288 355.0\" stroke=\"#8a8f99\" stroke-width=\"4\" fill=\"none\" marker-end=\"url(#x39s26-a)\" pathLength=\"1\" class=\"adraw\"/><g class=\"a2\"><rect x=\"1296\" y=\"260\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#FF9F43\" stroke-width=\"3\"/><text x=\"1552.5\" y=\"347.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FF9F43\">注入 3</text><text x=\"1552.5\" y=\"391.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">审计需 2 天</text></g><g class=\"a3\"><rect x=\"110\" y=\"710\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#83C167\" stroke-width=\"3\"/><text x=\"366.5\" y=\"797.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#83C167\">≤ 15 分钟</text><text x=\"366.5\" y=\"841.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">召集多签定暂停范围</text></g><path d=\"M 629 805.0 L 695 805.0\" stroke=\"#8a8f99\" stroke-width=\"4\" fill=\"none\" marker-end=\"url(#x39s26-a)\" pathLength=\"1\" class=\"adraw\"/><g class=\"a3\"><rect x=\"703\" y=\"710\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#83C167\" stroke-width=\"3\"/><text x=\"959.5\" y=\"797.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#83C167\">公告</text><text x=\"959.5\" y=\"841.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">已知·未知·用户可做</text></g><path d=\"M 1222 805.0 L 1288 805.0\" stroke=\"#8a8f99\" stroke-width=\"4\" fill=\"none\" marker-end=\"url(#x39s26-a)\" pathLength=\"1\" class=\"adraw\"/><g class=\"a3\"><rect x=\"1296\" y=\"710\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#83C167\" stroke-width=\"3\"/><text x=\"1552.5\" y=\"797.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#83C167\">恢复</text><text x=\"1552.5\" y=\"841.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">独立复核方给条件</text></g><g class=\"a4\"><rect x=\"160\" y=\"925\" width=\"1600\" height=\"70\" rx=\"12\" fill=\"#13261a\" stroke=\"#83C167\" stroke-width=\"2\"/><text x=\"960\" y=\"972\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#83C167\">复盘：每个决定都能用规则版本+证据解释</text></g></svg>",
+   "sources": [
+    {
+     "t": "X39 隐私协议与混币器",
+     "u": "../../index.html#x39"
+    }
+   ]
+  },
+  {
+   "scene": "answer",
+   "title": "常见误区：六个错误直觉",
+   "covers": [
+    "§11"
+   ],
+   "points": [
+    "隐私不等于洗钱；不托管也可能被追责。",
+    "关联集与链分析标签都是证据或推断，不是结论。"
+   ],
+   "notes": [
+    "收尾前过一遍六个误区。隐私等于洗钱：一刀切伤害合法用户，还把风险推到看不见的地方。制裁撤销就没风险：风险从名单命中变成来源评分。我不托管就无责：Samourai 案说明运营前端和服务同样可能被追责。",
+    "关联集证明等于合法证明，链分析标签是事实，这两条都错，它们是证据和推断。最后，合规做完不等于安全够了，Tornado 治理劫持和 Zcash 缺陷都发生在合规之外。"
+   ],
+   "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x39s27-a\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#8a8f99\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"120\" text-anchor=\"middle\" font-size=\"48\" font-weight=\"700\" fill=\"#e8e6df\">六个误区 → 正确理解</text><text x=\"960\" y=\"180\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">左：错误直觉　右：本章结论｜关联集与链分析标签都是证据或推断，不是结论</text><line x1=\"660\" y1=\"210\" x2=\"1260\" y2=\"210\" stroke=\"#6b6f7a\" stroke-width=\"2\"/></g><g class=\"a2\"><rect x=\"110\" y=\"260\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#FC6255\" stroke-width=\"3\"/><text x=\"366.5\" y=\"347.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FC6255\">隐私 = 洗钱</text><text x=\"366.5\" y=\"391.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">合法用途大量存在</text></g><g class=\"a2\"><rect x=\"703\" y=\"260\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#FC6255\" stroke-width=\"3\"/><text x=\"959.5\" y=\"347.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FC6255\">制裁撤销=无风险</text><text x=\"959.5\" y=\"391.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">转为来源评分</text></g><g class=\"a2\"><rect x=\"1296\" y=\"260\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#FC6255\" stroke-width=\"3\"/><text x=\"1552.5\" y=\"347.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FC6255\">不托管=无责</text><text x=\"1552.5\" y=\"391.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">案例 3 可被追责</text></g><g class=\"a3\"><rect x=\"110\" y=\"710\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#FF9F43\" stroke-width=\"3\"/><text x=\"366.5\" y=\"797.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FF9F43\">关联集=合法</text><text x=\"366.5\" y=\"841.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">它是证据</text></g><g class=\"a3\"><rect x=\"703\" y=\"710\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#FF9F43\" stroke-width=\"3\"/><text x=\"959.5\" y=\"797.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FF9F43\">标签=事实</text><text x=\"959.5\" y=\"841.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">它是推断</text></g><g class=\"a3\"><rect x=\"1296\" y=\"710\" width=\"513\" height=\"190\" rx=\"14\" fill=\"#161a22\" stroke=\"#FF9F43\" stroke-width=\"3\"/><text x=\"1552.5\" y=\"797.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FF9F43\">合规=安全</text><text x=\"1552.5\" y=\"841.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">案例 1、2 在合规之外</text></g><g class=\"a4\"><rect x=\"160\" y=\"925\" width=\"1600\" height=\"70\" rx=\"12\" fill=\"#13261a\" stroke=\"#83C167\" stroke-width=\"2\"/><text x=\"960\" y=\"972\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#83C167\">证据 ≠ 结论；合规 ≠ 安全</text></g></svg>",
+   "sources": [
+    {
+     "t": "X39 隐私协议与混币器",
+     "u": "../../index.html#x39"
+    }
+   ]
+  },
+  {
+   "scene": "answer",
+   "title": "回答：这笔 50 ETH 怎么处理",
+   "points": [
+    "未命中制裁名单、hops = 2，归 T1：暂缓入账并索取可核对材料。",
+    "结论连同规则版本与证据留痕，用户可申诉。"
+   ],
+   "notes": [
+    "回到开场。先查辖区与名单，没有命中 T0；隐私池在上游第二跳，归 T1，暂缓入账，开案件索取年终奖的可核对材料，比如资金来源说明和地址归属证明。",
+    "48 小时内给结论，并把规则版本、证据、复核员和时间写进记录。用户如果给出关联集证明，我们把它当成一项证据，而不是通行证。"
+   ],
+   "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x39s15-n\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#8a8f99\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"120\" text-anchor=\"middle\" font-size=\"48\" font-weight=\"700\" fill=\"#e8e6df\">回到 50 ETH：这笔钱怎么处理</text><text x=\"960\" y=\"180\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">分层 · 留证 · 可申诉</text><line x1=\"660\" y1=\"210\" x2=\"1260\" y2=\"210\" stroke=\"#6b6f7a\" stroke-width=\"2\"/></g><g class=\"a2\"><rect x=\"110\" y=\"280\" width=\"380\" height=\"180\" rx=\"14\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"300.0\" y=\"364.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#58C4DD\">辖区 + 名单</text><text x=\"300.0\" y=\"408.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">未命中 T0</text></g><path d=\"M 495 370 L 545 370\" stroke=\"#8a8f99\" stroke-width=\"4\" fill=\"none\" marker-end=\"url(#x39s15-n)\" pathLength=\"1\" class=\"a3\"/><g class=\"a2\"><rect x=\"550\" y=\"280\" width=\"380\" height=\"180\" rx=\"14\" fill=\"#22190f\" stroke=\"#FF9F43\" stroke-width=\"2\"/><text x=\"740.0\" y=\"364.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FF9F43\">hops = 2</text><text x=\"740.0\" y=\"408.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">归入 T1</text></g><path d=\"M 935 370 L 985 370\" stroke=\"#8a8f99\" stroke-width=\"4\" fill=\"none\" marker-end=\"url(#x39s15-n)\" pathLength=\"1\" class=\"a3\"/><g class=\"a3\"><rect x=\"990\" y=\"280\" width=\"380\" height=\"180\" rx=\"14\" fill=\"#1b1626\" stroke=\"#B48EF0\" stroke-width=\"2\"/><text x=\"1180.0\" y=\"364.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#B48EF0\">暂缓入账</text><text x=\"1180.0\" y=\"408.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">索取来源材料</text></g><path d=\"M 1375 370 L 1425 370\" stroke=\"#8a8f99\" stroke-width=\"4\" fill=\"none\" marker-end=\"url(#x39s15-n)\" pathLength=\"1\" class=\"a3\"/><g class=\"a3\"><rect x=\"1430\" y=\"280\" width=\"380\" height=\"180\" rx=\"14\" fill=\"#132015\" stroke=\"#83C167\" stroke-width=\"2\"/><text x=\"1620.0\" y=\"364.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#83C167\">48h 内结论</text><text x=\"1620.0\" y=\"408.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">放行 / 拒收</text></g><g class=\"a4\"><rect x=\"260\" y=\"560\" width=\"1400\" height=\"150\" rx=\"14\" fill=\"#132015\" stroke=\"#83C167\" stroke-width=\"2\"/><text x=\"960\" y=\"625\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#83C167\">记录：规则版本 · 证据 ID · 复核员 · 结论 · 时间</text><text x=\"960\" y=\"675\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">关联集证明 = 一项证据，不是通行证</text></g><g class=\"apop\"><text x=\"960\" y=\"840\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"#FF9F43\">既不一刀切，也不无据放行</text><text x=\"960\" y=\"900\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">超时未交材料：先通知与二次提醒，再决定</text></g></svg>",
+   "sources": [
+    {
+     "t": "X39 开场 / §6.10",
+     "u": "../../index.html#x39"
+    }
+   ],
+   "covers": [
+    "开场"
+   ]
+  },
+  {
+   "scene": "answer",
+   "title": "成立条件：分层策略何时可靠",
+   "points": [
+    "接收方：名单实时同步、分级表经法务签署、推断结论标明置信度。",
+    "运营方：池不变式在线、提案哈希一致、法规每月复核。"
+   ],
+   "notes": [
+    "分层策略不是写完就成立。接收方这边，名单同步要小于一小时，T0 在入账前拦住；分级表要有法务签署且在复核期内；跳数和链分析标签都要标成推断。",
+    "运营方那边，池不变式监控要真的在线并做过注入测试，治理提案要哈希一致、有时间锁和独立复核。双方每月复核法规，每季度推演一次监管变化。缺了哪一条，哪一次决定就讲不清楚。"
+   ],
+   "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"120\" text-anchor=\"middle\" font-size=\"48\" font-weight=\"700\" fill=\"#e8e6df\">成立条件：这套分层什么时候才可靠</text><text x=\"960\" y=\"180\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">缺任一条，决定就无法向外部解释</text><line x1=\"660\" y1=\"210\" x2=\"1260\" y2=\"210\" stroke=\"#6b6f7a\" stroke-width=\"2\"/></g><g class=\"a2\"><rect x=\"110\" y=\"260\" width=\"520\" height=\"180\" rx=\"14\" fill=\"#132015\" stroke=\"#83C167\" stroke-width=\"2\"/><text x=\"370.0\" y=\"344.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#83C167\">名单同步 &lt; 1 小时</text><text x=\"370.0\" y=\"388.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">T0 入账前拦截</text></g><g class=\"a2\"><rect x=\"690\" y=\"260\" width=\"520\" height=\"180\" rx=\"14\" fill=\"#132015\" stroke=\"#83C167\" stroke-width=\"2\"/><text x=\"950.0\" y=\"344.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#83C167\">分级表法务签署</text><text x=\"950.0\" y=\"388.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">在复核周期内</text></g><g class=\"a3\"><rect x=\"1270\" y=\"260\" width=\"520\" height=\"180\" rx=\"14\" fill=\"#22190f\" stroke=\"#FF9F43\" stroke-width=\"2\"/><text x=\"1530.0\" y=\"344.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FF9F43\">跳数标“推断”</text><text x=\"1530.0\" y=\"388.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">标签附置信度</text></g><g class=\"a3\"><rect x=\"110\" y=\"490\" width=\"520\" height=\"180\" rx=\"14\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"370.0\" y=\"574.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#58C4DD\">池不变式在线</text><text x=\"370.0\" y=\"618.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">注入测试验证</text></g><g class=\"a4\"><rect x=\"690\" y=\"490\" width=\"520\" height=\"180\" rx=\"14\" fill=\"#161a22\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"950.0\" y=\"574.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#58C4DD\">提案哈希一致</text><text x=\"950.0\" y=\"618.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">时间锁 + 独立复核</text></g><g class=\"a4\"><rect x=\"1270\" y=\"490\" width=\"520\" height=\"180\" rx=\"14\" fill=\"#1b1626\" stroke=\"#B48EF0\" stroke-width=\"2\"/><text x=\"1530.0\" y=\"574.0\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#B48EF0\">每月法规复核</text><text x=\"1530.0\" y=\"618.0\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">季度推演</text></g><g class=\"apop\"><text x=\"960\" y=\"820\" text-anchor=\"middle\" font-size=\"34\" font-weight=\"700\" fill=\"#FF9F43\">隐私与可解释，靠可调整、可审计的取舍并存</text><text x=\"960\" y=\"880\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">接收方 PRV-8～13 · 运营方 PRV-1～7 · 双方 PRV-14</text></g></svg>",
+   "sources": [
+    {
+     "t": "X39 §7 指标 / §9 检查点",
+     "u": "../../index.html#x39"
+    }
+   ],
+   "covers": [
+    "开场"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "开场那笔 50 ETH 充值上游第二跳是隐私池，用户称是年终奖。按本章示例策略应怎样处理？为什么不直接拒收或放行？",
+   "a": "先查制裁与被盗币名单和辖区状态，未命中才进入分层；隐私池在 2 跳内，按示例归 T1：暂缓入账，索取资金来源说明与地址归属证明，48 小时内给结论并记录规则版本。直接拒收会误伤合法隐私用途并把客户推向无审查渠道，直接放行则忽略被盗币洗白。成立条件：分级表经法务签署且在复核期，跳数结论标明为推断，用户有申诉入口。"
+  },
+  {
+   "q": "为什么零知识屏蔽池必须持续运行池总量不变式监控？以 Zcash 案例说明它能提供什么、不能提供什么。",
+   "a": "证明系统里“能证明假命题”的缺陷是静默的，链上没有余额异常或事件。Zcash 缺陷 2018-03 被发现、2018-10 Sapling 后不可利用、2019-02 才披露，ECC 正是靠监测池内总量判断未被利用。它提供的是事后保证：一旦提出累计超过存入就呼叫值班并多签暂停单资产，但不能替代独立审计。成立条件：设计时留出可对账的公开量，且告警做过注入测试。"
+  },
+  {
+   "q": "Tornado Cash 2023-05 治理劫持与 Samourai 案分别说明运营方的什么盲点？对应哪些控制？",
+   "a": "Tornado Cash 劫持发生在治理层而非混币核心合约：审议版本与实际执行代码不一致，报道损失约 200 万美元量级，对应 PRV-3 固定代码哈希、时间锁、独立复核和执行后验证。Samourai 说明不托管资产不等于没有监管暴露，对应 PRV-4 成文立场与 PRV-14 法规监测。成立条件：哈希不符即立即告警，复核人不是提案人，并有书面法律意见与复核日期。"
+  }
+ ]
 }

@@ -49,7 +49,7 @@ def build_one(spec_path):
     sections = spec["sections"]
     slides = spec["slides"]
     quiz = spec.get("quiz", [])
-    assert 12 <= len(slides) <= 22, f"{spec_path}: expected 12-22 slides, got {len(slides)}"
+    assert 12 <= len(slides) <= 32, f"{spec_path}: expected 12-32 slides, got {len(slides)}"
     assert len(quiz) == 3, f"{spec_path}: expected exactly 3 quiz items, got {len(quiz)}"
 
     for idx, s in enumerate(slides, 1):

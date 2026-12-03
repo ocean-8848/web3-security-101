@@ -1,222 +1,633 @@
 {
-  "chapter": "x33",
-  "title": "做市与量化团队安全：API Key、交易系统与资金划转",
-  "sections": {
-    "hook": "1 · 盘口正常，资金却离开了",
-    "key": "2 · 凭证与信任平面",
-    "risk": "3 · 下单风控和熔断",
-    "fund": "4 · 划转与链上钱包",
-    "watch": "5 · 检测、值班和恢复"
+ "chapter": "x33",
+ "title": "做市与量化团队安全：API Key、交易系统与资金划转",
+ "sections": {
+  "hook": "1 · 破题：机器人没出错，钱却在走",
+  "planes": "2 · 四个平面与信任边界",
+  "key": "3 · API Key：关提币、绑 IP、台账",
+  "risk": "4 · 下单风控与独立熔断",
+  "transfer": "5 · 资金划转：白名单、限额、双人",
+  "chain": "6 · 链上热钱包与签名代码",
+  "ctrl": "控制清单：18 条按后果分级",
+  "detect": "7 · 检测规则与事故应急",
+  "ops": "运营：指标与节奏",
+  "cases": "更多失效案例：供应商与合规",
+  "answer": "8 · 回到核心问题：四种权力分开"
+ },
+ "slides": [
+  {
+   "scene": "hook",
+   "title": "开场：72 USDT 的试探，3 小时后的千万美元",
+   "points": [
+    "Kronos：72 USDT 测试 → 约 15 分钟后 240 万 → 约 3 小时内共约 2290 万 USDT。",
+    "根因未公开，但结果说明：一个有资金体量的 Key 足以在数小时内造成千万美元损失。"
+   ],
+   "notes": [
+    "先看一个真实时间线。2023 年 11 月，台湾做市公司 Kronos Research 的 API 被未授权访问，CertiK 链上分析看到攻击者先提 72 USDT 试水。",
+    "十五分钟后是 240 万，三小时内累计约 2290 万 USDT，公司最终确认损失约 2600 万美元。",
+    "注意策略本身没有任何异常，延迟和成交都正常；如果有一条“提币却没有审批单”的告警，第一笔小额就该响。"
+   ],
+   "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"120\" text-anchor=\"middle\" font-size=\"48\" font-weight=\"700\" fill=\"#e8e6df\">机器人没出错，钱却在走</text><text x=\"960\" y=\"178\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">做市事故的典型节奏：先小额，再大额</text></g><text class=\"a1\" x=\"960\" y=\"250\" text-anchor=\"middle\" font-size=\"30\" fill=\"#FF9F43\">2023-11-18 · Kronos Research · API 被未授权访问</text><line class=\"adraw\" x1=\"200\" y1=\"430\" x2=\"1740\" y2=\"430\" stroke=\"#8a8f99\" stroke-width=\"4\" pathLength=\"1\"/><g class=\"a2\"><circle cx=\"260\" cy=\"430\" r=\"18\" fill=\"#FF9F43\"/></g><text class=\"a2\" x=\"260\" y=\"370\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">T0 测试</text><text class=\"a2\" x=\"260\" y=\"500\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#FF9F43\">72 USDT</text><g class=\"a2\"><circle cx=\"760\" cy=\"430\" r=\"18\" fill=\"#FC6255\"/></g><text class=\"a2\" x=\"760\" y=\"370\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">约 15 分钟后</text><text class=\"a2\" x=\"760\" y=\"500\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#FC6255\">240 万 USDT</text><g class=\"a3\"><circle cx=\"1260\" cy=\"430\" r=\"18\" fill=\"#FC6255\"/></g><text class=\"a3\" x=\"1260\" y=\"370\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">约 3 小时内</text><text class=\"a3\" x=\"1260\" y=\"500\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#FC6255\">≈ 2290 万 USDT</text><g class=\"a3\"><circle cx=\"1660\" cy=\"430\" r=\"18\" fill=\"#FC6255\"/></g><text class=\"a3\" x=\"1660\" y=\"370\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">确认损失</text><text class=\"a3\" x=\"1660\" y=\"500\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#FC6255\">≈ 2600 万美元</text><g class=\"apop\"><rect x=\"200\" y=\"600\" width=\"700\" height=\"300\" rx=\"14\" fill=\"#10202a\" stroke=\"#58C4DD\" stroke-width=\"3\"/><text x=\"550\" y=\"714\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#58C4DD\">策略侧看到的</text><text x=\"550\" y=\"760\" text-anchor=\"middle\" font-size=\"30\" fill=\"#e8e6df\">下单正常 · 延迟正常</text><text x=\"550\" y=\"806\" text-anchor=\"middle\" font-size=\"30\" fill=\"#e8e6df\">净值异常 = 资金已离开</text></g><g class=\"apop\"><rect x=\"1020\" y=\"600\" width=\"700\" height=\"300\" rx=\"14\" fill=\"#2a1214\" stroke=\"#FC6255\" stroke-width=\"3\"/><text x=\"1370\" y=\"714\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FC6255\">规则 3 应在第一笔告警</text><text x=\"1370\" y=\"760\" text-anchor=\"middle\" font-size=\"30\" fill=\"#e8e6df\">提币无审批单</text><text x=\"1370\" y=\"806\" text-anchor=\"middle\" font-size=\"30\" fill=\"#e8e6df\">→ 72 USDT 时就拦</text></g></svg>",
+   "sources": [
+    {
+     "t": "X33 §8 失效案例",
+     "u": "../../index.html#x33/s-8"
+    },
+    {
+     "t": "CertiK：Kronos Research 事件分析",
+     "u": "https://www.certik.com/blog/7elJn5O4i4jkLXFySlKwRY-kronos-research-incident-analysis"
+    },
+    {
+     "t": "The Block：Kronos Research 被盗约 2500 万美元",
+     "u": "https://www.theblock.co/amp/post/263638/taiwanese-trading-firm-kronos-research-hacked-for-estimated-25-million-zachxbt"
+    }
+   ],
+   "covers": [
+    "开场",
+    "§8.2"
+   ]
   },
-  "slides": [
+  {
+   "scene": "hook",
+   "title": "核心问题：速度与资金必须分家",
+   "points": [
+    "能下单的东西永远不能提走资金；能提走资金的东西永远不能被机器自动触发。"
+   ],
+   "notes": [
+    "做市团队像一家 24 小时营业的外汇柜台，柜员每秒做几百笔小交易，必须拿到能办业务的授权。",
+    "但柜员不该拿到金库钥匙，金库钥匙在另一栋楼里，由两个人一起开。",
+    "机器人和真实柜员不同，它被盗用的那一秒仍然忠实执行，所以防线只能靠外部的限额、分离和监控。接下来每一页都在回答：这条线具体怎么画。"
+   ],
+   "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"120\" text-anchor=\"middle\" font-size=\"48\" font-weight=\"700\" fill=\"#e8e6df\">一句话：下单的手 ≠ 开金库的手</text><text x=\"960\" y=\"178\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">做市团队安全的全部设计都围绕这条线</text></g><g class=\"a2\"><rect x=\"140\" y=\"300\" width=\"640\" height=\"220\" rx=\"14\" fill=\"#10202a\" stroke=\"#58C4DD\" stroke-width=\"3\"/><text x=\"460\" y=\"376\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#58C4DD\">能下单的东西</text><text x=\"460\" y=\"420\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">机器人 · 交易 Key</text><text x=\"460\" y=\"464\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">每秒数百笔 · 必须快</text></g><g class=\"a2\"><rect x=\"1140\" y=\"300\" width=\"640\" height=\"220\" rx=\"14\" fill=\"#211d0d\" stroke=\"#F0B90B\" stroke-width=\"3\"/><text x=\"1460\" y=\"376\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#F0B90B\">能提钱的东西</text><text x=\"1460\" y=\"420\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">划转 · 提币 · 热钱包</text><text x=\"1460\" y=\"464\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">几分钟到几小时 · 可以慢</text></g><g class=\"a3\"><rect x=\"905\" y=\"250\" width=\"110\" height=\"320\" rx=\"10\" fill=\"#2a1d0f\" stroke=\"#FF9F43\" stroke-width=\"3\"/><line x1=\"930\" y1=\"290\" x2=\"990\" y2=\"530\" stroke=\"#FF9F43\" stroke-width=\"4\"/><line x1=\"990\" y1=\"290\" x2=\"930\" y2=\"530\" stroke=\"#FF9F43\" stroke-width=\"4\"/></g><text class=\"a3\" x=\"960\" y=\"620\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FF9F43\">两者之间没有自动调用</text><g class=\"apop\"><rect x=\"260\" y=\"700\" width=\"1400\" height=\"230\" rx=\"14\" fill=\"#132015\" stroke=\"#83C167\" stroke-width=\"3\"/><text x=\"960\" y=\"778\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#83C167\">核心问题</text><text x=\"960\" y=\"826\" text-anchor=\"middle\" font-size=\"32\" fill=\"#e8e6df\">低延迟交易系统 24×7 在线，</text><text x=\"960\" y=\"874\" text-anchor=\"middle\" font-size=\"32\" fill=\"#e8e6df\">如何让任何一把被偷的凭证都动不了资金？</text></g></svg>",
+   "covers": [
+    "§1",
+    "开场"
+   ]
+  },
+  {
+   "scene": "planes",
+   "title": "四个平面：按速度和风险切开系统",
+   "points": [
+    "交易平面追求速度，资金平面追求安全；把二者放进不同账号和网络是基本动作。",
+    "观测平面只读，告警通道独立于交易系统。"
+   ],
+   "notes": [
+    "第一步是把系统切成四块。交易平面要毫秒级，所以不能在下单路径上插人工审批，但它也因此绝不持有提币 Key。",
+    "资金平面慢一点完全没关系，划转本来就是分钟到小时级，可以放审批、HSM 或 MPC。",
+    "管理平面管发布和运维访问，用 SSO、硬件密钥和即时访问；观测平面只读，告警走独立通道，策略系统被控也关不掉它。"
+   ],
+   "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"120\" text-anchor=\"middle\" font-size=\"48\" font-weight=\"700\" fill=\"#e8e6df\">四个平面</text><text x=\"960\" y=\"178\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">交易 · 资金 · 管理 · 观测</text></g><g class=\"a2\"><rect x=\"120\" y=\"260\" width=\"390\" height=\"300\" rx=\"14\" fill=\"#10202a\" stroke=\"#58C4DD\" stroke-width=\"3\"/><text x=\"315\" y=\"376\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#58C4DD\">交易平面</text><text x=\"315\" y=\"420\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">策略 · 行情 · 下单网关</text><text x=\"315\" y=\"464\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">毫秒级 · 无提币 Key</text></g><g class=\"a2\"><rect x=\"550\" y=\"260\" width=\"390\" height=\"300\" rx=\"14\" fill=\"#211d0d\" stroke=\"#F0B90B\" stroke-width=\"3\"/><text x=\"745\" y=\"376\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#F0B90B\">资金平面</text><text x=\"745\" y=\"420\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">划转 · 链上签名 · 对账</text><text x=\"745\" y=\"464\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">分钟到小时 · 人工审批</text></g><g class=\"a3\"><rect x=\"980\" y=\"260\" width=\"390\" height=\"300\" rx=\"14\" fill=\"#1d1530\" stroke=\"#B48EF0\" stroke-width=\"3\"/><text x=\"1175\" y=\"376\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#B48EF0\">管理平面</text><text x=\"1175\" y=\"420\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">发布 · 配置 · 运维访问</text><text x=\"1175\" y=\"464\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">SSO + 硬件密钥 · JIT</text></g><g class=\"a3\"><rect x=\"1410\" y=\"260\" width=\"390\" height=\"300\" rx=\"14\" fill=\"#132015\" stroke=\"#83C167\" stroke-width=\"3\"/><text x=\"1605\" y=\"376\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#83C167\">观测平面</text><text x=\"1605\" y=\"420\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">净值 · 持仓 · API 日志</text><text x=\"1605\" y=\"464\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">只读 · 告警独立</text></g><g class=\"apop\"><rect x=\"120\" y=\"640\" width=\"820\" height=\"70\" rx=\"12\" fill=\"#2a1214\" stroke=\"#FC6255\" stroke-width=\"3\"/><rect x=\"980\" y=\"640\" width=\"820\" height=\"70\" rx=\"12\" fill=\"#132015\" stroke=\"#83C167\" stroke-width=\"3\"/></g><text class=\"apop\" x=\"530\" y=\"686\" text-anchor=\"middle\" font-size=\"28\" fill=\"#FC6255\">速度要求高 → 不加人工审批</text><text class=\"apop\" x=\"1390\" y=\"686\" text-anchor=\"middle\" font-size=\"28\" fill=\"#83C167\">安全要求高 → 可以慢</text><text class=\"a4\" x=\"960\" y=\"820\" text-anchor=\"middle\" font-size=\"34\" font-weight=\"700\" fill=\"#FF9F43\">把快的和要紧的放进不同系统</text><text class=\"a4\" x=\"960\" y=\"890\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">独立账号 · 独立网络 · 独立告警通道</text></svg>",
+   "sources": [
     {
-      "scene": "hook",
-      "title": "盘口没动，资金为何已离开账户？",
-      "points": [
-        "策略延迟与成交都正常，不代表资产移动正常。",
-        "虚构开场里，约 3 小时后才从净值看出问题。"
-      ],
-      "notes": [
-        "请听众先猜缺的是风控速度还是权限边界",
-        "5 家和 3 小时来自 X33 开场的虚构示例"
-      ],
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"112\" text-anchor=\"middle\" fill=\"#58c4dd\" font-size=\"27\">X33 / 01</text><text x=\"960\" y=\"181\" text-anchor=\"middle\" fill=\"#e8e6df\" font-size=\"54\">盘口没动，资金为何已离开账户？</text><path d=\"M100 218 L1820 218\" stroke=\"#394257\" stroke-width=\"4\" fill=\"none\"/></g><g class=\"a2\"><rect x=\"376.0\" y=\"424.0\" width=\"330\" height=\"212\" rx=\"18\" fill=\"#171c27\" stroke=\"#58c4dd\" stroke-width=\"3\"/><text x=\"541.0\" y=\"512\" text-anchor=\"middle\" fill=\"#58c4dd\" font-size=\"36\">周末策略</text><text x=\"541.0\" y=\"569\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">同时运行 5 家交易所</text></g><g class=\"a3\"><path d=\"M715.0 530 L785.0 530 m-13 -10 l13 10 -13 10\" stroke=\"#f0b90b\" stroke-width=\"4\" fill=\"none\"/><rect x=\"795.0\" y=\"424.0\" width=\"330\" height=\"212\" rx=\"18\" fill=\"#171c27\" stroke=\"#f0b90b\" stroke-width=\"3\"/><text x=\"960.0\" y=\"512\" text-anchor=\"middle\" fill=\"#f0b90b\" font-size=\"36\">工程终端</text><text x=\"960.0\" y=\"569\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">生产凭证不该在此</text></g><g class=\"a4\"><path d=\"M1134.0 530 L1204.0 530 m-13 -10 l13 10 -13 10\" stroke=\"#b48ef0\" stroke-width=\"4\" fill=\"none\"/><rect x=\"1214.0\" y=\"424.0\" width=\"330\" height=\"212\" rx=\"18\" fill=\"#171c27\" stroke=\"#b48ef0\" stroke-width=\"3\"/><text x=\"1379.0\" y=\"512\" text-anchor=\"middle\" fill=\"#b48ef0\" font-size=\"36\">资金平面</text><text x=\"1379.0\" y=\"569\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">独立观察余额和划转</text></g><g class=\"a5\"><path d=\"M290 915 L1630 915\" stroke=\"#83c167\" stroke-width=\"4\" fill=\"none\"/><text x=\"960\" y=\"980\" text-anchor=\"middle\" fill=\"#83c167\" font-size=\"32\">虚构开场里，约 3 小时后才从净值看出问题。</text></g></svg>"
-    },
-    {
-      "scene": "hook",
-      "title": "四个平面可以分开失败",
-      "points": [
-        "把下单、资金移动和紧急停机的凭证分别管理。",
-        "能交易的东西，不能直接划转资金。"
-      ],
-      "notes": [
-        "沿四格定位谁生产代码、谁读凭证、谁动资产、谁可紧急停机",
-        "研发终端不能持生产密钥"
-      ],
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"112\" text-anchor=\"middle\" fill=\"#58c4dd\" font-size=\"27\">X33 / 02</text><text x=\"960\" y=\"181\" text-anchor=\"middle\" fill=\"#e8e6df\" font-size=\"54\">四个平面可以分开失败</text><path d=\"M100 218 L1820 218\" stroke=\"#394257\" stroke-width=\"4\" fill=\"none\"/></g><g class=\"a2\"><rect x=\"282.0\" y=\"292.5\" width=\"640\" height=\"205\" rx=\"18\" fill=\"#171c27\" stroke=\"#58c4dd\" stroke-width=\"3\"/><text x=\"602\" y=\"377\" text-anchor=\"middle\" fill=\"#58c4dd\" font-size=\"36\">研发平面</text><text x=\"602\" y=\"434\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">代码与评审</text></g><g class=\"a3\"><rect x=\"998.0\" y=\"292.5\" width=\"640\" height=\"205\" rx=\"18\" fill=\"#171c27\" stroke=\"#f0b90b\" stroke-width=\"3\"/><text x=\"1318\" y=\"377\" text-anchor=\"middle\" fill=\"#f0b90b\" font-size=\"36\">交易平面</text><text x=\"1318\" y=\"434\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">下单和撤单</text></g><g class=\"a4\"><rect x=\"282.0\" y=\"562.5\" width=\"640\" height=\"205\" rx=\"18\" fill=\"#171c27\" stroke=\"#b48ef0\" stroke-width=\"3\"/><text x=\"602\" y=\"647\" text-anchor=\"middle\" fill=\"#b48ef0\" font-size=\"36\">资金平面</text><text x=\"602\" y=\"704\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">审批和划转</text></g><g class=\"a5\"><rect x=\"998.0\" y=\"562.5\" width=\"640\" height=\"205\" rx=\"18\" fill=\"#171c27\" stroke=\"#83c167\" stroke-width=\"3\"/><text x=\"1318\" y=\"647\" text-anchor=\"middle\" fill=\"#83c167\" font-size=\"36\">监控平面</text><text x=\"1318\" y=\"704\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">独立观察与熔断</text></g><g class=\"a5\"><path d=\"M290 915 L1630 915\" stroke=\"#83c167\" stroke-width=\"4\" fill=\"none\"/><text x=\"960\" y=\"980\" text-anchor=\"middle\" fill=\"#83c167\" font-size=\"32\">能交易的东西，不能直接划转资金。</text></g></svg>"
-    },
-    {
-      "scene": "key",
-      "title": "先把交易凭证的功能削到必要范围",
-      "points": [
-        "一个策略一个子账户与资金上限；核对交易所实际权限配置。",
-        "交易凭证禁止提币，绑定固定出口 IP。"
-      ],
-      "notes": [
-        "IP 限制不能代替权限分离，尤其要防同一受信出口上的服务被控制"
-      ],
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"112\" text-anchor=\"middle\" fill=\"#58c4dd\" font-size=\"27\">X33 / 03</text><text x=\"960\" y=\"181\" text-anchor=\"middle\" fill=\"#e8e6df\" font-size=\"54\">先把交易凭证的功能削到必要范围</text><path d=\"M100 218 L1820 218\" stroke=\"#394257\" stroke-width=\"4\" fill=\"none\"/></g><g class=\"a2\"><rect x=\"282.0\" y=\"292.5\" width=\"640\" height=\"205\" rx=\"18\" fill=\"#171c27\" stroke=\"#58c4dd\" stroke-width=\"3\"/><text x=\"602\" y=\"377\" text-anchor=\"middle\" fill=\"#58c4dd\" font-size=\"36\">只读凭证</text><text x=\"602\" y=\"434\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">查询及对账</text></g><g class=\"a3\"><rect x=\"998.0\" y=\"292.5\" width=\"640\" height=\"205\" rx=\"18\" fill=\"#171c27\" stroke=\"#f0b90b\" stroke-width=\"3\"/><text x=\"1318\" y=\"377\" text-anchor=\"middle\" fill=\"#f0b90b\" font-size=\"36\">交易凭证</text><text x=\"1318\" y=\"434\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">下单与撤单</text></g><g class=\"a4\"><rect x=\"282.0\" y=\"562.5\" width=\"640\" height=\"205\" rx=\"18\" fill=\"#171c27\" stroke=\"#b48ef0\" stroke-width=\"3\"/><text x=\"602\" y=\"647\" text-anchor=\"middle\" fill=\"#b48ef0\" font-size=\"36\">资金权限</text><text x=\"602\" y=\"704\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">独立资金平面</text></g><g class=\"a5\"><rect x=\"998.0\" y=\"562.5\" width=\"640\" height=\"205\" rx=\"18\" fill=\"#171c27\" stroke=\"#83c167\" stroke-width=\"3\"/><text x=\"1318\" y=\"647\" text-anchor=\"middle\" fill=\"#83c167\" font-size=\"36\">主账户</text><text x=\"1318\" y=\"704\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">不生成交易 Key</text></g><g class=\"a5\"><path d=\"M290 915 L1630 915\" stroke=\"#83c167\" stroke-width=\"4\" fill=\"none\"/><text x=\"960\" y=\"980\" text-anchor=\"middle\" fill=\"#83c167\" font-size=\"32\">交易凭证禁止提币，绑定固定出口 IP。</text></g></svg>"
-    },
-    {
-      "scene": "key",
-      "title": "台账要把凭证与负责人连起来",
-      "points": [
-        "生产钥匙由 Vault 或 KMS 管理，按周期和事件轮换。",
-        "台账只存元数据，不存任何密钥值。"
-      ],
-      "notes": [
-        "X33 §3.2 的 90 天只是周期示例，离职或失陷不等周期结束",
-        "取证时对照台账与交易所后台"
-      ],
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"112\" text-anchor=\"middle\" fill=\"#58c4dd\" font-size=\"27\">X33 / 04</text><text x=\"960\" y=\"181\" text-anchor=\"middle\" fill=\"#e8e6df\" font-size=\"54\">台账要把凭证与负责人连起来</text><path d=\"M100 218 L1820 218\" stroke=\"#394257\" stroke-width=\"4\" fill=\"none\"/></g><g class=\"a2\"><rect x=\"376.0\" y=\"424.0\" width=\"330\" height=\"212\" rx=\"18\" fill=\"#171c27\" stroke=\"#58c4dd\" stroke-width=\"3\"/><text x=\"541.0\" y=\"512\" text-anchor=\"middle\" fill=\"#58c4dd\" font-size=\"36\">登记</text><text x=\"541.0\" y=\"569\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">持有人和用途</text></g><g class=\"a3\"><path d=\"M715.0 530 L785.0 530 m-13 -10 l13 10 -13 10\" stroke=\"#f0b90b\" stroke-width=\"4\" fill=\"none\"/><rect x=\"795.0\" y=\"424.0\" width=\"330\" height=\"212\" rx=\"18\" fill=\"#171c27\" stroke=\"#f0b90b\" stroke-width=\"3\"/><text x=\"960.0\" y=\"512\" text-anchor=\"middle\" fill=\"#f0b90b\" font-size=\"36\">约束</text><text x=\"960.0\" y=\"569\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">权限、出口、子账户</text></g><g class=\"a4\"><path d=\"M1134.0 530 L1204.0 530 m-13 -10 l13 10 -13 10\" stroke=\"#b48ef0\" stroke-width=\"4\" fill=\"none\"/><rect x=\"1214.0\" y=\"424.0\" width=\"330\" height=\"212\" rx=\"18\" fill=\"#171c27\" stroke=\"#b48ef0\" stroke-width=\"3\"/><text x=\"1379.0\" y=\"512\" text-anchor=\"middle\" fill=\"#b48ef0\" font-size=\"36\">检查</text><text x=\"1379.0\" y=\"569\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">轮换与撤销状态</text></g><g class=\"a5\"><path d=\"M290 915 L1630 915\" stroke=\"#83c167\" stroke-width=\"4\" fill=\"none\"/><text x=\"960\" y=\"980\" text-anchor=\"middle\" fill=\"#83c167\" font-size=\"32\">台账只存元数据，不存任何密钥值。</text></g></svg>"
-    },
-    {
-      "scene": "key",
-      "title": "第三方工具失陷，也要能单独切开",
-      "points": [
-        "由合同与实测验证撤销、泄露通知和替代路径。",
-        "不要把带提币权限的 Key 托管给第三方工具。"
-      ],
-      "notes": [
-        "SignalPlus 案中交易所撤销相关 API Key，章内称两家交易所系统未受影响",
-        "来源：X33 §8.5 的媒体报道"
-      ],
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"112\" text-anchor=\"middle\" fill=\"#58c4dd\" font-size=\"27\">X33 / 05</text><text x=\"960\" y=\"181\" text-anchor=\"middle\" fill=\"#e8e6df\" font-size=\"54\">第三方工具失陷，也要能单独切开</text><path d=\"M100 218 L1820 218\" stroke=\"#394257\" stroke-width=\"4\" fill=\"none\"/></g><g class=\"a2\"><rect x=\"376.0\" y=\"424.0\" width=\"330\" height=\"212\" rx=\"18\" fill=\"#171c27\" stroke=\"#58c4dd\" stroke-width=\"3\"/><text x=\"541.0\" y=\"512\" text-anchor=\"middle\" fill=\"#58c4dd\" font-size=\"36\">专用子账户</text><text x=\"541.0\" y=\"569\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">缩小跨客户风险</text></g><g class=\"a3\"><path d=\"M715.0 530 L785.0 530 m-13 -10 l13 10 -13 10\" stroke=\"#f0b90b\" stroke-width=\"4\" fill=\"none\"/><rect x=\"795.0\" y=\"424.0\" width=\"330\" height=\"212\" rx=\"18\" fill=\"#171c27\" stroke=\"#f0b90b\" stroke-width=\"3\"/><text x=\"960.0\" y=\"512\" text-anchor=\"middle\" fill=\"#f0b90b\" font-size=\"36\">专用 Key</text><text x=\"960.0\" y=\"569\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">最小权限和 IP 绑定</text></g><g class=\"a4\"><path d=\"M1134.0 530 L1204.0 530 m-13 -10 l13 10 -13 10\" stroke=\"#b48ef0\" stroke-width=\"4\" fill=\"none\"/><rect x=\"1214.0\" y=\"424.0\" width=\"330\" height=\"212\" rx=\"18\" fill=\"#171c27\" stroke=\"#b48ef0\" stroke-width=\"3\"/><text x=\"1379.0\" y=\"512\" text-anchor=\"middle\" fill=\"#b48ef0\" font-size=\"36\">退出计划</text><text x=\"1379.0\" y=\"569\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">可撤销、可通知</text></g><g class=\"a5\"><path d=\"M290 915 L1630 915\" stroke=\"#83c167\" stroke-width=\"4\" fill=\"none\"/><text x=\"960\" y=\"980\" text-anchor=\"middle\" fill=\"#83c167\" font-size=\"32\">不要把带提币权限的 Key 托管给第三方工具。</text></g></svg>"
-    },
-    {
-      "scene": "risk",
-      "title": "下单前先回答四个问题",
-      "points": [
-        "阈值以品种、流动性与风险承受能力定标，用回放验证。",
-        "交易权限虽不能提币，仍可通过坏订单造成亏损。"
-      ],
-      "notes": [
-        "区分可消除的资金转移与仍存在的交易损失",
-        "每个拒绝应可回溯到阈值和原始数据"
-      ],
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"112\" text-anchor=\"middle\" fill=\"#58c4dd\" font-size=\"27\">X33 / 06</text><text x=\"960\" y=\"181\" text-anchor=\"middle\" fill=\"#e8e6df\" font-size=\"54\">下单前先回答四个问题</text><path d=\"M100 218 L1820 218\" stroke=\"#394257\" stroke-width=\"4\" fill=\"none\"/></g><g class=\"a2\"><rect x=\"166.5\" y=\"424.0\" width=\"330\" height=\"212\" rx=\"18\" fill=\"#171c27\" stroke=\"#58c4dd\" stroke-width=\"3\"/><text x=\"331.5\" y=\"512\" text-anchor=\"middle\" fill=\"#58c4dd\" font-size=\"36\">品种许可</text><text x=\"331.5\" y=\"569\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">是否获准</text></g><g class=\"a3\"><path d=\"M505.5 530 L575.5 530 m-13 -10 l13 10 -13 10\" stroke=\"#f0b90b\" stroke-width=\"4\" fill=\"none\"/><rect x=\"585.5\" y=\"424.0\" width=\"330\" height=\"212\" rx=\"18\" fill=\"#171c27\" stroke=\"#f0b90b\" stroke-width=\"3\"/><text x=\"750.5\" y=\"512\" text-anchor=\"middle\" fill=\"#f0b90b\" font-size=\"36\">价格量级</text><text x=\"750.5\" y=\"569\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">有无异常偏离</text></g><g class=\"a4\"><path d=\"M924.5 530 L994.5 530 m-13 -10 l13 10 -13 10\" stroke=\"#b48ef0\" stroke-width=\"4\" fill=\"none\"/><rect x=\"1004.5\" y=\"424.0\" width=\"330\" height=\"212\" rx=\"18\" fill=\"#171c27\" stroke=\"#b48ef0\" stroke-width=\"3\"/><text x=\"1169.5\" y=\"512\" text-anchor=\"middle\" fill=\"#b48ef0\" font-size=\"36\">敞口与频率</text><text x=\"1169.5\" y=\"569\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">是否超过上限</text></g><g class=\"a5\"><path d=\"M1343.5 530 L1413.5 530 m-13 -10 l13 10 -13 10\" stroke=\"#83c167\" stroke-width=\"4\" fill=\"none\"/><rect x=\"1423.5\" y=\"424.0\" width=\"330\" height=\"212\" rx=\"18\" fill=\"#171c27\" stroke=\"#83c167\" stroke-width=\"3\"/><text x=\"1588.5\" y=\"512\" text-anchor=\"middle\" fill=\"#83c167\" font-size=\"36\">准入决定</text><text x=\"1588.5\" y=\"569\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">通过或拒绝</text></g><g class=\"a5\"><path d=\"M290 915 L1630 915\" stroke=\"#83c167\" stroke-width=\"4\" fill=\"none\"/><text x=\"960\" y=\"980\" text-anchor=\"middle\" fill=\"#83c167\" font-size=\"32\">交易权限虽不能提币，仍可通过坏订单造成亏损。</text></g></svg>"
-    },
-    {
-      "scene": "risk",
-      "title": "停机从策略外发起，再独立确认",
-      "points": [
-        "演练记录从触发到撤完用时，按交易所确认状态。",
-        "策略进程失控时，熔断不能由它来批准。"
-      ],
-      "notes": [
-        "如果某场所撤单失败，演练应能区分已停新单与未确认撤单",
-        "独立回查未成交、敞口和权限"
-      ],
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"112\" text-anchor=\"middle\" fill=\"#58c4dd\" font-size=\"27\">X33 / 07</text><text x=\"960\" y=\"181\" text-anchor=\"middle\" fill=\"#e8e6df\" font-size=\"54\">停机从策略外发起，再独立确认</text><path d=\"M100 218 L1820 218\" stroke=\"#394257\" stroke-width=\"4\" fill=\"none\"/></g><g class=\"a2\"><rect x=\"420.0\" y=\"236.0\" width=\"1080\" height=\"144\" rx=\"18\" fill=\"#171c27\" stroke=\"#58c4dd\" stroke-width=\"3\"/><text x=\"960\" y=\"290\" text-anchor=\"middle\" fill=\"#58c4dd\" font-size=\"36\">独立监控</text><text x=\"960\" y=\"347\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">发现异常后发起</text></g><g class=\"a3\"><path d=\"M960 385 L960 458 m-10 -13 l10 13 10 -13\" stroke=\"#f0b90b\" stroke-width=\"4\" fill=\"none\"/><rect x=\"420.0\" y=\"468.0\" width=\"1080\" height=\"144\" rx=\"18\" fill=\"#171c27\" stroke=\"#f0b90b\" stroke-width=\"3\"/><text x=\"960\" y=\"522\" text-anchor=\"middle\" fill=\"#f0b90b\" font-size=\"36\">撤单停单</text><text x=\"960\" y=\"579\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">清未成交并阻新单</text></g><g class=\"a4\"><path d=\"M960 617 L960 690 m-10 -13 l10 13 10 -13\" stroke=\"#b48ef0\" stroke-width=\"4\" fill=\"none\"/><rect x=\"420.0\" y=\"700.0\" width=\"1080\" height=\"144\" rx=\"18\" fill=\"#171c27\" stroke=\"#b48ef0\" stroke-width=\"3\"/><text x=\"960\" y=\"754\" text-anchor=\"middle\" fill=\"#b48ef0\" font-size=\"36\">独立复核</text><text x=\"960\" y=\"811\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">交易所端确认状态</text></g><g class=\"a5\"><path d=\"M290 915 L1630 915\" stroke=\"#83c167\" stroke-width=\"4\" fill=\"none\"/><text x=\"960\" y=\"980\" text-anchor=\"middle\" fill=\"#83c167\" font-size=\"32\">策略进程失控时，熔断不能由它来批准。</text></g></svg>"
-    },
-    {
-      "scene": "fund",
-      "title": "资金划转走另一条路径",
-      "points": [
-        "目的地白名单、新增地址冷却与限额均放到资金平面。",
-        "常态下机器交易不能自动触发提币。"
-      ],
-      "notes": [
-        "沿工单核对真正被批准的是哪笔交易",
-        "审批人与执行权限独立，告警可关联到账本和平台流水"
-      ],
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"112\" text-anchor=\"middle\" fill=\"#58c4dd\" font-size=\"27\">X33 / 08</text><text x=\"960\" y=\"181\" text-anchor=\"middle\" fill=\"#e8e6df\" font-size=\"54\">资金划转走另一条路径</text><path d=\"M100 218 L1820 218\" stroke=\"#394257\" stroke-width=\"4\" fill=\"none\"/></g><g class=\"a2\"><rect x=\"166.5\" y=\"424.0\" width=\"330\" height=\"212\" rx=\"18\" fill=\"#171c27\" stroke=\"#58c4dd\" stroke-width=\"3\"/><text x=\"331.5\" y=\"512\" text-anchor=\"middle\" fill=\"#58c4dd\" font-size=\"36\">划转申请</text><text x=\"331.5\" y=\"569\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">与策略进程分离</text></g><g class=\"a3\"><path d=\"M505.5 530 L575.5 530 m-13 -10 l13 10 -13 10\" stroke=\"#f0b90b\" stroke-width=\"4\" fill=\"none\"/><rect x=\"585.5\" y=\"424.0\" width=\"330\" height=\"212\" rx=\"18\" fill=\"#171c27\" stroke=\"#f0b90b\" stroke-width=\"3\"/><text x=\"750.5\" y=\"512\" text-anchor=\"middle\" fill=\"#f0b90b\" font-size=\"36\">双人审批</text><text x=\"750.5\" y=\"569\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">核对目的地址与限额</text></g><g class=\"a4\"><path d=\"M924.5 530 L994.5 530 m-13 -10 l13 10 -13 10\" stroke=\"#b48ef0\" stroke-width=\"4\" fill=\"none\"/><rect x=\"1004.5\" y=\"424.0\" width=\"330\" height=\"212\" rx=\"18\" fill=\"#171c27\" stroke=\"#b48ef0\" stroke-width=\"3\"/><text x=\"1169.5\" y=\"512\" text-anchor=\"middle\" fill=\"#b48ef0\" font-size=\"36\">专用执行</text><text x=\"1169.5\" y=\"569\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">固定出口和权限</text></g><g class=\"a5\"><path d=\"M1343.5 530 L1413.5 530 m-13 -10 l13 10 -13 10\" stroke=\"#83c167\" stroke-width=\"4\" fill=\"none\"/><rect x=\"1423.5\" y=\"424.0\" width=\"330\" height=\"212\" rx=\"18\" fill=\"#171c27\" stroke=\"#83c167\" stroke-width=\"3\"/><text x=\"1588.5\" y=\"512\" text-anchor=\"middle\" fill=\"#83c167\" font-size=\"36\">独立对账</text><text x=\"1588.5\" y=\"569\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">查结果与时间</text></g><g class=\"a5\"><path d=\"M290 915 L1630 915\" stroke=\"#83c167\" stroke-width=\"4\" fill=\"none\"/><text x=\"960\" y=\"980\" text-anchor=\"middle\" fill=\"#83c167\" font-size=\"32\">常态下机器交易不能自动触发提币。</text></g></svg>"
-    },
-    {
-      "scene": "fund",
-      "title": "热钱包不是金库管理员",
-      "points": [
-        "控制热钱包暴露面；用成熟签名库并审阅权限表。",
-        "热钱包无 owner 或 withdraw 权限。"
-      ],
-      "notes": [
-        "Wintermute 2022 年金库事件报道约 1.6 亿美元",
-        "来源：X33 §8.1",
-        "讲权限和资产上限，不讲攻击复现"
-      ],
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"112\" text-anchor=\"middle\" fill=\"#58c4dd\" font-size=\"27\">X33 / 09</text><text x=\"960\" y=\"181\" text-anchor=\"middle\" fill=\"#e8e6df\" font-size=\"54\">热钱包不是金库管理员</text><path d=\"M100 218 L1820 218\" stroke=\"#394257\" stroke-width=\"4\" fill=\"none\"/></g><g class=\"a2\"><rect x=\"282.0\" y=\"292.5\" width=\"640\" height=\"205\" rx=\"18\" fill=\"#171c27\" stroke=\"#58c4dd\" stroke-width=\"3\"/><text x=\"602\" y=\"377\" text-anchor=\"middle\" fill=\"#58c4dd\" font-size=\"36\">热钱包</text><text x=\"602\" y=\"434\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">只用于允许的交易</text></g><g class=\"a3\"><rect x=\"998.0\" y=\"292.5\" width=\"640\" height=\"205\" rx=\"18\" fill=\"#171c27\" stroke=\"#f0b90b\" stroke-width=\"3\"/><text x=\"1318\" y=\"377\" text-anchor=\"middle\" fill=\"#f0b90b\" font-size=\"36\">冷钱包或多签</text><text x=\"1318\" y=\"434\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">保管长期库存</text></g><g class=\"a4\"><rect x=\"282.0\" y=\"562.5\" width=\"640\" height=\"205\" rx=\"18\" fill=\"#171c27\" stroke=\"#b48ef0\" stroke-width=\"3\"/><text x=\"602\" y=\"647\" text-anchor=\"middle\" fill=\"#b48ef0\" font-size=\"36\">资金上限</text><text x=\"602\" y=\"704\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">超额按策略扫回</text></g><g class=\"a5\"><rect x=\"998.0\" y=\"562.5\" width=\"640\" height=\"205\" rx=\"18\" fill=\"#171c27\" stroke=\"#83c167\" stroke-width=\"3\"/><text x=\"1318\" y=\"647\" text-anchor=\"middle\" fill=\"#83c167\" font-size=\"36\">路由版本</text><text x=\"1318\" y=\"704\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">白名单、多签与时间锁</text></g><g class=\"a5\"><path d=\"M290 915 L1630 915\" stroke=\"#83c167\" stroke-width=\"4\" fill=\"none\"/><text x=\"960\" y=\"980\" text-anchor=\"middle\" fill=\"#83c167\" font-size=\"32\">热钱包无 owner 或 withdraw 权限。</text></g></svg>"
-    },
-    {
-      "scene": "fund",
-      "title": "模拟耗尽信心时，不能取消硬性下限",
-      "points": [
-        "设定最低输出、成功条件与允许的路由版本。",
-        "预估是参考，链上允许条件才是最终边界。"
-      ],
-      "notes": [
-        "无论对手行为是否合法都应有内生控制",
-        "X33 §3.5 与 §8.3 用于讨论受控模拟和输出下限"
-      ],
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"112\" text-anchor=\"middle\" fill=\"#58c4dd\" font-size=\"27\">X33 / 10</text><text x=\"960\" y=\"181\" text-anchor=\"middle\" fill=\"#e8e6df\" font-size=\"54\">模拟耗尽信心时，不能取消硬性下限</text><path d=\"M100 218 L1820 218\" stroke=\"#394257\" stroke-width=\"4\" fill=\"none\"/></g><g class=\"a2\"><rect x=\"376.0\" y=\"424.0\" width=\"330\" height=\"212\" rx=\"18\" fill=\"#171c27\" stroke=\"#58c4dd\" stroke-width=\"3\"/><text x=\"541.0\" y=\"512\" text-anchor=\"middle\" fill=\"#58c4dd\" font-size=\"36\">独立数据</text><text x=\"541.0\" y=\"569\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">避免单一视角</text></g><g class=\"a3\"><path d=\"M715.0 530 L785.0 530 m-13 -10 l13 10 -13 10\" stroke=\"#f0b90b\" stroke-width=\"4\" fill=\"none\"/><rect x=\"795.0\" y=\"424.0\" width=\"330\" height=\"212\" rx=\"18\" fill=\"#171c27\" stroke=\"#f0b90b\" stroke-width=\"3\"/><text x=\"960.0\" y=\"512\" text-anchor=\"middle\" fill=\"#f0b90b\" font-size=\"36\">交易预模拟</text><text x=\"960.0\" y=\"569\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">估计输出及收益</text></g><g class=\"a4\"><path d=\"M1134.0 530 L1204.0 530 m-13 -10 l13 10 -13 10\" stroke=\"#b48ef0\" stroke-width=\"4\" fill=\"none\"/><rect x=\"1214.0\" y=\"424.0\" width=\"330\" height=\"212\" rx=\"18\" fill=\"#171c27\" stroke=\"#b48ef0\" stroke-width=\"3\"/><text x=\"1379.0\" y=\"512\" text-anchor=\"middle\" fill=\"#b48ef0\" font-size=\"36\">硬性下限</text><text x=\"1379.0\" y=\"569\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">不满足就拒绝</text></g><g class=\"a5\"><path d=\"M290 915 L1630 915\" stroke=\"#83c167\" stroke-width=\"4\" fill=\"none\"/><text x=\"960\" y=\"980\" text-anchor=\"middle\" fill=\"#83c167\" font-size=\"32\">预估是参考，链上允许条件才是最终边界。</text></g></svg>"
-    },
-    {
-      "scene": "watch",
-      "title": "四个信号来自四份不同的证据",
-      "points": [
-        "检测只看自有密钥与日志，不把行情变化直接等同失陷。",
-        "单信号要能复核，多信号关联要能升级。"
-      ],
-      "notes": [
-        "Lighter 案中平台称协议与合约未受影响，媒体报道相关账户签名存在随机数重用",
-        "来源：X33 §8.4"
-      ],
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"112\" text-anchor=\"middle\" fill=\"#58c4dd\" font-size=\"27\">X33 / 11</text><text x=\"960\" y=\"181\" text-anchor=\"middle\" fill=\"#e8e6df\" font-size=\"54\">四个信号来自四份不同的证据</text><path d=\"M100 218 L1820 218\" stroke=\"#394257\" stroke-width=\"4\" fill=\"none\"/></g><g class=\"a2\"><rect x=\"282.0\" y=\"292.5\" width=\"640\" height=\"205\" rx=\"18\" fill=\"#171c27\" stroke=\"#58c4dd\" stroke-width=\"3\"/><text x=\"602\" y=\"377\" text-anchor=\"middle\" fill=\"#58c4dd\" font-size=\"36\">Key 异常</text><text x=\"602\" y=\"434\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">IP、权限及时间偏离</text></g><g class=\"a3\"><rect x=\"998.0\" y=\"292.5\" width=\"640\" height=\"205\" rx=\"18\" fill=\"#171c27\" stroke=\"#f0b90b\" stroke-width=\"3\"/><text x=\"1318\" y=\"377\" text-anchor=\"middle\" fill=\"#f0b90b\" font-size=\"36\">净值偏离</text><text x=\"1318\" y=\"434\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">价格与持仓归因</text></g><g class=\"a4\"><rect x=\"282.0\" y=\"562.5\" width=\"640\" height=\"205\" rx=\"18\" fill=\"#171c27\" stroke=\"#b48ef0\" stroke-width=\"3\"/><text x=\"602\" y=\"647\" text-anchor=\"middle\" fill=\"#b48ef0\" font-size=\"36\">划转异常</text><text x=\"602\" y=\"704\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">审批和流水不匹配</text></g><g class=\"a5\"><rect x=\"998.0\" y=\"562.5\" width=\"640\" height=\"205\" rx=\"18\" fill=\"#171c27\" stroke=\"#83c167\" stroke-width=\"3\"/><text x=\"1318\" y=\"647\" text-anchor=\"middle\" fill=\"#83c167\" font-size=\"36\">签名异常</text><text x=\"1318\" y=\"704\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">自己的日志查重复</text></g><g class=\"a5\"><path d=\"M290 915 L1630 915\" stroke=\"#83c167\" stroke-width=\"4\" fill=\"none\"/><text x=\"960\" y=\"980\" text-anchor=\"middle\" fill=\"#83c167\" font-size=\"32\">单信号要能复核，多信号关联要能升级。</text></g></svg>"
-    },
-    {
-      "scene": "watch",
-      "title": "可疑提币先止损，再保留判断能力",
-      "points": [
-        "异常划转或净值偏离伴异常 IP 等要触发高优先级。",
-        "章内 P1 示例：15 分钟内熔断并撤销相关 Key。"
-      ],
-      "notes": [
-        "Kronos 公开确认约 2,600 万美元损失；泄露途径与白名单情况未在公开材料说明",
-        "来源：X33 §8.2；时限见 §7.2"
-      ],
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"112\" text-anchor=\"middle\" fill=\"#58c4dd\" font-size=\"27\">X33 / 12</text><text x=\"960\" y=\"181\" text-anchor=\"middle\" fill=\"#e8e6df\" font-size=\"54\">可疑提币先止损，再保留判断能力</text><path d=\"M100 218 L1820 218\" stroke=\"#394257\" stroke-width=\"4\" fill=\"none\"/></g><g class=\"a2\"><rect x=\"420.0\" y=\"236.0\" width=\"1080\" height=\"144\" rx=\"18\" fill=\"#171c27\" stroke=\"#58c4dd\" stroke-width=\"3\"/><text x=\"960\" y=\"290\" text-anchor=\"middle\" fill=\"#58c4dd\" font-size=\"36\">止损</text><text x=\"960\" y=\"347\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">停策略、撤单、吊销相关 Key</text></g><g class=\"a3\"><path d=\"M960 385 L960 458 m-10 -13 l10 13 10 -13\" stroke=\"#f0b90b\" stroke-width=\"4\" fill=\"none\"/><rect x=\"420.0\" y=\"468.0\" width=\"1080\" height=\"144\" rx=\"18\" fill=\"#171c27\" stroke=\"#f0b90b\" stroke-width=\"3\"/><text x=\"960\" y=\"522\" text-anchor=\"middle\" fill=\"#f0b90b\" font-size=\"36\">证据</text><text x=\"960\" y=\"579\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">保全配置、日志与平台流水</text></g><g class=\"a4\"><path d=\"M960 617 L960 690 m-10 -13 l10 13 10 -13\" stroke=\"#b48ef0\" stroke-width=\"4\" fill=\"none\"/><rect x=\"420.0\" y=\"700.0\" width=\"1080\" height=\"144\" rx=\"18\" fill=\"#171c27\" stroke=\"#b48ef0\" stroke-width=\"3\"/><text x=\"960\" y=\"754\" text-anchor=\"middle\" fill=\"#b48ef0\" font-size=\"36\">通报</text><text x=\"960\" y=\"811\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">已验证的交易所联系人</text></g><g class=\"a5\"><path d=\"M290 915 L1630 915\" stroke=\"#83c167\" stroke-width=\"4\" fill=\"none\"/><text x=\"960\" y=\"980\" text-anchor=\"middle\" fill=\"#83c167\" font-size=\"32\">章内 P1 示例：15 分钟内熔断并撤销相关 Key。</text></g></svg>"
-    },
-    {
-      "scene": "watch",
-      "title": "恢复交易不是把旧配置重新打开",
-      "points": [
-        "核实根因与暴露范围；重建干净运行条件后逐步恢复。",
-        "受影响密钥不重复启用，恢复按场所计。"
-      ],
-      "notes": [
-        "桌面推演要验证能否在 15 分钟内找到权限、出口、负责人和撤销人",
-        "这里是 X33 §13 反思题，不是统一 SLA"
-      ],
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"112\" text-anchor=\"middle\" fill=\"#58c4dd\" font-size=\"27\">X33 / 13</text><text x=\"960\" y=\"181\" text-anchor=\"middle\" fill=\"#e8e6df\" font-size=\"54\">恢复交易不是把旧配置重新打开</text><path d=\"M100 218 L1820 218\" stroke=\"#394257\" stroke-width=\"4\" fill=\"none\"/></g><g class=\"a2\"><rect x=\"282.0\" y=\"292.5\" width=\"640\" height=\"205\" rx=\"18\" fill=\"#171c27\" stroke=\"#58c4dd\" stroke-width=\"3\"/><text x=\"602\" y=\"377\" text-anchor=\"middle\" fill=\"#58c4dd\" font-size=\"36\">凭证</text><text x=\"602\" y=\"434\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">撤销旧的、验证新权限</text></g><g class=\"a3\"><rect x=\"998.0\" y=\"292.5\" width=\"640\" height=\"205\" rx=\"18\" fill=\"#171c27\" stroke=\"#f0b90b\" stroke-width=\"3\"/><text x=\"1318\" y=\"377\" text-anchor=\"middle\" fill=\"#f0b90b\" font-size=\"36\">终端</text><text x=\"1318\" y=\"434\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">隔离受影响设备</text></g><g class=\"a4\"><rect x=\"282.0\" y=\"562.5\" width=\"640\" height=\"205\" rx=\"18\" fill=\"#171c27\" stroke=\"#b48ef0\" stroke-width=\"3\"/><text x=\"602\" y=\"647\" text-anchor=\"middle\" fill=\"#b48ef0\" font-size=\"36\">资金</text><text x=\"602\" y=\"704\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">核对异常支出与敞口</text></g><g class=\"a5\"><rect x=\"998.0\" y=\"562.5\" width=\"640\" height=\"205\" rx=\"18\" fill=\"#171c27\" stroke=\"#83c167\" stroke-width=\"3\"/><text x=\"1318\" y=\"647\" text-anchor=\"middle\" fill=\"#83c167\" font-size=\"36\">恢复</text><text x=\"1318\" y=\"704\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">受控灰度并留证</text></g><g class=\"a5\"><path d=\"M290 915 L1630 915\" stroke=\"#83c167\" stroke-width=\"4\" fill=\"none\"/><text x=\"960\" y=\"980\" text-anchor=\"middle\" fill=\"#83c167\" font-size=\"32\">受影响密钥不重复启用，恢复按场所计。</text></g></svg>"
-    },
-    {
-      "scene": "watch",
-      "title": "合规审查也是风控：识别不该做的订单",
-      "points": [
-        "拒绝操纵性要求，审查合同并保留审批与指令记录。",
-        "不能把人为制造成交量当作正常做市委托。"
-      ],
-      "notes": [
-        "Gotbit 案说明团队内部的指令也是风险",
-        "来源：X33 §8.6 的检方新闻稿与媒体报道"
-      ],
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"112\" text-anchor=\"middle\" fill=\"#58c4dd\" font-size=\"27\">X33 / 14</text><text x=\"960\" y=\"181\" text-anchor=\"middle\" fill=\"#e8e6df\" font-size=\"54\">合规审查也是风控：识别不该做的订单</text><path d=\"M100 218 L1820 218\" stroke=\"#394257\" stroke-width=\"4\" fill=\"none\"/></g><g class=\"a2\"><rect x=\"282.0\" y=\"292.5\" width=\"640\" height=\"205\" rx=\"18\" fill=\"#171c27\" stroke=\"#58c4dd\" stroke-width=\"3\"/><text x=\"602\" y=\"377\" text-anchor=\"middle\" fill=\"#58c4dd\" font-size=\"36\">客户委托</text><text x=\"602\" y=\"434\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">明确真实服务</text></g><g class=\"a3\"><rect x=\"998.0\" y=\"292.5\" width=\"640\" height=\"205\" rx=\"18\" fill=\"#171c27\" stroke=\"#f0b90b\" stroke-width=\"3\"/><text x=\"1318\" y=\"377\" text-anchor=\"middle\" fill=\"#f0b90b\" font-size=\"36\">参数变更</text><text x=\"1318\" y=\"434\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">第二人批准</text></g><g class=\"a4\"><rect x=\"282.0\" y=\"562.5\" width=\"640\" height=\"205\" rx=\"18\" fill=\"#171c27\" stroke=\"#b48ef0\" stroke-width=\"3\"/><text x=\"602\" y=\"647\" text-anchor=\"middle\" fill=\"#b48ef0\" font-size=\"36\">行为留痕</text><text x=\"602\" y=\"704\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">可还原交易意图</text></g><g class=\"a5\"><rect x=\"998.0\" y=\"562.5\" width=\"640\" height=\"205\" rx=\"18\" fill=\"#171c27\" stroke=\"#83c167\" stroke-width=\"3\"/><text x=\"1318\" y=\"647\" text-anchor=\"middle\" fill=\"#83c167\" font-size=\"36\">异常要求</text><text x=\"1318\" y=\"704\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">拒绝并升级</text></g><g class=\"a5\"><path d=\"M290 915 L1630 915\" stroke=\"#83c167\" stroke-width=\"4\" fill=\"none\"/><text x=\"960\" y=\"980\" text-anchor=\"middle\" fill=\"#83c167\" font-size=\"32\">不能把人为制造成交量当作正常做市委托。</text></g></svg>"
-    },
-    {
-      "scene": "watch",
-      "title": "收束：成交的速度和资金的速度要不同",
-      "points": [
-        "验收要看 Key 权限实证、独立撤单回执与资金审批负例。",
-        "用权限隔离缩小影响，用独立熔断阻止影响继续。"
-      ],
-      "notes": [
-        "回到开场，净值告警不应是第一个信号",
-        "再问哪条证据能证明策略不能碰钱，以及自己是否真能停掉策略"
-      ],
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"112\" text-anchor=\"middle\" fill=\"#58c4dd\" font-size=\"27\">X33 / 15</text><text x=\"960\" y=\"181\" text-anchor=\"middle\" fill=\"#e8e6df\" font-size=\"54\">收束：成交的速度和资金的速度要不同</text><path d=\"M100 218 L1820 218\" stroke=\"#394257\" stroke-width=\"4\" fill=\"none\"/></g><g class=\"a2\"><rect x=\"376.0\" y=\"424.0\" width=\"330\" height=\"212\" rx=\"18\" fill=\"#171c27\" stroke=\"#58c4dd\" stroke-width=\"3\"/><text x=\"541.0\" y=\"512\" text-anchor=\"middle\" fill=\"#58c4dd\" font-size=\"36\">交易路径</text><text x=\"541.0\" y=\"569\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">快，但受前置限制</text></g><g class=\"a3\"><path d=\"M715.0 530 L785.0 530 m-13 -10 l13 10 -13 10\" stroke=\"#f0b90b\" stroke-width=\"4\" fill=\"none\"/><rect x=\"795.0\" y=\"424.0\" width=\"330\" height=\"212\" rx=\"18\" fill=\"#171c27\" stroke=\"#f0b90b\" stroke-width=\"3\"/><text x=\"960.0\" y=\"512\" text-anchor=\"middle\" fill=\"#f0b90b\" font-size=\"36\">资金路径</text><text x=\"960.0\" y=\"569\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">慢，独立审批</text></g><g class=\"a4\"><path d=\"M1134.0 530 L1204.0 530 m-13 -10 l13 10 -13 10\" stroke=\"#b48ef0\" stroke-width=\"4\" fill=\"none\"/><rect x=\"1214.0\" y=\"424.0\" width=\"330\" height=\"212\" rx=\"18\" fill=\"#171c27\" stroke=\"#b48ef0\" stroke-width=\"3\"/><text x=\"1379.0\" y=\"512\" text-anchor=\"middle\" fill=\"#b48ef0\" font-size=\"36\">熔断路径</text><text x=\"1379.0\" y=\"569\" text-anchor=\"middle\" fill=\"#b2bbca\" font-size=\"25\">快，不靠策略</text></g><g class=\"a5\"><path d=\"M290 915 L1630 915\" stroke=\"#83c167\" stroke-width=\"4\" fill=\"none\"/><text x=\"960\" y=\"980\" text-anchor=\"middle\" fill=\"#83c167\" font-size=\"32\">用权限隔离缩小影响，用独立熔断阻止影响继续。</text></g></svg>"
+     "t": "X33 做市与量化团队安全",
+     "u": "../../index.html#x33"
     }
-  ],
-  "quiz": [
+   ],
+   "covers": [
+    "§3",
+    "§3.1"
+   ]
+  },
+  {
+   "scene": "planes",
+   "title": "信任边界：两条最危险的虚线",
+   "points": [
+    "策略服务器与划转服务之间没有自动调用，只有人工审批。",
+    "监控可以熔断但不能提币；第三方托管 Key 是额外失陷面。"
+   ],
+   "notes": [
+    "把团队画成这张图，你马上能看到哪里会出事。策略服务器只连下单通道，划转服务是另一个系统，中间只有人工审批。",
+    "监控有权熔断，也就是撤单停机，但没有提币权限，所以监控被攻破最多停机。",
+    "最危险的是两条虚线：策略服务器反向拿到提币权限，以及把 Key 交给第三方工具托管，供应商一失陷，你的 Key 就跟着失陷。"
+   ],
+   "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x33s04-b\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#58C4DD\"/></marker><marker id=\"x33s04-gr\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#83C167\"/></marker><marker id=\"x33s04-p\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#B48EF0\"/></marker><marker id=\"x33s04-g\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#F0B90B\"/></marker><marker id=\"x33s04-r\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#FC6255\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"120\" text-anchor=\"middle\" font-size=\"48\" font-weight=\"700\" fill=\"#e8e6df\">信任边界图</text><text x=\"960\" y=\"178\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">实线是允许的路径，虚线是必须切断或收紧的</text></g><g class=\"a2\"><rect x=\"110\" y=\"260\" width=\"330\" height=\"130\" rx=\"14\" fill=\"#1d1530\" stroke=\"#B48EF0\" stroke-width=\"3\"/><text x=\"275\" y=\"336\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#B48EF0\">工程师终端</text></g><g class=\"a2\"><rect x=\"560\" y=\"260\" width=\"330\" height=\"130\" rx=\"14\" fill=\"#10202a\" stroke=\"#58C4DD\" stroke-width=\"3\"/><text x=\"725\" y=\"336\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#58C4DD\">策略服务器</text></g><g class=\"a2\"><rect x=\"1010\" y=\"260\" width=\"330\" height=\"130\" rx=\"14\" fill=\"#10202a\" stroke=\"#58C4DD\" stroke-width=\"3\"/><text x=\"1175\" y=\"336\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#58C4DD\">交易所 A / B</text></g><text class=\"a3\" x=\"960\" y=\"600\" text-anchor=\"middle\" font-size=\"26\" fill=\"#8a8f99\">资金平面</text><g class=\"a2\"><rect x=\"1480\" y=\"260\" width=\"330\" height=\"130\" rx=\"14\" fill=\"#132015\" stroke=\"#83C167\" stroke-width=\"3\"/><text x=\"1645\" y=\"336\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#83C167\">监控 风控</text></g><g class=\"a3\"><rect x=\"560\" y=\"640\" width=\"330\" height=\"130\" rx=\"14\" fill=\"#211d0d\" stroke=\"#F0B90B\" stroke-width=\"3\"/><text x=\"725\" y=\"716\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#F0B90B\">资金划转服务</text></g><g class=\"a3\"><rect x=\"1010\" y=\"640\" width=\"330\" height=\"130\" rx=\"14\" fill=\"#211d0d\" stroke=\"#F0B90B\" stroke-width=\"3\"/><text x=\"1175\" y=\"716\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#F0B90B\">链上钱包</text></g><g class=\"a3\"><rect x=\"1480\" y=\"640\" width=\"330\" height=\"130\" rx=\"14\" fill=\"#2a1d0f\" stroke=\"#FF9F43\" stroke-width=\"3\"/><text x=\"1645\" y=\"716\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FF9F43\">第三方工具</text></g><line class=\"adraw\" x1=\"440\" y1=\"325\" x2=\"556\" y2=\"325\" stroke=\"#B48EF0\" stroke-width=\"4\" pathLength=\"1\" marker-end=\"url(#x33s04-p)\"/><g class=\"a2\"><line class=\"adraw\" x1=\"890\" y1=\"325\" x2=\"1006\" y2=\"325\" stroke=\"#58C4DD\" stroke-width=\"4\" pathLength=\"1\" marker-end=\"url(#x33s04-b)\"/><rect x=\"900\" y=\"260\" width=\"96\" height=\"44\" rx=\"8\" fill=\"#0f1117\"/><text x=\"948\" y=\"292\" text-anchor=\"middle\" font-size=\"26\" fill=\"#58C4DD\">下单</text></g><g class=\"a3\"><line class=\"a3\" x1=\"890\" y1=\"705\" x2=\"1006\" y2=\"705\" stroke=\"#F0B90B\" stroke-width=\"4\" pathLength=\"1\" marker-end=\"url(#x33s04-g)\"/><rect x=\"872\" y=\"640\" width=\"152\" height=\"44\" rx=\"8\" fill=\"#0f1117\"/><text x=\"948\" y=\"672\" text-anchor=\"middle\" font-size=\"26\" fill=\"#F0B90B\">人工审批</text></g><g class=\"a3\"><line class=\"a3\" x1=\"1645\" y1=\"395\" x2=\"1645\" y2=\"470\" stroke=\"#83C167\" stroke-width=\"4\" pathLength=\"1\" marker-end=\"url(#x33s04-gr)\"/><rect x=\"1597\" y=\"410\" width=\"96\" height=\"44\" rx=\"8\" fill=\"#0f1117\"/><text x=\"1645\" y=\"442\" text-anchor=\"middle\" font-size=\"26\" fill=\"#83C167\">熔断</text></g><g class=\"apop\"><line class=\"apop\" x1=\"725\" y1=\"395\" x2=\"725\" y2=\"636\" stroke=\"#FC6255\" stroke-width=\"4\" stroke-dasharray=\"12 10\" marker-end=\"url(#x33s04-r)\"/><rect x=\"607\" y=\"500\" width=\"236\" height=\"44\" rx=\"8\" fill=\"#0f1117\"/><text x=\"725\" y=\"532\" text-anchor=\"middle\" font-size=\"26\" fill=\"#FC6255\">无提币权限 ✗</text></g><g class=\"apop\"><line class=\"apop\" x1=\"1640\" y1=\"640\" x2=\"1300\" y2=\"395\" stroke=\"#FC6255\" stroke-width=\"4\" stroke-dasharray=\"12 10\" marker-end=\"url(#x33s04-r)\"/><rect x=\"1366\" y=\"510\" width=\"208\" height=\"44\" rx=\"8\" fill=\"#0f1117\"/><text x=\"1470\" y=\"542\" text-anchor=\"middle\" font-size=\"26\" fill=\"#FC6255\">托管 Key</text></g><text class=\"a4\" x=\"960\" y=\"900\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FC6255\">红色虚线 = 最危险的两条边</text><text class=\"a4\" x=\"960\" y=\"960\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">监控被攻破只能停机，不能转钱；供应商失陷 = 你的 Key 失陷</text></svg>",
+   "sources": [
     {
-      "q": "交易 Key 已关提币并绑定 IP。为什么还要限制价格、频率与仓位？",
-      "a": "权限隔离不限制所有交易损失；受信出口也可能失陷。独立的订单前置检查、仓位上限与外部熔断限制亏损和异常敞口。"
-    },
-    {
-      "q": "凌晨看到未匹配审批的提币，同时一个交易所仍有未成交单。怎样处置和确认？",
-      "a": "按预案停策略与新单、撤销相关凭证并保全证据。经已验证的联系人协作，独立查未成交、划转和持仓；按场所记录撤单状态，不把命令发出当作执行成功。"
-    },
-    {
-      "q": "供应商想要一个主账户 Key 为多个策略自动再平衡。什么替代设计更安全？",
-      "a": "按策略使用专用子账户、限额和受限的交易凭证；第三方偏好不持钥，必要时最小权并绑定 IP。移动资金走独立审批与执行，落实撤销、泄露通知和独立对账。"
+     "t": "X33 做市与量化团队安全",
+     "u": "../../index.html#x33"
     }
-  ]
+   ],
+   "covers": [
+    "§2"
+   ]
+  },
+  {
+   "scene": "key",
+   "title": "API Key 门禁：关提币 + 绑 IP",
+   "points": [
+    "交易 Key 只开“读取 + 交易”，提币权限数应为 0，并绑定交易平面出口 IP。",
+    "一个策略一个子账户，资金上限独立；主账户不生成 Key。"
+   ],
+   "notes": [
+    "开场那位工程师的笔记本被装了木马，最该提前做的不是加密策略代码，而是这两道门。",
+    "第一道门关掉提币权限：做市团队几乎不需要用 API 提币。第二道门把交易权限绑到固定出口 IP，Key 被拷到别的机器上就失效。",
+    "但别以为这样就万事大吉，CertiK 也提醒过，只有交易权限也能诱导账户亏损，所以还需要子账户上限和下单风控兜底。"
+   ],
+   "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x33s05-r\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#FC6255\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"120\" text-anchor=\"middle\" font-size=\"48\" font-weight=\"700\" fill=\"#e8e6df\">交易 Key 的两道门</text><text x=\"960\" y=\"178\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">MC-01：成本最低、收益最高的一条</text></g><g class=\"a2\"><rect x=\"110\" y=\"380\" width=\"360\" height=\"200\" rx=\"14\" fill=\"#2a1214\" stroke=\"#FC6255\" stroke-width=\"3\"/><text x=\"290\" y=\"468\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FC6255\">Key 文件被偷</text><text x=\"290\" y=\"514\" text-anchor=\"middle\" font-size=\"30\" fill=\"#e8e6df\">木马 · 泄露 · 供应商</text></g><g class=\"a2\"><rect x=\"620\" y=\"260\" width=\"380\" height=\"160\" rx=\"14\" fill=\"#2a1d0f\" stroke=\"#FF9F43\" stroke-width=\"3\"/><text x=\"810\" y=\"328\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FF9F43\">门 1：提币权限</text><text x=\"810\" y=\"374\" text-anchor=\"middle\" font-size=\"30\" fill=\"#e8e6df\">交易 Key = 0 个</text></g><g class=\"a3\"><rect x=\"620\" y=\"540\" width=\"380\" height=\"160\" rx=\"14\" fill=\"#2a1d0f\" stroke=\"#FF9F43\" stroke-width=\"3\"/><text x=\"810\" y=\"608\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FF9F43\">门 2：出口 IP</text><text x=\"810\" y=\"654\" text-anchor=\"middle\" font-size=\"30\" fill=\"#e8e6df\">只认交易平面 IP</text></g><g class=\"a3\"><rect x=\"1170\" y=\"260\" width=\"620\" height=\"160\" rx=\"14\" fill=\"#2a1214\" stroke=\"#FC6255\" stroke-width=\"3\"/><text x=\"1480\" y=\"328\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#FC6255\">withdraw → 拒绝</text><text x=\"1480\" y=\"372\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">攻击者只能“看”，不能“动”</text></g><g class=\"a3\"><rect x=\"1170\" y=\"540\" width=\"620\" height=\"160\" rx=\"14\" fill=\"#2a1214\" stroke=\"#FC6255\" stroke-width=\"3\"/><text x=\"1480\" y=\"608\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#FC6255\">非白名单 IP → 拒绝</text><text x=\"1480\" y=\"652\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">Key 换台机器即失效</text></g><line class=\"adraw\" x1=\"470\" y1=\"450\" x2=\"616\" y2=\"340\" stroke=\"#FC6255\" stroke-width=\"4\" pathLength=\"1\" marker-end=\"url(#x33s05-r)\"/><line class=\"a3\" x1=\"470\" y1=\"510\" x2=\"616\" y2=\"620\" stroke=\"#FC6255\" stroke-width=\"4\" pathLength=\"1\" marker-end=\"url(#x33s05-r)\"/><line class=\"a3\" x1=\"1000\" y1=\"340\" x2=\"1166\" y2=\"340\" stroke=\"#FC6255\" stroke-width=\"4\" pathLength=\"1\" marker-end=\"url(#x33s05-r)\"/><line class=\"a3\" x1=\"1000\" y1=\"620\" x2=\"1166\" y2=\"620\" stroke=\"#FC6255\" stroke-width=\"4\" pathLength=\"1\" marker-end=\"url(#x33s05-r)\"/><g class=\"apop\"><rect x=\"380\" y=\"790\" width=\"1160\" height=\"150\" rx=\"14\" fill=\"#132015\" stroke=\"#83C167\" stroke-width=\"3\"/><text x=\"960\" y=\"852\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#83C167\">剩余风险：交易权限仍可诱导亏损</text><text x=\"960\" y=\"898\" text-anchor=\"middle\" font-size=\"30\" fill=\"#e8e6df\">→ 子账户上限 + 下单风控兜底</text></g></svg>",
+   "sources": [
+    {
+     "t": "X33 做市与量化团队安全",
+     "u": "../../index.html#x33"
+    }
+   ],
+   "covers": [
+    "§3.2"
+   ]
+  },
+  {
+   "scene": "key",
+   "title": "台账与终端：知道撤哪把，Key 不落笔记本",
+   "points": [
+    "台账记录每个 Key 的负责人、用途、权限、绑定 IP 与轮换日期，并在 CI 中自动校验。",
+    "SignalPlus 案例：熟人渠道的假会议邀请让终端失陷，连带客户 Key 被撤销。"
+   ],
+   "notes": [
+    "台账是失陷那一刻的地图。左边是练习 1 的示例：k3 同时带提币权限、没绑 IP、还过期了，整改顺序是先关提币，再绑 IP，再轮换。",
+    "右边是 2026 年 11 月的 SignalPlus：一名工程师收到外部服务商联系人 Telegram 发来的假 Teams 会议邀请，电脑被入侵，Binance 和 Deribit 撤销了与它关联的全部 API Key。",
+    "所以开发机上不应有生产 Key，生产只能经跳板和即时访问到达；工具商替很多客户托管 Key，本身就是更大的靶子。"
+   ],
+   "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"120\" text-anchor=\"middle\" font-size=\"48\" font-weight=\"700\" fill=\"#e8e6df\">台账 + 终端隔离</text><text x=\"960\" y=\"178\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">失陷时 15 分钟内说出：权限、IP、负责人</text></g><g class=\"a2\"><rect x=\"110\" y=\"240\" width=\"800\" height=\"120\" rx=\"14\" fill=\"#10202a\" stroke=\"#58C4DD\" stroke-width=\"3\"/><text x=\"510\" y=\"310\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#58C4DD\">Key 台账（不含密钥值）</text></g><g class=\"a2\"><rect x=\"110\" y=\"400\" width=\"800\" height=\"90\" rx=\"10\" fill=\"#132015\" stroke=\"#83C167\" stroke-width=\"2\"/></g><text class=\"a2\" x=\"150\" y=\"456\" text-anchor=\"start\" font-size=\"30\" font-weight=\"700\" fill=\"#83C167\">k2</text><text class=\"a2\" x=\"240\" y=\"456\" text-anchor=\"start\" font-size=\"28\" fill=\"#e8e6df\">read,trade · 绑 IP</text><text class=\"a2\" x=\"880\" y=\"456\" text-anchor=\"end\" font-size=\"28\" font-weight=\"700\" fill=\"#83C167\">✓</text><g class=\"a3\"><rect x=\"110\" y=\"510\" width=\"800\" height=\"90\" rx=\"10\" fill=\"#2a1214\" stroke=\"#FC6255\" stroke-width=\"2\"/></g><text class=\"a3\" x=\"150\" y=\"566\" text-anchor=\"start\" font-size=\"30\" font-weight=\"700\" fill=\"#FC6255\">k3</text><text class=\"a3\" x=\"240\" y=\"566\" text-anchor=\"start\" font-size=\"28\" fill=\"#e8e6df\">withdraw · 无 IP · 过期</text><text class=\"a3\" x=\"880\" y=\"566\" text-anchor=\"end\" font-size=\"28\" font-weight=\"700\" fill=\"#FC6255\">✗ 先关提币</text><g class=\"a3\"><rect x=\"110\" y=\"620\" width=\"800\" height=\"90\" rx=\"10\" fill=\"#2a1d0f\" stroke=\"#FF9F43\" stroke-width=\"2\"/></g><text class=\"a3\" x=\"150\" y=\"676\" text-anchor=\"start\" font-size=\"30\" font-weight=\"700\" fill=\"#FF9F43\">k4</text><text class=\"a3\" x=\"240\" y=\"676\" text-anchor=\"start\" font-size=\"28\" fill=\"#e8e6df\">trade · 无负责人</text><text class=\"a3\" x=\"880\" y=\"676\" text-anchor=\"end\" font-size=\"28\" font-weight=\"700\" fill=\"#FF9F43\">✗ 补负责人</text><g class=\"apop\"><rect x=\"1040\" y=\"240\" width=\"770\" height=\"220\" rx=\"14\" fill=\"#1d1530\" stroke=\"#B48EF0\" stroke-width=\"3\"/><text x=\"1425\" y=\"316\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#B48EF0\">2026-11-05 SignalPlus</text><text x=\"1425\" y=\"360\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">假 Teams 会议邀请 → 工程师电脑失陷</text><text x=\"1425\" y=\"404\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">交易所撤销其全部关联 Key</text></g><g class=\"a4\"><rect x=\"1040\" y=\"520\" width=\"770\" height=\"300\" rx=\"14\" fill=\"#132015\" stroke=\"#83C167\" stroke-width=\"3\"/><text x=\"1425\" y=\"614\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#83C167\">对应控制</text><text x=\"1425\" y=\"658\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">开发机不放生产 Key（MC-11）</text><text x=\"1425\" y=\"702\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">失陷 24 小时内轮换（MC-05）</text><text x=\"1425\" y=\"746\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">第三方托管须绑 IP（MC-16）</text></g><text class=\"a3\" x=\"510\" y=\"790\" text-anchor=\"middle\" font-size=\"26\" fill=\"#8a8f99\">示例台账 · 练习 1</text></svg>",
+   "sources": [
+    {
+     "t": "X33 §8 失效案例",
+     "u": "../../index.html#x33/s-8"
+    },
+    {
+     "t": "Cointelegraph：Binance、Deribit 撤销 SignalPlus API",
+     "u": "https://cointelegraph.com/news/binance-deribit-revoke-signalplus-api-fake-teams-attack"
+    }
+   ],
+   "covers": [
+    "§6.1",
+    "§3.2"
+   ]
+  },
+  {
+   "scene": "key",
+   "title": "策略代码：生产变更只走一条路",
+   "points": [
+    "生产参数变更：提交人与批准人分开，自动写审计日志。",
+    "服务器上不许手改，变更只能经发布系统。"
+   ],
+   "notes": [
+    "价差、仓位上限、熔断阈值这些参数，看起来只是配置，其实直接决定机器人会不会被引导亏损。",
+    "所以参数变更要走评审，提交人和批准人不能是同一个人，变更自动进审计日志。",
+    "服务器不允许登录上去手改，唯一入口是发布系统，发布系统本身再遵循 X04 的门禁。",
+    "代码仓库按策略分组、按最小知道授权；开发机不放生产 Key，生产只能经跳板和 JIT 到达。"
+   ],
+   "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x33s07-b\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#58C4DD\"/></marker><marker id=\"x33s07-r\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#FC6255\"/></marker><marker id=\"x33s07-gr\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#83C167\"/></marker><marker id=\"x33s07-p\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#B48EF0\"/></marker><marker id=\"x33s07-o\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#FF9F43\"/></marker><marker id=\"x33s07-g\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#F0B90B\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"120\" text-anchor=\"middle\" font-size=\"48\" font-weight=\"700\" fill=\"#e8e6df\">策略服务器与代码</text><text x=\"960\" y=\"178\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">提交人 ≠ 批准人 · 服务器上不许手改</text></g><g class=\"a2\"><rect x=\"110\" y=\"260\" width=\"340\" height=\"140\" rx=\"14\" fill=\"#1d1530\" stroke=\"#B48EF0\" stroke-width=\"3\"/><text x=\"280\" y=\"320\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#B48EF0\">提交人</text><text x=\"280\" y=\"362\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">改价差 / 仓位</text></g><g class=\"a2\"><rect x=\"560\" y=\"260\" width=\"340\" height=\"140\" rx=\"14\" fill=\"#1d1530\" stroke=\"#B48EF0\" stroke-width=\"3\"/><text x=\"730\" y=\"320\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#B48EF0\">第二人批准</text><text x=\"730\" y=\"362\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">写审计日志</text></g><g class=\"a3\"><rect x=\"1010\" y=\"260\" width=\"340\" height=\"140\" rx=\"14\" fill=\"#10202a\" stroke=\"#58C4DD\" stroke-width=\"3\"/><text x=\"1180\" y=\"320\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#58C4DD\">发布系统</text><text x=\"1180\" y=\"362\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">X04 门禁</text></g><g class=\"a3\"><rect x=\"1460\" y=\"260\" width=\"350\" height=\"140\" rx=\"14\" fill=\"#10202a\" stroke=\"#58C4DD\" stroke-width=\"3\"/><text x=\"1635\" y=\"320\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#58C4DD\">策略服务器</text><text x=\"1635\" y=\"362\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">生产参数</text></g><line class=\"adraw\" x1=\"450\" y1=\"330\" x2=\"556\" y2=\"330\" stroke=\"#B48EF0\" stroke-width=\"4\" pathLength=\"1\" marker-end=\"url(#x33s07-p)\"/><line class=\"a3\" x1=\"900\" y1=\"330\" x2=\"1006\" y2=\"330\" stroke=\"#58C4DD\" stroke-width=\"4\" pathLength=\"1\" marker-end=\"url(#x33s07-b)\"/><line class=\"a3\" x1=\"1350\" y1=\"330\" x2=\"1456\" y2=\"330\" stroke=\"#58C4DD\" stroke-width=\"4\" pathLength=\"1\" marker-end=\"url(#x33s07-b)\"/><g class=\"a4\"><rect x=\"1460\" y=\"520\" width=\"350\" height=\"140\" rx=\"14\" fill=\"#2a1214\" stroke=\"#FC6255\" stroke-width=\"3\"/><text x=\"1635\" y=\"580\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FC6255\">登录后手改</text><text x=\"1635\" y=\"622\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">✗ 禁止</text></g><line class=\"a4\" x1=\"1635\" y1=\"516\" x2=\"1635\" y2=\"404\" stroke=\"#FC6255\" stroke-width=\"4\" pathLength=\"1\" marker-end=\"url(#x33s07-r)\"/><g class=\"a4\"><rect x=\"110\" y=\"520\" width=\"640\" height=\"140\" rx=\"14\" fill=\"#2a1d0f\" stroke=\"#FF9F43\" stroke-width=\"3\"/><text x=\"430\" y=\"580\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#FF9F43\">最小知道</text><text x=\"430\" y=\"620\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">研究员看研究库 ≠ 生产参数</text></g><g class=\"a4\"><rect x=\"800\" y=\"520\" width=\"600\" height=\"140\" rx=\"14\" fill=\"#132015\" stroke=\"#83C167\" stroke-width=\"3\"/><text x=\"1100\" y=\"580\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#83C167\">终端</text><text x=\"1100\" y=\"620\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">开发机无生产 Key · 跳板 + JIT</text></g><g class=\"apop\"><rect x=\"110\" y=\"820\" width=\"1700\" height=\"150\" rx=\"14\" fill=\"#132015\" stroke=\"#83C167\" stroke-width=\"3\"/><text x=\"960\" y=\"884\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#83C167\">MC-10 · MC-11</text><text x=\"960\" y=\"926\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">参数变更也是资金风险：被改参数同样能引导亏损</text></g></svg>",
+   "covers": [
+    "§3.3"
+   ]
+  },
+  {
+   "scene": "risk",
+   "title": "下单前风控：在策略和交易所之间算一遍",
+   "points": [
+    "风控放在交易网关，位于策略与交易所之间，策略被控或出错时仍生效。",
+    "偏离中间价超 1% 的订单被拒；日亏损触及上限即撤单停机。"
+   ],
+   "notes": [
+    "交易 Key 关了提币，攻击者还能诱导你亏钱，这一层就是挡这个的。所有数值都是章节里的示例。",
+    "假设中间价十万，乘以一加减百分之一，挂单只能落在九万九到十万一之间；超出的单直接拒绝。单笔名义值六万大于五万上限，也拒。",
+    "最后一道是日亏损：累计亏到二十万美元，网关自己撤掉所有挂单并停策略、呼叫值班，不用等人判断。"
+   ],
+   "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x33s08-b\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#58C4DD\"/></marker><marker id=\"x33s08-gr\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#83C167\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"120\" text-anchor=\"middle\" font-size=\"48\" font-weight=\"700\" fill=\"#e8e6df\">下单前风控：数字门禁</text><text x=\"960\" y=\"178\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">参数来自示例 pre-trade-risk.yaml</text></g><g class=\"a2\"><rect x=\"110\" y=\"260\" width=\"300\" height=\"140\" rx=\"14\" fill=\"#10202a\" stroke=\"#58C4DD\" stroke-width=\"3\"/><text x=\"260\" y=\"341\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#58C4DD\">策略</text></g><g class=\"a2\"><rect x=\"810\" y=\"260\" width=\"300\" height=\"140\" rx=\"14\" fill=\"#132015\" stroke=\"#83C167\" stroke-width=\"3\"/><text x=\"960\" y=\"340\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#83C167\">交易网关风控</text></g><g class=\"a2\"><rect x=\"1510\" y=\"260\" width=\"300\" height=\"140\" rx=\"14\" fill=\"#10202a\" stroke=\"#58C4DD\" stroke-width=\"3\"/><text x=\"1660\" y=\"341\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#58C4DD\">交易所</text></g><g class=\"a2\"><line class=\"adraw\" x1=\"410\" y1=\"330\" x2=\"806\" y2=\"330\" stroke=\"#58C4DD\" stroke-width=\"4\" pathLength=\"1\" marker-end=\"url(#x33s08-b)\"/><rect x=\"560\" y=\"270\" width=\"96\" height=\"44\" rx=\"8\" fill=\"#0f1117\"/><text x=\"608\" y=\"302\" text-anchor=\"middle\" font-size=\"26\" fill=\"#58C4DD\">订单</text></g><g class=\"a2\"><line class=\"adraw\" x1=\"1110\" y1=\"330\" x2=\"1506\" y2=\"330\" stroke=\"#83C167\" stroke-width=\"4\" pathLength=\"1\" marker-end=\"url(#x33s08-gr)\"/><rect x=\"1260\" y=\"270\" width=\"96\" height=\"44\" rx=\"8\" fill=\"#0f1117\"/><text x=\"1308\" y=\"302\" text-anchor=\"middle\" font-size=\"26\" fill=\"#83C167\">放行</text></g><g class=\"a3\"><rect x=\"110\" y=\"470\" width=\"820\" height=\"150\" rx=\"14\" fill=\"#2a1d0f\" stroke=\"#FF9F43\" stroke-width=\"3\"/><text x=\"520\" y=\"533\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#FF9F43\">价格带：mid = 100,000（示例）</text><text x=\"520\" y=\"577\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">100,000 × (1 ± 1%) = 99,000 ~ 101,000</text></g><g class=\"a3\"><rect x=\"990\" y=\"470\" width=\"820\" height=\"150\" rx=\"14\" fill=\"#2a1d0f\" stroke=\"#FF9F43\" stroke-width=\"3\"/><text x=\"1400\" y=\"533\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#FF9F43\">单笔上限 50,000 美元（示例）</text><text x=\"1400\" y=\"577\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">名义值 60,000 &gt; 50,000 → 拒绝</text></g><g class=\"a3\"><rect x=\"110\" y=\"690\" width=\"820\" height=\"150\" rx=\"14\" fill=\"#2a1214\" stroke=\"#FC6255\" stroke-width=\"3\"/><text x=\"520\" y=\"753\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#FC6255\">挂单名义值上限 5,000,000</text><text x=\"520\" y=\"797\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">每秒 ≤ 50 单 · 撤单率 ≤ 0.95</text></g><g class=\"apop\"><rect x=\"990\" y=\"690\" width=\"820\" height=\"150\" rx=\"14\" fill=\"#2a1214\" stroke=\"#FC6255\" stroke-width=\"3\"/><text x=\"1400\" y=\"753\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#FC6255\">日亏损 200,000 美元（示例）</text><text x=\"1400\" y=\"797\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">亏损 ≥ 200,000 → 撤单 + 停机</text></g><text class=\"a4\" x=\"960\" y=\"920\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#83C167\">策略被控，这一层照样生效</text></svg>",
+   "sources": [
+    {
+     "t": "X33 做市与量化团队安全",
+     "u": "../../index.html#x33"
+    }
+   ],
+   "calc": true,
+   "covers": [
+    "§6.2"
+   ]
+  },
+  {
+   "scene": "risk",
+   "title": "熔断不能住在策略进程里",
+   "points": [
+    "熔断指令来自监控 / 值班通道，不经过策略进程；策略被控时攻击者也关不掉。",
+    "熔断、撤单、暂停可自动执行；撤销全部 Key、批量划转需人工确认。"
+   ],
+   "notes": [
+    "有了监控为什么还要熔断？因为告警只是通知人，熔断才真正停止损失。",
+    "关键是开关放在哪：如果熔断逻辑写在策略进程里，策略进程一失陷，攻击者顺手就把它关了，这是章节点名的常见坑。",
+    "所以由监控和值班通道直接触发，撤单、停策略、呼人一次完成，并且每季度演练，记下从触发到撤完用了几秒，作为持续下降的基线。"
+   ],
+   "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x33s09-gr\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#83C167\"/></marker><marker id=\"x33s09-r\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#FC6255\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"120\" text-anchor=\"middle\" font-size=\"48\" font-weight=\"700\" fill=\"#e8e6df\">熔断：告警通知人，熔断止损</text><text x=\"960\" y=\"178\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">开关必须在策略进程之外</text></g><g class=\"a2\"><rect x=\"110\" y=\"260\" width=\"520\" height=\"170\" rx=\"14\" fill=\"#2a1214\" stroke=\"#FC6255\" stroke-width=\"3\"/><text x=\"370\" y=\"332\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FC6255\">策略进程</text><text x=\"370\" y=\"378\" text-anchor=\"middle\" font-size=\"30\" fill=\"#e8e6df\">可能已被入侵</text></g><g class=\"a2\"><rect x=\"110\" y=\"600\" width=\"520\" height=\"170\" rx=\"14\" fill=\"#132015\" stroke=\"#83C167\" stroke-width=\"3\"/><text x=\"370\" y=\"672\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#83C167\">监控 / 值班通道</text><text x=\"370\" y=\"718\" text-anchor=\"middle\" font-size=\"30\" fill=\"#e8e6df\">独立账号与网络</text></g><g class=\"a3\"><rect x=\"1000\" y=\"430\" width=\"420\" height=\"170\" rx=\"14\" fill=\"#2a1d0f\" stroke=\"#FF9F43\" stroke-width=\"3\"/><text x=\"1210\" y=\"502\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FF9F43\">熔断开关</text><text x=\"1210\" y=\"548\" text-anchor=\"middle\" font-size=\"30\" fill=\"#e8e6df\">MC-09</text></g><g class=\"a3\"><line class=\"a3\" x1=\"630\" y1=\"685\" x2=\"996\" y2=\"545\" stroke=\"#83C167\" stroke-width=\"4\" pathLength=\"1\" marker-end=\"url(#x33s09-gr)\"/><rect x=\"724\" y=\"610\" width=\"152\" height=\"44\" rx=\"8\" fill=\"#0f1117\"/><text x=\"800\" y=\"642\" text-anchor=\"middle\" font-size=\"26\" fill=\"#83C167\">一键触发</text></g><g class=\"a3\"><line class=\"a3\" x1=\"630\" y1=\"345\" x2=\"996\" y2=\"480\" stroke=\"#FC6255\" stroke-width=\"4\" stroke-dasharray=\"12 10\" marker-end=\"url(#x33s09-r)\"/><rect x=\"710\" y=\"360\" width=\"180\" height=\"44\" rx=\"8\" fill=\"#0f1117\"/><text x=\"800\" y=\"392\" text-anchor=\"middle\" font-size=\"26\" fill=\"#FC6255\">关不掉 ✗</text></g><g class=\"apop\"><rect x=\"1500\" y=\"260\" width=\"320\" height=\"110\" rx=\"14\" fill=\"#132015\" stroke=\"#83C167\" stroke-width=\"3\"/><text x=\"1660\" y=\"325\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#83C167\">撤全部挂单</text></g><g class=\"apop\"><rect x=\"1500\" y=\"460\" width=\"320\" height=\"110\" rx=\"14\" fill=\"#132015\" stroke=\"#83C167\" stroke-width=\"3\"/><text x=\"1660\" y=\"525\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#83C167\">停止策略</text></g><g class=\"apop\"><rect x=\"1500\" y=\"660\" width=\"320\" height=\"110\" rx=\"14\" fill=\"#132015\" stroke=\"#83C167\" stroke-width=\"3\"/><text x=\"1660\" y=\"725\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#83C167\">呼叫值班</text></g><line class=\"apop\" x1=\"1420\" y1=\"480\" x2=\"1496\" y2=\"320\" stroke=\"#83C167\" stroke-width=\"4\" pathLength=\"1\" marker-end=\"url(#x33s09-gr)\"/><line class=\"apop\" x1=\"1420\" y1=\"515\" x2=\"1496\" y2=\"515\" stroke=\"#83C167\" stroke-width=\"4\" pathLength=\"1\" marker-end=\"url(#x33s09-gr)\"/><line class=\"apop\" x1=\"1420\" y1=\"550\" x2=\"1496\" y2=\"710\" stroke=\"#83C167\" stroke-width=\"4\" pathLength=\"1\" marker-end=\"url(#x33s09-gr)\"/><text class=\"a4\" x=\"960\" y=\"900\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#58C4DD\">演练指标：从触发到撤完的秒数</text><text class=\"a4\" x=\"960\" y=\"960\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">自动：熔断、撤单、暂停 · 人工确认：撤销全部 Key、批量划转</text></svg>",
+   "sources": [
+    {
+     "t": "X33 做市与量化团队安全",
+     "u": "../../index.html#x33"
+    }
+   ],
+   "covers": [
+    "§6.2"
+   ]
+  },
+  {
+   "scene": "transfer",
+   "title": "资金划转：硬规则在服务里，不在人脑里",
+   "points": [
+    "划转走独立服务：白名单与单笔 / 日累计限额是服务内的硬规则。",
+    "发起人与审批人必须是不同的人、不同的设备；做不到时用硬件密钥确认设备补偿。"
+   ],
+   "notes": [
+    "补保证金是做市团队每天最频繁的危险动作，所以划转必须是一个独立服务，而不是某个人手里的提币按钮。",
+    "运营发起后，服务先查目的地是不是白名单，再查单笔和当日累计额度，两项都过才送去第二个人审批。",
+    "审批界面要展示目的地标签、金额和当日累计，而不是让人肉眼比对一长串地址；同一个人发起又批准，系统直接拒绝。"
+   ],
+   "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x33s10-gr\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#83C167\"/></marker><marker id=\"x33s10-p\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#B48EF0\"/></marker><marker id=\"x33s10-r\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#FC6255\"/></marker><marker id=\"x33s10-o\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#FF9F43\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"120\" text-anchor=\"middle\" font-size=\"48\" font-weight=\"700\" fill=\"#e8e6df\">划转门禁</text><text x=\"960\" y=\"178\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">MC-06：白名单 + 限额 + 双人审批</text></g><g class=\"a2\"><rect x=\"110\" y=\"300\" width=\"280\" height=\"140\" rx=\"14\" fill=\"#1d1530\" stroke=\"#B48EF0\" stroke-width=\"3\"/><text x=\"250\" y=\"380\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#B48EF0\">运营发起</text></g><g class=\"a2\"><rect x=\"520\" y=\"230\" width=\"400\" height=\"120\" rx=\"14\" fill=\"#2a1d0f\" stroke=\"#FF9F43\" stroke-width=\"3\"/><text x=\"720\" y=\"300\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#FF9F43\">目的地在白名单？</text></g><g class=\"a3\"><rect x=\"520\" y=\"400\" width=\"400\" height=\"120\" rx=\"14\" fill=\"#2a1d0f\" stroke=\"#FF9F43\" stroke-width=\"3\"/><text x=\"720\" y=\"470\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#FF9F43\">单笔 / 日累计限额内？</text></g><g class=\"a3\"><rect x=\"1050\" y=\"300\" width=\"330\" height=\"140\" rx=\"14\" fill=\"#1d1530\" stroke=\"#B48EF0\" stroke-width=\"3\"/><text x=\"1215\" y=\"358\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#B48EF0\">第二人审批</text><text x=\"1215\" y=\"400\" text-anchor=\"middle\" font-size=\"26\" fill=\"#e8e6df\">不同人 · 不同设备</text></g><g class=\"a4\"><rect x=\"1520\" y=\"300\" width=\"290\" height=\"140\" rx=\"14\" fill=\"#132015\" stroke=\"#83C167\" stroke-width=\"3\"/><text x=\"1665\" y=\"380\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#83C167\">执行 + 对账</text></g><line class=\"adraw\" x1=\"390\" y1=\"370\" x2=\"516\" y2=\"290\" stroke=\"#B48EF0\" stroke-width=\"4\" pathLength=\"1\" marker-end=\"url(#x33s10-p)\"/><line class=\"a3\" x1=\"720\" y1=\"350\" x2=\"720\" y2=\"396\" stroke=\"#FF9F43\" stroke-width=\"4\" pathLength=\"1\" marker-end=\"url(#x33s10-o)\"/><line class=\"a3\" x1=\"920\" y1=\"460\" x2=\"1046\" y2=\"390\" stroke=\"#FF9F43\" stroke-width=\"4\" pathLength=\"1\" marker-end=\"url(#x33s10-o)\"/><line class=\"a4\" x1=\"1380\" y1=\"370\" x2=\"1516\" y2=\"370\" stroke=\"#83C167\" stroke-width=\"4\" pathLength=\"1\" marker-end=\"url(#x33s10-gr)\"/><g class=\"apop\"><rect x=\"520\" y=\"640\" width=\"860\" height=\"140\" rx=\"14\" fill=\"#2a1214\" stroke=\"#FC6255\" stroke-width=\"3\"/><text x=\"950\" y=\"698\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#FC6255\">任一不满足 → 拒绝或升级审批</text><text x=\"950\" y=\"742\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">发起人 = 审批人 → deny</text></g><line class=\"apop\" x1=\"720\" y1=\"520\" x2=\"720\" y2=\"636\" stroke=\"#FC6255\" stroke-width=\"4\" pathLength=\"1\" marker-end=\"url(#x33s10-r)\"/><text class=\"a4\" x=\"960\" y=\"880\" text-anchor=\"middle\" font-size=\"30\" fill=\"#58C4DD\">审批人看“标签 + 金额 + 当日累计”，不看一串地址</text><text class=\"a4\" x=\"960\" y=\"950\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">做不到两人两设备：发起设备 + 硬件密钥确认</text></svg>",
+   "sources": [
+    {
+     "t": "X33 做市与量化团队安全",
+     "u": "../../index.html#x33"
+    }
+   ],
+   "covers": [
+    "§3.4"
+   ]
+  },
+  {
+   "scene": "transfer",
+   "title": "白名单本身是高风险动作：延迟 + 演练",
+   "points": [
+    "新增白名单地址双人审批并延迟生效（建议 24 小时以上）。",
+    "每季度用测试金额演练三种非法划转，系统拒绝率目标 100%。"
+   ],
+   "notes": [
+    "攻击者的经典套路是先往白名单里加一个自己的地址，再正常走流程转走，所以加地址这件事本身要更严。",
+    "示例策略里，新地址需要两人批准，并且二十四小时后才生效，这段时间足够别人发现和撤回。",
+    "流程最大的敌人是紧急压力，所以演练里专门有一项叫“老板说急，先跳过审批”，看系统拒不拒，也看人会不会犹豫。"
+   ],
+   "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x33s11-r\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#FC6255\"/></marker><marker id=\"x33s11-o\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#FF9F43\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"120\" text-anchor=\"middle\" font-size=\"48\" font-weight=\"700\" fill=\"#e8e6df\">新增白名单 = 先加地址再转走</text><text x=\"960\" y=\"178\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">示例 transfer-policy.yaml</text></g><g class=\"a2\"><rect x=\"110\" y=\"250\" width=\"380\" height=\"150\" rx=\"14\" fill=\"#2a1214\" stroke=\"#FC6255\" stroke-width=\"3\"/><text x=\"300\" y=\"313\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#FC6255\">新增地址</text><text x=\"300\" y=\"357\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">攻击者最想做的第一步</text></g><g class=\"a2\"><rect x=\"620\" y=\"250\" width=\"380\" height=\"150\" rx=\"14\" fill=\"#2a1d0f\" stroke=\"#FF9F43\" stroke-width=\"3\"/><text x=\"810\" y=\"313\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#FF9F43\">双人审批</text><text x=\"810\" y=\"357\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">approvers = 2</text></g><g class=\"a3\"><rect x=\"1130\" y=\"250\" width=\"680\" height=\"150\" rx=\"14\" fill=\"#132015\" stroke=\"#83C167\" stroke-width=\"3\"/><text x=\"1470\" y=\"313\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#83C167\">延迟生效 ≥ 24h</text><text x=\"1470\" y=\"357\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">窗口内可发现并撤回</text></g><line class=\"adraw\" x1=\"490\" y1=\"325\" x2=\"616\" y2=\"325\" stroke=\"#FC6255\" stroke-width=\"4\" pathLength=\"1\" marker-end=\"url(#x33s11-r)\"/><line class=\"a3\" x1=\"1000\" y1=\"325\" x2=\"1126\" y2=\"325\" stroke=\"#FF9F43\" stroke-width=\"4\" pathLength=\"1\" marker-end=\"url(#x33s11-o)\"/><g class=\"a3\"><rect x=\"110\" y=\"500\" width=\"820\" height=\"160\" rx=\"14\" fill=\"#211d0d\" stroke=\"#F0B90B\" stroke-width=\"3\"/><text x=\"520\" y=\"568\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#F0B90B\">交易所充值地址（示例）</text><text x=\"520\" y=\"612\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">日限额 2,000,000 美元</text></g><g class=\"a3\"><rect x=\"990\" y=\"500\" width=\"820\" height=\"160\" rx=\"14\" fill=\"#211d0d\" stroke=\"#F0B90B\" stroke-width=\"3\"/><text x=\"1400\" y=\"568\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#F0B90B\">冷多签（示例）</text><text x=\"1400\" y=\"612\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">日限额 10,000,000 美元</text></g><g class=\"apop\"><rect x=\"110\" y=\"730\" width=\"1700\" height=\"200\" rx=\"14\" fill=\"#1d1530\" stroke=\"#B48EF0\" stroke-width=\"3\"/><text x=\"960\" y=\"796\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#B48EF0\">季度演练（测试金额）</text><text x=\"960\" y=\"840\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">非白名单地址 · 自己批自己 · “老板说急先跳过”</text><text x=\"960\" y=\"884\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">目标：系统拒绝率 = 100%</text></g></svg>",
+   "sources": [
+    {
+     "t": "X33 做市与量化团队安全",
+     "u": "../../index.html#x33"
+    }
+   ],
+   "covers": [
+    "§6.3"
+   ]
+  },
+  {
+   "scene": "chain",
+   "title": "链上热钱包：私钥必须在线，就限制它能做什么",
+   "points": [
+    "链上机器人私钥必须在线，所以要限余额、拆权限：热钱包只能调用 trade。",
+    "已知漏洞公告要进入“受影响资产清单”流程。"
+   ],
+   "notes": [
+    "链上做市和链下最大的不同，是私钥必须在线，每笔交易都要自动签名。",
+    "2022 年 9 月 Wintermute 的 DeFi 金库被盗约 1.6 亿美元，CEO 说那个地址为了省 Gas 生成了带前导零的地址，并归因于发现 Profanity 漏洞后的内部错误；之前 1inch 已经公开提醒过。",
+    "防御就是三件事：余额只放当天够用的量并自动扫回，热钱包不能 withdraw 也不能改 owner，路由合约走多签加时间锁。链上没有冻结按钮，这些都只能事前做。"
+   ],
+   "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x33s12-gr\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#83C167\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"120\" text-anchor=\"middle\" font-size=\"48\" font-weight=\"700\" fill=\"#e8e6df\">链上做市：在线私钥的封顶</text><text x=\"960\" y=\"178\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">热钱包只放当天够用的量</text></g><g class=\"a2\"><rect x=\"110\" y=\"250\" width=\"520\" height=\"170\" rx=\"14\" fill=\"#2a1214\" stroke=\"#FC6255\" stroke-width=\"3\"/><text x=\"370\" y=\"301\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#FC6255\">2022-09 Wintermute</text><text x=\"370\" y=\"345\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">链上 DeFi 金库被盗</text><text x=\"370\" y=\"389\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">约 1.6 亿美元</text></g><g class=\"a2\"><rect x=\"110\" y=\"480\" width=\"520\" height=\"150\" rx=\"14\" fill=\"#2a1d0f\" stroke=\"#FF9F43\" stroke-width=\"3\"/><text x=\"370\" y=\"543\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#FF9F43\">前导零“靓号”地址</text><text x=\"370\" y=\"587\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">Profanity 已知漏洞</text></g><g class=\"a3\"><rect x=\"780\" y=\"250\" width=\"1030\" height=\"120\" rx=\"14\" fill=\"#132015\" stroke=\"#83C167\" stroke-width=\"3\"/><text x=\"1295\" y=\"320\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#83C167\">MC-12 热钱包余额上限 + 自动扫回</text></g><g class=\"a3\"><rect x=\"780\" y=\"410\" width=\"1030\" height=\"120\" rx=\"14\" fill=\"#132015\" stroke=\"#83C167\" stroke-width=\"3\"/><text x=\"1295\" y=\"479\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#83C167\">MC-13 热钱包只能 trade，不能 withdraw / owner</text></g><g class=\"a3\"><rect x=\"780\" y=\"570\" width=\"1030\" height=\"120\" rx=\"14\" fill=\"#132015\" stroke=\"#83C167\" stroke-width=\"3\"/><text x=\"1295\" y=\"639\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#83C167\">路由合约 = 多签 + 时间锁 · 只调白名单版本</text></g><line class=\"a3\" x1=\"630\" y1=\"335\" x2=\"776\" y2=\"310\" stroke=\"#83C167\" stroke-width=\"4\" pathLength=\"1\" marker-end=\"url(#x33s12-gr)\"/><line class=\"a3\" x1=\"630\" y1=\"555\" x2=\"776\" y2=\"470\" stroke=\"#83C167\" stroke-width=\"4\" pathLength=\"1\" marker-end=\"url(#x33s12-gr)\"/><g class=\"apop\"><rect x=\"110\" y=\"780\" width=\"1700\" height=\"150\" rx=\"14\" fill=\"#10202a\" stroke=\"#58C4DD\" stroke-width=\"3\"/><text x=\"960\" y=\"842\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#58C4DD\">链上没有“冻结”</text><text x=\"960\" y=\"888\" text-anchor=\"middle\" font-size=\"30\" fill=\"#e8e6df\">私钥必须在线 → 止血只能靠事前的上限与扫回</text></g></svg>",
+   "sources": [
+    {
+     "t": "X33 §8 失效案例",
+     "u": "../../index.html#x33/s-8"
+    },
+    {
+     "t": "The Block：Wintermute CEO 说明",
+     "u": "https://www.theblock.co/news/defi/2022-09-20-wintermute-ceo-gaevoy-updates-on-hack-says-firm-will-continue-on-chain-trading-171559"
+    },
+    {
+     "t": "Blockworks：Wintermute 被盗 1.6 亿美元",
+     "u": "https://blockworks.co/news/wintermute-whacked-by-160m-hack-exploiting-known-vulnerability"
+    }
+   ],
+   "covers": [
+    "§3.5",
+    "§8.1"
+   ]
+  },
+  {
+   "scene": "chain",
+   "title": "MEV 机器人：诱饵交易与预模拟",
+   "points": [
+    "机器人被诱饵交易引导买入缺乏流动性的代币。",
+    "防线是预模拟与硬性最小输出，不是法律结果。"
+   ],
+   "notes": [
+    "2023 年 4 月，三个 MEV 机器人在约 12 秒内损失约 2500 万美元。美国检方称攻击者利用自己的验证者节点和中继软件缺陷发布诱饵交易。",
+    "2024 年 5 月检方起诉，2025 年 11 月审判因陪审团僵持宣告无效，据 The Block 2026-11-16 报道法官裁定无罪，判决以法院文件为准。",
+    "但工程结论不变：每笔交易先模拟，检查预期收益和最小输出，不信任单一来源返回的数据。"
+   ],
+   "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x33s13-b\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#58C4DD\"/></marker><marker id=\"x33s13-r\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#FC6255\"/></marker><marker id=\"x33s13-gr\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#83C167\"/></marker><marker id=\"x33s13-p\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#B48EF0\"/></marker><marker id=\"x33s13-o\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#FF9F43\"/></marker><marker id=\"x33s13-g\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#F0B90B\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"120\" text-anchor=\"middle\" font-size=\"48\" font-weight=\"700\" fill=\"#e8e6df\">2023-04 · 三个 MEV 机器人</text><text x=\"960\" y=\"178\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">约 12 秒 · 约 2500 万美元</text></g><g class=\"a2\"><rect x=\"110\" y=\"260\" width=\"400\" height=\"140\" rx=\"14\" fill=\"#2a1214\" stroke=\"#FC6255\" stroke-width=\"3\"/><text x=\"310\" y=\"320\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FC6255\">诱饵交易</text><text x=\"310\" y=\"362\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">验证者 + 中继缺陷</text></g><g class=\"a2\"><rect x=\"660\" y=\"260\" width=\"400\" height=\"140\" rx=\"14\" fill=\"#10202a\" stroke=\"#58C4DD\" stroke-width=\"3\"/><text x=\"860\" y=\"320\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#58C4DD\">MEV 机器人</text><text x=\"860\" y=\"362\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">自动签名下单</text></g><g class=\"a3\"><rect x=\"1210\" y=\"260\" width=\"600\" height=\"140\" rx=\"14\" fill=\"#2a1214\" stroke=\"#FC6255\" stroke-width=\"3\"/><text x=\"1510\" y=\"320\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FC6255\">买入无流动性代币</text><text x=\"1510\" y=\"362\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">资金被引导流失</text></g><line class=\"adraw\" x1=\"510\" y1=\"330\" x2=\"656\" y2=\"330\" stroke=\"#FC6255\" stroke-width=\"4\" pathLength=\"1\" marker-end=\"url(#x33s13-r)\"/><line class=\"a3\" x1=\"1060\" y1=\"330\" x2=\"1206\" y2=\"330\" stroke=\"#FC6255\" stroke-width=\"4\" pathLength=\"1\" marker-end=\"url(#x33s13-r)\"/><g class=\"a4\"><rect x=\"660\" y=\"500\" width=\"1150\" height=\"140\" rx=\"14\" fill=\"#132015\" stroke=\"#83C167\" stroke-width=\"3\"/><text x=\"1235\" y=\"560\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#83C167\">每笔先预模拟</text><text x=\"1235\" y=\"602\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">预期收益 · 最小输出 · 不信单一来源数据</text></g><line class=\"a4\" x1=\"860\" y1=\"496\" x2=\"860\" y2=\"404\" stroke=\"#83C167\" stroke-width=\"4\" pathLength=\"1\" marker-end=\"url(#x33s13-gr)\"/><g class=\"a4\"><rect x=\"110\" y=\"500\" width=\"400\" height=\"140\" rx=\"14\" fill=\"#1d1530\" stroke=\"#B48EF0\" stroke-width=\"3\"/><text x=\"310\" y=\"560\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#B48EF0\">法律进展</text><text x=\"310\" y=\"602\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">2026-11 据报道无罪</text></g><g class=\"apop\"><rect x=\"110\" y=\"820\" width=\"1700\" height=\"150\" rx=\"14\" fill=\"#2a1d0f\" stroke=\"#FF9F43\" stroke-width=\"3\"/><text x=\"960\" y=\"884\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FF9F43\">对手方违法 ≠ 防线</text><text x=\"960\" y=\"926\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">工程事实不变：缺少检查，资金才会被引导流失 · MC-08</text></g></svg>",
+   "covers": [
+    "§8.3",
+    "§3.5"
+   ],
+   "sources": [
+    {
+     "t": "X33 §8.3 案例",
+     "u": "../../index.html#x33/s-8"
+    },
+    {
+     "t": "Cointelegraph：Peraire-Bueno 兄弟案",
+     "u": "https://cointelegraph.com/news/how-the-peraire-bueno-brothers-allegedly-drained-25m"
+    },
+    {
+     "t": "The Block 2026-11-16",
+     "u": "https://theblock.co/news/regulation/2026-11-16-peraire-bueno-brothers-acquitted-ethereum-mev-wire-fraud-441425"
+    }
+   ]
+  },
+  {
+   "scene": "chain",
+   "title": "签名代码：同一个 r 出现两次就是事故",
+   "points": [
+    "同一密钥用重复随机数签两条不同消息，r 值相同，私钥可被推算。",
+    "Lighter：约 1039 万 USDC 被提，安全委员会追回约 500 万，净缺口约 539 万（推算）。"
+   ],
+   "notes": [
+    "第二个链上风险来自签名代码本身。ECDSA 每次签名的随机数必须唯一，用同一个随机数签两条不同消息，两条签名的 r 值就一样，私钥可以被算出来。",
+    "2026 年 11 月 Lighter 的事故据报道就是这样：受影响账户用了官方 SDK 之外的签名代码，链上约 1039 万 USDC 被提走，后来追回约 500 万，相减还剩约 539 万没回来。",
+    "对策很朴素：用成熟库，不手写签名，再定期跑一个脚本扫自己的签名日志，看同一公钥下有没有重复的 r。"
+   ],
+   "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x33s14-r\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#FC6255\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"120\" text-anchor=\"middle\" font-size=\"48\" font-weight=\"700\" fill=\"#e8e6df\">自研签名的隐性风险</text><text x=\"960\" y=\"178\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">MC-14 + 规则 4</text></g><g class=\"a2\"><rect x=\"110\" y=\"240\" width=\"520\" height=\"150\" rx=\"14\" fill=\"#10202a\" stroke=\"#58C4DD\" stroke-width=\"3\"/><text x=\"370\" y=\"303\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#58C4DD\">签名 1：r = r₀</text><text x=\"370\" y=\"347\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">消息 m₁</text></g><g class=\"a2\"><rect x=\"110\" y=\"430\" width=\"520\" height=\"150\" rx=\"14\" fill=\"#10202a\" stroke=\"#58C4DD\" stroke-width=\"3\"/><text x=\"370\" y=\"493\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#58C4DD\">签名 2：r = r₀</text><text x=\"370\" y=\"537\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">消息 m₂</text></g><g class=\"a3\"><rect x=\"780\" y=\"330\" width=\"420\" height=\"160\" rx=\"14\" fill=\"#2a1214\" stroke=\"#FC6255\" stroke-width=\"3\"/><text x=\"990\" y=\"398\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#FC6255\">随机数重用</text><text x=\"990\" y=\"442\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">→ 私钥可被推算</text></g><line class=\"a3\" x1=\"630\" y1=\"315\" x2=\"776\" y2=\"390\" stroke=\"#FC6255\" stroke-width=\"4\" pathLength=\"1\" marker-end=\"url(#x33s14-r)\"/><line class=\"a3\" x1=\"630\" y1=\"505\" x2=\"776\" y2=\"430\" stroke=\"#FC6255\" stroke-width=\"4\" pathLength=\"1\" marker-end=\"url(#x33s14-r)\"/><g class=\"a3\"><rect x=\"1330\" y=\"240\" width=\"480\" height=\"340\" rx=\"14\" fill=\"#211d0d\" stroke=\"#F0B90B\" stroke-width=\"3\"/><text x=\"1570\" y=\"354\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#F0B90B\">2026-11 Lighter</text><text x=\"1570\" y=\"398\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">被提 ≈ 1039 万 USDC</text><text x=\"1570\" y=\"442\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">追回 ≈ 500 万</text><text x=\"1570\" y=\"486\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">1039 − 500 ≈ 539 万</text></g><g class=\"apop\"><rect x=\"110\" y=\"660\" width=\"1700\" height=\"120\" rx=\"14\" fill=\"#132015\" stroke=\"#83C167\" stroke-width=\"3\"/><text x=\"960\" y=\"730\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#83C167\">规则 4：(pubkey, r) 出现次数 &gt; 1 → 当天轮换密钥</text></g><text class=\"a4\" x=\"960\" y=\"870\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#83C167\">不手写签名 · 用成熟库 · 只扫自己的签名日志</text></svg>",
+   "sources": [
+    {
+     "t": "X33 §8 失效案例",
+     "u": "../../index.html#x33/s-8"
+    },
+    {
+     "t": "Unchained：Lighter API Key 泄露",
+     "u": "https://unchainedcrypto.com/lighter-pins-drain-on-traders-leaked-api-key-says-contracts-were-not-hit/"
+    },
+    {
+     "t": "CryptoBriefing：Lighter 事件",
+     "u": "https://cryptobriefing.com/lighter-api-key-security-exploit/"
+    }
+   ],
+   "calc": true,
+   "covers": [
+    "§8.4",
+    "§6.4"
+   ]
+  },
+  {
+   "scene": "ctrl",
+   "title": "控制清单：18 条按“丢钱程度”排序",
+   "points": [
+    "18 条控制里 12 条是 P0：缺了就可能直接丢资金。",
+    "每条控制都配一个可执行的验证方法。"
+   ],
+   "notes": [
+    "本章把控制写成 MC-01 到 MC-18，按缺失后果分级：P0 是缺了就可能直接丢资金，P1 是显著放大损失，P2 是成熟度项。",
+    "数一下，P0 有 12 条，P1 有 6 条，本章没有列 P2，所以大约三分之二都是红线。",
+    "关键是每条都有验证方法，比如 MC-01 从台账导出全部 Key，提币权限数应为 0，再用非白名单 IP 调用，应被拒绝。"
+   ],
+   "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x33s15-b\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#58C4DD\"/></marker><marker id=\"x33s15-r\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#FC6255\"/></marker><marker id=\"x33s15-gr\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#83C167\"/></marker><marker id=\"x33s15-p\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#B48EF0\"/></marker><marker id=\"x33s15-o\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#FF9F43\"/></marker><marker id=\"x33s15-g\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#F0B90B\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"120\" text-anchor=\"middle\" font-size=\"48\" font-weight=\"700\" fill=\"#e8e6df\">控制清单 MC-01 … MC-18</text><text x=\"960\" y=\"178\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">优先级 = 缺了它会怎样</text></g><g class=\"a2\"><rect x=\"110\" y=\"300\" width=\"1133\" height=\"120\" fill=\"#2a1214\" stroke=\"#FC6255\" stroke-width=\"3\"/><text x=\"676\" y=\"372\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#FC6255\">P0 · 12 条</text></g><g class=\"a3\"><rect x=\"1243\" y=\"300\" width=\"567\" height=\"120\" fill=\"#2a1d0f\" stroke=\"#FF9F43\" stroke-width=\"3\"/><text x=\"1526\" y=\"372\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#FF9F43\">P1 · 6 条</text></g><text class=\"a3\" x=\"960\" y=\"480\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#F0B90B\">12 + 6 + 0 = 18 · P0 占 12 ÷ 18 ≈ 67%</text><g class=\"a4\"><rect x=\"110\" y=\"540\" width=\"540\" height=\"200\" rx=\"14\" fill=\"#2a1214\" stroke=\"#FC6255\" stroke-width=\"3\"/><text x=\"380\" y=\"608\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FC6255\">P0</text><text x=\"380\" y=\"650\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">缺失即可能</text><text x=\"380\" y=\"692\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">直接丢资金</text></g><g class=\"a4\"><rect x=\"690\" y=\"540\" width=\"540\" height=\"200\" rx=\"14\" fill=\"#2a1d0f\" stroke=\"#FF9F43\" stroke-width=\"3\"/><text x=\"960\" y=\"630\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FF9F43\">P1</text><text x=\"960\" y=\"672\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">显著放大损失</text></g><g class=\"a4\"><rect x=\"1270\" y=\"540\" width=\"540\" height=\"200\" rx=\"14\" fill=\"#1a1d24\" stroke=\"#8a8f99\" stroke-width=\"3\"/><text x=\"1540\" y=\"630\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#8a8f99\">P2 · 0 条</text><text x=\"1540\" y=\"672\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">成熟度项</text></g><g class=\"apop\"><rect x=\"110\" y=\"820\" width=\"1700\" height=\"150\" rx=\"14\" fill=\"#132015\" stroke=\"#83C167\" stroke-width=\"3\"/><text x=\"960\" y=\"884\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#83C167\">每条都带“怎么验证”</text><text x=\"960\" y=\"926\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">例：MC-01 导出全部 Key → 提币权限数应为 0；非白名单 IP 调用应被拒</text></g></svg>",
+   "covers": [
+    "§4"
+   ],
+   "calc": true
+  },
+  {
+   "scene": "detect",
+   "title": "净值偏离：用两本账的差发现资金离开",
+   "points": [
+    "每分钟对比交易所权益与内部账本，偏离超过 max(10000, 0.2% × 内部权益) 告警。",
+    "已批准划转要放进排除表，否则大行情下刷屏。"
+   ],
+   "notes": [
+    "开场故事里，净值曲线的第一个异常点出现在资金离开之后，这条规则就是把这个异常点提前。",
+    "思路很简单：提币会让交易所报告的权益突然下降，但策略自己的账本不会同步变化，两边一减就看得出来。",
+    "阈值取一万和内部权益千分之二里较大的那个；示例里内部权益五百万，千分之二正好一万。已经批准的划转要从审批记录里排除掉。"
+   ],
+   "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x33s16-b\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#58C4DD\"/></marker><marker id=\"x33s16-o\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#FF9F43\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"120\" text-anchor=\"middle\" font-size=\"48\" font-weight=\"700\" fill=\"#e8e6df\">规则 2：净值偏离</text><text x=\"960\" y=\"178\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">提币不会出现在策略自己的账本里</text></g><g class=\"a2\"><rect x=\"110\" y=\"250\" width=\"560\" height=\"150\" rx=\"14\" fill=\"#10202a\" stroke=\"#58C4DD\" stroke-width=\"3\"/><text x=\"390\" y=\"336\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#58C4DD\">交易所报告权益</text></g><g class=\"a2\"><rect x=\"110\" y=\"470\" width=\"560\" height=\"150\" rx=\"14\" fill=\"#10202a\" stroke=\"#58C4DD\" stroke-width=\"3\"/><text x=\"390\" y=\"556\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#58C4DD\">策略内部账本</text></g><g class=\"a3\"><rect x=\"820\" y=\"340\" width=\"380\" height=\"170\" rx=\"14\" fill=\"#2a1d0f\" stroke=\"#FF9F43\" stroke-width=\"3\"/><text x=\"1010\" y=\"413\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#FF9F43\">每分钟比对</text><text x=\"1010\" y=\"457\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">gap = |差值|</text></g><line class=\"adraw\" x1=\"670\" y1=\"325\" x2=\"816\" y2=\"400\" stroke=\"#58C4DD\" stroke-width=\"4\" pathLength=\"1\" marker-end=\"url(#x33s16-b)\"/><line class=\"adraw\" x1=\"670\" y1=\"545\" x2=\"816\" y2=\"450\" stroke=\"#58C4DD\" stroke-width=\"4\" pathLength=\"1\" marker-end=\"url(#x33s16-b)\"/><g class=\"a3\"><rect x=\"1340\" y=\"250\" width=\"470\" height=\"360\" rx=\"14\" fill=\"#211d0d\" stroke=\"#F0B90B\" stroke-width=\"3\"/><text x=\"1575\" y=\"352\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#F0B90B\">阈值（示例）</text><text x=\"1575\" y=\"396\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">内部权益 5,000,000</text><text x=\"1575\" y=\"440\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">0.002 × 5,000,000</text><text x=\"1575\" y=\"484\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">= 10,000</text><text x=\"1575\" y=\"528\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">max(10,000, 10,000)</text></g><line class=\"a3\" x1=\"1200\" y1=\"425\" x2=\"1336\" y2=\"425\" stroke=\"#FF9F43\" stroke-width=\"4\" pathLength=\"1\" marker-end=\"url(#x33s16-o)\"/><g class=\"apop\"><rect x=\"110\" y=\"700\" width=\"1700\" height=\"120\" rx=\"14\" fill=\"#2a1214\" stroke=\"#FC6255\" stroke-width=\"3\"/><text x=\"960\" y=\"770\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FC6255\">gap &gt; 阈值 且 无已批准划转 → 告警</text></g><text class=\"a4\" x=\"960\" y=\"900\" text-anchor=\"middle\" font-size=\"30\" fill=\"#8a8f99\">提币让交易所权益骤降，内部账本不变</text></svg>",
+   "sources": [
+    {
+     "t": "X33 做市与量化团队安全",
+     "u": "../../index.html#x33"
+    }
+   ],
+   "calc": true,
+   "covers": [
+    "§6.4"
+   ]
+  },
+  {
+   "scene": "detect",
+   "title": "交易所协作：六个要提前问的问题",
+   "points": [
+    "事故前和每家交易所确认联系人、撤销与限制提币流程。",
+    "交易所做不到时，用资金分散与限额补偿。"
+   ],
+   "notes": [
+    "第 6 节的落地做法里，台账、风控、划转、检测都在自己家，只有这一份清单要和交易所一起完成。",
+    "联系人和备用渠道、提币白名单怎么启用、IP 绑定和子账户上限、事故时怎么请求冻结和撤销全部 Key、事后怎么调日志，这些都要提前问好写进值班手册。",
+    "交易所对机构客户的支持能力不同，回答不满意就用资金分散和限额来补偿。"
+   ],
+   "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x33s17-b\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#58C4DD\"/></marker><marker id=\"x33s17-r\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#FC6255\"/></marker><marker id=\"x33s17-gr\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#83C167\"/></marker><marker id=\"x33s17-p\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#B48EF0\"/></marker><marker id=\"x33s17-o\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#FF9F43\"/></marker><marker id=\"x33s17-g\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#F0B90B\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"120\" text-anchor=\"middle\" font-size=\"48\" font-weight=\"700\" fill=\"#e8e6df\">事故前就问好：交易所协作清单</text><text x=\"960\" y=\"178\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">存进值班手册 · 落地做法 6.1–6.6 的对外一环</text></g><g class=\"a2\"><rect x=\"150\" y=\"240\" width=\"56\" height=\"56\" rx=\"8\" fill=\"#132015\" stroke=\"#83C167\" stroke-width=\"3\"/><text x=\"178\" y=\"280\" text-anchor=\"middle\" font-size=\"32\" fill=\"#83C167\">✓</text><rect x=\"240\" y=\"236\" width=\"1150\" height=\"64\" rx=\"10\" fill=\"#10202a\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"270\" y=\"279\" font-size=\"30\" fill=\"#e8e6df\">安全联系人 + 备用渠道 · 24h 响应</text></g><g class=\"a2\"><rect x=\"150\" y=\"332\" width=\"56\" height=\"56\" rx=\"8\" fill=\"#132015\" stroke=\"#83C167\" stroke-width=\"3\"/><text x=\"178\" y=\"372\" text-anchor=\"middle\" font-size=\"32\" fill=\"#83C167\">✓</text><rect x=\"240\" y=\"328\" width=\"1150\" height=\"64\" rx=\"10\" fill=\"#10202a\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"270\" y=\"371\" font-size=\"30\" fill=\"#e8e6df\">提币白名单启用方式 · 新增地址延迟</text></g><g class=\"a3\"><rect x=\"150\" y=\"424\" width=\"56\" height=\"56\" rx=\"8\" fill=\"#132015\" stroke=\"#83C167\" stroke-width=\"3\"/><text x=\"178\" y=\"464\" text-anchor=\"middle\" font-size=\"32\" fill=\"#83C167\">✓</text><rect x=\"240\" y=\"420\" width=\"1150\" height=\"64\" rx=\"10\" fill=\"#10202a\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"270\" y=\"463\" font-size=\"30\" fill=\"#e8e6df\">专用 IP 绑定规则 · 换 IP 流程</text></g><g class=\"a3\"><rect x=\"150\" y=\"516\" width=\"56\" height=\"56\" rx=\"8\" fill=\"#132015\" stroke=\"#83C167\" stroke-width=\"3\"/><text x=\"178\" y=\"556\" text-anchor=\"middle\" font-size=\"32\" fill=\"#83C167\">✓</text><rect x=\"240\" y=\"512\" width=\"1150\" height=\"64\" rx=\"10\" fill=\"#10202a\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"270\" y=\"555\" font-size=\"30\" fill=\"#e8e6df\">子账户上限 · 子账户间划转可限制</text></g><g class=\"a4\"><rect x=\"150\" y=\"608\" width=\"56\" height=\"56\" rx=\"8\" fill=\"#132015\" stroke=\"#83C167\" stroke-width=\"3\"/><text x=\"178\" y=\"648\" text-anchor=\"middle\" font-size=\"32\" fill=\"#83C167\">✓</text><rect x=\"240\" y=\"604\" width=\"1150\" height=\"64\" rx=\"10\" fill=\"#10202a\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"270\" y=\"647\" font-size=\"30\" fill=\"#e8e6df\">冻结 / 撤销全部 Key / 限制提币流程</text></g><g class=\"a4\"><rect x=\"150\" y=\"700\" width=\"56\" height=\"56\" rx=\"8\" fill=\"#132015\" stroke=\"#83C167\" stroke-width=\"3\"/><text x=\"178\" y=\"740\" text-anchor=\"middle\" font-size=\"32\" fill=\"#83C167\">✓</text><rect x=\"240\" y=\"696\" width=\"1150\" height=\"64\" rx=\"10\" fill=\"#10202a\" stroke=\"#58C4DD\" stroke-width=\"2\"/><text x=\"270\" y=\"739\" font-size=\"30\" fill=\"#e8e6df\">事故后调取登录 IP 与 API 日志</text></g><g class=\"apop\"><rect x=\"1440\" y=\"330\" width=\"370\" height=\"300\" rx=\"14\" fill=\"#2a1d0f\" stroke=\"#FF9F43\" stroke-width=\"3\"/><text x=\"1625\" y=\"448\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FF9F43\">回答不满意</text><text x=\"1625\" y=\"490\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">分散资金</text><text x=\"1625\" y=\"532\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">+ 限额补偿</text></g><text class=\"apop\" x=\"960\" y=\"900\" text-anchor=\"middle\" font-size=\"30\" fill=\"#83C167\">MC-15 · 每季度发一次测试联系，记录回复时间</text></svg>",
+   "covers": [
+    "§6",
+    "§6.5"
+   ]
+  },
+  {
+   "scene": "detect",
+   "title": "事故应急：先止血，再查因",
+   "points": [
+    "顺序是先熔断和撤销 Key，再通知交易所请求限制提币，最后取证与恢复。",
+    "P1 告警要求值班 15 分钟内熔断并撤销相关 Key。"
+   ],
+   "notes": [
+    "真出事时，顺序比细节更重要：先止血，再查因。熔断撤单和撤销全部 Key 排在最前，因为每多一分钟都可能有钱在走。",
+    "通知交易所越早越好，资金还在交易所体系内时冻结才有机会，所以联系人和撤销流程要在事前约好。",
+    "取证和恢复要分开，绝对不要在可能被入侵的旧终端上生成新 Key。还有一个常见坑：只撤了主账户的 Key，忘了子账户。"
+   ],
+   "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x33s18-b\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#58C4DD\"/></marker><marker id=\"x33s18-p\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#B48EF0\"/></marker><marker id=\"x33s18-r\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#FC6255\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"120\" text-anchor=\"middle\" font-size=\"48\" font-weight=\"700\" fill=\"#e8e6df\">应急状态机</text><text x=\"960\" y=\"178\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">每分钟都可能有资金在移动</text></g><g class=\"a2\"><rect x=\"110\" y=\"260\" width=\"500\" height=\"140\" rx=\"14\" fill=\"#2a1d0f\" stroke=\"#FF9F43\" stroke-width=\"3\"/><text x=\"360\" y=\"340\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FF9F43\">发现异常</text></g><g class=\"a2\"><rect x=\"710\" y=\"260\" width=\"500\" height=\"140\" rx=\"14\" fill=\"#2a1214\" stroke=\"#FC6255\" stroke-width=\"3\"/><text x=\"960\" y=\"340\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FC6255\">止血：熔断撤单</text></g><g class=\"a3\"><rect x=\"1310\" y=\"260\" width=\"500\" height=\"140\" rx=\"14\" fill=\"#2a1214\" stroke=\"#FC6255\" stroke-width=\"3\"/><text x=\"1560\" y=\"340\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FC6255\">撤销全部 Key</text></g><g class=\"a3\"><rect x=\"110\" y=\"520\" width=\"500\" height=\"140\" rx=\"14\" fill=\"#1d1530\" stroke=\"#B48EF0\" stroke-width=\"3\"/><text x=\"360\" y=\"600\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#B48EF0\">通知交易所：限制提币</text></g><g class=\"a4\"><rect x=\"710\" y=\"520\" width=\"500\" height=\"140\" rx=\"14\" fill=\"#10202a\" stroke=\"#58C4DD\" stroke-width=\"3\"/><text x=\"960\" y=\"600\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#58C4DD\">取证：保留日志镜像</text></g><g class=\"a4\"><rect x=\"1310\" y=\"520\" width=\"500\" height=\"140\" rx=\"14\" fill=\"#132015\" stroke=\"#83C167\" stroke-width=\"3\"/><text x=\"1560\" y=\"600\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#83C167\">恢复：新 Key 新终端 新 IP</text></g><line class=\"adraw\" x1=\"610\" y1=\"330\" x2=\"706\" y2=\"330\" stroke=\"#FC6255\" stroke-width=\"4\" pathLength=\"1\" marker-end=\"url(#x33s18-r)\"/><line class=\"a3\" x1=\"1210\" y1=\"330\" x2=\"1306\" y2=\"330\" stroke=\"#FC6255\" stroke-width=\"4\" pathLength=\"1\" marker-end=\"url(#x33s18-r)\"/><line class=\"a3\" x1=\"1460\" y1=\"400\" x2=\"360\" y2=\"516\" stroke=\"#B48EF0\" stroke-width=\"4\" pathLength=\"1\" marker-end=\"url(#x33s18-p)\"/><line class=\"a4\" x1=\"610\" y1=\"590\" x2=\"706\" y2=\"590\" stroke=\"#58C4DD\" stroke-width=\"4\" pathLength=\"1\" marker-end=\"url(#x33s18-b)\"/><line class=\"a4\" x1=\"1210\" y1=\"590\" x2=\"1306\" y2=\"590\" stroke=\"#58C4DD\" stroke-width=\"4\" pathLength=\"1\" marker-end=\"url(#x33s18-b)\"/><g class=\"apop\"><rect x=\"110\" y=\"760\" width=\"1700\" height=\"190\" rx=\"14\" fill=\"#2a1d0f\" stroke=\"#FF9F43\" stroke-width=\"3\"/><text x=\"960\" y=\"821\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#FF9F43\">常见坑</text><text x=\"960\" y=\"865\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">只撤主账户不撤子账户 · 重用旧终端 · 没有联系人白等 1–2 小时</text><text x=\"960\" y=\"909\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">P1 告警：值班 15 分钟内熔断并撤销相关 Key</text></g></svg>",
+   "sources": [
+    {
+     "t": "X33 做市与量化团队安全",
+     "u": "../../index.html#x33"
+    }
+   ],
+   "covers": [
+    "§6.6",
+    "§7.2"
+   ]
+  },
+  {
+   "scene": "ops",
+   "title": "运营指标：控制有没有在跑",
+   "points": [
+    "两条红线：带提币权限的 Key 与未绑 IP 的交易 Key 都必须为 0。",
+    "演练类指标先建立基线，再逐季改善。"
+   ],
+   "notes": [
+    "第 7 节把运营落到可度量的数字上。前三个来自 Key 台账：带提币权限的 Key 数、未绑 IP 的交易 Key 数、超期未轮换的 Key 数，目标都是 0，前两个是红线。",
+    "后三个来自演练：熔断从触发到全部撤单的秒数要持续下降，非法划转测试被系统拒绝的比例要 100%，交易所联系人的回复时间要有基线并逐季改善。"
+   ],
+   "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x33s19-b\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#58C4DD\"/></marker><marker id=\"x33s19-r\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#FC6255\"/></marker><marker id=\"x33s19-gr\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#83C167\"/></marker><marker id=\"x33s19-p\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#B48EF0\"/></marker><marker id=\"x33s19-o\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#FF9F43\"/></marker><marker id=\"x33s19-g\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#F0B90B\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"120\" text-anchor=\"middle\" font-size=\"48\" font-weight=\"700\" fill=\"#e8e6df\">运营：六个数字说明控制还在</text><text x=\"960\" y=\"178\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">指标 → 告警 → 值班 → 演练 → 季度节奏</text></g><g class=\"a2\"><rect x=\"110\" y=\"250\" width=\"540\" height=\"210\" rx=\"14\" fill=\"#2a1214\" stroke=\"#FC6255\" stroke-width=\"3\"/><text x=\"380\" y=\"344\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#FC6255\">带提币权限 Key</text><text x=\"380\" y=\"388\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">= 0 红线</text></g><g class=\"a3\"><rect x=\"690\" y=\"250\" width=\"540\" height=\"210\" rx=\"14\" fill=\"#2a1214\" stroke=\"#FC6255\" stroke-width=\"3\"/><text x=\"960\" y=\"344\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#FC6255\">未绑 IP 交易 Key</text><text x=\"960\" y=\"388\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">= 0 红线</text></g><g class=\"a4\"><rect x=\"1270\" y=\"250\" width=\"540\" height=\"210\" rx=\"14\" fill=\"#2a1d0f\" stroke=\"#FF9F43\" stroke-width=\"3\"/><text x=\"1540\" y=\"344\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#FF9F43\">Key 超期轮换</text><text x=\"1540\" y=\"388\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">= 0</text></g><g class=\"a2\"><rect x=\"110\" y=\"510\" width=\"540\" height=\"210\" rx=\"14\" fill=\"#10202a\" stroke=\"#58C4DD\" stroke-width=\"3\"/><text x=\"380\" y=\"604\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#58C4DD\">熔断演练耗时</text><text x=\"380\" y=\"648\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">持续下降</text></g><g class=\"a3\"><rect x=\"690\" y=\"510\" width=\"540\" height=\"210\" rx=\"14\" fill=\"#132015\" stroke=\"#83C167\" stroke-width=\"3\"/><text x=\"960\" y=\"604\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#83C167\">划转演练拒绝率</text><text x=\"960\" y=\"648\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">= 100%</text></g><g class=\"a4\"><rect x=\"1270\" y=\"510\" width=\"540\" height=\"210\" rx=\"14\" fill=\"#1d1530\" stroke=\"#B48EF0\" stroke-width=\"3\"/><text x=\"1540\" y=\"604\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#B48EF0\">交易所回复时间</text><text x=\"1540\" y=\"648\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">逐季改善</text></g><g class=\"apop\"><rect x=\"110\" y=\"820\" width=\"1700\" height=\"150\" rx=\"14\" fill=\"#132015\" stroke=\"#83C167\" stroke-width=\"3\"/><text x=\"960\" y=\"884\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#83C167\">红线项必须是 0</text><text x=\"960\" y=\"926\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">数据来自台账与演练记录，不靠口头汇报</text></g></svg>",
+   "covers": [
+    "§7",
+    "§7.1"
+   ]
+  },
+  {
+   "scene": "ops",
+   "title": "季度节奏：把检查排进日历",
+   "points": [
+    "月度比对台账，季度演练熔断与划转，年度红队覆盖终端与供应商。",
+    "停机类动作可以自动，撤 Key 与划转要人工确认。"
+   ],
+   "notes": [
+    "控制会随时间漂移，所以要排进日历：每月把 Key 台账和交易所后台比对，并评审检测规则的假阳性。",
+    "每季度做熔断演练、划转策略演练、交易所联系测试和一次桌面推演；每半年盘点人员、终端和第三方工具权限；每年做一次红队演练，目标包括开发者终端和供应商入口。",
+    "自动化边界也要写清：熔断、撤单、暂停策略可以自动，撤销全部 Key、批量划转、向外部发通知需要人工确认。"
+   ],
+   "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x33s20-b\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#58C4DD\"/></marker><marker id=\"x33s20-r\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#FC6255\"/></marker><marker id=\"x33s20-gr\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#83C167\"/></marker><marker id=\"x33s20-p\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#B48EF0\"/></marker><marker id=\"x33s20-o\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#FF9F43\"/></marker><marker id=\"x33s20-g\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#F0B90B\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"120\" text-anchor=\"middle\" font-size=\"48\" font-weight=\"700\" fill=\"#e8e6df\">运营节奏</text><text x=\"960\" y=\"178\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">月 → 季 → 半年 → 年</text></g><line class=\"adraw\" x1=\"150\" y1=\"300\" x2=\"1770\" y2=\"300\" stroke=\"#8a8f99\" stroke-width=\"4\" pathLength=\"1\"/><circle class=\"a2\" cx=\"260\" cy=\"300\" r=\"18\" fill=\"#58C4DD\"/><circle class=\"a2\" cx=\"700\" cy=\"300\" r=\"18\" fill=\"#83C167\"/><circle class=\"a3\" cx=\"1200\" cy=\"300\" r=\"18\" fill=\"#FF9F43\"/><circle class=\"a3\" cx=\"1660\" cy=\"300\" r=\"18\" fill=\"#FC6255\"/><g class=\"a2\"><rect x=\"110\" y=\"350\" width=\"380\" height=\"200\" rx=\"14\" fill=\"#10202a\" stroke=\"#58C4DD\" stroke-width=\"3\"/><text x=\"300\" y=\"418\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#58C4DD\">每月</text><text x=\"300\" y=\"460\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">Key 台账比对</text><text x=\"300\" y=\"502\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">假阳性评审</text></g><g class=\"a2\"><rect x=\"520\" y=\"350\" width=\"380\" height=\"200\" rx=\"14\" fill=\"#132015\" stroke=\"#83C167\" stroke-width=\"3\"/><text x=\"710\" y=\"418\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#83C167\">每季度</text><text x=\"710\" y=\"460\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">熔断 + 划转演练</text><text x=\"710\" y=\"502\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">联系测试 · 推演</text></g><g class=\"a3\"><rect x=\"1010\" y=\"350\" width=\"380\" height=\"200\" rx=\"14\" fill=\"#2a1d0f\" stroke=\"#FF9F43\" stroke-width=\"3\"/><text x=\"1200\" y=\"418\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FF9F43\">每半年</text><text x=\"1200\" y=\"460\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">人员与终端盘点</text><text x=\"1200\" y=\"502\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">第三方权限盘点</text></g><g class=\"a3\"><rect x=\"1430\" y=\"350\" width=\"380\" height=\"200\" rx=\"14\" fill=\"#2a1214\" stroke=\"#FC6255\" stroke-width=\"3\"/><text x=\"1620\" y=\"418\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FC6255\">每年</text><text x=\"1620\" y=\"460\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">红队演练</text><text x=\"1620\" y=\"502\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">含终端与供应商</text></g><g class=\"a4\"><rect x=\"110\" y=\"640\" width=\"820\" height=\"140\" rx=\"14\" fill=\"#132015\" stroke=\"#83C167\" stroke-width=\"3\"/><text x=\"520\" y=\"700\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#83C167\">可自动执行</text><text x=\"520\" y=\"742\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">熔断 · 撤单 · 暂停策略</text></g><g class=\"a4\"><rect x=\"990\" y=\"640\" width=\"820\" height=\"140\" rx=\"14\" fill=\"#1d1530\" stroke=\"#B48EF0\" stroke-width=\"3\"/><text x=\"1400\" y=\"700\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#B48EF0\">需人工确认</text><text x=\"1400\" y=\"740\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">撤销全部 Key · 批量划转 · 对外通知</text></g><text class=\"apop\" x=\"960\" y=\"880\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FF9F43\">告警分级：P1 → 15 分钟内熔断 · P2 → 当班 · P3 → 工单</text></svg>",
+   "covers": [
+    "§7.3",
+    "§7.2"
+   ]
+  },
+  {
+   "scene": "cases",
+   "title": "供应商入口：一个假会议邀请",
+   "points": [
+    "社工入口常是熟人账号；“点链接开会”要换渠道核实。",
+    "工具商同时持有很多客户的 Key，失陷会连带客户。"
+   ],
+   "notes": [
+    "据报道，2026 年 11 月一名 SignalPlus 工程师收到来自外部技术服务商联系人 Telegram 账号的假 Microsoft Teams 会议邀请，电脑因此被入侵。",
+    "11 月 5 日 Binance 与 Deribit 撤销了与 SignalPlus 关联的全部 API Key，并建议用户开启 IP 白名单。事件仍在发展，以最新公告为准。",
+    "第 8 节的案例放在一起看，被打穿的是凭证、终端或签名代码，而不是交易所撮合引擎。"
+   ],
+   "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x33s21-b\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#58C4DD\"/></marker><marker id=\"x33s21-r\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#FC6255\"/></marker><marker id=\"x33s21-gr\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#83C167\"/></marker><marker id=\"x33s21-p\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#B48EF0\"/></marker><marker id=\"x33s21-o\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#FF9F43\"/></marker><marker id=\"x33s21-g\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#F0B90B\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"120\" text-anchor=\"middle\" font-size=\"48\" font-weight=\"700\" fill=\"#e8e6df\">2026-11 · SignalPlus</text><text x=\"960\" y=\"178\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">入口是熟人账号，不是撮合引擎</text></g><g class=\"a2\"><rect x=\"110\" y=\"250\" width=\"380\" height=\"150\" rx=\"14\" fill=\"#2a1d0f\" stroke=\"#FF9F43\" stroke-width=\"3\"/><text x=\"300\" y=\"314\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FF9F43\">外部服务商</text><text x=\"300\" y=\"356\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">Telegram 账号</text></g><g class=\"a2\"><rect x=\"570\" y=\"250\" width=\"380\" height=\"150\" rx=\"14\" fill=\"#2a1214\" stroke=\"#FC6255\" stroke-width=\"3\"/><text x=\"760\" y=\"314\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FC6255\">假 Teams 邀请</text><text x=\"760\" y=\"356\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">工程师点开</text></g><g class=\"a3\"><rect x=\"1030\" y=\"250\" width=\"340\" height=\"150\" rx=\"14\" fill=\"#1d1530\" stroke=\"#B48EF0\" stroke-width=\"3\"/><text x=\"1200\" y=\"314\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#B48EF0\">工程师电脑</text><text x=\"1200\" y=\"356\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">被入侵</text></g><g class=\"a3\"><rect x=\"1450\" y=\"250\" width=\"360\" height=\"150\" rx=\"14\" fill=\"#211d0d\" stroke=\"#F0B90B\" stroke-width=\"3\"/><text x=\"1630\" y=\"314\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#F0B90B\">客户 API Key</text><text x=\"1630\" y=\"356\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">工具商托管</text></g><line class=\"adraw\" x1=\"490\" y1=\"325\" x2=\"566\" y2=\"325\" stroke=\"#FC6255\" stroke-width=\"4\" pathLength=\"1\" marker-end=\"url(#x33s21-r)\"/><line class=\"a3\" x1=\"950\" y1=\"325\" x2=\"1026\" y2=\"325\" stroke=\"#FC6255\" stroke-width=\"4\" pathLength=\"1\" marker-end=\"url(#x33s21-r)\"/><line class=\"a3\" x1=\"1370\" y1=\"325\" x2=\"1446\" y2=\"325\" stroke=\"#FC6255\" stroke-width=\"4\" pathLength=\"1\" marker-end=\"url(#x33s21-r)\"/><g class=\"a4\"><rect x=\"110\" y=\"500\" width=\"1700\" height=\"140\" rx=\"14\" fill=\"#132015\" stroke=\"#83C167\" stroke-width=\"3\"/><text x=\"960\" y=\"560\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#83C167\">2026-11-05 Binance 与 Deribit 撤销全部关联 Key</text><text x=\"960\" y=\"602\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">建议用户开启 IP 白名单 · 交易所称自身系统未受影响</text></g><g class=\"apop\"><rect x=\"110\" y=\"820\" width=\"1700\" height=\"150\" rx=\"14\" fill=\"#2a1d0f\" stroke=\"#FF9F43\" stroke-width=\"3\"/><text x=\"960\" y=\"884\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FF9F43\">MC-11 终端隔离 · MC-16 不托管提币类 Key · MC-05 24h 轮换 · MC-15</text><text x=\"960\" y=\"926\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">六个案例共同点：打穿的是凭证、终端或签名代码</text></g></svg>",
+   "covers": [
+    "§8.5",
+    "§8"
+   ],
+   "sources": [
+    {
+     "t": "X33 §8.5 案例",
+     "u": "../../index.html#x33/s-8"
+    },
+    {
+     "t": "Cointelegraph：SignalPlus API 撤销",
+     "u": "https://cointelegraph.com/news/binance-deribit-revoke-signalplus-api-fake-teams-attack"
+    },
+    {
+     "t": "Blockhead：API Key 是新的热钱包",
+     "u": "https://www.blockhead.co/2026/11/18/api-keys-are-the-new-hot-wallet-lighter-luxor-and-signalplus-show-how-credentials-beat-contracts/"
+    }
+   ]
+  },
+  {
+   "scene": "cases",
+   "title": "内部风险不只是被盗：Gotbit",
+   "points": [
+    "做市团队的内部风险还包括执行违法的客户指令。",
+    "委托审查、指令留痕和合规签字是控制，不是形式。"
+   ],
+   "notes": [
+    "美国检方称，Gotbit 及其创始人在 2018 到 2024 年间为客户做洗售交易和价格操纵。",
+    "2025 年 3 月创始人认罪，6 月 13 日公司被判五年缓刑并停止经营，创始人被判 8 个月监禁，同意没收约 2300 万美元稳定币；刑期口径各报道不一，以法院记录为准。",
+    "本书只引用公开指控与判决。对应控制是 MC-18 委托审查和 MC-10 变更留痕。"
+   ],
+   "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x33s22-b\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#58C4DD\"/></marker><marker id=\"x33s22-r\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#FC6255\"/></marker><marker id=\"x33s22-gr\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#83C167\"/></marker><marker id=\"x33s22-p\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#B48EF0\"/></marker><marker id=\"x33s22-o\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#FF9F43\"/></marker><marker id=\"x33s22-g\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#F0B90B\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"120\" text-anchor=\"middle\" font-size=\"48\" font-weight=\"700\" fill=\"#e8e6df\">Gotbit 市场操纵案</text><text x=\"960\" y=\"178\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">风险来自接受了违法的客户指令</text></g><line class=\"adraw\" x1=\"200\" y1=\"330\" x2=\"1720\" y2=\"330\" stroke=\"#8a8f99\" stroke-width=\"4\" pathLength=\"1\"/><circle class=\"a2\" cx=\"330\" cy=\"330\" r=\"18\" fill=\"#FC6255\"/><circle class=\"a3\" cx=\"960\" cy=\"330\" r=\"18\" fill=\"#FF9F43\"/><circle class=\"a4\" cx=\"1590\" cy=\"330\" r=\"18\" fill=\"#B48EF0\"/><g class=\"a2\"><rect x=\"110\" y=\"400\" width=\"440\" height=\"160\" rx=\"14\" fill=\"#2a1214\" stroke=\"#FC6255\" stroke-width=\"3\"/><text x=\"330\" y=\"470\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FC6255\">2018–2024</text><text x=\"330\" y=\"512\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">洗售与价格操纵</text></g><g class=\"a3\"><rect x=\"740\" y=\"400\" width=\"440\" height=\"160\" rx=\"14\" fill=\"#2a1d0f\" stroke=\"#FF9F43\" stroke-width=\"3\"/><text x=\"960\" y=\"470\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FF9F43\">2025-03</text><text x=\"960\" y=\"512\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">创始人认罪</text></g><g class=\"a4\"><rect x=\"1370\" y=\"400\" width=\"440\" height=\"160\" rx=\"14\" fill=\"#1d1530\" stroke=\"#B48EF0\" stroke-width=\"3\"/><text x=\"1590\" y=\"470\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#B48EF0\">2025-06-13 判决</text><text x=\"1590\" y=\"512\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">公司停业 · 缓刑 5 年</text></g><text class=\"a4\" x=\"1590\" y=\"620\" text-anchor=\"middle\" font-size=\"28\" fill=\"#F0B90B\">创始人 8 个月 · 没收约 2300 万美元</text><g class=\"apop\"><rect x=\"110\" y=\"820\" width=\"1700\" height=\"150\" rx=\"14\" fill=\"#132015\" stroke=\"#83C167\" stroke-width=\"3\"/><text x=\"960\" y=\"884\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#83C167\">MC-18 委托审查 · MC-10 指令留痕</text><text x=\"960\" y=\"926\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">不接受“制造成交量”类委托 · 合规负责人签字</text></g></svg>",
+   "covers": [
+    "§8.6"
+   ],
+   "sources": [
+    {
+     "t": "X33 §8.6 案例",
+     "u": "../../index.html#x33/s-8"
+    },
+    {
+     "t": "DOJ：Gotbit 判决新闻稿",
+     "u": "https://www.justice.gov/usao-ma/pr/cryptocurrency-financial-services-firm-gotbit-and-founder-sentenced-market-manipulation"
+    },
+    {
+     "t": "The Block：Gotbit 创始人判决",
+     "u": "https://www.theblock.co/news/regulation/2025-06-13-gotbit-founder-aleksei-andriunin-sentenced-to-8-months-following-wash-trading-scheme-358107"
+    }
+   ]
+  },
+  {
+   "scene": "answer",
+   "title": "回答：四类东西各管各的",
+   "points": [
+    "交易 Key 只能下单；资金只能经独立划转服务、白名单和双人审批移动。",
+    "这些结论成立的前提：凭证不出交易平面、审批人真正独立、签名代码可靠。"
+   ],
+   "notes": [
+    "回到开场的问题：被偷的凭证为什么动不了钱？因为四种权力被拆开了。",
+    "能下单的只能下单，还被子账户和风控限住；能提钱的要走独立服务和两个人；能停机的在策略进程之外；能看见的靠净值对账和四条规则。",
+    "但这一切有成立条件：Key 不能躺在开发机或第三方的明文里，审批人不能被紧急压力推着点确认，签名代码要靠得住，链上热钱包要提前封顶。"
+   ],
+   "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x33s23-gr\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#83C167\"/></marker><marker id=\"x33s23-o\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#FF9F43\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"120\" text-anchor=\"middle\" font-size=\"48\" font-weight=\"700\" fill=\"#e8e6df\">回到问题：被偷的凭证为什么动不了钱</text><text x=\"960\" y=\"178\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">下单、提钱、停机、看见，四条权力分开</text></g><g class=\"a2\"><rect x=\"110\" y=\"250\" width=\"820\" height=\"130\" rx=\"14\" fill=\"#10202a\" stroke=\"#58C4DD\" stroke-width=\"3\"/><text x=\"520\" y=\"303\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#58C4DD\">能下单的</text><text x=\"520\" y=\"347\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">无提币 · 绑 IP · 子账户上限 · 下单风控</text></g><g class=\"a2\"><rect x=\"990\" y=\"250\" width=\"820\" height=\"130\" rx=\"14\" fill=\"#211d0d\" stroke=\"#F0B90B\" stroke-width=\"3\"/><text x=\"1400\" y=\"303\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#F0B90B\">能提钱的</text><text x=\"1400\" y=\"347\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">独立服务 · 白名单延迟 · 双人审批</text></g><g class=\"a3\"><rect x=\"110\" y=\"440\" width=\"820\" height=\"130\" rx=\"14\" fill=\"#132015\" stroke=\"#83C167\" stroke-width=\"3\"/><text x=\"520\" y=\"493\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#83C167\">能停机的</text><text x=\"520\" y=\"537\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">熔断在策略进程外</text></g><g class=\"a3\"><rect x=\"990\" y=\"440\" width=\"820\" height=\"130\" rx=\"14\" fill=\"#2a1d0f\" stroke=\"#FF9F43\" stroke-width=\"3\"/><text x=\"1400\" y=\"493\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#FF9F43\">能看见的</text><text x=\"1400\" y=\"537\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">规则 1–4 · 净值对账</text></g><line class=\"a3\" x1=\"520\" y1=\"380\" x2=\"520\" y2=\"436\" stroke=\"#83C167\" stroke-width=\"4\" pathLength=\"1\" marker-end=\"url(#x33s23-gr)\"/><line class=\"a3\" x1=\"1400\" y1=\"380\" x2=\"1400\" y2=\"436\" stroke=\"#FF9F43\" stroke-width=\"4\" pathLength=\"1\" marker-end=\"url(#x33s23-o)\"/><g class=\"apop\"><rect x=\"110\" y=\"650\" width=\"1700\" height=\"260\" rx=\"14\" fill=\"#1d1530\" stroke=\"#B48EF0\" stroke-width=\"3\"/><text x=\"960\" y=\"746\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#B48EF0\">成立条件</text><text x=\"960\" y=\"790\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">Key 不在开发机 / 第三方明文 · 审批人真的独立</text><text x=\"960\" y=\"834\" text-anchor=\"middle\" font-size=\"28\" fill=\"#e8e6df\">签名用成熟库 · 链上热钱包事前封顶 · 交易所联系人可达</text></g></svg>",
+   "sources": [
+    {
+     "t": "X33 做市与量化团队安全",
+     "u": "../../index.html#x33"
+    }
+   ],
+   "covers": [
+    "§1"
+   ]
+  },
+  {
+   "scene": "answer",
+   "title": "六个常见误区",
+   "points": [
+    "交易权限、加密配置、大厂工具、只有告警，都不是足够的防线。",
+    "内部风险同时包括误操作、被钓鱼和违规指令。"
+   ],
+   "notes": [
+    "最后把最常听到的六句话过一遍。只开交易权限也能被诱导买入、对敲或撤单后留下敞口，所以交易 Key 也要有风控和子账户上限。",
+    "延迟敏感只适用于下单，划转、发布、变更完全可以慢；加密配置文件和解密密钥通常在同一台被入侵的机器上；工具商同时持有很多客户的 Key，是更大的目标。",
+    "告警只通知人，熔断才止损；内部风险也要同时覆盖误操作、被钓鱼和被要求做违规交易。"
+   ],
+   "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"x33s24-b\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#58C4DD\"/></marker><marker id=\"x33s24-r\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#FC6255\"/></marker><marker id=\"x33s24-gr\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#83C167\"/></marker><marker id=\"x33s24-p\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#B48EF0\"/></marker><marker id=\"x33s24-o\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#FF9F43\"/></marker><marker id=\"x33s24-g\" viewBox=\"0 0 10 10\" refX=\"8.5\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto-start-reverse\"><path d=\"M 1 1.5 L 9 5 L 1 8.5 z\" fill=\"#F0B90B\"/></marker></defs><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"120\" text-anchor=\"middle\" font-size=\"48\" font-weight=\"700\" fill=\"#e8e6df\">常见误区</text><text x=\"960\" y=\"178\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">左边是直觉，右边是本章的回答</text></g><g class=\"a2\"><rect x=\"110\" y=\"230\" width=\"640\" height=\"86\" rx=\"14\" fill=\"#2a1214\" stroke=\"#FC6255\" stroke-width=\"3\"/><text x=\"430\" y=\"283\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#FC6255\">只开交易权限就安全</text></g><line class=\"a2\" x1=\"756\" y1=\"273\" x2=\"856\" y2=\"273\" stroke=\"#83C167\" stroke-width=\"4\" pathLength=\"1\" marker-end=\"url(#x33s24-gr)\"/><g class=\"a2\"><rect x=\"870\" y=\"230\" width=\"940\" height=\"86\" rx=\"14\" fill=\"#132015\" stroke=\"#83C167\" stroke-width=\"3\"/><text x=\"1340\" y=\"283\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#83C167\">交易也能亏 → 风控 + 子账户上限</text></g><g class=\"a2\"><rect x=\"110\" y=\"340\" width=\"640\" height=\"86\" rx=\"14\" fill=\"#2a1214\" stroke=\"#FC6255\" stroke-width=\"3\"/><text x=\"430\" y=\"393\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#FC6255\">延迟敏感，不能加控制</text></g><line class=\"a2\" x1=\"756\" y1=\"383\" x2=\"856\" y2=\"383\" stroke=\"#83C167\" stroke-width=\"4\" pathLength=\"1\" marker-end=\"url(#x33s24-gr)\"/><g class=\"a2\"><rect x=\"870\" y=\"340\" width=\"940\" height=\"86\" rx=\"14\" fill=\"#132015\" stroke=\"#83C167\" stroke-width=\"3\"/><text x=\"1340\" y=\"393\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#83C167\">只有下单路径要快</text></g><g class=\"a3\"><rect x=\"110\" y=\"450\" width=\"640\" height=\"86\" rx=\"14\" fill=\"#2a1214\" stroke=\"#FC6255\" stroke-width=\"3\"/><text x=\"430\" y=\"503\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#FC6255\">Key 放加密配置就够</text></g><line class=\"a3\" x1=\"756\" y1=\"493\" x2=\"856\" y2=\"493\" stroke=\"#83C167\" stroke-width=\"4\" pathLength=\"1\" marker-end=\"url(#x33s24-gr)\"/><g class=\"a3\"><rect x=\"870\" y=\"450\" width=\"940\" height=\"86\" rx=\"14\" fill=\"#132015\" stroke=\"#83C167\" stroke-width=\"3\"/><text x=\"1340\" y=\"503\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#83C167\">解密密钥同机 → Vault 注入</text></g><g class=\"a3\"><rect x=\"110\" y=\"560\" width=\"640\" height=\"86\" rx=\"14\" fill=\"#2a1214\" stroke=\"#FC6255\" stroke-width=\"3\"/><text x=\"430\" y=\"613\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#FC6255\">工具商是大公司</text></g><line class=\"a3\" x1=\"756\" y1=\"603\" x2=\"856\" y2=\"603\" stroke=\"#83C167\" stroke-width=\"4\" pathLength=\"1\" marker-end=\"url(#x33s24-gr)\"/><g class=\"a3\"><rect x=\"870\" y=\"560\" width=\"940\" height=\"86\" rx=\"14\" fill=\"#132015\" stroke=\"#83C167\" stroke-width=\"3\"/><text x=\"1340\" y=\"613\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#83C167\">持多家 Key，目标更大</text></g><g class=\"a4\"><rect x=\"110\" y=\"670\" width=\"640\" height=\"86\" rx=\"14\" fill=\"#2a1214\" stroke=\"#FC6255\" stroke-width=\"3\"/><text x=\"430\" y=\"723\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#FC6255\">有监控就不需要熔断</text></g><line class=\"a4\" x1=\"756\" y1=\"713\" x2=\"856\" y2=\"713\" stroke=\"#83C167\" stroke-width=\"4\" pathLength=\"1\" marker-end=\"url(#x33s24-gr)\"/><g class=\"a4\"><rect x=\"870\" y=\"670\" width=\"940\" height=\"86\" rx=\"14\" fill=\"#132015\" stroke=\"#83C167\" stroke-width=\"3\"/><text x=\"1340\" y=\"723\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#83C167\">告警通知人，熔断止损</text></g><g class=\"a4\"><rect x=\"110\" y=\"780\" width=\"640\" height=\"86\" rx=\"14\" fill=\"#2a1214\" stroke=\"#FC6255\" stroke-width=\"3\"/><text x=\"430\" y=\"833\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#FC6255\">内部人都是自己人</text></g><line class=\"a4\" x1=\"756\" y1=\"823\" x2=\"856\" y2=\"823\" stroke=\"#83C167\" stroke-width=\"4\" pathLength=\"1\" marker-end=\"url(#x33s24-gr)\"/><g class=\"a4\"><rect x=\"870\" y=\"780\" width=\"940\" height=\"86\" rx=\"14\" fill=\"#132015\" stroke=\"#83C167\" stroke-width=\"3\"/><text x=\"1340\" y=\"833\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#83C167\">误操作 · 被钓 · 违规指令</text></g><text class=\"apop\" x=\"960\" y=\"940\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#F0B90B\">速度要求只适用于下单路径</text></svg>",
+   "covers": [
+    "§11"
+   ]
+  },
+  {
+   "scene": "answer",
+   "title": "从哪里开始：最小可行的一组控制",
+   "points": [
+    "最小可行档：关提币、绑 IP、分子账户、划转双人与限额、热钱包上限、Key 放 Vault。",
+    "其余控制都建立在“关闭提币权限”和“划转与交易分离”两条之上。"
+   ],
+   "notes": [
+    "如果你明天就要动手，章节给了一个最小可行档，适合三到十人的团队。",
+    "排在最前面的是关提币和绑 IP，然后拆子账户、上划转双人审批和白名单延迟、下单风控与熔断、热钱包余额上限，再把 Key 迁进 Vault。",
+    "按章节的建议值，一名工程师兼安全大约三十到六十天能做完；更大的团队再往上加检测规则、交易所协作和季度演练。"
+   ],
+   "svg": "<svg viewBox=\"0 0 1920 1080\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"1920\" height=\"1080\" fill=\"#0f1117\"/><g class=\"a1\"><text x=\"960\" y=\"120\" text-anchor=\"middle\" font-size=\"48\" font-weight=\"700\" fill=\"#e8e6df\">最小可行版本</text><text x=\"960\" y=\"178\" text-anchor=\"middle\" font-size=\"28\" fill=\"#8a8f99\">关提币和划转分离：成本最低、收益最高</text></g><g class=\"a2\"><rect x=\"110\" y=\"240\" width=\"830\" height=\"130\" rx=\"14\" fill=\"#2a1214\" stroke=\"#FC6255\" stroke-width=\"3\"/><text x=\"525\" y=\"316\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FC6255\">MC-01 关提币 + 绑 IP</text></g><g class=\"a2\"><rect x=\"980\" y=\"240\" width=\"830\" height=\"130\" rx=\"14\" fill=\"#2a1d0f\" stroke=\"#FF9F43\" stroke-width=\"3\"/><text x=\"1395\" y=\"316\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#FF9F43\">MC-02 一策略一子账户</text></g><g class=\"a3\"><rect x=\"110\" y=\"410\" width=\"830\" height=\"130\" rx=\"14\" fill=\"#211d0d\" stroke=\"#F0B90B\" stroke-width=\"3\"/><text x=\"525\" y=\"486\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#F0B90B\">MC-06/07 划转双人 + 延迟</text></g><g class=\"a3\"><rect x=\"980\" y=\"410\" width=\"830\" height=\"130\" rx=\"14\" fill=\"#132015\" stroke=\"#83C167\" stroke-width=\"3\"/><text x=\"1395\" y=\"486\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#83C167\">MC-08/09 风控 + 熔断</text></g><g class=\"a4\"><rect x=\"110\" y=\"580\" width=\"830\" height=\"130\" rx=\"14\" fill=\"#10202a\" stroke=\"#58C4DD\" stroke-width=\"3\"/><text x=\"525\" y=\"656\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#58C4DD\">MC-12 热钱包上限</text></g><g class=\"a4\"><rect x=\"980\" y=\"580\" width=\"830\" height=\"130\" rx=\"14\" fill=\"#1d1530\" stroke=\"#B48EF0\" stroke-width=\"3\"/><text x=\"1395\" y=\"656\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#B48EF0\">MC-03 Key 进 Vault</text></g><g class=\"apop\"><rect x=\"110\" y=\"780\" width=\"1700\" height=\"160\" rx=\"14\" fill=\"#132015\" stroke=\"#83C167\" stroke-width=\"3\"/><text x=\"960\" y=\"848\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#83C167\">最小可行档：3–10 人团队</text><text x=\"960\" y=\"894\" text-anchor=\"middle\" font-size=\"30\" fill=\"#e8e6df\">1 名工程师兼安全 · 约 30–60 天（建议值）</text></g></svg>",
+   "sources": [
+    {
+     "t": "X33 做市与量化团队安全",
+     "u": "../../index.html#x33"
+    }
+   ],
+   "covers": [
+    "§5"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Kronos Research 事件根因未公开，为什么本章仍认为“交易 Key 无提币权限 + 规则 3”是最关键的两条控制？",
+   "a": "从结果倒推：攻击者先提 72 USDT 测试，约 15 分钟后提 240 万，约 3 小时内共约 2290 万 USDT，说明一个有资金体量且能提币的凭证足以造成千万级损失。若交易 Key 根本没有提币权限，泄露后只能看不能动；若规则 3 对“没有审批单的提币”在第一笔就告警，72 USDT 的试探阶段就能触发熔断和撤销。成立条件：台账中带提币权限的 Key 确实为 0，且规则 3 的日志源覆盖每家交易所的提币与子账户划转事件。"
+  },
+  {
+   "q": "团队说“我们已经有完善的监控告警，熔断就写在策略进程里好了”。这个设计错在哪里，应如何修正？",
+   "a": "告警只通知人，熔断才停止损失；而熔断写在策略进程内，策略进程一旦被入侵，攻击者可以顺手关掉熔断，这正是章节列出的常见坑。正确做法是熔断指令来自监控或值班通道，不经过策略进程，一键撤全部挂单、停止策略、呼叫值班，并定期演练记录耗时。成立条件：监控与值班通道使用独立账号和网络，本身没有提币权限，且交易网关的下单风控与日亏损上限同样独立于策略生效。"
+  },
+  {
+   "q": "Lighter 事故中协议合约未受影响，资金却被提走约 1039 万 USDC。做市团队应从中得到什么工程结论？",
+   "a": "据报道，受影响账户使用官方 SDK 之外的签名代码，反复使用相同随机数，攻击者从公开签名推算出私钥；问题出在使用方的凭证与签名代码，而不是交易所撮合或合约。结论是不手写签名、使用成熟库，并用规则 4 定期检查自己签名日志中同一公钥下是否出现重复 r 值，发现即当天轮换；同时按子账户隔离资金限制单点损失。成立条件：签名日志完整可查，且脚本只用于自己的密钥与日志。事件较新，数字以官方最终报告为准。"
+  }
+ ]
 }
