@@ -9,6 +9,8 @@
 //   talk   → video/slides/<EPnn|Ann|Cnn>-*.html  (narrated explainer; EPnn = chapter nn)
 //   deck   → media/decks/skeuo/chNN/index.html             (拟物化 knowledge deck)
 //   d3b    → media/decks/3b1b/chNN.html                (3b1b-style knowledge deck)
+//   dv     → video/3b1b/output/deck-arch/xNN-video.html (deck that follows the 3b1b video's mainline)
+// Architecture chapters X00–X39: v3 = 3b1b/output/XNN-*.mp4, d3b = media/decks/3b1b/xNN.html, dv as above.
 // MP4s are not in git: they live in the main checkout. Run this where they exist (or symlink them in) so they are detected.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -93,6 +95,12 @@ for (const f of ls(slidesDir)) { const m = f.match(/^(EP|A|C)(\d\d)-.*\.html$/);
 
 function entry(id, md, deckFile, d3bFile) {
   const e = { id, title: mdTitle(md), md: path.relative(video, md), v: {} };
+  if (/^X\d\d$/.test(id)) {
+    const v3 = find(path.join(video, '3b1b', 'output'), new RegExp(`^${id}-.*\\.mp4$`));
+    if (v3) e.v.v3 = vid(v3);
+    const dv = path.join(video, '3b1b', 'output', 'deck-arch', id.toLowerCase() + '-video.html');
+    if (fs.existsSync(dv)) e.v.dv = deckData(dv);
+  }
   if (/^\d\d$/.test(id)) {
     const sk = path.join(video, 'skeuo', 'ep' + id, 'out');
     e.v.vs = vid(path.join(sk, `ep${id}-full.mp4`), path.join(sk, 'chapters.txt'));
@@ -118,6 +126,7 @@ const main = ls(path.join(book, 'chapters')).filter(f => /^\d\d-.*\.md$/.test(f)
 for (const p of parts) groups.push({ name: p.name, items: main.filter(e => p.ids.includes(e.id)) });
 const rest = main.filter(e => !parts.some(p => p.ids.includes(e.id)));
 if (rest.length) groups.push({ name: '专题 · 签名路径与许可链', items: rest });
+groups.push({ name: 'Web3 架构与运营安全', items: ls(path.join(book, 'architecture')).filter(f => /^X\d\d-.*\.md$/.test(f)).map(f => entry(f.slice(0, 3), path.join(book, 'architecture', f), null, path.join(decks, '3b1b', f.slice(0, 3).toLowerCase() + '.html'))) });
 groups.push({ name: '评估篇 · 交易所 / DeFi / 上币尽调', items: ls(path.join(book, 'assessment')).filter(f => /^A\d\d-.*\.md$/.test(f)).map(f => entry(f.slice(0, 3), path.join(book, 'assessment', f))) });
 groups.push({ name: '链专题 · ETH / BNB / TRON / Mantle', items: ls(path.join(book, 'chains')).filter(f => /^C\d\d-.*\.md$/.test(f)).map(f => entry(f.slice(0, 3), path.join(book, 'chains', f))) });
 
@@ -126,4 +135,4 @@ const json = JSON.stringify(groups).replace(/</g, '\\u003c');
 const html = rd(path.join(here, 'player.tpl.html')).replace('/*DATA*/[]', json);
 fs.writeFileSync(path.join(video, 'index.html'), html);
 const n = k => all.filter(e => e.v[k]).length;
-console.log(`index.html: ${all.length} 章 · 视频 拟物化 ${n('vs')} / 3b1b ${n('v3')} / 讲解页 ${n('vt')} · 幻灯 讲解页 ${n('talk')} / 拟物化 ${n('deck')} / 3b1b ${n('d3b')} · 无内容 ${all.filter(e => !Object.keys(e.v).length).length}`);
+console.log(`index.html: ${all.length} 章 · 视频 拟物化 ${n('vs')} / 3b1b ${n('v3')} / 讲解页 ${n('vt')} · 幻灯 讲解页 ${n('talk')} / 拟物化 ${n('deck')} / 3b1b ${n('d3b')} / 视频主线 ${n('dv')} · 无内容 ${all.filter(e => !Object.keys(e.v).length).length}`);

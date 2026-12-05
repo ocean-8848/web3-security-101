@@ -6,10 +6,11 @@
 > | 方式 | 内容 | 位置 | 覆盖 |
 > |---|---|---|---|
 > | 视频 · 拟物化 | 等距实物世界，8–12 分钟 | 源工程 [skeuo/](skeuo/PIPELINE.md)，成片 `skeuo/epNN/out/epNN-full.mp4` | 主线 33 集 |
-> | 视频 · 3b1b | 深色图形推演，5–8 分钟 | 源工程 [3b1b/](3b1b/README.md)，成片 `3b1b/output/EPNN-*.mp4` | 主线 33 集 |
+> | 视频 · 3b1b | 深色图形推演，主线 5–8 分钟、架构与运营 9–19 分钟 | 源工程 [3b1b/](3b1b/README.md)、[3b1b/arch-video/](3b1b/arch-video/README.md)，成片 `3b1b/output/EPNN-*.mp4`、`3b1b/output/XNN-*.mp4` | 主线 33 集 + 架构与运营 40 集 |
 > | 视频 · 讲解页 | 讲师白板课，9–15 分钟 | 讲解页 `slides/`，成片 `output/` | 主线 13 集 + 评估篇 10 集 + 链专题 4 集（尚未渲染） |
 > | 幻灯 · 讲解页 | 上面讲解页的可翻页版，讲稿逐句同步、可自动翻页 | `slides/*.html` | 同上 |
-> | 幻灯 · 拟物化 / 3b1b | 两套知识讲解幻灯 | `../decks/skeuo/chNN/`、`../decks/3b1b/chNN.html` | 主线 33 章 |
+> | 幻灯 · 拟物化 / 3b1b | 两套知识讲解幻灯 | `../decks/skeuo/chNN/`、`../decks/3b1b/chNN.html`、`../decks/3b1b/xNN.html` | 主线 33 章 + 架构与运营 40 章（仅 3b1b） |
+> | 幻灯 · 视频主线 | 跟 3b1b 视频同一条主线的幻灯 | `3b1b/output/deck-arch/xNN-video.html`（不进 git） | 架构与运营 40 章 |
 >
 > MP4 / 字幕 / 字体不进 git（见仓库根目录 `.gitignore`），放在主 checkout 的同一路径下。新出片或新增幻灯后，运行 `node tools/make-player.mjs` 刷新 index.html，播放器会自动识别哪些成片存在。双击 `index.html` 即可离线打开；用本地服务器打开时，服务器需要支持 HTTP Range，视频才能拖动进度。
 >
