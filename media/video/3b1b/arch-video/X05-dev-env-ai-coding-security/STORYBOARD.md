@@ -1,6 +1,6 @@
 # 研发环境与 AI 编程安全：打开一个陌生仓库，会交出多少把钥匙（脚本与分镜）
 
-> 来源：《Web3 架构与运营安全》第 05 章 [handbook/architecture/X05-dev-env-ai-coding-security.md](../../../../../handbook/architecture/X05-dev-env-ai-coding-security.md)。
+> 来源：《Web3 安全架构与安全运营》第 05 章 [handbook/architecture/X05-dev-env-ai-coding-security.md](../../../../../handbook/architecture/X05-dev-env-ai-coding-security.md)。
 > 风格：3Blue1Brown 式，深色背景，一次引入一个新对象。旁白：微软云希 `zh-CN-YunxiNeural`（edge-tts，语速 +5%，音调 +3Hz）。
 > 验收标准见 [../README.md](../README.md)，制作细则见 [../AGENT-BRIEF.md](../AGENT-BRIEF.md)。片中不出现章节号、控制编号和小节号。
 > 状态：按样片标准直接制作（作者已批准，不逐章过目）。成片 12 分 48 秒（767.8 秒），封面 + 11 个场景，70 个镜头。
@@ -65,7 +65,7 @@
 
 ### 封面 · cover（4.2 秒）
 
-系列名“Web3 架构与运营安全 · 通用底座”、章名“研发环境与 AI 编程安全”、核心问题、三枚关键词（隔离舱 · 工作区信任 · AI 网关），右侧是研发机底图缩影（隔离舱已装上，外部仓库上一个红点）。0.7 秒内到位，之后静止。
+系列名“Web3 安全架构与安全运营 · 通用底座”、章名“研发环境与 AI 编程安全”、核心问题、三枚关键词（隔离舱 · 工作区信任 · AI 网关），右侧是研发机底图缩影（隔离舱已装上，外部仓库上一个红点）。0.7 秒内到位，之后静止。
 
 ### 场景 1 · hook（钩子 · 52.9 秒）
 

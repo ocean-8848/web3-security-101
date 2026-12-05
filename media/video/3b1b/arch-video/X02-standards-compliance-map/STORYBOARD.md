@@ -1,6 +1,6 @@
 # 标准与合规对照：一句“我们有这项控制”，凭什么可信（脚本与分镜）
 
-> 来源：《Web3 架构与运营安全》通用底座一章 [handbook/architecture/X02-standards-compliance-map.md](../../../../../handbook/architecture/X02-standards-compliance-map.md)。
+> 来源：《Web3 安全架构与安全运营》通用底座一章 [handbook/architecture/X02-standards-compliance-map.md](../../../../../handbook/architecture/X02-standards-compliance-map.md)。
 > 风格：3Blue1Brown 式，深色背景，一次引入一个新对象。旁白：微软云希 `zh-CN-YunxiNeural`（edge-tts，语速 +5%，音调 +3Hz）。
 > 验收标准见 [../README.md](../README.md)，制作细则见 [../AGENT-BRIEF.md](../AGENT-BRIEF.md)。片中不出现章节号、控制编号和小节号。
 > 状态：按样片标准直接制作（作者已批准不逐章过目）。时长以 `cues.json` 为准：封面 4.2 秒 + 10 个场景，共 12 分 39 秒。
@@ -60,7 +60,7 @@
 
 ### 场景 0 · cover（封面，4.2 秒）
 
-左侧：小字“Web3 架构与运营安全 · 通用底座”，大字“标准与合规对照”，金色短横，一句话主题“一句‘我们有这项控制’，凭什么可信？”，三枚胶囊“多次映射 · 证据链 · 审计范围”。右侧：追溯链缩影（五条追溯线已画好、签名已落下、橙色范围框沿资金路径）。0.7 秒内全部到位，之后静止，最后淡出。
+左侧：小字“Web3 安全架构与安全运营 · 通用底座”，大字“标准与合规对照”，金色短横，一句话主题“一句‘我们有这项控制’，凭什么可信？”，三枚胶囊“多次映射 · 证据链 · 审计范围”。右侧：追溯链缩影（五条追溯线已画好、签名已落下、橙色范围框沿资金路径）。0.7 秒内全部到位，之后静止，最后淡出。
 
 ### 场景 1 · hook（钩子，47.1 秒）
 

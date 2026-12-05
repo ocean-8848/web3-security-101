@@ -1,6 +1,6 @@
 # DAO 与治理运营：一个恶意提案上链，谁会发现，谁能拦住（脚本与分镜）
 
-> 来源：《Web3 架构与运营安全》生态服务与垂直赛道分组中的“DAO 与治理运营”一章 [handbook/architecture/X38-dao-governance-ops.md](../../../../../handbook/architecture/X38-dao-governance-ops.md)。
+> 来源：《Web3 安全架构与安全运营》生态服务与垂直赛道分组中的“DAO 与治理运营”一章 [handbook/architecture/X38-dao-governance-ops.md](../../../../../handbook/architecture/X38-dao-governance-ops.md)。
 > 风格：3Blue1Brown 式，深色背景，一次引入一个新对象。旁白：微软云希 `zh-CN-YunxiNeural`（edge-tts，参数见 `narration.json`）。
 > 验收标准见 [../README.md](../README.md)，制作细则见 [../AGENT-BRIEF.md](../AGENT-BRIEF.md)。片中不出现章节号、控制编号和小节号。
 > 状态：按样片标准直接制作（作者已批准，不逐章过目）。成片 16 分 23 秒（983.07 秒），封面 + 12 个场景，89 个镜头。

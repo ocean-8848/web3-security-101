@@ -1,6 +1,6 @@
 # 质押、节点与验证者运营：有备用机房、有签名器、有监控，为什么还会被罚没（脚本与分镜）
 
-> 来源：《Web3 架构与运营安全》公链与项目方分组中的“质押、节点与验证者运营”一章 [handbook/architecture/X30-staking-validator-ops.md](../../../../../handbook/architecture/X30-staking-validator-ops.md)
+> 来源：《Web3 安全架构与安全运营》公链与项目方分组中的“质押、节点与验证者运营”一章 [handbook/architecture/X30-staking-validator-ops.md](../../../../../handbook/architecture/X30-staking-validator-ops.md)
 > 风格：3Blue1Brown 式，深色背景，一次引入一个新对象。旁白：微软云希 `zh-CN-YunxiNeural`（edge-tts，语速 +5%，音调 +3Hz）。
 > 验收标准见 [../README.md](../README.md)，制作细则见 [../AGENT-BRIEF.md](../AGENT-BRIEF.md)。片中不出现章节号、控制编号和小节号。
 > 状态：按样片标准直接制作。成片 14 分 41 秒（881.07 秒），封面 + 10 个场景，71 个镜头。

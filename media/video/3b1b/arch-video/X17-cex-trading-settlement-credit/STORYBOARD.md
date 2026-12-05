@@ -1,6 +1,6 @@
 # CEX 交易、结算与信用：三个数字被改错时，谁来拦住（脚本与分镜）
 
-> 来源：《Web3 架构与运营安全》交易、结算与信用一章 [handbook/architecture/X17-cex-trading-settlement-credit.md](../../../../../handbook/architecture/X17-cex-trading-settlement-credit.md)。
+> 来源：《Web3 安全架构与安全运营》交易、结算与信用一章 [handbook/architecture/X17-cex-trading-settlement-credit.md](../../../../../handbook/architecture/X17-cex-trading-settlement-credit.md)。
 > 风格：3Blue1Brown 式，深色背景，一次引入一个新对象。旁白：微软云希 `zh-CN-YunxiNeural`（edge-tts，语速 +5%，音调 +3Hz）。
 > 验收标准见 [../README.md](../README.md)。片中不出现章节号、控制编号和小节号。
 > 时长：18:00（封面 4.2 s + 12 个场景，83 句旁白），以 `cues.json` 为准。

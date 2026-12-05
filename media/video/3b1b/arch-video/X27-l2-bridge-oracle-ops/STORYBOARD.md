@@ -1,6 +1,6 @@
 # L2、跨链桥与预言机运营方：改变规则的权力，哪些要快，哪些要慢？（脚本与分镜）
 
-> 来源：《Web3 架构与运营安全》L2、跨链桥与预言机运营方一章 [handbook/architecture/X27-l2-bridge-oracle-ops.md](../../../../../handbook/architecture/X27-l2-bridge-oracle-ops.md)。
+> 来源：《Web3 安全架构与安全运营》L2、跨链桥与预言机运营方一章 [handbook/architecture/X27-l2-bridge-oracle-ops.md](../../../../../handbook/architecture/X27-l2-bridge-oracle-ops.md)。
 > 风格：3Blue1Brown 式，深色背景，一次引入一个新对象。旁白：微软云希 `zh-CN-YunxiNeural`（edge-tts，语速 +5%，音调 +3Hz）。
 > 验收标准见 [../README.md](../README.md)。片中不出现章节号、控制编号和小节号。
 > 时长：14:20（封面 4.2 s + 11 个场景，81 句旁白），以 `cues.json` 为准。
@@ -65,7 +65,7 @@
 
 ### 封面 · cover（4.2 s）
 
-“Web3 架构与运营安全 · 公链与项目方”、短标题“L2、跨链桥与预言机运营方”、问题副题、三枚关键词胶囊；右侧缩小的权力梯子；无旁白。
+“Web3 安全架构与安全运营 · 公链与项目方”、短标题“L2、跨链桥与预言机运营方”、问题副题、三枚关键词胶囊；右侧缩小的权力梯子；无旁白。
 
 ### 场景 1 · hook（开场：少乘了一项，4.2–71.7 s，67.5 s）
 

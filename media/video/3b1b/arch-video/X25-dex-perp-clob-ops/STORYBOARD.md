@@ -1,6 +1,6 @@
 # DEX 永续与订单簿：合约和撮合都没有漏洞，金库为什么还会被掏空（脚本与分镜）
 
-> 来源：《Web3 架构与运营安全》交易所（CEX 与 DEX）分组中的“DEX 永续与订单簿”一章 [handbook/architecture/X25-dex-perp-clob-ops.md](../../../../../handbook/architecture/X25-dex-perp-clob-ops.md)
+> 来源：《Web3 安全架构与安全运营》交易所（CEX 与 DEX）分组中的“DEX 永续与订单簿”一章 [handbook/architecture/X25-dex-perp-clob-ops.md](../../../../../handbook/architecture/X25-dex-perp-clob-ops.md)
 > 风格：3Blue1Brown 式，深色背景，一次引入一个新对象。旁白：微软云希 `zh-CN-YunxiNeural`（edge-tts，语速 +5%，音调 +3Hz）。
 > 验收标准见 [../README.md](../README.md)，制作细则见 [../AGENT-BRIEF.md](../AGENT-BRIEF.md)。片中不出现章节号、控制编号和小节号。
 > 状态：按样片标准直接制作。成片 15 分 29 秒（929.38 秒），封面 + 11 个场景，71 个镜头。

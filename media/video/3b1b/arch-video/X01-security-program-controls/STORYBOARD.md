@@ -1,6 +1,6 @@
 # 安全治理与控制矩阵：每件事都做了，为什么还是没人发现（脚本与分镜）
 
-> 来源：《Web3 架构与运营安全》“安全治理与控制矩阵”一章 [handbook/architecture/X01-security-program-controls.md](../../../../../handbook/architecture/X01-security-program-controls.md)。
+> 来源：《Web3 安全架构与安全运营》“安全治理与控制矩阵”一章 [handbook/architecture/X01-security-program-controls.md](../../../../../handbook/architecture/X01-security-program-controls.md)。
 > 风格：3Blue1Brown 式，深色背景，一次引入一个新对象。旁白：微软云希 `zh-CN-YunxiNeural`（edge-tts，语速 +5%，音调 +3Hz）。
 > 验收标准见 [../README.md](../README.md)，制作细则见 [../AGENT-BRIEF.md](../AGENT-BRIEF.md)。片中不出现章节号、控制编号和小节号。
 > 状态：按样片标准直接制作（作者已批准不逐章过目）。时长 13 分 0 秒（780.1 秒），封面 + 11 个场景，72 句旁白。
@@ -53,7 +53,7 @@
 
 ## 5. 分镜表
 
-每镜对应一句旁白，动画动作按句内进度编排，时间以 `cues.json` 为准。封面：系列名“Web3 架构与运营安全 · 通用底座”、章名、核心问题、三个关键词胶囊（控制矩阵 · 一个负责人 · 验证记录），右侧为矩阵缩影（用户数据行高亮，红点停在检测格前）；0.7 秒内到位后静止，4.2 秒。
+每镜对应一句旁白，动画动作按句内进度编排，时间以 `cues.json` 为准。封面：系列名“Web3 安全架构与安全运营 · 通用底座”、章名、核心问题、三个关键词胶囊（控制矩阵 · 一个负责人 · 验证记录），右侧为矩阵缩影（用户数据行高亮，红点停在检测格前）；0.7 秒内到位后静止，4.2 秒。
 
 ### 场景 2 · hook（钩子，63.4 秒）
 

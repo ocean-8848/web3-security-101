@@ -1,6 +1,6 @@
 # 检测与响应工程：出事之后，多久发现，多久止住（脚本与分镜）
 
-> 来源：《Web3 架构与运营安全》第 07 章 [handbook/architecture/X07-detection-response-engineering.md](../../../../../handbook/architecture/X07-detection-response-engineering.md)。
+> 来源：《Web3 安全架构与安全运营》第 07 章 [handbook/architecture/X07-detection-response-engineering.md](../../../../../handbook/architecture/X07-detection-response-engineering.md)。
 > 风格：3Blue1Brown 式，深色背景，一次引入一个新对象。旁白：微软云希 `zh-CN-YunxiNeural`（edge-tts，语速 +5%，音调 +3Hz）。
 > 验收标准见 [../README.md](../README.md)，制作细则见 [../AGENT-BRIEF.md](../AGENT-BRIEF.md)。片中不出现章节号、控制编号和小节号。
 > 状态：按样片标准直接制作（作者已批准不逐章过目）。成片 13 分 01 秒（780.8 秒），封面 + 11 个场景，75 个镜头。
@@ -59,7 +59,7 @@
 
 ### 封面 · cover（4.2 秒）
 
-左侧：系列名“Web3 架构与运营安全 · 通用底座”、章名“检测与响应工程”、两行核心问题、三个关键词胶囊（日志与规则 · 分级与值班 · 自动化的边界）；右侧：时间轴缩影（三面旗、两段、两个绿色箭头“两段都要缩短”）。0.7 秒内到位，之后静止。
+左侧：系列名“Web3 安全架构与安全运营 · 通用底座”、章名“检测与响应工程”、两行核心问题、三个关键词胶囊（日志与规则 · 分级与值班 · 自动化的边界）；右侧：时间轴缩影（三面旗、两段、两个绿色箭头“两段都要缩短”）。0.7 秒内到位，之后静止。
 
 ### 场景 1 · hook（钩子 · 63.8 秒）
 

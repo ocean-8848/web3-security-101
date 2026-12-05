@@ -128,13 +128,13 @@ scenes = []
 tid = "title"
 card = f"""<svg viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
   <rect width="1920" height="1080" fill="#0f1117"/>
-  <text class="a1" x="960" y="380" font-size="34" fill="#8a8f99" text-anchor="middle" letter-spacing="4">Web3 架构与运营安全 · {html.escape(group_of(chap_no))}</text>
+  <text class="a1" x="960" y="380" font-size="34" fill="#8a8f99" text-anchor="middle" letter-spacing="4">Web3 安全架构与安全运营 · {html.escape(group_of(chap_no))}</text>
   <line class="adraw" pathLength="1" x1="660" y1="440" x2="1260" y2="440" stroke="#58C4DD" stroke-width="3"/>
   <text class="a2" x="960" y="560" font-size="88" fill="#e8e6df" text-anchor="middle" font-weight="800">{num} · {html.escape(short)}</text>
   <text class="a3" x="960" y="660" font-size="36" fill="#8a8f99" text-anchor="middle">{html.escape(title[len(short):].lstrip("：: "))}</text>
 </svg>"""
 open(os.path.join(out, "compositions", f"{tid}.html"), "w").write(scene_html(tid, card))
-scenes.append({"id": tid, "lines": [f"Web3 架构与运营安全，第 {chap_no} 章：{short}。"]})
+scenes.append({"id": tid, "lines": [f"Web3 安全架构与安全运营，第 {chap_no} 章：{short}。"]})
 
 for i, s in enumerate(deck["slides"], 1):
     sid = f"s{i:02d}"

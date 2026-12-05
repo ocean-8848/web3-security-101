@@ -16,7 +16,7 @@ web3-security-101/
 ├── handbook/        手册源稿
 │   ├── chapters/      知识正文 01–33
 │   ├── bootcamp/      训练营 B00–B83
-│   ├── architecture/  架构与运营 X00–X39
+│   ├── architecture/  安全架构与安全运营 X00–X39
 │   ├── chains/  assessment/  templates/
 │   ├── interactive/   交互实验页
 │   ├── docs/          写作规范、待对齐事项；archive/ 存放已完成的写作简报
@@ -40,7 +40,7 @@ web3-security-101/
 | `README.md` | 手册首页 | `home` |
 | `chapters/` | 知识正文 33 章（按侧栏篇序编号） | `01`–`33` → `n01`–`n33`（2026-11 重新编号前的 `s01`–`s33` 经 `ALIASES` 跳到原章节） |
 | `bootcamp/` | Web3 安全训练营 | `B00`–`B83` → `w..`（映射见 `tools/build.mjs` 的 `BOOT_IDS`） |
-| `architecture/` | Web3 架构与运营安全：01 通用底座 X00–X13、02 交易所（CEX 与 DEX）X14–X25、03 公链与项目方 X26–X30、04 生态服务与垂直赛道 X31–X39 | `X00`–`X39` → `x00`–`x39` |
+| `architecture/` | Web3 安全架构与安全运营：01 通用底座 X00–X13、02 交易所（CEX 与 DEX）X14–X25、03 公链与项目方 X26–X30、04 生态服务与垂直赛道 X31–X39 | `X00`–`X39` → `x00`–`x39` |
 | `chains/` | 链专题：以太坊、BNB Chain、TRON、Mantle、Solana、Move（Sui / Aptos）、TON、比特币、Rollup | `C00`–`C08` → `k00`–`k08` |
 | `assessment/` | 评估篇 | `A01`–`A11` → `a01`–`a11` |
 | `templates/` | 评估模板 | `T01`–`T12` → `t01`–`t12` |

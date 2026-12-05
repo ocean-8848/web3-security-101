@@ -1,6 +1,6 @@
 # CEX 客户身份、账户与访问：攻击者会从哪一条路进入账户（脚本与分镜）
 
-> 来源：《Web3 架构与运营安全》本章原文 [handbook/architecture/X15-cex-identity-account-access.md](../../../../../handbook/architecture/X15-cex-identity-account-access.md)。
+> 来源：《Web3 安全架构与安全运营》本章原文 [handbook/architecture/X15-cex-identity-account-access.md](../../../../../handbook/architecture/X15-cex-identity-account-access.md)。
 > 风格：3Blue1Brown 式，深色背景，一次引入一个新对象。旁白：微软云希 `zh-CN-YunxiNeural`（edge-tts，语速 +5%，音调 +3Hz）。
 > 验收标准见 [../README.md](../README.md)，制作细则见 [../AGENT-BRIEF.md](../AGENT-BRIEF.md)。片中不出现章节号、控制编号和小节号。
 > 状态：按样片标准直接制作（作者已批准不逐章过目）。合成配音后总时长 16.8 分钟（1009 秒），11 个场景加封面，87 句旁白。
@@ -51,7 +51,7 @@
 
 ### 封面 · cover
 
-静止约 3.5 秒：系列名“Web3 架构与运营安全 · 交易所（CEX 与 DEX）”、章名“CEX 客户身份、账户与访问”、主题句“四条路通向同一个账户，攻击者会走哪一条？”、三颗关键词胶囊；右侧为账户地图缩影（找回门只有 1 格且被红点穿过）。
+静止约 3.5 秒：系列名“Web3 安全架构与安全运营 · 交易所（CEX 与 DEX）”、章名“CEX 客户身份、账户与访问”、主题句“四条路通向同一个账户，攻击者会走哪一条？”、三颗关键词胶囊；右侧为账户地图缩影（找回门只有 1 格且被红点穿过）。
 
 ### hook · 钩子
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build self-contained vector 3b1b-style HTML slides for Web3 架构与运营安全 (X00-X39).
+"""Build self-contained vector 3b1b-style HTML slides for Web3 安全架构与安全运营 (X00-X39).
 
 Usage:
   python3 media/video/3b1b/tools/make_arch_deck.py media/video/3b1b/arch/X01.json

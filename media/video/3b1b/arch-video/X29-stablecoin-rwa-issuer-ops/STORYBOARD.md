@@ -1,6 +1,6 @@
 # 稳定币与 RWA 发行方：铸造有闸、储备够兑、冻结有据（脚本与分镜）
 
-> 来源：《Web3 架构与运营安全》公链与项目方分组中的“稳定币与 RWA 发行方”一章 [handbook/architecture/X29-stablecoin-rwa-issuer-ops.md](../../../../../handbook/architecture/X29-stablecoin-rwa-issuer-ops.md)。
+> 来源：《Web3 安全架构与安全运营》公链与项目方分组中的“稳定币与 RWA 发行方”一章 [handbook/architecture/X29-stablecoin-rwa-issuer-ops.md](../../../../../handbook/architecture/X29-stablecoin-rwa-issuer-ops.md)。
 > 风格：3Blue1Brown 式，深色背景，一次引入一个新对象。旁白：微软云希 `zh-CN-YunxiNeural`（edge-tts，参数见 `narration.json`）。
 > 验收标准见 [../README.md](../README.md)，制作细则见 [../AGENT-BRIEF.md](../AGENT-BRIEF.md)。片中不出现章节号、控制编号和小节号。
 > 状态：按样片标准直接制作（作者已批准，不逐章过目）。成片 17 分 52 秒（1071.68 秒），封面 + 12 个场景，89 个镜头。

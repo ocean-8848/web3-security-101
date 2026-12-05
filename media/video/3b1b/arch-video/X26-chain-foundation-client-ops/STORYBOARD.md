@@ -1,6 +1,6 @@
 # 公链基金会与客户端团队：没有人能下命令，补丁怎样赶在攻击者之前（脚本与分镜）
 
-> 来源：《Web3 架构与运营安全》本章原文 [handbook/architecture/X26-chain-foundation-client-ops.md](../../../../../handbook/architecture/X26-chain-foundation-client-ops.md)。
+> 来源：《Web3 安全架构与安全运营》本章原文 [handbook/architecture/X26-chain-foundation-client-ops.md](../../../../../handbook/architecture/X26-chain-foundation-client-ops.md)。
 > 风格：3Blue1Brown 式，深色背景，一次引入一个新对象。旁白：微软云希 `zh-CN-YunxiNeural`（edge-tts，语速 +5%，音调 +3Hz）。
 > 验收标准见 [../README.md](../README.md)，制作细则见 [../AGENT-BRIEF.md](../AGENT-BRIEF.md)。片中不出现章节号、控制编号和小节号。
 > 状态：按样片标准直接制作（作者已批准不逐章过目）。合成配音后总时长 17.2 分钟（1032.0 秒），12 个场景加封面，98 句旁白。分组：公链与项目方（本组第一集）。

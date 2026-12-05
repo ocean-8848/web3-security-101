@@ -1,6 +1,6 @@
 # 安全团队建设：在决策点上说“不”，并被听见（脚本与分镜）
 
-> 来源：《Web3 架构与运营安全》第 11 章 [handbook/architecture/X11-security-team-management.md](../../../../../handbook/architecture/X11-security-team-management.md)。
+> 来源：《Web3 安全架构与安全运营》第 11 章 [handbook/architecture/X11-security-team-management.md](../../../../../handbook/architecture/X11-security-team-management.md)。
 > 风格：3Blue1Brown 式，深色背景，一次引入一个新对象。旁白：微软云希 `zh-CN-YunxiNeural`（edge-tts，语速 +5%，音调 +3Hz）。
 > 验收标准见 [../README.md](../README.md)，制作细则见 [../AGENT-BRIEF.md](../AGENT-BRIEF.md)。片中不出现章节号、控制编号和小节号。
 > 状态：按样片标准直接制作（作者已批准不逐章过目）。成片 15 分 03 秒（902.6 秒），封面 + 12 个场景，83 个镜头。
@@ -56,7 +56,7 @@
 
 ### 封面 · cover（4.2 秒）
 
-左侧：系列名“Web3 架构与运营安全 · 通用底座”、章名“安全团队建设”、两行核心问题、三个关键词胶囊（汇报线与叫停权 · 招人与留人 · 预算与汇报）；右侧：常驻画面的缩影（路、绿色决策点、停在决策点前的变更卡、红色“不”气泡与橙色声波、三盏亮着的灯）。0.7 秒内到位，之后静止。
+左侧：系列名“Web3 安全架构与安全运营 · 通用底座”、章名“安全团队建设”、两行核心问题、三个关键词胶囊（汇报线与叫停权 · 招人与留人 · 预算与汇报）；右侧：常驻画面的缩影（路、绿色决策点、停在决策点前的变更卡、红色“不”气泡与橙色声波、三盏亮着的灯）。0.7 秒内到位，之后静止。
 
 ### 场景 1 · hook（钩子 · 55.1 秒）
 

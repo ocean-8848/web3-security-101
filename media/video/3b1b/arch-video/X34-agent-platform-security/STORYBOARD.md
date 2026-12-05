@@ -1,6 +1,6 @@
 # AI Agent 平台安全：模型被完全说服时，最多能动多少钱（脚本与分镜）
 
-> 来源：《Web3 架构与运营安全》生态服务与垂直赛道分组中的“AI Agent 平台安全”一章 [handbook/architecture/X34-agent-platform-security.md](../../../../../handbook/architecture/X34-agent-platform-security.md)。
+> 来源：《Web3 安全架构与安全运营》生态服务与垂直赛道分组中的“AI Agent 平台安全”一章 [handbook/architecture/X34-agent-platform-security.md](../../../../../handbook/architecture/X34-agent-platform-security.md)。
 > 风格：3Blue1Brown 式，深色背景，一次引入一个新对象。旁白：微软云希 `zh-CN-YunxiNeural`（edge-tts，+5% 语速，+3Hz 音高）。
 > 验收标准见 [../README.md](../README.md)，制作细则见 [../AGENT-BRIEF.md](../AGENT-BRIEF.md)。片中不出现章节号、控制编号和小节号。
 > 状态：按样片标准直接制作。成片 18 分 16 秒（1096.12 秒），封面 + 13 个场景，106 个镜头。

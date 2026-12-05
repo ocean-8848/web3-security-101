@@ -1,6 +1,6 @@
 # CEX 生产数据与账本隔离：人人都要用的数据，怎样让任何一个人都带不走、改不掉、删不掉（脚本与分镜）
 
-> 来源：《Web3 架构与运营安全》交易所分组中的“CEX 生产数据与账本隔离”一章 [handbook/architecture/X20-cex-production-data.md](../../../../../handbook/architecture/X20-cex-production-data.md)。
+> 来源：《Web3 安全架构与安全运营》交易所分组中的“CEX 生产数据与账本隔离”一章 [handbook/architecture/X20-cex-production-data.md](../../../../../handbook/architecture/X20-cex-production-data.md)。
 > 风格：3Blue1Brown 式，深色背景，一次引入一个新对象。旁白：微软云希 `zh-CN-YunxiNeural`（edge-tts，语速 +5%，音调 +3Hz）。
 > 验收标准见 [../README.md](../README.md)，制作细则见 [../AGENT-BRIEF.md](../AGENT-BRIEF.md)。片中不出现章节号、控制编号和小节号。
 > 状态：按样片标准直接制作（作者已批准，不逐章过目）。成片 15 分 43 秒（943.01 秒），封面 + 12 个场景，75 个镜头。

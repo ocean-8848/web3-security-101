@@ -334,7 +334,7 @@ const slides = (() => {
   const knowDecks = decks.filter(d => !/^x\d\d$/.test(d.id)), archDecks = decks.filter(d => /^x\d\d$/.test(d.id));
   const opt = d => `<option value="${d.id}">${esc(docs[d.id].title)}</option>`;
   sel.innerHTML = archDecks.length
-    ? `<optgroup label="Web3 安全知识 (${knowDecks.length})">${knowDecks.map(opt).join('')}</optgroup><optgroup label="Web3 架构与运营安全 (${archDecks.length})">${archDecks.map(opt).join('')}</optgroup>`
+    ? `<optgroup label="Web3 安全知识 (${knowDecks.length})">${knowDecks.map(opt).join('')}</optgroup><optgroup label="Web3 安全架构与安全运营 (${archDecks.length})">${archDecks.map(opt).join('')}</optgroup>`
     : decks.map(opt).join('');
   let cur = null, start = null, style = store('deckStyle') || 'skeuo', lastFocus = null;
   function load(id, st) {

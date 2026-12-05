@@ -1,6 +1,6 @@
 # 韧性与验证：写在纸上的控制，出事那一刻用得上吗（脚本与分镜）
 
-> 来源：《Web3 架构与运营安全》第 08 章 [handbook/architecture/X08-resilience-validation.md](../../../../../handbook/architecture/X08-resilience-validation.md)。
+> 来源：《Web3 安全架构与安全运营》第 08 章 [handbook/architecture/X08-resilience-validation.md](../../../../../handbook/architecture/X08-resilience-validation.md)。
 > 风格：3Blue1Brown 式，深色背景，一次引入一个新对象。旁白：微软云希 `zh-CN-YunxiNeural`（edge-tts，语速 +5%，音调 +3Hz）。
 > 验收标准见 [../README.md](../README.md)，制作细则见 [../AGENT-BRIEF.md](../AGENT-BRIEF.md)。片中不出现章节号、控制编号和小节号。
 > 状态：按样片标准直接制作（作者已批准不逐章过目）。时长以 `cues.json` 为准。

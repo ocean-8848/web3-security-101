@@ -1,6 +1,6 @@
 # 预测市场安全运营：预测市场的结果，谁说了算，凭什么可信？（脚本与分镜）
 
-> 来源：《Web3 架构与运营安全》生态服务与垂直赛道分组中的“预测市场安全运营”一章 [handbook/architecture/X36-prediction-markets-ops.md](../../../../../handbook/architecture/X36-prediction-markets-ops.md)。
+> 来源：《Web3 安全架构与安全运营》生态服务与垂直赛道分组中的“预测市场安全运营”一章 [handbook/architecture/X36-prediction-markets-ops.md](../../../../../handbook/architecture/X36-prediction-markets-ops.md)。
 > 风格：3Blue1Brown 式，深色背景，一次引入一个新对象。旁白：微软云希 `zh-CN-YunxiNeural`（edge-tts，语速 +5%，音调 +3Hz）。
 > 验收标准见 [../README.md](../README.md)，制作细则见 [../AGENT-BRIEF.md](../AGENT-BRIEF.md)。片中不出现章节号、控制编号和小节号。
 > 状态：按样片标准直接制作（作者已批准，不逐章过目）。时长 14:11（850.7 秒），封面 + 11 个场景，78 句旁白，以 `cues.json` 为准。
@@ -71,7 +71,7 @@
 
 ### 封面 · cover（4.2 s）
 
-“Web3 架构与运营安全 · 生态服务与垂直赛道”、短标题“预测市场安全运营”、问题副题、三枚关键词胶囊（规则可裁决 · 乐观式预言机 · 只刹车不改判）；右侧缩小的常驻底图，作废出口与守护者都在，四个条件全亮；无旁白。
+“Web3 安全架构与安全运营 · 生态服务与垂直赛道”、短标题“预测市场安全运营”、问题副题、三枚关键词胶囊（规则可裁决 · 乐观式预言机 · 只刹车不改判）；右侧缩小的常驻底图，作废出口与守护者都在，四个条件全亮；无旁白。
 
 ### 开场：结果不对，却没有一环坏了 · hook（4.2–73.1 s，68.9 s）
 

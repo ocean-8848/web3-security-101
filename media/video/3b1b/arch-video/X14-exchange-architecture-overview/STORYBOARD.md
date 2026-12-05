@@ -1,6 +1,6 @@
 # 交易所安全架构总览：一个分区被攻破，损失停在哪里（脚本与分镜）
 
-> 来源：《Web3 架构与运营安全》交易所组总览 [handbook/architecture/X14-exchange-architecture-overview.md](../../../../../handbook/architecture/X14-exchange-architecture-overview.md)。
+> 来源：《Web3 安全架构与安全运营》交易所组总览 [handbook/architecture/X14-exchange-architecture-overview.md](../../../../../handbook/architecture/X14-exchange-architecture-overview.md)。
 > 风格：3Blue1Brown 式，深色背景，一次引入一个新对象。旁白：微软云希 `zh-CN-YunxiNeural`（edge-tts，语速 +5%，音调 +3Hz）。
 > 验收标准见 [../README.md](../README.md)，制作细则见 [../AGENT-BRIEF.md](../AGENT-BRIEF.md)。片中不出现章节号、控制编号和小节号。
 > 状态：按样片标准直接制作。成片 14 分 4.33 秒（844.33 秒），封面 + 10 个场景，71 个镜头。
@@ -62,7 +62,7 @@
 
 ### 场景 1 · cover（封面，4.2 秒）
 
-左侧：小字“Web3 架构与运营安全 · 交易所（CEX 与 DEX）”，大字“交易所安全架构总览”，金色短条，问题两行（“一个分区”红、“停在哪里”橙），三枚关键词胶囊（信任边界 · 账本绑定 · 分级暂停）。右侧：常驻地图缩影（0.46 倍），全部门已装好，第三方分区上一颗红点。0.7 秒内到位，之后静止。
+左侧：小字“Web3 安全架构与安全运营 · 交易所（CEX 与 DEX）”，大字“交易所安全架构总览”，金色短条，问题两行（“一个分区”红、“停在哪里”橙），三枚关键词胶囊（信任边界 · 账本绑定 · 分级暂停）。右侧：常驻地图缩影（0.46 倍），全部门已装好，第三方分区上一颗红点。0.7 秒内到位，之后静止。
 
 ### 场景 2 · hook（钩子，起点 4.20 秒）
 

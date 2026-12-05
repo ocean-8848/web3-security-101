@@ -1,6 +1,6 @@
 # 钱包厂商安全：密钥在用户手里，厂商怎么会弄丢它？（脚本与分镜）
 
-> 来源：《Web3 架构与运营安全》钱包厂商安全一章 [handbook/architecture/X31-wallet-vendor-security.md](../../../../../handbook/architecture/X31-wallet-vendor-security.md)。
+> 来源：《Web3 安全架构与安全运营》钱包厂商安全一章 [handbook/architecture/X31-wallet-vendor-security.md](../../../../../handbook/architecture/X31-wallet-vendor-security.md)。
 > 风格：3Blue1Brown 式，深色背景，一次引入一个新对象。旁白：微软云希 `zh-CN-YunxiNeural`（edge-tts，语速 +5%，音调 +3Hz）。
 > 验收标准见 [../README.md](../README.md)，制作细则见 [../AGENT-BRIEF.md](../AGENT-BRIEF.md)。片中不出现章节号、控制编号和小节号。
 > 时长：17:58（1078.1 s；封面 4.2 s + 11 个场景，96 句旁白），以 `cues.json` 为准。分组：生态服务与垂直赛道（本组第一集）。
@@ -69,7 +69,7 @@
 
 ### 封面 · cover（4.2 s）
 
-“Web3 架构与运营安全 · 生态服务与垂直赛道”、短标题“钱包厂商安全”、问题副题、三枚关键词胶囊（发布权 = 资金 · 清晰签名 · 分片与恢复）；右侧是装齐七道门的“钥匙的七个出口”缩影；无旁白。
+“Web3 安全架构与安全运营 · 生态服务与垂直赛道”、短标题“钱包厂商安全”、问题副题、三枚关键词胶囊（发布权 = 资金 · 清晰签名 · 分片与恢复）；右侧是装齐七道门的“钥匙的七个出口”缩影；无旁白。
 
 ### 场景 1 · hook（开场：一个没人发布过的版本，4.2–65.2 s，61.0 s）
 

@@ -122,7 +122,7 @@ const filesFor = spec => typeof spec === 'string'
   : spec.map(x => /^\d\d[a-z]?$/.test(x) ? top.find(f => f.startsWith('chapters/' + x + '-')) : x).map(f => { if (!f) throw new Error('missing chapter in ' + spec); return f; });
 
 // 目录的父分类（所有篇统一为「父分类 → 分组 → 章节」两级平铺结构）
-const NAV_PARTS = { camp: 'Web3 安全训练营', know: 'Web3 安全知识', arch: 'Web3 架构与运营安全' };
+const NAV_PARTS = { camp: 'Web3 安全训练营', know: 'Web3 安全知识', arch: 'Web3 安全架构与安全运营' };
 const nav = [], order = [];
 for (const [key, name, spec] of NAV) {
   const files = filesFor(spec);

@@ -126,7 +126,7 @@ const main = ls(path.join(book, 'chapters')).filter(f => /^\d\d-.*\.md$/.test(f)
 for (const p of parts) groups.push({ name: p.name, items: main.filter(e => p.ids.includes(e.id)) });
 const rest = main.filter(e => !parts.some(p => p.ids.includes(e.id)));
 if (rest.length) groups.push({ name: '专题 · 签名路径与许可链', items: rest });
-groups.push({ name: 'Web3 架构与运营安全', items: ls(path.join(book, 'architecture')).filter(f => /^X\d\d-.*\.md$/.test(f)).map(f => entry(f.slice(0, 3), path.join(book, 'architecture', f), null, path.join(decks, '3b1b', f.slice(0, 3).toLowerCase() + '.html'))) });
+groups.push({ name: 'Web3 安全架构与安全运营', items: ls(path.join(book, 'architecture')).filter(f => /^X\d\d-.*\.md$/.test(f)).map(f => entry(f.slice(0, 3), path.join(book, 'architecture', f), null, path.join(decks, '3b1b', f.slice(0, 3).toLowerCase() + '.html'))) });
 groups.push({ name: '评估篇 · 交易所 / DeFi / 上币尽调', items: ls(path.join(book, 'assessment')).filter(f => /^A\d\d-.*\.md$/.test(f)).map(f => entry(f.slice(0, 3), path.join(book, 'assessment', f))) });
 groups.push({ name: '链专题 · ETH / BNB / TRON / Mantle', items: ls(path.join(book, 'chains')).filter(f => /^C\d\d-.*\.md$/.test(f)).map(f => entry(f.slice(0, 3), path.join(book, 'chains', f))) });
 

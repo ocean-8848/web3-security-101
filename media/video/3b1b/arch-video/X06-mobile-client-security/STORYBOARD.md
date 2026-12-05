@@ -1,6 +1,6 @@
 # 移动端与客户端 App 安全工程：手机不干净，你的 App 还能守住什么（脚本与分镜）
 
-> 来源：《Web3 架构与运营安全》第 06 章 [handbook/architecture/X06-mobile-client-security.md](../../../../../handbook/architecture/X06-mobile-client-security.md)。
+> 来源：《Web3 安全架构与安全运营》第 06 章 [handbook/architecture/X06-mobile-client-security.md](../../../../../handbook/architecture/X06-mobile-client-security.md)。
 > 风格：3Blue1Brown 式，深色背景，一次引入一个新对象。旁白：微软云希 `zh-CN-YunxiNeural`（edge-tts，语速 +5%，音调 +3Hz）。
 > 验收标准见 [../README.md](../README.md)，制作细则见 [../AGENT-BRIEF.md](../AGENT-BRIEF.md)。片中不出现章节号、控制编号和小节号。
 > 状态：按样片标准直接制作（作者已批准，不逐章过目）。成片 13:58（838.05 秒）；封面 + 11 个场景，74 个镜头。
@@ -69,7 +69,7 @@
 
 ### 封面 · cover（4.2 秒）
 
-系列名“Web3 架构与运营安全 · 通用底座”、章名“移动端与客户端 / App 安全工程”（两行）、核心问题、三枚关键词（少暴露 · 服务端分级 · 能发能撤），右侧是手机与暴露点的缩影（两格已装上防线、一格仍红，同机一个红点）。0.7 秒内到位，之后静止。
+系列名“Web3 安全架构与安全运营 · 通用底座”、章名“移动端与客户端 / App 安全工程”（两行）、核心问题、三枚关键词（少暴露 · 服务端分级 · 能发能撤），右侧是手机与暴露点的缩影（两格已装上防线、一格仍红，同机一个红点）。0.7 秒内到位，之后静止。
 
 ### 场景 1 · hook（钩子）
 
