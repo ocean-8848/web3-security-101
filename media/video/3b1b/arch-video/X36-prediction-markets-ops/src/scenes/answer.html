@@ -1,0 +1,67 @@
+        <g id="{P}who">
+          <g id="{P}c1" class="h"><text x="760" y="1010" font-size="32" fill="#e8e6df" text-anchor="middle"><tspan fill="#FF9F43" font-weight="800">规则说了算：</tspan>局外人能独立判定 · 哈希上链 · 有作废出口</text></g>
+          <g id="{P}c2" class="h"><text x="760" y="1010" font-size="32" fill="#e8e6df" text-anchor="middle"><tspan fill="#B48EF0" font-weight="800">裁决难收买：</tspan>防护随规模分级 · 自动盯盘 · 冲突公示</text></g>
+          <g id="{P}c3" class="h"><text x="760" y="1010" font-size="32" fill="#e8e6df" text-anchor="middle"><tspan fill="#F0B90B" font-weight="800">钱照规则走：</tspan>每小时核对守恒 · 链上自主撤单 · 只刹车</text></g>
+        </g>
+        <g id="{P}cond">
+          <text id="{P}ct" class="h" x="200" y="270" font-size="36" fill="#FF9F43" font-weight="700">成立条件</text>
+          <g font-size="34" fill="#e8e6df">
+            <text class="{P}cl h" x="200" y="380">· 收买裁决的成本，始终高于市场里的可得收益</text>
+            <text class="{P}cl h" x="200" y="480">· 复核和改判的边界，在争议之前就公开写死</text>
+          </g>
+          <g id="{P}eqn" class="h"><rect x="200" y="560" width="1100" height="110" rx="18" fill="#101a12" stroke="#83C167" stroke-width="3" /><text x="750" y="628" font-size="34" fill="#83C167" text-anchor="middle" font-weight="700">收买成本 ＞ 可得收益　·　规则先于争议</text></g>
+          <text id="{P}fn" class="h" x="200" y="780" font-size="30" fill="#8a8f99">片中的阈值都是示例值</text>
+        </g>
+        <g id="{P}next" class="h">
+          <text x="960" y="500" font-size="34" fill="#8a8f99" text-anchor="middle">下一集</text>
+          <text x="960" y="590" font-size="60" fill="#e8e6df" text-anchor="middle" font-weight="800">再质押、流动性质押与 AVS</text>
+        </g>
+//--JS--
+      PIN();
+      LIT(4);
+      SHOW("@mvoid", "@mguard");
+      tl.set(S(["@ndr1", "@ndr5"]), { stroke: "#83C167" }, 0);
+      // L0 问题回到中央
+      tl.to(S("@pin"), { x: 540, y: 420, scale: 1.4, transformOrigin: "50% 50%", duration: 0.7, ease: "power2.inOut" }, at(0, 0.05));
+      MAPDIM(at(0, 0.05));
+      BREATHE("@pin", at(0, 0.3), at(0, 0.8), 1.04);
+      tl.to(S("@pin"), { x: 0, y: 0, scale: 1, duration: 0.6, ease: "power2.inOut" }, at(0, 1) - 0.1);
+      MAPON(at(0, 1));
+      // L1 规则
+      DIM(["@lr-2", "@lr-3", "@lr-4"], at(1, 0.03), 0.3);
+      CAP("@c1", at(1, 0.06));
+      FLASH("@ndr1", at(1, 0.2), "#ffffff", 2);
+      PULSE("@nd1", at(1, 0.3), 1.08, 1);
+      PULSE("@mvoid", at(1, 0.5), 1.06, 1);
+      BREATHE("@nd1", at(1, 0.42), at(1, 0.66), 1.06);
+      PULSE("@mvoid", at(1, 0.7), 1.08, 1);
+      PULSE("@lr-1", at(1, 0.85), 1.05, 1);
+      // L2 裁决
+      tl.to(S("@lr-2"), { opacity: 1, duration: 0.4 }, at(2, 0.02));
+      DIM("@lr-1", at(2, 0.02), 0.3);
+      CAP("@c2", at(2, 0.05));
+      FLASH("@ndr3", at(2, 0.2), "#ffffff", 1);
+      FLASH("@ndr4", at(2, 0.4), "#ffffff", 1);
+      FLASH("@ndr5", at(2, 0.6), "#ffffff", 1);
+      PULSE("@lr-2", at(2, 0.8), 1.05, 1);
+      // L3 钱
+      tl.to(S(["@lr-3", "@lr-4"]), { opacity: 1, duration: 0.4 }, at(3, 0.02));
+      DIM("@lr-2", at(3, 0.02), 0.3);
+      CAP("@c3", at(3, 0.05));
+      tl.to(S("@gv"), { opacity: 0.22, duration: 0.4 }, at(3, 0.15));
+      FLASH("@mclob rect", at(3, 0.4), "#ffffff", 1);
+      PULSE("@mguard", at(3, 0.65), 1.05, 1);
+      tl.to(S(["@lr-1", "@lr-2"]), { opacity: 1, duration: 0.4 }, at(3, 0.8));
+      FLASH(["@lc-1", "@lc-2", "@lc-3", "@lc-4"], at(3, 0.85), "#ffffff", 1);
+      // L4 成立条件
+      CAPOFF(at(4, 0));
+      tl.to(S("@gv"), { opacity: 0, duration: 0.3 }, at(4, 0));
+      MAPDIM(at(4, 0));
+      IN("@ct", at(4, 0.03), 0.3);
+      Q("%cl").forEach((c, i) => UP(c, at(4, [0.06, 0.32][i]), 10, 0.4));
+      UP("@eqn", at(4, 0.55), 10, 0.4);
+      IN("@fn", at(4, 0.8), 0.3);
+      // L5 预告
+      tl.to(S("@cond"), { opacity: 0, duration: 0.4 }, at(5, 0));
+      BLUR("@next", at(5, 0.05), 0.6);
+      END();

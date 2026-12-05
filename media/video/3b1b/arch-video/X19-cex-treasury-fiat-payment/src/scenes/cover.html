@@ -1,0 +1,21 @@
+        <!-- 封面：章名 + 核心问题 + 两条资金线缩影（底图缩小到右侧） -->
+        <g id="{P}tx">
+          <text class="{P}t h" x="120" y="330" font-size="30" fill="#8a8f99" letter-spacing="2">Web3 架构与运营安全 · 交易所（CEX 与 DEX）</text>
+          <text class="{P}t h" x="120" y="450" font-size="84" fill="#e8e6df" font-weight="800">CEX 财资与法币支付</text>
+          <rect class="{P}t h" x="120" y="490" width="120" height="6" rx="3" fill="#F0B90B" />
+          <text class="{P}t h" x="120" y="590" font-size="40" fill="#e8e6df">法币怎样只付给<tspan fill="#FF9F43" font-weight="800">对的人</tspan>？</text>
+          <text class="{P}t h" x="120" y="650" font-size="40" fill="#e8e6df">什么时候才算<tspan fill="#FF9F43" font-weight="800">真的收到</tspan>？</text>
+          <g class="{P}t h" font-size="28">
+            <rect x="120" y="730" width="224" height="52" rx="26" fill="none" stroke="#58C4DD" stroke-width="2" /><text x="232" y="766" fill="#58C4DD" text-anchor="middle">收款方主数据</text>
+            <rect x="364" y="730" width="196" height="52" rx="26" fill="none" stroke="#83C167" stroke-width="2" /><text x="462" y="766" fill="#83C167" text-anchor="middle">不可撤回点</text>
+            <rect x="580" y="730" width="196" height="52" rx="26" fill="none" stroke="#FF9F43" stroke-width="2" /><text x="678" y="766" fill="#FF9F43" text-anchor="middle">银行侧兜底</text>
+          </g>
+        </g>
+//--JS--
+      tl.set(S("@map"), { scale: 0.5, x: 950, y: 262, svgOrigin: "0 0" }, 0);
+      [1, 2, 3, 4, 5, 6, 7, 8].forEach((i) => tl.set(S("@g" + i), { opacity: 1 }, 0));
+      tl.set(S(["@mm1", "@mm2"]), { opacity: 1 }, 0);
+      tl.set(S(["@dot-t", "@dot-b"]), { opacity: 1, attr: { cx: 835 } }, 0);
+      tl.fromTo(S("@map"), { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 0.05);
+      Q("%t").forEach((t, i) => UP(t, 0.05 + i * 0.06, 14, 0.45));
+      END();

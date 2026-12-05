@@ -1,0 +1,142 @@
+        <!-- L0–L1 仓位状态机 -->
+        <g id="{P}sm">
+          <g font-size="32" font-weight="700" text-anchor="middle">
+            <g id="{P}n1" class="h"><rect x="160" y="380" width="220" height="90" rx="45" fill="#111a11" stroke="#83C167" stroke-width="4" /><text x="270" y="436" fill="#83C167">正常</text></g>
+            <g id="{P}n2" class="h"><rect x="540" y="380" width="220" height="90" rx="45" fill="#1a1610" stroke="#FF9F43" stroke-width="4" /><text x="650" y="436" fill="#FF9F43">预警</text></g>
+            <g id="{P}n3" class="h"><rect id="{P}n3r" x="920" y="380" width="220" height="90" rx="45" fill="#1d1214" stroke="#FC6255" stroke-width="4" /><text x="1030" y="436" fill="#FC6255">强平中</text></g>
+            <g id="{P}n4" class="h"><rect x="1500" y="380" width="220" height="90" rx="45" fill="#14161c" stroke="#8a8f99" stroke-width="4" /><text x="1610" y="436" fill="#e8e6df">已平仓</text></g>
+          </g>
+          <g fill="none" stroke-width="4">
+            <path id="{P}e1" class="dr" pathLength="1" d="M384 425 H536" stroke="#8a8f99" />
+            <path id="{P}e2" class="dr" pathLength="1" d="M764 425 H916" stroke="#8a8f99" />
+            <path id="{P}e3" class="dr" pathLength="1" d="M1144 425 H1496" stroke="#8a8f99" />
+          </g>
+          <text id="{P}el1" class="h" x="460" y="520" font-size="26" fill="#8a8f99" text-anchor="middle">保证金率 &lt; 预警线</text>
+          <text id="{P}el2" class="h" x="840" y="520" font-size="26" fill="#8a8f99" text-anchor="middle">标记价触及强平价</text>
+          <path id="{P}tk" d="M270 425 H1030" fill="none" stroke="none" />
+          <circle id="{P}tok" class="h" cx="270" cy="425" r="14" fill="#e8e6df" />
+          <path id="{P}jump" class="dr" pathLength="1" d="M270 376 C 400 220, 900 220, 1020 372" stroke="#FC6255" stroke-width="5" fill="none" />
+          <text id="{P}jl" class="h" x="650" y="250" font-size="30" fill="#FC6255" text-anchor="middle" font-weight="700">价格源出错：直接跳进强平</text>
+          <text id="{P}bymark" class="h" x="960" y="640" font-size="32" fill="#e8e6df" text-anchor="middle">触发强平的依据：<tspan fill="#58C4DD" font-weight="700">标记价</tspan></text>
+        </g>
+
+        <!-- L2–L3 算式与穿仓 -->
+        <g id="{P}calc">
+          <text id="{P}ex" class="h" x="960" y="260" font-size="30" fill="#8a8f99" text-anchor="middle">示例：开仓价 100 · 10 倍杠杆 · 维持保证金率 0.5%（逐仓多单）</text>
+          <text id="{P}f1" class="h" x="300" y="360" font-size="38" fill="#e8e6df">强平价 = 100 × (1 − <tspan fill="#FF9F43">1/10</tspan> + <tspan fill="#FF9F43">0.5%</tspan>)</text>
+          <text id="{P}f1r" class="h" x="1260" y="360" font-size="38" fill="#FF9F43" font-weight="800">= 90.5</text>
+          <text id="{P}f2" class="h" x="300" y="440" font-size="38" fill="#e8e6df">破产价 = 100 × (1 − <tspan fill="#FF9F43">1/10</tspan>)</text>
+          <text id="{P}f2r" class="h" x="1260" y="440" font-size="38" fill="#FC6255" font-weight="800">= 90</text>
+          <path id="{P}axis" class="dr" pathLength="1" d="M300 620 H1620" stroke="#8a8f99" stroke-width="4" fill="none" />
+          <g id="{P}tk100" class="h"><path d="M1500 600 V640" stroke="#e8e6df" stroke-width="4" /><text x="1500" y="585" font-size="30" fill="#e8e6df" text-anchor="middle">100 开仓</text></g>
+          <g id="{P}tk905" class="h"><path d="M740 600 V640" stroke="#FF9F43" stroke-width="4" /><text x="770" y="585" font-size="30" fill="#FF9F43" text-anchor="start">90.5 强平</text></g>
+          <g id="{P}tk90" class="h"><path d="M700 600 V640" stroke="#FC6255" stroke-width="4" /><text x="700" y="680" font-size="30" fill="#FC6255" text-anchor="middle">90 破产</text></g>
+          <g id="{P}fill" class="h"><circle cx="540" cy="620" r="13" fill="#FC6255" /><text x="500" y="680" font-size="30" fill="#FC6255" text-anchor="end">88 成交（示例）</text></g>
+          <rect id="{P}gap" class="h" x="540" y="606" width="160" height="28" fill="#FC6255" fill-opacity=".45" />
+          <text id="{P}gapf" class="h" x="960" y="780" font-size="36" fill="#e8e6df" text-anchor="middle">穿仓缺口 = (<tspan fill="#FC6255">90 − 88</tspan>) × 数量</text>
+          <g id="{P}fund" class="h"><rect x="420" y="840" width="420" height="80" rx="14" fill="#1a1708" stroke="#F0B90B" stroke-width="4" /><text x="630" y="892" font-size="30" fill="#F0B90B" text-anchor="middle" font-weight="700">① 保险基金补</text></g>
+          <g id="{P}adl" class="h"><rect x="1080" y="840" width="420" height="80" rx="14" fill="#1a1610" stroke="#FF9F43" stroke-width="4" /><text x="1290" y="892" font-size="30" fill="#FF9F43" text-anchor="middle" font-weight="700">② 不够：自动减仓</text></g>
+          <path id="{P}fa" class="dr" pathLength="1" d="M844 880 H1076" stroke="#FF9F43" stroke-width="4" fill="none" />
+          <text id="{P}cap" class="h" x="960" y="990" font-size="30" fill="#83C167" text-anchor="middle">把损失分给别人：要有上限和告警</text>
+        </g>
+
+        <!-- L4 Hyperliquid JELLY -->
+        <g id="{P}hl">
+          <text id="{P}ht" class="h" x="960" y="250" font-size="34" fill="#e8e6df" text-anchor="middle">2025 年 3 月 · 链上永续平台 Hyperliquid · JELLY 合约</text>
+          <g id="{P}depth" class="h"><text x="380" y="380" font-size="30" fill="#8a8f99" text-anchor="middle">现货盘口很浅</text><rect x="300" y="410" width="60" height="26" fill="#58C4DD" fill-opacity=".5" /><rect x="300" y="446" width="40" height="26" fill="#58C4DD" fill-opacity=".5" /><rect x="300" y="482" width="24" height="26" fill="#58C4DD" fill-opacity=".5" /></g>
+          <g id="{P}short" class="h"><rect x="560" y="400" width="420" height="110" rx="14" fill="#1d1214" stroke="#FC6255" stroke-width="4" /><text x="770" y="468" font-size="34" fill="#FC6255" text-anchor="middle" font-weight="700">大额空单</text></g>
+          <path id="{P}ha" class="dr" pathLength="1" d="M984 455 H1176" stroke="#FC6255" stroke-width="5" fill="none" />
+          <g id="{P}vault" class="h"><rect x="1180" y="380" width="460" height="150" rx="16" fill="#1a1708" stroke="#F0B90B" stroke-width="4" /><text x="1410" y="440" font-size="32" fill="#F0B90B" text-anchor="middle" font-weight="700">平台金库承接</text><text x="1410" y="490" font-size="28" fill="#8a8f99" text-anchor="middle">（HLP）</text></g>
+          <g id="{P}loss" class="h"><text x="1410" y="640" font-size="56" fill="#FC6255" text-anchor="middle" font-weight="800">≈ <tspan id="{P}lv">0</tspan> 万美元</text><text x="1410" y="690" font-size="28" fill="#8a8f99" text-anchor="middle">一度出现的未实现亏损（报道）</text></g>
+          <text id="{P}notcex" class="h" x="960" y="830" font-size="32" fill="#e8e6df" text-anchor="middle">它不是中心化交易所，但<tspan fill="#FF9F43">同样的机制</tspan>也在交易所的合约里</text>
+        </g>
+        <!-- L5 控制 -->
+        <text id="{P}c1" class="h" x="960" y="940" font-size="30" fill="#83C167" text-anchor="middle">浅盘口资产：持仓上限 · 集中度上限 · 关联账户合并计算</text>
+        <text id="{P}c2" class="h" x="960" y="1000" font-size="30" fill="#8a8f99" text-anchor="middle">事后下架 + 补偿：最后手段，不是控制</text>
+
+        <!-- L6 全仓 / 组合保证金的放大器 -->
+        <g id="{P}cm">
+          <g id="{P}acct" class="h">
+            <rect x="200" y="300" width="760" height="460" rx="18" fill="#14161c" stroke="#8a8f99" stroke-width="3" />
+            <text x="580" y="350" font-size="30" fill="#e8e6df" text-anchor="middle" font-weight="700">全仓账户</text>
+            <text x="240" y="430" font-size="28" fill="#e8e6df">腿 A</text><rect id="{P}la" x="330" y="404" width="240" height="36" rx="6" fill="#F0B90B" fill-opacity=".6" />
+            <text x="240" y="510" font-size="28" fill="#e8e6df">腿 B</text><rect x="330" y="484" width="200" height="36" rx="6" fill="#F0B90B" fill-opacity=".6" />
+            <text x="240" y="640" font-size="28" fill="#e8e6df">可用保证金</text><rect id="{P}av" x="420" y="614" width="160" height="36" rx="6" fill="#83C167" fill-opacity=".6" />
+          </g>
+          <text id="{P}opt" class="h" x="800" y="430" font-size="28" fill="#FC6255">估值过于乐观</text>
+          <text id="{P}infl" class="h" x="580" y="720" font-size="28" fill="#FC6255" text-anchor="middle">虚增 → 提走或继续开仓</text>
+          <g id="{P}iso" class="h">
+            <text x="1440" y="350" font-size="30" fill="#83C167" text-anchor="middle" font-weight="700">验证不了相关性 → 退回逐仓</text>
+            <rect x="1130" y="400" width="290" height="200" rx="16" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="1275" y="510" font-size="30" fill="#e8e6df" text-anchor="middle">仓位 A</text>
+            <rect x="1460" y="400" width="290" height="200" rx="16" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="1605" y="510" font-size="30" fill="#e8e6df" text-anchor="middle">仓位 B</text>
+          </g>
+          <text id="{P}zero" class="h" x="960" y="880" font-size="32" fill="#e8e6df" text-anchor="middle">穿仓后负余额清零 <tspan fill="#FC6255">≠</tspan> 外部资产的缺口消失</text>
+        </g>
+//--JS--
+      PIN(); HIDE("@p-wal"); GATES("sig", "band"); DIAL0("px", "g");
+      // L0 状态机
+      PULSE("@p-liq", at(0, 0.03), 1.05, 1);
+      MAPDIM(at(0, 0.12));
+      Q(["@n1", "@n2", "@n3", "@n4"]).forEach((n, i) => POP(n, at(0, 0.22 + i * 0.12), 0.4));
+      DRAW("@e1", at(0, 0.4), 0.3); DRAW("@e2", at(0, 0.55), 0.3); DRAW("@e3", at(0, 0.7), 0.3);
+      BREATHE("@sm", at(0, 0.75), at(0, 1), 1.01);
+      // L1 正常 → 预警 → 强平中；价格源出错直接跳
+      IN("@el1", at(1, 0.02), 0.3);
+      POP("@tok", at(1, 0.04), 0.3);
+      MOVE("@tok", "@tk", at(1, 0.08), 0.8, 0, 0.5);
+      IN("@el2", at(1, 0.22), 0.3);
+      MOVE("@tok", "@tk", at(1, 0.28), 0.8, 0.5, 1);
+      FLASH("@n3r", at(1, 0.38), "#e8e6df", 1);
+      IN("@bymark", at(1, 0.45), 0.4);
+      DRAW("@jump", at(1, 0.66), 0.6);
+      IN("@jl", at(1, 0.7), 0.3);
+      MOVE("@tok", "@jump", at(1, 0.68), 0.6);
+      DIAL("px", "r", at(1, 0.72));
+      OUT("@tok", at(1, 0.8), 0.3);
+      // L2 算式
+      tl.to(S("@sm"), { opacity: 0, duration: 0.4 }, at(2, 0));
+      DIAL("px", "g", at(2, 0.05));
+      IN("@ex", at(2, 0.04), 0.4);
+      UP("@f1", at(2, 0.3), 12, 0.4); POP("@f1r", at(2, 0.62), 0.4);
+      UP("@f2", at(2, 0.76), 12, 0.4); POP("@f2r", at(2, 0.9), 0.4);
+      DRAW("@axis", at(2, 0.66), 0.5);
+      IN("@tk100", at(2, 0.7), 0.3); IN("@tk905", at(2, 0.74), 0.3); IN("@tk90", at(2, 0.92), 0.3);
+      // L3 穿仓：缺口、保险基金、自动减仓
+      DIM(["@ex", "@f1", "@f1r"], at(3, 0), 0.35);
+      POP("@fill", at(3, 0.04), 0.4);
+      IN("@gap", at(3, 0.18), 0.4, { scaleX: 0, svgOrigin: "700 620" }, { scaleX: 1 });
+      UP("@gapf", at(3, 0.22), 12, 0.4);
+      UP("@fund", at(3, 0.42), 12, 0.4);
+      tl.to(S("@gap"), { fill: "#F0B90B", duration: 0.5 }, at(3, 0.48));
+      DRAW("@fa", at(3, 0.58), 0.3);
+      UP("@adl", at(3, 0.6), 12, 0.4);
+      IN("@cap", at(3, 0.82), 0.4);
+      // L4 Hyperliquid
+      tl.to(S("@calc"), { opacity: 0, duration: 0.4 }, at(4, 0));
+      BLUR("@ht", at(4, 0.02), 0.4);
+      IN("@depth", at(4, 0.3), 0.4);
+      UP("@short", at(4, 0.36), 14, 0.45);
+      DRAW("@ha", at(4, 0.56), 0.4);
+      UP("@vault", at(4, 0.6), 14, 0.45);
+      IN("@loss", at(4, 0.72), 0.4);
+      NUM("@lv", 1200, at(4, 0.72), 1.4);
+      FLASH("@vault rect", at(4, 0.86), "#FC6255", 2);
+      // L5 不是 CEX，机制相同；控制
+      UP("@notcex", at(5, 0.02), 12, 0.4);
+      tl.to(S("@hl"), { opacity: 0, duration: 0.3 }, at(5, 0.28));
+      MAPON(at(5, 0.28) + 0.32);
+      GATE("liq", at(5, 0.36));
+      UP("@c1", at(5, 0.4), 12, 0.4);
+      UP("@c2", at(5, 0.76), 12, 0.4);
+      // L6 全仓的放大器
+      OUT(["@c1", "@c2"], at(6, 0), 0.3);
+      MAPDIM(at(6, 0));
+      UP("@acct", at(6, 0.04), 14, 0.45);
+      tl.to(S("@la"), { attr: { width: 420 }, fill: "#FC6255", duration: 0.7 }, at(6, 0.12));
+      IN("@opt", at(6, 0.16), 0.3);
+      tl.to(S("@av"), { attr: { width: 460 }, fill: "#FC6255", duration: 0.7 }, at(6, 0.24));
+      IN("@infl", at(6, 0.3), 0.3);
+      UP("@iso", at(6, 0.48), 14, 0.5);
+      DIM("@acct", at(6, 0.55), 0.35); DIM(["@opt", "@infl"], at(6, 0.55), 0.35);
+      UP("@zero", at(6, 0.76), 12, 0.4);
+      END();

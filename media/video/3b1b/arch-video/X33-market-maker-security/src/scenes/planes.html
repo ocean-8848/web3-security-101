@@ -1,0 +1,62 @@
+        <rect id="{P}rgT" class="h" x="575" y="395" width="545" height="185" rx="18" fill="#58C4DD" fill-opacity=".07" stroke="#58C4DD" stroke-width="2" stroke-dasharray="8 6" />
+        <text id="{P}tT" class="h" x="1015" y="568" font-size="28" fill="#58C4DD" text-anchor="middle" font-weight="800">快：毫秒级</text>
+        <text id="{P}tF" class="h" x="1050" y="800" font-size="28" fill="#F0B90B" font-weight="800">慢：分钟到小时</text>
+        <text id="{P}tM" class="h" x="260" y="408" font-size="26" fill="#B48EF0" text-anchor="middle">管理平面：发布 · 配置</text>
+        <text id="{P}tO" class="h" x="740" y="218" font-size="26" fill="#83C167" text-anchor="middle">观测平面：只读</text>
+        <g id="{P}eq" class="h"><text x="960" y="1036" font-size="32" fill="#e8e6df" text-anchor="middle">下单要<tspan fill="#58C4DD" font-weight="800">速度</tspan>，划转要<tspan fill="#F0B90B" font-weight="800">安全</tspan> → 放进<tspan fill="#83C167" font-weight="800">不同系统</tspan></text></g>
+        <g id="{P}lx" class="h">
+          <path id="{P}lxp" d="M740 540 V740" stroke="#FC6255" stroke-width="4" stroke-dasharray="10 8" fill="none" />
+          <text x="760" y="614" font-size="26" fill="#FC6255" font-weight="700">× 没有自动调用</text>
+        </g>
+        <text id="{P}hum" class="h" x="1050" y="852" font-size="26" fill="#B48EF0">只有人工审批</text>
+        <g id="{P}ks" class="h" font-size="26" font-weight="700">
+          <text x="900" y="272" fill="#83C167">熔断：撤单 · 停机 ✓</text>
+          <text x="900" y="312" fill="#FC6255">提币权限 ×</text>
+        </g>
+        <g id="{P}dg" class="h">
+          <text x="760" y="708" font-size="26" fill="#FC6255" font-weight="700">危险：反向拿到提币权限</text>
+        </g>
+        <path id="{P}vred" class="h" d="M1180 185 H1530 V203" stroke="#FC6255" stroke-width="5" stroke-dasharray="10 6" fill="none" />
+//--JS--
+      PIN(); GAUGE0(0);
+      tl.set(S(["@mon", "@lm", "@fp"]), { opacity: 0 }, 0);
+      // L0 交易平面
+      DRAW("@rgT", at(0, 0.15), 0.6); tl.set(S("@rgT"), { opacity: 1 }, at(0, 0.15));
+      PULSE("@bot", at(0, 0.4), 1.05, 1);
+      UP("@tT", at(0, 0.6), 10, 0.4);
+      // L1 资金 / 管理 / 观测
+      IN("@fp", at(1, 0.02), 0.6);
+      PULSE("@vault", at(1, 0.15), 1.06, 1);
+      UP("@tF", at(1, 0.3), 10, 0.4);
+      UP("@tM", at(1, 0.5), 10, 0.4);
+      PULSE("@term", at(1, 0.52), 1.06, 1);
+      IN(["@mon", "@lm"], at(1, 0.72), 0.5);
+      UP("@tO", at(1, 0.8), 10, 0.4);
+      // L2 为什么这样切
+      FLASH("@rgT", at(2, 0.1), "#83C167", 2);
+      PULSE("@tT", at(2, 0.15), 1.1, 1);
+      PULSE("@tF", at(2, 0.35), 1.1, 1);
+      FLASH("@vaultb", at(2, 0.4), "#83C167", 2);
+      UP("@eq", at(2, 0.55), 10, 0.45);
+      PULSE("@eq", at(2, 0.85), 1.04, 1);
+      // L3 策略 ✕ 划转
+      OUT(["@tT", "@tM", "@tO"], at(3, 0), 0.3);
+      DRAW("@lxp", at(3, 0.1), 0.6); tl.set(S("@lx"), { opacity: 1 }, at(3, 0.1));
+      tl.fromTo(Q("@lx text"), { opacity: 0 }, { opacity: 1, duration: 0.3 }, at(3, 0.35));
+      PULSE("@apv", at(3, 0.65), 1.12, 2);
+      UP("@hum", at(3, 0.7), 8, 0.35);
+      // L4 监控能熔断，不能提币
+      OUT("@eq", at(4, 0), 0.3);
+      PULSE("@mon", at(4, 0.05), 1.06, 1);
+      UP("@ks", at(4, 0.1), 10, 0.4);
+      FLASH("@monb", at(4, 0.6), "#FF9F43", 2);
+      PULSE("@ks", at(4, 0.35), 1.05, 1);
+      FLASH("@lxp", at(4, 0.82), "#FF9F43", 1);
+      // L5 两条危险虚线
+      OUT(["@ks", "@hum", "@tF"], at(5, 0), 0.3);
+      FLASH("@lxp", at(5, 0.1), "#FF9F43", 3);
+      UP("@dg", at(5, 0.2), 8, 0.35);
+      IN("@ven", at(5, 0.55), 0.5);
+      IN("@vred", at(5, 0.7), 0.3);
+      PULSE("@ven", at(5, 0.8), 1.05, 2);
+      END();

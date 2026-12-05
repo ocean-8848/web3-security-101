@@ -1,0 +1,155 @@
+        <text id="{P}dep" class="h" x="1490" y="612" font-size="26" fill="#FC6255">亏损 → 存款人承担</text>
+        <circle id="{P}tok" cx="1130" cy="484" r="16" fill="#FC6255" opacity="0" />
+        <path id="{P}pin1" d="M980 300 V362" fill="none" stroke="none" />
+        <circle id="{P}tok2" cx="980" cy="300" r="16" fill="#FC6255" opacity="0" />
+        <text id="{P}k1" class="h" x="960" y="1000" font-size="32" fill="#e8e6df" text-anchor="middle">一个小币种的操纵风险，<tspan fill="#FC6255">扩散给了全体 LP 存款人</tspan></text>
+
+        <!-- L2 长尾禁止接管 -->
+        <g id="{P}cfg">
+          <text class="{P}gt h" x="960" y="250" font-size="36" fill="#e8e6df" text-anchor="middle" font-weight="800">C 级长尾资产：默认禁止进入共享 LP 金库</text>
+          <g id="{P}code" class="h">
+            <rect x="300" y="300" width="1320" height="300" rx="18" fill="#14161c" stroke="#6b6f7a" stroke-width="3" />
+            <text x="350" y="370" font-size="32" fill="#8a8f99" class="mono">tier_c_long_tail:</text>
+            <text x="390" y="430" font-size="32" fill="#e8e6df" class="mono">max_leverage: 3</text>
+          </g>
+          <text id="{P}flag" class="h mono" x="390" y="490" font-size="32" fill="#e8e6df">allow_vault_takeover: <tspan fill="#83C167" font-weight="800">false</tspan></text>
+          <text id="{P}flagz" class="h" x="390" y="560" font-size="30" fill="#83C167">允许金库接管：假 · 配置里写死</text>
+          <g id="{P}test" class="h"><rect x="300" y="660" width="1320" height="110" rx="18" fill="#111a11" stroke="#83C167" stroke-width="4" /><text x="960" y="728" font-size="32" fill="#e8e6df" text-anchor="middle">测试网模拟一次 C 级穿仓 → 金库接管：<tspan fill="#83C167" font-weight="800"><tspan id="{P}tz">100</tspan>%</tspan></text></g>
+        </g>
+
+        <!-- L3 允许接管的资产：上限与熔断 -->
+        <g id="{P}lim">
+          <text class="{P}lt h" x="960" y="250" font-size="36" fill="#e8e6df" text-anchor="middle" font-weight="800">允许接管的资产，也要设上限<tspan font-size="28" fill="#8a8f99" font-weight="400">（示例）</tspan></text>
+          <g class="{P}lt h">
+            <text x="200" y="340" font-size="30" fill="#e8e6df">单资产敞口 ≤ 金库净值 <tspan fill="#83C167" font-weight="800">1% – 5%</tspan></text>
+            <rect x="200" y="360" width="800" height="44" rx="10" fill="#14161c" stroke="#6b6f7a" stroke-width="2" />
+            <text x="200" y="480" font-size="30" fill="#e8e6df">单日回撤 ≤ <tspan fill="#83C167" font-weight="800">3%</tspan></text>
+            <rect x="200" y="500" width="800" height="44" rx="10" fill="#14161c" stroke="#6b6f7a" stroke-width="2" />
+            <line x1="680" y1="490" x2="680" y2="554" stroke="#83C167" stroke-width="4" />
+            <text x="200" y="590" font-size="26" fill="#8a8f99">刻度：0 – 5%</text>
+          </g>
+          <rect id="{P}ex" x="202" y="362" width="0" height="40" rx="9" fill="#F0B90B" fill-opacity=".75" />
+          <rect id="{P}dd" x="202" y="502" width="0" height="40" rx="9" fill="#FC6255" fill-opacity=".85" />
+          <g id="{P}trip" class="h"><rect x="1100" y="320" width="620" height="230" rx="18" fill="#111a11" stroke="#83C167" stroke-width="4" /><text x="1410" y="390" font-size="32" fill="#83C167" text-anchor="middle" font-weight="800">触顶 → 熔断</text><text x="1140" y="455" font-size="28" fill="#e8e6df">· 停止接管新的清算仓位</text><text x="1140" y="510" font-size="28" fill="#e8e6df">· 市场切换为仅减仓</text></g>
+          <g font-size="30" text-anchor="middle" font-weight="700">
+            <g class="{P}nx h"><rect x="560" y="660" width="300" height="90" rx="14" fill="#1a1708" stroke="#F0B90B" stroke-width="3" /><text x="710" y="716" fill="#F0B90B">保险基金</text></g>
+            <g class="{P}nx h"><rect x="1000" y="660" width="300" height="90" rx="14" fill="#1a1610" stroke="#FF9F43" stroke-width="3" /><text x="1150" y="716" fill="#FF9F43">ADL</text></g>
+          </g>
+          <text id="{P}rest" class="h" x="520" y="716" font-size="28" fill="#e8e6df" text-anchor="end">剩下的 →</text>
+          <path id="{P}nxa" class="h" d="M866 705 h120 m-14 -12 l14 12 l-14 12" stroke="#8a8f99" stroke-width="4" fill="none" />
+        </g>
+
+        <!-- L4 份额铸造与赎回 -->
+        <g id="{P}mint">
+          <text class="{P}mt h" x="960" y="250" font-size="36" fill="#e8e6df" text-anchor="middle" font-weight="800">金库份额的铸造与赎回</text>
+          <g id="{P}lk" class="h">
+            <rect x="200" y="320" width="560" height="300" rx="18" fill="#1a1708" stroke="#F0B90B" stroke-width="4" />
+            <rect x="420" y="420" width="120" height="96" rx="12" fill="none" stroke="#83C167" stroke-width="5" />
+            <path d="M444 420 V384 a36 36 0 0 1 72 0 V420" fill="none" stroke="#83C167" stroke-width="5" />
+            <text x="480" y="580" font-size="30" fill="#e8e6df" text-anchor="middle">锁定期 <tspan fill="#83C167" font-weight="800">24 – 72 小时</tspan></text>
+          </g>
+          <text id="{P}lkx" class="h" x="480" y="660" font-size="26" fill="#8a8f99" text-anchor="middle">示例</text>
+          <g id="{P}navax" class="h">
+            <path d="M900 600 H1720 M900 600 V320" stroke="#6b6f7a" stroke-width="3" fill="none" />
+            <text x="890" y="340" font-size="26" fill="#8a8f99" text-anchor="end">净值</text>
+          </g>
+          <path id="{P}nav" class="dr" pathLength="1" d="M900 520 L1060 515 L1200 512 L1300 508" stroke="#F0B90B" stroke-width="5" fill="none" />
+          <path id="{P}jump" class="dr" pathLength="1" d="M1300 508 L1320 380 L1440 376" stroke="#FC6255" stroke-width="5" fill="none" />
+          <text id="{P}jt" class="h" x="1340" y="355" font-size="28" fill="#FC6255">一个周期内突变</text>
+          <g id="{P}rb" class="h"><rect x="1240" y="622" width="420" height="72" rx="14" fill="#111a11" stroke="#83C167" stroke-width="4" /><text x="1450" y="670" font-size="30" fill="#83C167" text-anchor="middle" font-weight="800">超过阈值 → 回滚</text></g>
+          <text id="{P}why" class="h" x="960" y="760" font-size="32" fill="#e8e6df" text-anchor="middle">防的是：用<tspan fill="#FC6255">重入</tspan>或<tspan fill="#FC6255">价格滞后</tspan>，按虚高的净值把钱抽走</text>
+        </g>
+
+        <!-- L5 实时监控 -->
+        <g id="{P}mon">
+          <text class="{P}ot h" x="960" y="250" font-size="36" fill="#e8e6df" text-anchor="middle" font-weight="800">实时盯三样</text>
+          <g font-size="30" text-anchor="middle">
+            <g class="{P}mo h"><rect id="{P}mo0" x="160" y="320" width="500" height="260" rx="20" fill="#14161c" stroke="#58C4DD" stroke-width="4" /><text x="410" y="430" fill="#e8e6df" font-weight="700">关联账户</text><text x="410" y="480" fill="#e8e6df" font-weight="700">自成交 · 对敲</text></g>
+            <g class="{P}mo h"><rect id="{P}mo1" x="710" y="320" width="500" height="260" rx="20" fill="#14161c" stroke="#58C4DD" stroke-width="4" /><text x="960" y="430" fill="#e8e6df" font-weight="700">未平仓量</text><text x="960" y="480" fill="#e8e6df" font-weight="700">÷ 现货日成交额</text></g>
+            <g class="{P}mo h"><rect id="{P}mo2" x="1260" y="320" width="500" height="260" rx="20" fill="#14161c" stroke="#58C4DD" stroke-width="4" /><text x="1510" y="430" fill="#e8e6df" font-weight="700">金库净 Delta</text><text x="1510" y="480" fill="#8a8f99" font-size="26">单币种敞口</text></g>
+          </g>
+          <g fill="#FC6255"><circle class="{P}al h" cx="410" cy="540" r="12" /><circle class="{P}al h" cx="960" cy="540" r="12" /><circle class="{P}al h" cx="1510" cy="540" r="12" /></g>
+          <g id="{P}plan" class="h"><rect x="560" y="660" width="800" height="110" rx="18" fill="#111a11" stroke="#83C167" stroke-width="4" /><text x="960" y="728" font-size="34" fill="#83C167" text-anchor="middle" font-weight="800">命中 → 触发降风险预案</text></g>
+        </g>
+        <text id="{P}k6a" class="h" x="960" y="1000" font-size="32" fill="#e8e6df" text-anchor="middle">大额空头：<tspan fill="#83C167">被单户仓位上限拦在门外</tspan></text>
+        <text id="{P}k6b" class="h" x="960" y="1000" font-size="32" fill="#e8e6df" text-anchor="middle">就算被清算：<tspan fill="#83C167">也进不了共享金库</tspan></text>
+//--JS--
+      PIN(); HUD0(2); GATES("bridge", "price", "oi");
+      // L0 金库里是存款人的本金
+      FLASH("@b-lp", at(0, 0.08), "#FFE38A", 2);
+      PULSE("@p-lp", at(0, 0.12), 1.05, 1);
+      FLOW("@l-ml", at(0, 0.25), "#F0B90B", 1.6);
+      IN("@dep", at(0, 0.6), 0.35);
+      RED("lp", at(0, 0.62));
+
+      // L1 重放开场：毒仓沿清算线进了共享 HLP
+      CLEAR("lp", at(1, 0));
+      OUT("@dep", at(1, 0), 0.3);
+      tl.set(S("@tok"), { opacity: 1 }, at(1, 0.2));
+      MOVE("@tok", "@l-ml", at(1, 0.2), 1.2);
+      FLOW("@l-ml", at(1, 0.2), "#FC6255", 2.2);
+      RED("lp", at(1, 0.42));
+      FLASH("@b-lp", at(1, 0.48), "#FC6255", 2);
+      CAP("@k1", at(1, 0.6));
+
+      // L2 长尾禁止接管：配置写死，测试网零接管（底图让位到 0）
+      CAPOFF(at(2, 0));
+      tl.set(S("@tok"), { opacity: 0 }, at(2, 0));
+      tl.set(S("@l-ml"), { stroke: "#e8e6df", strokeOpacity: 0.7, strokeWidth: 4, strokeDasharray: "none" }, at(2, 0));
+      CLEAR("lp", at(2, 0));
+      MAPDIM(at(2, 0));
+      IN("%gt", at(2, 0.03), 0.4);
+      UP("@code", at(2, 0.12), 12, 0.4);
+      IN("@flag", at(2, 0.25), 0.5, { x: -20 }, { x: 0 });
+      FLASH("@code rect", at(2, 0.3), "#83C167", 2);
+      IN("@flagz", at(2, 0.4), 0.35);
+      UP("@test", at(2, 0.62), 12, 0.4);
+      NUM("@tz", 0, at(2, 0.7), 1.0, (v) => Math.round(v), 100);
+      FLASH("@test rect", at(2, 0.88), "#d8ffc0", 2);
+
+      // L3 敞口上限与单日回撤熔断 → 仅减仓 → 保险基金与 ADL
+      OUT("@cfg", at(3, 0), 0.35);
+      Q("%lt").forEach((t, i) => IN(t, at(3, 0.02 + i * 0.04), 0.4));
+      tl.to(S("@ex"), { attr: { width: 480 }, duration: 0.7, ease: "power2.out" }, at(3, 0.12));
+      tl.to(S("@dd"), { attr: { width: 478 }, duration: 1.0, ease: "power1.in" }, at(3, 0.3));
+      POP("@trip", at(3, 0.5), 0.45);
+      IN("@rest", at(3, 0.7), 0.3);
+      const nx = Q("%nx");
+      UP(nx[0], at(3, 0.74), 10, 0.35); IN("@nxa", at(3, 0.8), 0.3); UP(nx[1], at(3, 0.84), 10, 0.35);
+
+      // L4 铸赎：锁定期；净值突变 → 回滚
+      OUT(["@lim", "@ex", "@dd"], at(4, 0), 0.35);
+      IN("%mt", at(4, 0.02), 0.4);
+      UP("@lk", at(4, 0.08), 12, 0.4);
+      IN("@lkx", at(4, 0.14), 0.3);
+      IN("@navax", at(4, 0.3), 0.4);
+      DRAW("@nav", at(4, 0.33), 0.6);
+      DRAW("@jump", at(4, 0.45), 0.4);
+      IN("@jt", at(4, 0.48), 0.3);
+      POP("@rb", at(4, 0.56), 0.4);
+      tl.to(S("@jump"), { opacity: 0.25, duration: 0.4 }, at(4, 0.62));
+      UP("@why", at(4, 0.72), 10, 0.4);
+
+      // L5 实时盯三样：命中 → 降风险预案
+      OUT("@mint", at(5, 0), 0.35);
+      IN("%ot", at(5, 0.02), 0.4);
+      Q("%mo").forEach((m, i) => UP(m, at(5, 0.1 + i * 0.18), 14, 0.4));
+      Q("%al").forEach((a, i) => tl.fromTo(a, { opacity: 0 }, { opacity: 1, duration: 0.15, yoyo: true, repeat: 3, immediateRender: false }, at(5, 0.7 + i * 0.03)));
+      FLASH(["@mo0", "@mo1", "@mo2"], at(5, 0.72), "#FC6255", 2);
+      UP("@plan", at(5, 0.8), 10, 0.4);
+
+      // L6 重放：仓位上限拦在门外；就算清算也进不了金库
+      OUT("@mon", at(6, 0), 0.35);
+      MAPON(at(6, 0.03));
+      tl.set(S("@tok2"), { opacity: 1 }, at(6, 0.08));
+      MOVE("@tok2", "@pin1", at(6, 0.08), 0.8);
+      FLASH("@g-oi rect", at(6, 0.2), "#ffffff", 2);
+      CAP("@k6a", at(6, 0.12));
+      tl.to(S("@tok2"), { opacity: 0, duration: 0.3 }, at(6, 0.42));
+      CAP("@k6b", at(6, 0.46));
+      tl.set(S("@tok"), { opacity: 1, attr: { cx: 1130, cy: 484 } }, at(6, 0.46));
+      GATE("vault", at(6, 0.5));
+      MOVE("@tok", "@l-ml", at(6, 0.56), 0.7, 0, 0.42);
+      tl.to(S("@tok"), { opacity: 0, duration: 0.3 }, at(6, 0.78));
+      HOLD(2, at(6, 0.82));
+      END();

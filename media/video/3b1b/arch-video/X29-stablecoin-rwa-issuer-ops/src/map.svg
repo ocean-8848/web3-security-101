@@ -1,0 +1,88 @@
+<!-- 常驻底图：两只水箱。左箱储备（金，链下银行与托管），右箱流通代币（蓝，链上代币合约）。
+     上管铸造（中间是阀门 = 铸造控制合约），下管赎回与销毁。右箱上可出现一条橙色虚线“供应上限”（ceil）。
+     右侧三个持有人；冻结（紫）卡在持有人的连线上。右上三个胶囊：铸造有闸 / 储备够兑 / 冻结有据。
+     cam：镜头组（attr transform）；lvR / lvS：两箱水位（attr y / height，底边 846）；ceil：上限线（attr transform translate(0 y)）。 -->
+<g id="{P}map">
+  <g id="{P}cam" transform="translate(0 0) scale(1)">
+    <!-- 管道 -->
+    <g id="{P}pipes" fill="none" stroke-linecap="round">
+      <path id="{P}pM" d="M560 420 H1360" stroke="#3a3e48" stroke-width="22" />
+      <path id="{P}pMf" pathLength="1" d="M560 420 H1360" stroke="#F0B90B" stroke-width="6" stroke-opacity=".55" stroke-dasharray="0.02 0.03" />
+      <path id="{P}pB" d="M1360 760 H560" stroke="#3a3e48" stroke-width="22" />
+      <path id="{P}pBf" pathLength="1" d="M1360 760 H560" stroke="#83C167" stroke-width="6" stroke-opacity=".55" stroke-dasharray="0.02 0.03" />
+    </g>
+    <g id="{P}plbl" font-size="30" text-anchor="middle" font-weight="700">
+      <text id="{P}tM" x="760" y="384" fill="#F0B90B">铸造 →</text>
+      <text id="{P}tB" x="760" y="820" fill="#83C167">← 赎回 · 销毁</text>
+    </g>
+    <!-- 阀门 = 铸造控制合约 -->
+    <g id="{P}valve">
+      <circle id="{P}vc" cx="960" cy="420" r="58" fill="#111a22" stroke="#58C4DD" stroke-width="5" />
+      <g id="{P}vh"><path d="M960 378 V462 M918 420 H1002" stroke="#58C4DD" stroke-width="7" stroke-linecap="round" /></g>
+      <circle cx="960" cy="420" r="10" fill="#58C4DD" />
+    </g>
+    <!-- 总账 -->
+    <g id="{P}ledger">
+      <rect x="840" y="560" width="240" height="96" rx="14" fill="#14161c" stroke="#8a8f99" stroke-width="3" />
+      <text x="960" y="620" font-size="32" fill="#e8e6df" text-anchor="middle" font-weight="700">总账</text>
+    </g>
+    <!-- 储备箱 -->
+    <g id="{P}tankR">
+      <rect id="{P}lvR" x="248" y="446" width="304" height="400" fill="#F0B90B" fill-opacity=".3" />
+      <g id="{P}lays" opacity="0">
+        <rect id="{P}ly0" x="248" y="726" width="304" height="120" fill="#F0B90B" fill-opacity=".55" stroke="#F0B90B" stroke-width="2" />
+        <rect id="{P}ly1" x="248" y="566" width="304" height="160" fill="#F0B90B" fill-opacity=".35" stroke="#F0B90B" stroke-width="2" />
+        <rect id="{P}ly2" x="248" y="446" width="304" height="120" fill="#F0B90B" fill-opacity=".18" stroke="#F0B90B" stroke-width="2" />
+      </g>
+      <rect x="240" y="330" width="320" height="524" rx="14" fill="none" stroke="#F0B90B" stroke-width="6" />
+    </g>
+    <!-- 流通箱 -->
+    <g id="{P}tankS">
+      <rect id="{P}lvS" x="1368" y="446" width="304" height="400" fill="#58C4DD" fill-opacity=".28" />
+      <rect x="1360" y="330" width="320" height="524" rx="14" fill="none" stroke="#58C4DD" stroke-width="6" />
+    </g>
+    <!-- 供应上限 -->
+    <g id="{P}ceil" opacity="0" transform="translate(0 446)">
+      <path d="M1340 0 H1700" stroke="#FF9F43" stroke-width="5" stroke-dasharray="16 10" />
+      <text x="1666" y="-14" font-size="28" fill="#FF9F43" font-weight="700" text-anchor="end">供应上限</text>
+    </g>
+    <!-- 持有人 -->
+    <g id="{P}hold">
+      <g fill="none" stroke="#6b6f7a" stroke-width="4">
+        <path id="{P}hl0" d="M1680 470 L1772 420" /><path id="{P}hl1" d="M1680 590 H1772" /><path id="{P}hl2" d="M1680 710 L1772 760" />
+      </g>
+      <g fill="#14161c" stroke="#B48EF0" stroke-width="4">
+        <circle id="{P}h0" cx="1800" cy="420" r="26" /><circle id="{P}h1" cx="1800" cy="590" r="26" /><circle id="{P}h2" cx="1800" cy="760" r="26" />
+      </g>
+      <text x="1800" y="836" font-size="26" fill="#8a8f99" text-anchor="middle">持有人</text>
+    </g>
+    <g id="{P}frz" opacity="0">
+      <rect x="1714" y="560" width="22" height="60" rx="6" fill="#B48EF0" />
+      <text x="1725" y="540" font-size="28" fill="#B48EF0" text-anchor="middle" font-weight="800">冻结</text>
+    </g>
+    <!-- 粒子（MOVE 沿管道移动） -->
+    <g id="{P}pk">
+      <circle id="{P}k0" cx="560" cy="420" r="11" fill="#F0B90B" opacity="0" />
+      <circle id="{P}k1" cx="560" cy="420" r="11" fill="#F0B90B" opacity="0" />
+      <circle id="{P}k2" cx="560" cy="420" r="11" fill="#F0B90B" opacity="0" />
+    </g>
+    <g id="{P}lbls" text-anchor="middle">
+      <text x="400" y="904" font-size="36" fill="#F0B90B" font-weight="800">储备</text>
+      <text x="1520" y="904" font-size="36" fill="#58C4DD" font-weight="800">流通代币</text>
+      <g id="{P}lbl2">
+        <text x="400" y="944" font-size="26" fill="#8a8f99">链下 · 银行与托管</text>
+        <text x="1520" y="944" font-size="26" fill="#8a8f99">链上 · 代币合约</text>
+      </g>
+    </g>
+  </g>
+
+  <g id="{P}chips" opacity="0" font-size="28" text-anchor="middle" font-weight="700">
+    <g id="{P}ch-0"><rect id="{P}chb-0" x="1286" y="74" width="172" height="56" rx="28" fill="#14161c" stroke="#6b6f7a" stroke-width="3" /><text id="{P}cht-0" x="1372" y="112" fill="#8a8f99">铸造有闸</text></g>
+    <g id="{P}ch-1"><rect id="{P}chb-1" x="1474" y="74" width="172" height="56" rx="28" fill="#14161c" stroke="#6b6f7a" stroke-width="3" /><text id="{P}cht-1" x="1560" y="112" fill="#8a8f99">储备够兑</text></g>
+    <g id="{P}ch-2"><rect id="{P}chb-2" x="1662" y="74" width="172" height="56" rx="28" fill="#14161c" stroke="#6b6f7a" stroke-width="3" /><text id="{P}cht-2" x="1748" y="112" fill="#8a8f99">冻结有据</text></g>
+  </g>
+</g>
+<g id="{P}pin" opacity="0">
+  <rect x="70" y="60" width="700" height="84" rx="14" fill="#0f1117" stroke="#FF9F43" stroke-width="3" stroke-dasharray="10 8" />
+  <text x="420" y="114" font-size="32" fill="#e8e6df" text-anchor="middle">流通的每一枚，背后都有<tspan fill="#FF9F43" font-weight="800">储备</tspan>、也<tspan fill="#FF9F43" font-weight="800">兑得回</tspan>吗？</text>
+</g>

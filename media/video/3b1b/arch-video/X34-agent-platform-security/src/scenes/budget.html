@@ -1,0 +1,146 @@
+        <!-- 左：示例策略文件 -->
+        <g id="{P}file">
+          <g id="{P}fc" class="h">
+            <rect x="120" y="190" width="800" height="790" rx="18" fill="#14161c" stroke="#6b6f7a" stroke-width="2" />
+            <text x="150" y="236" font-size="28" fill="#8a8f99">agent-policy.yaml · 示例</text>
+            <line x1="120" y1="256" x2="920" y2="256" stroke="#6b6f7a" stroke-width="2" />
+          </g>
+          <rect id="{P}hl" x="132" y="270" width="776" height="44" rx="8" fill="#F0B90B" fill-opacity=".12" opacity="0" />
+          <g font-size="28" class="mono">
+            <text class="{P}ln h" x="150" y="302" fill="#8a8f99">agent: treasury-helper</text>
+            <text class="{P}ln h" x="150" y="346" fill="#e8e6df">tools:</text>
+            <text class="{P}ln h" x="150" y="390" fill="#e8e6df">  - get_balance    <tspan fill="#8a8f99"># 只读</tspan></text>
+            <text class="{P}ln h" x="150" y="434" fill="#e8e6df">  - transfer_token</text>
+            <text class="{P}ln h" x="150" y="478" fill="#e8e6df">      per_tx_usd: <tspan fill="#F0B90B">200</tspan></text>
+            <text class="{P}ln h" x="150" y="522" fill="#e8e6df">      per_day_usd: <tspan fill="#F0B90B">1000</tspan></text>
+            <text class="{P}ln h" x="150" y="566" fill="#e8e6df">      per_week_usd: <tspan fill="#F0B90B">3000</tspan></text>
+            <text class="{P}ln h" x="150" y="610" fill="#e8e6df">      recipients: <tspan fill="#83C167">allowlist</tspan></text>
+            <text class="{P}ln h" x="150" y="654" fill="#e8e6df">      confirm: <tspan fill="#B48EF0">&gt; 100 → human</tspan></text>
+            <text class="{P}ln h" x="150" y="698" fill="#e8e6df">      new_recipient → <tspan fill="#B48EF0">两人</tspan></text>
+            <text class="{P}ln h" x="150" y="742" fill="#e8e6df">  - approve_token: <tspan fill="#FC6255">false</tspan></text>
+            <text class="{P}ln h" x="150" y="786" fill="#e8e6df">deny_default: <tspan fill="#83C167" font-weight="800">true</tspan></text>
+            <text class="{P}ln h" x="150" y="830" fill="#e8e6df">fleet_per_day_usd: <tspan fill="#F0B90B">20000</tspan></text>
+            <text class="{P}ln h" x="150" y="874" fill="#e8e6df">rate_limit_per_min: <tspan fill="#F0B90B">5</tspan></text>
+            <text class="{P}ln h" x="150" y="918" fill="#e8e6df">halt_on: <tspan fill="#FF9F43">denials ≥ 5</tspan></text>
+            <text class="{P}ln h" x="150" y="962" fill="#e8e6df">         <tspan fill="#FF9F43">1h 余额降 ≥ 20%</tspan></text>
+          </g>
+        </g>
+        <!-- 右：四级上限 -->
+        <g id="{P}bars">
+          <text id="{P}bh" class="h" x="1000" y="240" font-size="34" fill="#e8e6df" font-weight="800">四级上限</text>
+          <g font-size="28" fill="#e8e6df">
+            <g class="{P}bt h"><text x="1000" y="320">单笔</text><rect x="1170" y="292" width="620" height="38" rx="8" fill="#0f1117" stroke="#6b6f7a" stroke-width="2" /></g>
+            <g class="{P}bt h"><text x="1000" y="390">单日</text><rect x="1170" y="362" width="620" height="38" rx="8" fill="#0f1117" stroke="#6b6f7a" stroke-width="2" /></g>
+            <g class="{P}bt h"><text x="1000" y="460">累计（周）</text><rect x="1170" y="432" width="620" height="38" rx="8" fill="#0f1117" stroke="#6b6f7a" stroke-width="2" /></g>
+            <g class="{P}bt h"><text x="1000" y="530">全平台合计</text><rect x="1170" y="502" width="620" height="38" rx="8" fill="#0f1117" stroke="#6b6f7a" stroke-width="2" /></g>
+          </g>
+          <rect id="{P}b0" x="1170" y="292" width="0" height="38" rx="8" fill="#F0B90B" fill-opacity=".55" />
+          <rect id="{P}b1" x="1170" y="362" width="0" height="38" rx="8" fill="#F0B90B" fill-opacity=".55" />
+          <rect id="{P}b2" x="1170" y="432" width="0" height="38" rx="8" fill="#F0B90B" fill-opacity=".55" />
+          <rect id="{P}b3" x="1170" y="502" width="0" height="38" rx="8" fill="#F0B90B" fill-opacity=".55" />
+          <g font-size="28" font-weight="800" fill="#e8e6df">
+            <text id="{P}v0" class="h" x="1312" y="320">200</text>
+            <text id="{P}v1" class="h" x="1452" y="390">1000</text>
+            <text id="{P}v2" class="h" x="1592" y="460">3000</text>
+            <text id="{P}v3" class="h" x="1780" y="530" text-anchor="end" fill="#0f1117">2 万 / 天</text>
+          </g>
+          <text id="{P}usd" class="h" x="1790" y="580" font-size="24" fill="#8a8f99" text-anchor="end">美元 · 示例数值 · 示意长度</text>
+        </g>
+        <!-- 右下：逐句换的说明 -->
+        <g id="{P}tw" class="h" font-size="30" text-anchor="middle">
+          <rect x="1000" y="640" width="380" height="80" rx="40" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="1190" y="691" fill="#83C167">策略引擎 ✓</text>
+          <rect x="1410" y="640" width="380" height="80" rx="40" fill="#1a1708" stroke="#F0B90B" stroke-width="3" /><text x="1600" y="691" fill="#F0B90B">钱包层 ✓</text>
+        </g>
+        <text id="{P}tw2" class="h" x="1395" y="780" font-size="30" fill="#e8e6df" text-anchor="middle">同一组上限，<tspan fill="#83C167" font-weight="800">写在两处</tspan></text>
+        <g id="{P}rc">
+          <g class="{P}r h"><rect x="1000" y="640" width="790" height="80" rx="16" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="1030" y="691" font-size="30" fill="#e8e6df">收款地址：<tspan fill="#83C167" font-weight="800">只能来自白名单</tspan></text></g>
+          <g class="{P}r h"><rect x="1000" y="736" width="790" height="80" rx="16" fill="#16131f" stroke="#B48EF0" stroke-width="3" /><text x="1030" y="787" font-size="30" fill="#e8e6df">超过 100 美元 → <tspan fill="#B48EF0" font-weight="800">一人确认</tspan></text></g>
+          <g class="{P}r h"><rect x="1000" y="832" width="790" height="80" rx="16" fill="#16131f" stroke="#B48EF0" stroke-width="3" /><text x="1030" y="883" font-size="30" fill="#e8e6df">新地址 → <tspan fill="#B48EF0" font-weight="800">两人确认</tspan> + <tspan fill="#FF9F43">冷静 24 小时</tspan></text></g>
+        </g>
+        <g id="{P}dd" class="h"><rect x="1000" y="680" width="790" height="140" rx="24" fill="#111a11" stroke="#83C167" stroke-width="4" />
+          <text x="1395" y="768" font-size="42" fill="#e8e6df" text-anchor="middle" font-weight="800">没写的，<tspan fill="#83C167">一律拒绝</tspan></text></g>
+        <g id="{P}rt" class="h"><rect x="1000" y="680" width="790" height="140" rx="24" fill="#14161c" stroke="#F0B90B" stroke-width="3" />
+          <text x="1395" y="740" font-size="32" fill="#e8e6df" text-anchor="middle">全平台：每天 ≤ <tspan fill="#F0B90B" font-weight="800">2 万美元</tspan></text>
+          <text x="1395" y="790" font-size="32" fill="#e8e6df" text-anchor="middle">每分钟 ≤ <tspan fill="#F0B90B" font-weight="800">5 次</tspan>调用</text></g>
+        <g id="{P}ht">
+          <g class="{P}h h"><rect x="1000" y="640" width="500" height="80" rx="16" fill="#1a1610" stroke="#FF9F43" stroke-width="3" /><text x="1030" y="691" font-size="30" fill="#e8e6df">连续被拒 <tspan fill="#FF9F43" font-weight="800">5 次</tspan></text></g>
+          <g class="{P}h h"><rect x="1000" y="740" width="500" height="80" rx="16" fill="#1a1610" stroke="#FF9F43" stroke-width="3" /><text x="1030" y="791" font-size="30" fill="#e8e6df">1 小时余额降 <tspan fill="#FF9F43" font-weight="800">20%</tspan></text></g>
+          <path id="{P}hp" class="dr" pathLength="1" d="M1505 680 C 1560 680, 1560 730, 1600 730 M1505 780 C 1560 780, 1560 730, 1600 730" fill="none" stroke="#FF9F43" stroke-width="4" />
+          <g id="{P}hk" class="h"><rect x="1610" y="690" width="180" height="80" rx="16" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="1700" y="741" font-size="30" fill="#FC6255" text-anchor="middle" font-weight="800">自动暂停</text></g>
+          <text id="{P}hn" class="h" x="1395" y="880" font-size="30" fill="#e8e6df" text-anchor="middle">异常本身就是暂停条件，<tspan fill="#FF9F43">不等人看到</tspan></text>
+        </g>
+        <!-- L7 算式 -->
+        <g id="{P}fm">
+          <text id="{P}f0" class="h" x="1395" y="700" font-size="36" fill="#e8e6df" text-anchor="middle" font-weight="800">一个 Agent 的最坏损失</text>
+          <text id="{P}f1" class="h" x="1395" y="770" font-size="36" fill="#e8e6df" text-anchor="middle">= 预算上限 × 天数</text>
+          <text id="{P}f2" class="h" x="1395" y="850" font-size="34" fill="#e8e6df" text-anchor="middle">整个平台 ≤ <tspan fill="#83C167" font-weight="800">2 万美元 / 天</tspan></text>
+        </g>
+        <!-- L8 底线（底图回来） -->
+        <g id="{P}base" class="h"><text x="960" y="1010" font-size="34" fill="#e8e6df" text-anchor="middle">底线：最坏损失有<tspan fill="#83C167" font-weight="800">已知上限</tspan> · 做不到，就<tspan fill="#FC6255" font-weight="800">不给 Agent 真实资金</tspan></text></g>
+//--JS--
+      PIN(); MV0(2); MAP0(0); LOG0(7);
+      const ln = Q("%ln");
+      const HL = (i, t) => { tl.to(S("@hl"), { opacity: 1, attr: { y: 270 + i * 44 }, duration: 0.3 }, t); };
+      // L0 四级上限，写在两处
+      IN("@bh", at(0, 0.04), 0.3);
+      Q("%bt").forEach((b, i) => IN(b, at(0, 0.1 + i * 0.08), 0.3, { x: 16 }, { x: 0 }));
+      POP("@tw", at(0, 0.65), 0.45);
+      IN("@tw2", at(0, 0.8), 0.3);
+
+      // L1 策略文件出现
+      UP("@fc", at(1, 0.05), 12, 0.45);
+      IN(ln[0], at(1, 0.4), 0.3); IN(ln[1], at(1, 0.55), 0.3);
+      OUT(["@tw", "@tw2"], at(1, 0.6), 0.3);
+
+      // L2 两个工具；200 / 1000 / 3000
+      IN(ln[2], at(2, 0.04), 0.3); IN(ln[3], at(2, 0.12), 0.3); HL(3, at(2, 0.12));
+      IN(ln[4], at(2, 0.3), 0.3); HL(4, at(2, 0.3)); tl.to(S("@b0"), { attr: { width: 130 }, duration: 0.5 }, at(2, 0.32)); IN("@v0", at(2, 0.4), 0.3);
+      IN(ln[5], at(2, 0.45), 0.3); HL(5, at(2, 0.45)); tl.to(S("@b1"), { attr: { width: 270 }, duration: 0.5 }, at(2, 0.47)); IN("@v1", at(2, 0.55), 0.3);
+      IN(ln[6], at(2, 0.6), 0.3); HL(6, at(2, 0.6)); tl.to(S("@b2"), { attr: { width: 410 }, duration: 0.5 }, at(2, 0.62)); IN("@v2", at(2, 0.7), 0.3);
+      IN("@usd", at(2, 0.8), 0.3);
+
+      // L3 白名单、确认、冷静期
+      IN(ln[7], at(3, 0.04), 0.3); HL(7, at(3, 0.04));
+      Q("%r").forEach((r, i) => IN(r, at(3, 0.06 + i * 0.28), 0.35, { x: 16 }, { x: 0 }));
+      IN(ln[8], at(3, 0.32), 0.3); HL(8, at(3, 0.32));
+      IN(ln[9], at(3, 0.6), 0.3); HL(9, at(3, 0.6));
+
+      // L4 授权禁止；默认拒绝
+      OUT("@rc", at(4, 0), 0.3);
+      IN(ln[10], at(4, 0.05), 0.3); HL(10, at(4, 0.05));
+      IN(ln[11], at(4, 0.45), 0.3); HL(11, at(4, 0.45));
+      POP("@dd", at(4, 0.5), 0.45);
+
+      // L5 全平台合计、速率
+      OUT("@dd", at(5, 0), 0.3);
+      IN(ln[12], at(5, 0.05), 0.3); HL(12, at(5, 0.05));
+      tl.to(S("@b3"), { attr: { width: 620 }, duration: 0.6 }, at(5, 0.1)); IN("@v3", at(5, 0.3), 0.3);
+      UP("@rt", at(5, 0.25), 10, 0.4);
+      IN(ln[13], at(5, 0.6), 0.3); HL(13, at(5, 0.6));
+
+      // L6 暂停条件
+      OUT("@rt", at(6, 0), 0.3);
+      IN(ln[14], at(6, 0.04), 0.3); HL(14, at(6, 0.04));
+      const hh = Q("%h");
+      IN(hh[0], at(6, 0.06), 0.35, { x: 16 }, { x: 0 });
+      IN(ln[15], at(6, 0.3), 0.3); HL(15, at(6, 0.3));
+      IN(hh[1], at(6, 0.32), 0.35, { x: 16 }, { x: 0 });
+      DRAW("@hp", at(6, 0.5), 0.4); POP("@hk", at(6, 0.6), 0.4);
+      IN("@hn", at(6, 0.75), 0.35);
+
+      // L7 算式
+      OUT("@ht", at(7, 0), 0.3); tl.to(S("@hl"), { opacity: 0, duration: 0.3 }, at(7, 0));
+      UP("@f0", at(7, 0.05), 10, 0.4);
+      UP("@f1", at(7, 0.25), 10, 0.4);
+      PULSE("@b1", at(7, 0.3), 1.03, 1);
+      UP("@f2", at(7, 0.6), 10, 0.4); PULSE("@b3", at(7, 0.65), 1.03, 1);
+      MV(2, 3, at(7, 0.8));
+
+      // L8 底线：回到外壳，规则灯亮
+      SWAPOUT(["@file", "@bars", "@fm"], at(8, 0));
+      MAPON(at(8, 0.1));
+      RULE(0, at(8, 0.25)); RULE(1, at(8, 0.32));
+      PULSE("@walb", at(8, 0.4), 1.05, 1);
+      UP("@base", at(8, 0.45), 10, 0.4);
+      BREATHE("@base", at(8, 0.55), 3);
+      END();

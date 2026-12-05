@@ -1,0 +1,131 @@
+<!-- 常驻底图：提币链路地图（交易所全景里“风控与反欺诈”与“办公 · 安全运营”两格的放大）。{P} 由 build.py 替换为场景前缀。由 .tmp/mkmap.py 生成。
+     主路：user 用户 → cmp 合规筛查 → rsk 风控决策 → que 提币队列 →（签名线 sl）→ sig 签名服务 → chain 区块链。
+     rev 人工复核台（上方旁路）；tp 第三方数据、soc 安全运营、exe 处置执行器（下方）。b-<id> 边框，r-<id> 红色覆盖。
+     seg 右上“告警到生效”四段：sg-<1..4>（采集 研判 审批 执行），sgb-<k> 边框，sgt-<k> 文字。 -->
+<g id="{P}map">
+  <g id="{P}links" fill="none" stroke-linecap="round">
+    <path id="{P}l-uc" pathLength="1" d="M300 385 H368" stroke="#e8e6df" stroke-opacity=".6" stroke-width="4" />
+    <path id="{P}l-cr" pathLength="1" d="M610 385 H678" stroke="#e8e6df" stroke-opacity=".6" stroke-width="4" />
+    <path id="{P}l-rq" pathLength="1" d="M920 385 H988" stroke="#e8e6df" stroke-opacity=".6" stroke-width="4" />
+    <path id="{P}l-qs" pathLength="1" d="M1230 385 H1348" stroke="#e8e6df" stroke-opacity=".6" stroke-width="4" />
+    <path id="{P}l-sc" pathLength="1" d="M1580 385 H1648" stroke="#e8e6df" stroke-opacity=".6" stroke-width="4" />
+    <path id="{P}l-rv" pathLength="1" d="M860 330 V277" stroke="#e8e6df" stroke-opacity=".6" stroke-width="4" />
+    <path id="{P}l-vq" pathLength="1" d="M1060 277 V328" stroke="#e8e6df" stroke-opacity=".6" stroke-width="4" />
+    <path id="{P}l-tp" d="M490 590 V442" stroke="#8a8f99" stroke-width="3" stroke-dasharray="8 8" />
+    <path id="{P}l-ev" d="M770 440 V588" stroke="#8a8f99" stroke-width="3" stroke-dasharray="8 8" />
+    <path id="{P}l-se" pathLength="1" d="M880 660 H1008" stroke="#e8e6df" stroke-opacity=".6" stroke-width="4" />
+    <path id="{P}l-eq" pathLength="1" d="M1120 590 V442" stroke="#e8e6df" stroke-opacity=".6" stroke-width="4" />
+    <path id="{P}l-er" pathLength="1" d="M1030 590 L922 442" stroke="#e8e6df" stroke-opacity=".6" stroke-width="4" />
+  </g>
+  <g id="{P}heads" fill="#e8e6df" fill-opacity=".75">
+    <path id="{P}h-l-uc" d="M354 376 L368 385 L354 394 z" />
+    <path id="{P}h-l-cr" d="M664 376 L678 385 L664 394 z" />
+    <path id="{P}h-l-rq" d="M974 376 L988 385 L974 394 z" />
+    <path id="{P}h-l-qs" d="M1334 376 L1348 385 L1334 394 z" />
+    <path id="{P}h-l-sc" d="M1634 376 L1648 385 L1634 394 z" />
+    <path id="{P}h-l-rv" d="M851 291 L860 277 L869 291 z" />
+    <path id="{P}h-l-vq" d="M1051 314 L1060 328 L1069 314 z" />
+    <path id="{P}h-l-tp" d="M481 456 L490 442 L499 456 z" />
+    <path id="{P}h-l-ev" d="M761 574 L770 588 L779 574 z" />
+    <path id="{P}h-l-se" d="M994 651 L1008 660 L994 669 z" />
+    <path id="{P}h-l-eq" d="M1111 456 L1120 442 L1129 456 z" />
+    <path id="{P}h-l-er" d="M922 442 L923 459 L937 451 z" />
+  </g>
+  <g font-size="26" fill="#8a8f99" font-weight="700">
+    <text id="{P}t-hold" x="846" y="312" text-anchor="end">挂起</text>
+    <text id="{P}t-ev" x="786" y="525">事件</text>
+    <text id="{P}t-cmd" x="944" y="642" text-anchor="middle">处置令</text>
+  </g>
+  <g id="{P}sl">
+    <path id="{P}sl-l" d="M1290 200 V720" stroke="#FF9F43" stroke-width="4" stroke-dasharray="12 10" fill="none" />
+    <text x="1290" y="186" font-size="28" fill="#FF9F43" text-anchor="middle" font-weight="800">签名线</text>
+  </g>
+  <g id="{P}parts">
+    <g id="{P}p-user">
+      <rect id="{P}b-user" x="110" y="330" width="190" height="110" rx="16" fill="#14161c" stroke="#8a8f99" stroke-width="4" />
+      <rect id="{P}r-user" x="110" y="330" width="190" height="110" rx="16" fill="#FC6255" opacity="0" />
+      <text x="205" y="381" font-size="30" fill="#e8e6df" text-anchor="middle" font-weight="700">用户</text>
+      <text x="205" y="419" font-size="26" fill="#8a8f99" text-anchor="middle">提币请求</text>
+    </g>
+    <g id="{P}p-cmp">
+      <rect id="{P}b-cmp" x="370" y="330" width="240" height="110" rx="16" fill="#111a22" stroke="#58C4DD" stroke-width="4" />
+      <rect id="{P}r-cmp" x="370" y="330" width="240" height="110" rx="16" fill="#FC6255" opacity="0" />
+      <text x="490" y="381" font-size="30" fill="#58C4DD" text-anchor="middle" font-weight="700">合规筛查</text>
+      <text x="490" y="419" font-size="26" fill="#8a8f99" text-anchor="middle">名单 · 地址评分</text>
+    </g>
+    <g id="{P}p-rsk">
+      <rect id="{P}b-rsk" x="680" y="330" width="240" height="110" rx="16" fill="#111a11" stroke="#83C167" stroke-width="4" />
+      <rect id="{P}r-rsk" x="680" y="330" width="240" height="110" rx="16" fill="#FC6255" opacity="0" />
+      <text x="800" y="381" font-size="30" fill="#83C167" text-anchor="middle" font-weight="700">风控决策</text>
+      <text x="800" y="419" font-size="26" fill="#8a8f99" text-anchor="middle">规则 + 模型</text>
+    </g>
+    <g id="{P}p-que">
+      <rect id="{P}b-que" x="990" y="330" width="240" height="110" rx="16" fill="#111a22" stroke="#58C4DD" stroke-width="4" />
+      <rect id="{P}r-que" x="990" y="330" width="240" height="110" rx="16" fill="#FC6255" opacity="0" />
+      <text x="1110" y="381" font-size="30" fill="#58C4DD" text-anchor="middle" font-weight="700">提币队列</text>
+      <text x="1110" y="419" font-size="26" fill="#8a8f99" text-anchor="middle">Travel Rule</text>
+    </g>
+    <g id="{P}p-sig">
+      <rect id="{P}b-sig" x="1350" y="330" width="230" height="110" rx="16" fill="#1a1708" stroke="#F0B90B" stroke-width="4" />
+      <rect id="{P}r-sig" x="1350" y="330" width="230" height="110" rx="16" fill="#FC6255" opacity="0" />
+      <text x="1465" y="381" font-size="30" fill="#F0B90B" text-anchor="middle" font-weight="700">签名服务</text>
+      <text x="1465" y="419" font-size="26" fill="#8a8f99" text-anchor="middle">只认已批准单号</text>
+    </g>
+    <g id="{P}p-chain">
+      <rect id="{P}b-chain" x="1650" y="330" width="180" height="110" rx="16" fill="#14161c" stroke="#8a8f99" stroke-width="4" />
+      <rect id="{P}r-chain" x="1650" y="330" width="180" height="110" rx="16" fill="#FC6255" opacity="0" />
+      <text x="1740" y="381" font-size="30" fill="#e8e6df" text-anchor="middle" font-weight="700">区块链</text>
+      <text x="1740" y="419" font-size="26" fill="#8a8f99" text-anchor="middle">撤不回</text>
+    </g>
+    <g id="{P}p-rev">
+      <rect id="{P}b-rev" x="830" y="175" width="260" height="100" rx="16" fill="#16131f" stroke="#B48EF0" stroke-width="4" />
+      <rect id="{P}r-rev" x="830" y="175" width="260" height="100" rx="16" fill="#FC6255" opacity="0" />
+      <text x="960" y="220" font-size="30" fill="#B48EF0" text-anchor="middle" font-weight="700">人工复核台</text>
+      <text x="960" y="257" font-size="26" fill="#8a8f99" text-anchor="middle">灰区 · 有时限</text>
+    </g>
+    <g id="{P}p-tp">
+      <rect id="{P}b-tp" x="370" y="590" width="240" height="110" rx="16" fill="#1a1610" stroke="#FF9F43" stroke-width="4" stroke-dasharray="12 8" />
+      <rect id="{P}r-tp" x="370" y="590" width="240" height="110" rx="16" fill="#FC6255" opacity="0" />
+      <text x="490" y="641" font-size="30" fill="#FF9F43" text-anchor="middle" font-weight="700">第三方数据</text>
+      <text x="490" y="679" font-size="26" fill="#8a8f99" text-anchor="middle">名单 · 评分</text>
+    </g>
+    <g id="{P}p-soc">
+      <rect id="{P}b-soc" x="660" y="590" width="220" height="110" rx="16" fill="#16131f" stroke="#B48EF0" stroke-width="4" />
+      <rect id="{P}r-soc" x="660" y="590" width="220" height="110" rx="16" fill="#FC6255" opacity="0" />
+      <text x="770" y="641" font-size="30" fill="#B48EF0" text-anchor="middle" font-weight="700">安全运营</text>
+      <text x="770" y="679" font-size="26" fill="#8a8f99" text-anchor="middle">SOC · 值班</text>
+    </g>
+    <g id="{P}p-exe">
+      <rect id="{P}b-exe" x="1010" y="590" width="240" height="110" rx="16" fill="#111a11" stroke="#83C167" stroke-width="4" />
+      <rect id="{P}r-exe" x="1010" y="590" width="240" height="110" rx="16" fill="#FC6255" opacity="0" />
+      <text x="1130" y="641" font-size="30" fill="#83C167" text-anchor="middle" font-weight="700">处置执行器</text>
+      <text x="1130" y="679" font-size="26" fill="#8a8f99" text-anchor="middle">唯一能改放行</text>
+    </g>
+  </g>
+</g>
+<g id="{P}hud">
+  <text x="990" y="111" font-size="26" fill="#8a8f99" text-anchor="end">告警到生效</text>
+  <g id="{P}sg-1">
+    <rect id="{P}sgb-1" x="1010" y="70" width="180" height="60" rx="30" fill="#14161c" stroke="#8a8f99" stroke-width="3" />
+    <text id="{P}sgt-1" x="1100" y="111" font-size="30" fill="#8a8f99" text-anchor="middle" font-weight="700">采集</text>
+  </g>
+  <path d="M1196 92 L1212 100 L1196 108 z" fill="#8a8f99" />
+  <g id="{P}sg-2">
+    <rect id="{P}sgb-2" x="1220" y="70" width="180" height="60" rx="30" fill="#14161c" stroke="#8a8f99" stroke-width="3" />
+    <text id="{P}sgt-2" x="1310" y="111" font-size="30" fill="#8a8f99" text-anchor="middle" font-weight="700">研判</text>
+  </g>
+  <path d="M1406 92 L1422 100 L1406 108 z" fill="#8a8f99" />
+  <g id="{P}sg-3">
+    <rect id="{P}sgb-3" x="1430" y="70" width="180" height="60" rx="30" fill="#14161c" stroke="#8a8f99" stroke-width="3" />
+    <text id="{P}sgt-3" x="1520" y="111" font-size="30" fill="#8a8f99" text-anchor="middle" font-weight="700">审批</text>
+  </g>
+  <path d="M1616 92 L1632 100 L1616 108 z" fill="#8a8f99" />
+  <g id="{P}sg-4">
+    <rect id="{P}sgb-4" x="1640" y="70" width="180" height="60" rx="30" fill="#14161c" stroke="#8a8f99" stroke-width="3" />
+    <text id="{P}sgt-4" x="1730" y="111" font-size="30" fill="#8a8f99" text-anchor="middle" font-weight="700">执行</text>
+  </g>
+</g>
+<g id="{P}pin" opacity="0">
+  <rect x="70" y="60" width="760" height="84" rx="14" fill="#0f1117" stroke="#FF9F43" stroke-width="3" stroke-dasharray="10 8" />
+  <text x="450" y="115" font-size="34" fill="#e8e6df" text-anchor="middle">一笔可疑提币，<tspan fill="#FF9F43" font-weight="800">谁能按住</tspan>？<tspan fill="#FF9F43" font-weight="800">真的停了</tspan>吗？</text>
+</g>

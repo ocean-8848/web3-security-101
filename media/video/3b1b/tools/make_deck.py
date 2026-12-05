@@ -45,6 +45,8 @@ def main():
     cues = json.load(open(os.path.join(ROOT, ep, "cues.json"), encoding="utf-8"))
     scenes = {s["id"]: s for s in cues["scenes"]}
     video = os.path.join(ROOT, "output", "raw", ep + ".mp4")
+    if not os.path.exists(video):  # architecture episodes live in arch-video/ but render to output/raw/<name>.mp4
+        video = os.path.join(ROOT, "output", "raw", os.path.basename(ep) + ".mp4")
     if not os.path.exists(video):
         video = os.path.join(ROOT, "output", ep + ".mp4")
 
@@ -52,6 +54,15 @@ def main():
     prev_end = {}
     for s in spec["slides"]:
         sc = scenes[s["scene"]]
+        if s.get("cover"):  # the silent cover card: picture from near its end, no 讲稿
+            prev_end[s["scene"]] = 0
+            t = sc["start"] + sc["duration"] - 0.6
+            im = frame(video, t)
+            uri, size = webp_uri(im)
+            total += size
+            slides.append(dict(scene=s["scene"], title=s["title"], points=s["points"], notes=[], img=uri, t=round(t, 2)))
+            ims.append((s["title"], im))
+            continue
         a, b = s["lines"]
         n = len(sc["lines"])
         assert 0 <= a <= b < n, f"{ep}: bad line range {s['lines']} in {s['scene']} ({n} lines)"
@@ -79,7 +90,8 @@ def main():
     page = tpl.replace("/*DECK_DATA*/null", json.dumps(data, ensure_ascii=False).replace("</", "<\\/")) \
               .replace("{{TITLE}}", html.escape(spec["title"]))
     os.makedirs(out, exist_ok=True)
-    path = os.path.join(out, "ch" + spec["chapter"][1:] + ".html")  # "n18" -> ch18.html
+    name = spec["chapter"] + "-video.html" if spec["chapter"].startswith("x") else "ch" + spec["chapter"][1:] + ".html"
+    path = os.path.join(out, name)  # "n18" -> ch18.html; architecture "x03" -> x03-video.html (x03.html is the full-coverage deck)
     open(path, "w", encoding="utf-8").write(page)
     print(f"{path}: {len(slides)} pages + {len(data['quiz'])} quiz, {len(page) / 1e6:.2f} MB (pictures {total / 1e6:.2f} MB)")
 

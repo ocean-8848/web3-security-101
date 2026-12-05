@@ -1,0 +1,155 @@
+        <!-- L0–L1 铸造合约只管一件事 -->
+        <g id="{P}g1">
+          <text class="{P}t1 h" x="960" y="250" font-size="38" fill="#e8e6df" text-anchor="middle" font-weight="800">铸造合约只管一件事</text>
+          <g id="{P}one" class="h">
+            <rect x="300" y="300" width="860" height="200" rx="22" fill="#1a1708" stroke="#F0B90B" stroke-width="5" />
+            <text x="730" y="380" font-size="30" fill="#F0B90B" text-anchor="middle">铸造合约</text>
+            <text x="730" y="450" font-size="40" fill="#e8e6df" text-anchor="middle" font-weight="800">谁 · 付多少钱 · 换多少个</text>
+          </g>
+          <g font-size="30" text-anchor="middle">
+            <g class="{P}out h"><rect x="1300" y="300" width="300" height="56" rx="28" fill="#14161c" stroke="#8a8f99" stroke-width="2" /><text x="1450" y="339" fill="#e8e6df">揭示</text></g>
+            <g class="{P}out h"><rect x="1300" y="372" width="300" height="56" rx="28" fill="#14161c" stroke="#8a8f99" stroke-width="2" /><text x="1450" y="411" fill="#e8e6df">版税</text></g>
+            <g class="{P}out h"><rect x="1300" y="444" width="300" height="56" rx="28" fill="#14161c" stroke="#8a8f99" stroke-width="2" /><text x="1450" y="483" fill="#e8e6df">游戏结算</text></g>
+          </g>
+          <text id="{P}notin" class="h" x="1660" y="411" font-size="28" fill="#FF9F43">不放进来</text>
+          <g font-size="30">
+            <g class="{P}rs h"><text x="300" y="610" fill="#e8e6df">发行期装着大量资金：<tspan fill="#83C167" font-weight="800">函数越少</tspan>，卡死和重入的面越小</text></g>
+            <g class="{P}rs h"><text x="300" y="690" fill="#e8e6df">发行结束就<tspan fill="#83C167" font-weight="800">关闭</tspan>；游戏合约要长期运行</text></g>
+            <g class="{P}rs h"><text x="300" y="770" fill="#e8e6df">权限拆开：<tspan fill="#B48EF0" font-weight="800">不同角色，不同密钥</tspan></text></g>
+          </g>
+        </g>
+
+        <!-- L2–L3 签名白名单 -->
+        <g id="{P}g2">
+          <text class="{P}t2 h" x="960" y="250" font-size="38" fill="#e8e6df" text-anchor="middle" font-weight="800">白名单的三种做法</text>
+          <g font-size="30" text-anchor="middle">
+            <g class="{P}wm h"><rect id="{P}wm0" x="260" y="290" width="400" height="80" rx="16" fill="#14161c" stroke="#6b6f7a" stroke-width="3" /><text x="460" y="341" fill="#e8e6df">Merkle 树</text></g>
+            <g class="{P}wm h"><rect id="{P}wm1" x="760" y="290" width="400" height="80" rx="16" fill="#14161c" stroke="#6b6f7a" stroke-width="3" /><text x="960" y="341" fill="#e8e6df">后端签名</text></g>
+            <g class="{P}wm h"><rect id="{P}wm2" x="1260" y="290" width="400" height="80" rx="16" fill="#14161c" stroke="#6b6f7a" stroke-width="3" /><text x="1460" y="341" fill="#e8e6df">链上登记</text></g>
+          </g>
+          <g id="{P}permit" class="h">
+            <rect x="460" y="420" width="1000" height="330" rx="20" fill="#16131f" stroke="#B48EF0" stroke-width="4" />
+            <text x="500" y="475" font-size="30" fill="#B48EF0" font-weight="800">许可 · 后端私钥签名</text>
+          </g>
+          <g font-size="30" fill="#e8e6df">
+            <text class="{P}pf h" x="500" y="540">地址</text>
+            <text class="{P}pf h" x="680" y="540">数量</text>
+            <text class="{P}pf h" x="860" y="540">截止时间</text>
+            <text class="{P}pf h" x="1100" y="540">nonce</text>
+          </g>
+          <text id="{P}bind" class="h" x="500" y="610" font-size="30" fill="#83C167">绑定 链 · 合约（EIP-712）</text>
+          <text id="{P}once" class="h" x="500" y="680" font-size="30" fill="#83C167">每张许可只能用一次</text>
+          <g font-size="30">
+            <g id="{P}rp1" class="h"><text x="500" y="830" fill="#e8e6df">同一签名 · 第一次</text><text x="820" y="830" fill="#83C167" font-weight="800">✓</text></g>
+            <g id="{P}rp2" class="h"><text x="960" y="830" fill="#e8e6df">回放 · 第二次</text><text x="1180" y="830" fill="#FC6255" font-weight="800">× 已使用</text></g>
+          </g>
+        </g>
+
+        <!-- L4–L5 每钱包限额与回调 -->
+        <g id="{P}g3">
+          <text id="{P}fm" class="h" x="960" y="290" font-size="44" fill="#e8e6df" text-anchor="middle">已铸 + 本次 <tspan fill="#83C167" font-weight="800">≤</tspan> 每钱包上限</text>
+          <g id="{P}mc" class="h"><rect x="300" y="420" width="380" height="150" rx="18" fill="#1a1708" stroke="#F0B90B" stroke-width="4" /><text x="490" y="508" font-size="32" fill="#F0B90B" text-anchor="middle" font-weight="800">铸造合约</text></g>
+          <g id="{P}rc" class="h"><rect x="1240" y="420" width="380" height="150" rx="18" fill="#1d1214" stroke="#FC6255" stroke-width="4" /><text x="1430" y="490" font-size="32" fill="#FC6255" text-anchor="middle" font-weight="800">接收者合约</text><text x="1430" y="534" font-size="26" fill="#8a8f99" text-anchor="middle">攻击者写的</text></g>
+          <path id="{P}a1" class="dr" pathLength="1" d="M690 450 H1230" stroke="#F0B90B" stroke-width="4" fill="none" />
+          <text id="{P}a1t" class="h" x="960" y="432" font-size="28" fill="#F0B90B" text-anchor="middle">safeMint</text>
+          <path id="{P}a2" class="dr" pathLength="1" d="M1230 540 H690" stroke="#FC6255" stroke-width="4" fill="none" />
+          <text id="{P}a2t" class="h" x="960" y="590" font-size="28" fill="#FC6255" text-anchor="middle">回调 · 再铸一次</text>
+          <g font-size="30">
+            <text id="{P}c0" class="h" x="300" y="650" fill="#FC6255">已铸计数：0（还没更新）</text>
+            <text id="{P}c1" class="h" x="300" y="650" fill="#83C167">已铸计数：1（已更新）</text>
+          </g>
+          <text id="{P}a2x" class="h" x="960" y="552" font-size="44" fill="#FC6255" text-anchor="middle" font-weight="800">×</text>
+          <g id="{P}fix" class="h"><rect x="560" y="720" width="800" height="84" rx="18" fill="#111a11" stroke="#83C167" stroke-width="4" /><text x="960" y="775" font-size="38" fill="#83C167" text-anchor="middle" font-weight="800">先改状态 → 再铸造</text></g>
+          <text id="{P}reg" class="h" x="960" y="870" font-size="30" fill="#e8e6df" text-anchor="middle">测试网回归：用一个<tspan fill="#FC6255">恶意接收者合约</tspan>再打一遍</text>
+        </g>
+
+        <!-- L6 三条流程各自独立；主网规模压测 -->
+        <g id="{P}g4">
+          <text class="{P}t4 h" x="960" y="250" font-size="38" fill="#e8e6df" text-anchor="middle" font-weight="800">回到开场：三条流程，各自独立</text>
+          <g font-size="32" text-anchor="middle" font-weight="800">
+            <g class="{P}fl h"><rect x="300" y="300" width="380" height="110" rx="18" fill="#16131f" stroke="#B48EF0" stroke-width="4" /><text x="490" y="367" fill="#B48EF0">退款</text></g>
+            <g class="{P}fl h"><rect x="770" y="300" width="380" height="110" rx="18" fill="#1a1708" stroke="#F0B90B" stroke-width="4" /><text x="960" y="367" fill="#F0B90B">提取</text></g>
+            <g class="{P}fl h"><rect x="1240" y="300" width="380" height="110" rx="18" fill="#1a1610" stroke="#FF9F43" stroke-width="4" /><text x="1430" y="367" fill="#FF9F43">暂停</text></g>
+          </g>
+          <text id="{P}nodl" class="h" x="960" y="470" font-size="30" fill="#83C167" text-anchor="middle">互不卡死</text>
+          <text id="{P}st" class="h" x="300" y="580" font-size="30" fill="#e8e6df">主网规模压测</text>
+          <rect id="{P}bar0" class="h" x="300" y="610" width="1320" height="70" rx="14" fill="#14161c" stroke="#6b6f7a" stroke-width="3" />
+          <rect id="{P}bar1" class="h" x="304" y="614" width="436" height="62" rx="11" fill="#83C167" fill-opacity=".35" />
+          <rect id="{P}bar2" class="h" x="744" y="614" width="436" height="62" rx="11" fill="#83C167" fill-opacity=".35" />
+          <rect id="{P}bar3" class="h" x="1184" y="614" width="432" height="62" rx="11" fill="#83C167" fill-opacity=".35" />
+          <g font-size="30" text-anchor="middle" fill="#e8e6df">
+            <text class="{P}bt h" x="522" y="656">满额铸造 ✓</text>
+            <text class="{P}bt h" x="962" y="656">全部退款 ✓</text>
+            <text class="{P}bt h" x="1400" y="656">提取收入 ✓</text>
+          </g>
+        </g>
+
+        <!-- L7 收入进多签 -->
+        <text id="{P}ms" class="h" x="960" y="960" font-size="30" fill="#e8e6df" text-anchor="middle">提取权限 → <tspan fill="#B48EF0" font-weight="800">多签</tspan> → 金库地址 → 再分配</text>
+//--JS--
+      PIN(); HUD0(0);
+      // L0 地图上点亮铸造合约，再让位
+      FLASH("@b-mint", at(0, 0.02), "#FFE38A", 2);
+      FLASH("@l-fm", at(0, 0.02), "#FF9F43", 2);
+      PULSE("@ck-0", at(0, 0.05), 1.18, 1);
+      MAPDIM(at(0, 0.18));
+      IN("%t1", at(0, 0.22), 0.4);
+      UP("@one", at(0, 0.3), 12, 0.45);
+      Q("%out").forEach((o, i) => UP(o, at(0, 0.62 + i * 0.06), 10, 0.35));
+      tl.to(S("%out"), { x: 30, opacity: 0.5, duration: 0.4, stagger: 0.05 }, at(0, 0.84));
+      IN("@notin", at(0, 0.88), 0.3);
+      // L1 三个理由
+      Q("%rs").forEach((r, i) => UP(r, at(1, 0.03 + i * 0.3), 10, 0.4));
+      PULSE("@one", at(1, 0.15), 1.02, 1);
+      // L2 白名单三种做法；签名许可
+      OUT("@g1", at(2, 0), 0.35);
+      IN("%t2", at(2, 0.03), 0.4);
+      Q("%wm").forEach((w, i) => UP(w, at(2, 0.06 + i * 0.07), 10, 0.35));
+      STROKE("@wm1", at(2, 0.35), "#B48EF0", 0.3);
+      DIM(["@wm0", "@wm2"], at(2, 0.35), 0.4);
+      UP("@permit", at(2, 0.42), 12, 0.45);
+      Q("%pf").forEach((f, i) => POP(f, at(2, 0.6 + i * 0.08), 0.35));
+      // L3 绑定链与合约；只能用一次；回放
+      UP("@bind", at(3, 0.03), 8, 0.4);
+      UP("@once", at(3, 0.3), 8, 0.4);
+      PULSE("@once", at(3, 0.4), 1.05, 1);
+      UP("@rp1", at(3, 0.55), 8, 0.35);
+      UP("@rp2", at(3, 0.75), 8, 0.35);
+      // L4 每钱包限额；回调再铸
+      OUT("@g2", at(4, 0), 0.35);
+      BLUR("@fm", at(4, 0.03), 0.5);
+      UP("@mc", at(4, 0.3), 10, 0.4);
+      UP("@rc", at(4, 0.38), 10, 0.4);
+      DRAW("@a1", at(4, 0.45), 0.5); IN("@a1t", at(4, 0.48), 0.3);
+      IN("@c0", at(4, 0.55), 0.3);
+      DRAW("@a2", at(4, 0.68), 0.5); IN("@a2t", at(4, 0.7), 0.3);
+      FLASH("@mc rect", at(4, 0.85), "#FC6255", 2);
+      PULSE("@c0", at(4, 0.88), 1.06, 1);
+      // L5 先改状态再铸造
+      tl.to(S("@c0"), { opacity: 0, duration: 0.25 }, at(5, 0.05));
+      IN("@c1", at(5, 0.12), 0.3);
+      POP("@a2x", at(5, 0.18), 0.4);
+      DIM("@a2", at(5, 0.2), 0.3); DIM("@a2t", at(5, 0.2), 0.3);
+      POP("@fix", at(5, 0.25), 0.45);
+      UP("@reg", at(5, 0.6), 8, 0.4);
+      FLASH("@rc rect", at(5, 0.75), "#FFB0A8", 1);
+      // L6 三条流程独立；压测三步
+      OUT("@g3", at(6, 0), 0.35);
+      IN("%t4", at(6, 0.02), 0.4);
+      Q("%fl").forEach((f, i) => UP(f, at(6, 0.06 + i * 0.06), 10, 0.35));
+      IN("@nodl", at(6, 0.28), 0.35);
+      IN("@st", at(6, 0.4), 0.35); IN("@bar0", at(6, 0.42), 0.35);
+      const bt = Q("%bt");
+      [["@bar1", 0.5], ["@bar2", 0.65], ["@bar3", 0.8]].forEach(([b, f], i) => {
+        tl.fromTo(S(b), { opacity: 1, scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.5, ease: "power2.out" }, at(6, f));
+        IN(bt[i], at(6, f + 0.05), 0.3);
+      });
+      // L7 回到地图：收入进多签，铸造阀门装上
+      OUT("@g4", at(7, 0), 0.35);
+      MAPON(at(7, 0.05));
+      UP("@ms", at(7, 0.1), 8, 0.4);
+      FLASH("@b-mint", at(7, 0.3), "#d8ffc0", 2);
+      GATE("mint", at(7, 0.6));
+      CK(0, at(7, 0.68));
+      TICK("@g1", at(1, 0.62), at(1, 1), 1.01);
+      END();

@@ -1,0 +1,120 @@
+<!-- 常驻底图：发布传送带。{P} 由 build.py 替换为场景前缀；全片同一套几何，同一个工位位置不变。
+     工位：dev 开发者 · repo 代码仓库 · build 构建 · art 制品 · rel 发布 · live 线上 · user 用户；岔路：msig 多签与时间锁 → chain 链上合约。
+     7 个入口（计数）：act 第三方步骤 · dep 依赖包 · ci 构建环境 · key 发布凭证 · art 构建后的制品 · live 线上托管 · ctr 合约升级。
+     门禁 g-<入口> 默认隐藏，由各场景装上。 -->
+<g id="{P}map">
+  <!-- 传送带（工位下方） -->
+  <g id="{P}belt">
+    <rect x="60" y="650" width="1800" height="22" rx="11" fill="#1a1d24" stroke="#6b6f7a" stroke-width="3" />
+    <path id="{P}beltd" d="M74 661 H1846" stroke="#3a3f4a" stroke-width="6" stroke-dasharray="18 22" fill="none" />
+    <g fill="#0f1117" stroke="#6b6f7a" stroke-width="3">
+      <circle cx="90" cy="690" r="9" /><circle cx="330" cy="690" r="9" /><circle cx="570" cy="690" r="9" /><circle cx="810" cy="690" r="9" /><circle cx="1050" cy="690" r="9" /><circle cx="1290" cy="690" r="9" /><circle cx="1530" cy="690" r="9" /><circle cx="1830" cy="690" r="9" />
+    </g>
+  </g>
+
+  <!-- 连线 -->
+  <g id="{P}links" fill="none" stroke-linecap="round">
+    <path id="{P}l-dev" pathLength="1" d="M232 515 L288 515" stroke="#8a8f99" stroke-width="4" />
+    <path id="{P}l-repo" pathLength="1" d="M472 515 L538 515" stroke="#8a8f99" stroke-width="4" />
+    <path id="{P}l-build" pathLength="1" d="M862 515 L928 515" stroke="#8a8f99" stroke-width="4" />
+    <path id="{P}l-art" pathLength="1" d="M1092 515 L1158 515" stroke="#8a8f99" stroke-width="4" />
+    <path id="{P}l-rel" pathLength="1" d="M1342 515 L1408 515" stroke="#8a8f99" stroke-width="4" />
+    <path id="{P}l-live" pathLength="1" d="M1612 515 L1688 515" stroke="#8a8f99" stroke-width="4" />
+    <path id="{P}l-dep" pathLength="1" d="M610 382 L610 428" stroke="#FF9F43" stroke-width="4" />
+    <path id="{P}l-act" pathLength="1" d="M790 382 L790 428" stroke="#FF9F43" stroke-width="4" />
+    <path id="{P}l-key" pathLength="1" d="M1250 382 L1250 428" stroke="#B48EF0" stroke-width="4" />
+    <path id="{P}l-msig" pathLength="1" d="M1250 602 L1250 758" stroke="#B48EF0" stroke-width="4" />
+    <path id="{P}l-chain" pathLength="1" d="M1382 810 L1448 810" stroke="#F0B90B" stroke-width="4" />
+    <path id="{P}l-call" pathLength="1" d="M1652 810 L1770 810 L1770 602" stroke="#6b6f7a" stroke-width="3" />
+  </g>
+
+  <!-- 工位 -->
+  <g id="{P}s-dev">
+    <rect id="{P}r-dev" x="70" y="430" width="160" height="170" rx="20" fill="#16131f" stroke="#B48EF0" stroke-width="4" />
+    <circle cx="150" cy="478" r="17" fill="none" stroke="#B48EF0" stroke-width="4" /><path d="M124 528 q26 -34 52 0" fill="none" stroke="#B48EF0" stroke-width="4" />
+    <text x="150" y="576" font-size="28" fill="#B48EF0" text-anchor="middle">开发者</text>
+  </g>
+  <g id="{P}s-repo">
+    <rect id="{P}r-repo" x="290" y="430" width="180" height="170" rx="20" fill="#111a22" stroke="#58C4DD" stroke-width="4" />
+    <rect x="350" y="458" width="60" height="74" rx="6" fill="#0f1117" stroke="#58C4DD" stroke-width="3" />
+    <path d="M362 478 h36 M362 494 h28 M362 510 h36" stroke="#58C4DD" stroke-width="3" />
+    <text x="380" y="576" font-size="28" fill="#58C4DD" text-anchor="middle">代码仓库</text>
+  </g>
+  <g id="{P}s-build">
+    <rect id="{P}r-build" x="540" y="430" width="320" height="170" rx="20" fill="#111a22" stroke="#58C4DD" stroke-width="4" />
+    <circle cx="700" cy="490" r="30" fill="none" stroke="#58C4DD" stroke-width="4" stroke-dasharray="10 6" />
+    <circle cx="700" cy="490" r="10" fill="#58C4DD" />
+    <text x="700" y="576" font-size="30" fill="#58C4DD" text-anchor="middle" font-weight="700">构建 · CI</text>
+  </g>
+  <g id="{P}s-art">
+    <rect id="{P}r-art" x="930" y="430" width="160" height="170" rx="20" fill="#111a22" stroke="#58C4DD" stroke-width="4" />
+    <rect x="980" y="462" width="60" height="56" rx="6" fill="#0f1117" stroke="#58C4DD" stroke-width="3" />
+    <path d="M980 480 h60 M1010 462 v18" stroke="#58C4DD" stroke-width="3" />
+    <circle cx="1036" cy="514" r="11" fill="#F0B90B" />
+    <text x="1010" y="576" font-size="28" fill="#58C4DD" text-anchor="middle">制品</text>
+  </g>
+  <g id="{P}s-rel">
+    <rect id="{P}r-rel" x="1160" y="430" width="180" height="170" rx="20" fill="#111a22" stroke="#58C4DD" stroke-width="4" />
+    <path d="M1250 460 L1272 488 H1260 V526 H1240 V488 H1228 Z" fill="none" stroke="#58C4DD" stroke-width="3" />
+    <text x="1250" y="576" font-size="28" fill="#58C4DD" text-anchor="middle">发布</text>
+  </g>
+  <g id="{P}s-live">
+    <rect id="{P}r-live" x="1410" y="430" width="200" height="170" rx="20" fill="#111a22" stroke="#58C4DD" stroke-width="4" />
+    <rect x="1462" y="446" width="96" height="56" rx="8" fill="#0f1117" stroke="#58C4DD" stroke-width="3" />
+    <path d="M1462 462 h96" stroke="#58C4DD" stroke-width="3" />
+    <text x="1510" y="546" font-size="28" fill="#58C4DD" text-anchor="middle">线上</text>
+    <text x="1510" y="582" font-size="26" fill="#8a8f99" text-anchor="middle">托管 · CDN</text>
+  </g>
+  <g id="{P}s-user">
+    <rect id="{P}r-user" x="1690" y="430" width="160" height="170" rx="20" fill="#14161c" stroke="#8a8f99" stroke-width="3" />
+    <circle cx="1770" cy="478" r="17" fill="none" stroke="#e8e6df" stroke-width="4" /><path d="M1744 528 q26 -34 52 0" fill="none" stroke="#e8e6df" stroke-width="4" />
+    <text x="1770" y="576" font-size="28" fill="#e8e6df" text-anchor="middle">用户</text>
+  </g>
+
+  <!-- 构建上方的两个外部来源 + 发布凭证 -->
+  <g id="{P}s-dep">
+    <rect id="{P}r-dep" x="525" y="290" width="170" height="92" rx="16" fill="#1a1610" stroke="#FF9F43" stroke-width="3" stroke-dasharray="10 7" />
+    <text x="610" y="330" font-size="28" fill="#FF9F43" text-anchor="middle">依赖包</text>
+    <text x="610" y="366" font-size="26" fill="#8a8f99" text-anchor="middle">npm · PyPI</text>
+  </g>
+  <g id="{P}s-act">
+    <rect id="{P}r-act" x="705" y="290" width="170" height="92" rx="16" fill="#1a1610" stroke="#FF9F43" stroke-width="3" stroke-dasharray="10 7" />
+    <text x="790" y="330" font-size="28" fill="#FF9F43" text-anchor="middle">第三方步骤</text>
+    <text x="790" y="366" font-size="26" fill="#8a8f99" text-anchor="middle">Action</text>
+  </g>
+  <g id="{P}s-key">
+    <rect id="{P}r-key" x="1160" y="290" width="180" height="92" rx="16" fill="#16131f" stroke="#B48EF0" stroke-width="3" />
+    <text x="1250" y="330" font-size="28" fill="#B48EF0" text-anchor="middle">发布凭证</text>
+    <text x="1250" y="366" font-size="26" fill="#8a8f99" text-anchor="middle">令牌 · 密钥</text>
+  </g>
+
+  <!-- 合约岔路 -->
+  <g id="{P}s-msig">
+    <rect id="{P}r-msig" x="1120" y="760" width="260" height="100" rx="18" fill="#16131f" stroke="#B48EF0" stroke-width="4" />
+    <text x="1250" y="820" font-size="28" fill="#B48EF0" text-anchor="middle">多签 · 时间锁</text>
+  </g>
+  <g id="{P}s-chain">
+    <rect id="{P}r-chain" x="1450" y="760" width="200" height="100" rx="18" fill="#1a1708" stroke="#F0B90B" stroke-width="4" />
+    <text x="1550" y="820" font-size="28" fill="#F0B90B" text-anchor="middle">链上合约</text>
+  </g>
+
+  <!-- 门禁（绿） -->
+  <g fill="#83C167">
+    <rect id="{P}g-dep" x="572" y="399" width="76" height="12" rx="5" opacity="0" />
+    <rect id="{P}g-act" x="752" y="399" width="76" height="12" rx="5" opacity="0" />
+    <rect id="{P}g-key" x="1212" y="399" width="76" height="12" rx="5" opacity="0" />
+    <rect id="{P}g-ci" x="1119" y="606" width="12" height="90" rx="5" opacity="0" />
+    <rect id="{P}g-art" x="1369" y="606" width="12" height="90" rx="5" opacity="0" />
+    <rect id="{P}g-live" x="1644" y="606" width="12" height="90" rx="5" opacity="0" />
+    <rect id="{P}g-ctr" x="1212" y="722" width="76" height="12" rx="5" opacity="0" />
+  </g>
+
+  <!-- 计数器：敞开的入口 n / 7 -->
+  <g id="{P}cnt" opacity="0">
+    <text x="1736" y="110" font-size="34" fill="#FF9F43" text-anchor="end" font-weight="800">敞开的入口：</text>
+    <text x="1850" y="110" font-size="34" fill="#FF9F43" text-anchor="end" font-weight="800">/ 7</text>
+    <g font-size="40" fill="#FF9F43" font-weight="800" text-anchor="middle">
+      <text id="{P}n0" x="1762" y="112">0</text><text id="{P}n1" x="1762" y="112" opacity="0">1</text><text id="{P}n2" x="1762" y="112" opacity="0">2</text><text id="{P}n3" x="1762" y="112" opacity="0">3</text><text id="{P}n4" x="1762" y="112" opacity="0">4</text><text id="{P}n5" x="1762" y="112" opacity="0">5</text><text id="{P}n6" x="1762" y="112" opacity="0">6</text><text id="{P}n7" x="1762" y="112" opacity="0">7</text>
+    </g>
+  </g>
+</g>

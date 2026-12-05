@@ -1,0 +1,137 @@
+<!-- 共享底图：一部不可信的手机。{P} 由 build.py 替换为场景前缀；所有场景用同一套几何。
+     左：App 的来路（官方应用商店 / 侧载 · 仿冒站）→ 中：手机（你的 App + 助记词；同机其他 App、输入法、无障碍）
+     → 中右：助记词会出现的 6 个暴露点 → 右：服务端（网关、证明校验、分级放行）。
+     6 个暴露点（计数）：1 屏幕与截图 · 2 无障碍读屏 · 3 剪贴板 · 4 输入法 · 5 磁盘与备份 · 6 日志与上报。
+     防线（默认隐藏，按场景顺序装上）：eb1 → eb2–4 → eb5–6 → w-chan → w-att → w-link → w-ver。 -->
+<g id="{P}map">
+  <!-- 连线 -->
+  <g id="{P}links" fill="none" stroke-linecap="round">
+    <path id="{P}l-store" pathLength="1" d="M360 360 L466 360" stroke="#58C4DD" stroke-width="4" />
+    <path id="{P}l-side" pathLength="1" d="M360 700 L466 700" stroke="#FF9F43" stroke-width="4" stroke-dasharray="12 9" />
+    <path id="{P}l-link" pathLength="1" d="M852 206 L1326 206" stroke="#58C4DD" stroke-width="4" />
+    <g id="{P}fan" stroke="#F0B90B" stroke-width="2" opacity=".45">
+      <path d="M822 440 C 862 440, 862 305, 900 305" /><path d="M822 440 C 862 440, 862 420, 900 420" /><path d="M822 440 C 862 440, 862 535, 900 535" />
+      <path d="M822 440 C 862 440, 862 650, 900 650" /><path d="M822 440 C 862 440, 862 765, 900 765" /><path d="M822 440 C 862 440, 862 880, 900 880" />
+    </g>
+  </g>
+  <g id="{P}heads">
+    <path d="M470 360 l-16 -9 v18 z" fill="#58C4DD" />
+    <path d="M470 700 l-16 -9 v18 z" fill="#FF9F43" />
+    <path d="M1330 206 l-16 -9 v18 z" fill="#58C4DD" />
+  </g>
+  <text id="{P}t-link" x="1090" y="190" font-size="26" fill="#58C4DD" text-anchor="middle">TLS + 证明</text>
+
+  <!-- App 的来路 -->
+  <g id="{P}z-chan">
+    <text x="220" y="250" font-size="28" fill="#8a8f99" text-anchor="middle">App 的来路</text>
+    <g id="{P}store">
+      <rect id="{P}r-store" x="80" y="290" width="280" height="140" rx="20" fill="#111a22" stroke="#58C4DD" stroke-width="3" />
+      <text x="220" y="352" font-size="30" fill="#58C4DD" text-anchor="middle" font-weight="700">官方应用商店</text>
+      <text x="220" y="398" font-size="26" fill="#8a8f99" text-anchor="middle">官方签名</text>
+    </g>
+    <g id="{P}side">
+      <rect id="{P}r-side" x="80" y="630" width="280" height="140" rx="20" fill="#1a1610" stroke="#FF9F43" stroke-width="3" stroke-dasharray="12 9" />
+      <text x="220" y="692" font-size="30" fill="#FF9F43" text-anchor="middle" font-weight="700">侧载 · 仿冒站</text>
+      <text x="220" y="738" font-size="26" fill="#8a8f99" text-anchor="middle">重打包的安装包</text>
+    </g>
+  </g>
+
+  <!-- 手机 -->
+  <g id="{P}z-phone">
+    <rect id="{P}r-phone" x="470" y="190" width="380" height="780" rx="46" fill="#12151c" stroke="#58C4DD" stroke-width="4" />
+    <text x="660" y="238" font-size="26" fill="#8a8f99" text-anchor="middle">手机 · 低信任</text>
+  </g>
+  <g id="{P}app">
+    <rect id="{P}r-app" x="498" y="260" width="324" height="360" rx="18" fill="#0f1117" stroke="#58C4DD" stroke-width="3" />
+    <text id="{P}t-app" x="522" y="304" font-size="30" fill="#58C4DD" font-weight="700">你的 App</text>
+    <g id="{P}seed">
+      <g class="{P}sd"><rect x="516" y="326" width="90" height="40" rx="8" fill="#1a1708" stroke="#F0B90B" stroke-width="2" /><line x1="532" y1="346" x2="590" y2="346" stroke="#F0B90B" stroke-width="4" opacity=".6" /></g>
+      <g class="{P}sd"><rect x="616" y="326" width="90" height="40" rx="8" fill="#1a1708" stroke="#F0B90B" stroke-width="2" /><line x1="632" y1="346" x2="680" y2="346" stroke="#F0B90B" stroke-width="4" opacity=".6" /></g>
+      <g class="{P}sd"><rect x="716" y="326" width="90" height="40" rx="8" fill="#1a1708" stroke="#F0B90B" stroke-width="2" /><line x1="732" y1="346" x2="786" y2="346" stroke="#F0B90B" stroke-width="4" opacity=".6" /></g>
+      <g class="{P}sd"><rect x="516" y="378" width="90" height="40" rx="8" fill="#1a1708" stroke="#F0B90B" stroke-width="2" /><line x1="532" y1="398" x2="584" y2="398" stroke="#F0B90B" stroke-width="4" opacity=".6" /></g>
+      <g class="{P}sd"><rect x="616" y="378" width="90" height="40" rx="8" fill="#1a1708" stroke="#F0B90B" stroke-width="2" /><line x1="632" y1="398" x2="690" y2="398" stroke="#F0B90B" stroke-width="4" opacity=".6" /></g>
+      <g class="{P}sd"><rect x="716" y="378" width="90" height="40" rx="8" fill="#1a1708" stroke="#F0B90B" stroke-width="2" /><line x1="732" y1="398" x2="778" y2="398" stroke="#F0B90B" stroke-width="4" opacity=".6" /></g>
+      <g class="{P}sd"><rect x="516" y="430" width="90" height="40" rx="8" fill="#1a1708" stroke="#F0B90B" stroke-width="2" /><line x1="532" y1="450" x2="588" y2="450" stroke="#F0B90B" stroke-width="4" opacity=".6" /></g>
+      <g class="{P}sd"><rect x="616" y="430" width="90" height="40" rx="8" fill="#1a1708" stroke="#F0B90B" stroke-width="2" /><line x1="632" y1="450" x2="676" y2="450" stroke="#F0B90B" stroke-width="4" opacity=".6" /></g>
+      <g class="{P}sd"><rect x="716" y="430" width="90" height="40" rx="8" fill="#1a1708" stroke="#F0B90B" stroke-width="2" /><line x1="732" y1="450" x2="788" y2="450" stroke="#F0B90B" stroke-width="4" opacity=".6" /></g>
+      <g class="{P}sd"><rect x="516" y="482" width="90" height="40" rx="8" fill="#1a1708" stroke="#F0B90B" stroke-width="2" /><line x1="532" y1="502" x2="582" y2="502" stroke="#F0B90B" stroke-width="4" opacity=".6" /></g>
+      <g class="{P}sd"><rect x="616" y="482" width="90" height="40" rx="8" fill="#1a1708" stroke="#F0B90B" stroke-width="2" /><line x1="632" y1="502" x2="686" y2="502" stroke="#F0B90B" stroke-width="4" opacity=".6" /></g>
+      <g class="{P}sd"><rect x="716" y="482" width="90" height="40" rx="8" fill="#1a1708" stroke="#F0B90B" stroke-width="2" /><line x1="732" y1="502" x2="780" y2="502" stroke="#F0B90B" stroke-width="4" opacity=".6" /></g>
+    </g>
+    <text id="{P}t-seed" x="660" y="574" font-size="28" fill="#F0B90B" text-anchor="middle">助记词</text>
+    <rect id="{P}r-app-red" x="498" y="260" width="324" height="360" rx="18" fill="#FC6255" opacity="0" />
+  </g>
+  <g id="{P}nb">
+    <rect id="{P}r-nb" x="498" y="650" width="324" height="290" rx="18" fill="#1a1610" stroke="#FF9F43" stroke-width="3" stroke-dasharray="12 9" />
+    <text x="660" y="690" font-size="26" fill="#FF9F43" text-anchor="middle">同机 · 不归你管</text>
+    <g font-size="28" fill="#e8e6df" text-anchor="middle">
+      <g id="{P}nb1"><rect id="{P}nbr1" x="522" y="712" width="276" height="54" rx="27" fill="#0f1117" stroke="#8a8f99" stroke-width="2" /><text x="660" y="749">其他 App</text></g>
+      <g id="{P}nb2"><rect id="{P}nbr2" x="522" y="776" width="276" height="54" rx="27" fill="#0f1117" stroke="#8a8f99" stroke-width="2" /><text x="660" y="813">第三方输入法</text></g>
+      <g id="{P}nb3"><rect id="{P}nbr3" x="522" y="840" width="276" height="54" rx="27" fill="#0f1117" stroke="#8a8f99" stroke-width="2" /><text x="660" y="877">无障碍服务</text></g>
+    </g>
+  </g>
+
+  <!-- 6 个暴露点 -->
+  <g id="{P}slots">
+    <text x="1075" y="244" font-size="26" fill="#8a8f99" text-anchor="middle">助记词会出现在</text>
+    <g id="{P}s1"><rect class="{P}slot" x="900" y="255" width="350" height="100" rx="14" fill="#0f1117" stroke="#6b6f7a" stroke-width="2" /><rect id="{P}er1" x="900" y="255" width="350" height="100" rx="14" fill="#FC6255" opacity="0" /><text x="926" y="299" font-size="28" fill="#e8e6df">屏幕与截图</text></g>
+    <g id="{P}s2"><rect class="{P}slot" x="900" y="370" width="350" height="100" rx="14" fill="#0f1117" stroke="#6b6f7a" stroke-width="2" /><rect id="{P}er2" x="900" y="370" width="350" height="100" rx="14" fill="#FC6255" opacity="0" /><text x="926" y="414" font-size="28" fill="#e8e6df">无障碍读屏</text></g>
+    <g id="{P}s3"><rect class="{P}slot" x="900" y="485" width="350" height="100" rx="14" fill="#0f1117" stroke="#6b6f7a" stroke-width="2" /><rect id="{P}er3" x="900" y="485" width="350" height="100" rx="14" fill="#FC6255" opacity="0" /><text x="926" y="529" font-size="28" fill="#e8e6df">剪贴板</text></g>
+    <g id="{P}s4"><rect class="{P}slot" x="900" y="600" width="350" height="100" rx="14" fill="#0f1117" stroke="#6b6f7a" stroke-width="2" /><rect id="{P}er4" x="900" y="600" width="350" height="100" rx="14" fill="#FC6255" opacity="0" /><text x="926" y="644" font-size="28" fill="#e8e6df">输入法</text></g>
+    <g id="{P}s5"><rect class="{P}slot" x="900" y="715" width="350" height="100" rx="14" fill="#0f1117" stroke="#6b6f7a" stroke-width="2" /><rect id="{P}er5" x="900" y="715" width="350" height="100" rx="14" fill="#FC6255" opacity="0" /><text x="926" y="759" font-size="28" fill="#e8e6df">磁盘与备份</text></g>
+    <g id="{P}s6"><rect class="{P}slot" x="900" y="830" width="350" height="100" rx="14" fill="#0f1117" stroke="#6b6f7a" stroke-width="2" /><rect id="{P}er6" x="900" y="830" width="350" height="100" rx="14" fill="#FC6255" opacity="0" /><text x="926" y="874" font-size="28" fill="#e8e6df">日志与上报</text></g>
+    <g font-size="26" font-weight="700">
+      <text id="{P}eb1" x="926" y="338" fill="#83C167" opacity="0">防截屏 · 遮挡</text>
+      <text id="{P}eb2" x="926" y="453" fill="#FF9F43" opacity="0">敏感视图 · 服务端知情</text>
+      <text id="{P}eb3" x="926" y="568" fill="#83C167" opacity="0">少复制 · 短过期</text>
+      <text id="{P}eb4" x="926" y="683" fill="#83C167" opacity="0">自带输入组件</text>
+      <text id="{P}eb5" x="926" y="798" fill="#83C167" opacity="0">钥匙串 / Keystore</text>
+      <text id="{P}eb6" x="926" y="913" fill="#83C167" opacity="0">脱敏 · CI 扫描</text>
+    </g>
+  </g>
+
+  <!-- 服务端 -->
+  <g id="{P}srv">
+    <rect id="{P}r-srv" x="1330" y="190" width="530" height="760" rx="24" fill="#111a22" stroke="#58C4DD" stroke-width="4" />
+    <text x="1360" y="244" font-size="30" fill="#58C4DD" font-weight="700">服务端 · 高信任</text>
+    <rect x="1360" y="270" width="220" height="80" rx="14" fill="#0f1117" stroke="#58C4DD" stroke-width="3" />
+    <text x="1470" y="320" font-size="28" fill="#e8e6df" text-anchor="middle">API 网关</text>
+    <path d="M1582 310 L1606 310" stroke="#58C4DD" stroke-width="3" />
+    <rect id="{P}r-att" x="1610" y="270" width="220" height="80" rx="14" fill="#0f1117" stroke="#58C4DD" stroke-width="3" />
+    <text x="1720" y="320" font-size="28" fill="#e8e6df" text-anchor="middle">证明校验</text>
+    <text x="1360" y="408" font-size="28" fill="#e8e6df" font-weight="700">分级放行</text>
+    <g id="{P}tiers" font-size="28" font-weight="700">
+      <g id="{P}t1"><rect id="{P}tr1" x="1360" y="430" width="470" height="76" rx="14" fill="#0f1117" stroke="#83C167" stroke-width="3" /><text x="1390" y="479" fill="#83C167">放行</text></g>
+      <g id="{P}t2"><rect id="{P}tr2" x="1360" y="522" width="470" height="76" rx="14" fill="#0f1117" stroke="#FF9F43" stroke-width="3" /><text x="1390" y="571" fill="#FF9F43">限额 + 二次验证</text></g>
+      <g id="{P}t3"><rect id="{P}tr3" x="1360" y="614" width="470" height="76" rx="14" fill="#0f1117" stroke="#FF9F43" stroke-width="3" /><text x="1390" y="663" fill="#FF9F43">只读</text></g>
+      <g id="{P}t4"><rect id="{P}tr4" x="1360" y="706" width="470" height="76" rx="14" fill="#0f1117" stroke="#FF9F43" stroke-width="3" /><text x="1390" y="755" fill="#FF9F43">强制升级</text></g>
+      <g id="{P}t5"><rect id="{P}tr5" x="1360" y="798" width="470" height="76" rx="14" fill="#0f1117" stroke="#FC6255" stroke-width="3" /><text x="1390" y="847" fill="#FC6255">拒绝</text></g>
+    </g>
+  </g>
+
+  <!-- 防线（场景按顺序装上） -->
+  <g id="{P}walls">
+    <g id="{P}w-chan" opacity="0">
+      <rect x="408" y="668" width="10" height="64" rx="4" fill="#83C167" />
+      <text x="220" y="812" font-size="26" fill="#83C167" text-anchor="middle" font-weight="700">只列官方商店链接</text>
+    </g>
+    <g id="{P}w-att" opacity="0">
+      <rect x="1602" y="262" width="236" height="96" rx="18" fill="none" stroke="#83C167" stroke-width="4" />
+    </g>
+    <g id="{P}w-link" opacity="0">
+      <rect x="1280" y="182" width="10" height="48" rx="4" fill="#83C167" />
+    </g>
+    <g id="{P}w-ver" opacity="0">
+      <text x="1595" y="922" font-size="26" fill="#83C167" text-anchor="middle" font-weight="700">最低版本表 ✓</text>
+    </g>
+  </g>
+
+  <!-- 计数器 -->
+  <g id="{P}cnt" opacity="0">
+    <text x="1736" y="110" font-size="34" fill="#FC6255" text-anchor="end" font-weight="800">暴露点：</text>
+    <text x="1840" y="110" font-size="34" fill="#FC6255" text-anchor="end" font-weight="800">/ 6</text>
+    <g font-size="40" fill="#FC6255" font-weight="800" text-anchor="middle">
+      <text id="{P}c0" x="1760" y="112">0</text><text id="{P}c1" x="1760" y="112" opacity="0">1</text><text id="{P}c2" x="1760" y="112" opacity="0">2</text><text id="{P}c3" x="1760" y="112" opacity="0">3</text><text id="{P}c4" x="1760" y="112" opacity="0">4</text><text id="{P}c5" x="1760" y="112" opacity="0">5</text><text id="{P}c6" x="1760" y="112" opacity="0">6</text>
+    </g>
+  </g>
+</g>

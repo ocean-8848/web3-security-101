@@ -1,0 +1,122 @@
+        <!-- L0 同一条规矩；银行没有 nonce -->
+        <g id="{P}who">
+          <text id="{P}rule" class="h" x="960" y="1020" font-size="32" fill="#e8e6df" text-anchor="middle">同一条规矩：<tspan fill="#F0B90B">一单一付</tspan> · <tspan fill="#FF9F43">未决保冻结</tspan></text>
+          <g id="{P}nob" class="h" font-size="28"><rect x="1460" y="760" width="400" height="66" rx="12" fill="#1d1214" stroke="#FC6255" stroke-width="2" /><text x="1660" y="802" fill="#FC6255" text-anchor="middle">无全局 nonce · 无冲突保护</text></g>
+        </g>
+        <!-- L1 付款义务 vs 发送尝试 -->
+        <g id="{P}ob">
+          <g id="{P}obl" class="h"><rect x="660" y="230" width="600" height="120" rx="16" fill="#1a1708" stroke="#F0B90B" stroke-width="4" /><text x="960" y="285" font-size="32" fill="#F0B90B" text-anchor="middle" font-weight="700">一条付款义务</text><text x="960" y="330" font-size="28" fill="#e8e6df" text-anchor="middle">一份独占的预留</text></g>
+          <g fill="none" stroke="#8a8f99" stroke-width="3"><path class="{P}obr dr" pathLength="1" d="M860 354 L560 440" /><path class="{P}obr dr" pathLength="1" d="M1060 354 L1360 440" /></g>
+          <g class="{P}att h"><rect x="300" y="444" width="520" height="150" rx="14" fill="#14161c" stroke="#58C4DD" stroke-width="3" /><text x="560" y="500" font-size="30" fill="#58C4DD" text-anchor="middle" font-weight="700">尝试 A1 · A 行</text><text x="560" y="550" font-size="28" fill="#8a8f99" text-anchor="middle">报文摘要 · 银行受理编号</text></g>
+          <g class="{P}att h"><rect x="1100" y="444" width="520" height="150" rx="14" fill="#14161c" stroke="#58C4DD" stroke-width="3" /><text x="1360" y="500" font-size="30" fill="#58C4DD" text-anchor="middle" font-weight="700">尝试 B1 · B 行</text><text x="1360" y="550" font-size="28" fill="#8a8f99" text-anchor="middle">报文摘要 · 银行受理编号</text></g>
+          <text id="{P}obn" class="h" x="960" y="700" font-size="34" fill="#e8e6df" text-anchor="middle">换银行、换参考号 → <tspan fill="#FC6255">不产生第二份付款权</tspan></text>
+        </g>
+        <!-- L2 先落库，再外送 -->
+        <g id="{P}tx">
+          <g id="{P}txb" class="h"><rect x="160" y="230" width="1000" height="560" rx="20" fill="none" stroke="#F0B90B" stroke-width="4" stroke-dasharray="14 10" /><text x="200" y="285" font-size="30" fill="#F0B90B" font-weight="700">数据库事务</text></g>
+          <g font-size="32">
+            <g class="{P}ts h"><rect x="220" y="320" width="880" height="90" rx="12" fill="#14161c" stroke="#e8e6df" stroke-width="3" /><text x="260" y="378" fill="#e8e6df">① 锁住这条付款（行锁）</text></g>
+            <g class="{P}ts h"><rect x="220" y="440" width="880" height="90" rx="12" fill="#14161c" stroke="#FC6255" stroke-width="3" /><text x="260" y="498" fill="#e8e6df">② 检查<tspan fill="#FC6255">止付标记</tspan></text></g>
+            <g class="{P}ts h"><rect x="220" y="560" width="880" height="90" rx="12" fill="#14161c" stroke="#58C4DD" stroke-width="3" /><text x="260" y="618" fill="#e8e6df">③ 写入<tspan fill="#58C4DD">“发送意图”</tspan></text></g>
+            <g class="{P}ts h"><rect x="220" y="680" width="880" height="80" rx="12" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="260" y="733" fill="#83C167">④ 提交成功</text></g>
+          </g>
+          <path id="{P}ta" class="dr" pathLength="1" d="M1164 720 H1400" stroke="#83C167" stroke-width="4" fill="none" />
+          <g id="{P}bk" class="h"><rect x="1410" y="650" width="340" height="140" rx="16" fill="#14161c" stroke="#8a8f99" stroke-width="4" /><text x="1580" y="715" font-size="32" fill="#e8e6df" text-anchor="middle" font-weight="700">⑤ 才调银行</text><text x="1580" y="760" font-size="28" fill="#8a8f99" text-anchor="middle">接口</text></g>
+        </g>
+        <!-- L3 谁先提交 -->
+        <g id="{P}race">
+          <g id="{P}ra" class="h"><rect x="160" y="250" width="1600" height="160" rx="16" fill="#14161c" stroke="#83C167" stroke-width="3" /><text x="200" y="320" font-size="32" fill="#83C167" font-weight="700">止付先提交</text><text x="200" y="375" font-size="30" fill="#e8e6df">→ 不外送，零调用银行</text></g>
+          <g id="{P}rb" class="h"><rect x="160" y="450" width="1600" height="220" rx="16" fill="#14161c" stroke="#FF9F43" stroke-width="3" /><text x="200" y="520" font-size="32" fill="#FF9F43" font-weight="700">发送意图先提交</text><text x="200" y="575" font-size="30" fill="#e8e6df">→ 当作“可能已经到了银行”</text><text x="200" y="630" font-size="30" fill="#e8e6df">→ 后到的止付：只能向银行<tspan fill="#FF9F43">申请截停</tspan>，<tspan fill="#FC6255">不能直接释放预留</tspan></text></g>
+          <text id="{P}crash" class="h" x="960" y="760" font-size="30" fill="#8a8f99" text-anchor="middle">崩溃恢复时：凡有发送意图，都视为“可能已外送”</text>
+        </g>
+        <!-- L4 三条边界 -->
+        <g id="{P}bd" font-size="30">
+          <g class="{P}bb h"><rect x="160" y="250" width="1600" height="140" rx="16" fill="#14161c" stroke="#FF9F43" stroke-width="3" /><text x="200" y="312" fill="#FF9F43" font-weight="700">没有银行参考号</text><text x="200" y="362" fill="#e8e6df">≠ 报文没发出：参考号常常异步返回，或者响应在超时里丢了</text></g>
+          <g class="{P}bb h"><rect x="160" y="420" width="1600" height="140" rx="16" fill="#14161c" stroke="#58C4DD" stroke-width="3" /><text x="200" y="482" fill="#58C4DD" font-weight="700">开户行已扣账、收款行未确认</text><text x="200" y="532" fill="#e8e6df">= 在途：<tspan fill="#FC6255">既不结案，也不重付</tspan>；退票时凭独立的银行流水处理</text></g>
+          <g class="{P}bb h"><rect x="160" y="590" width="1600" height="140" rx="16" fill="#14161c" stroke="#83C167" stroke-width="3" /><text x="200" y="652" fill="#83C167" font-weight="700">确定没外送</text><text x="200" y="702" fill="#e8e6df">也要先写<tspan fill="#83C167">持久的终止墓碑</tspan>，队列、重试、人工入口都认它，再释放</text></g>
+        </g>
+        <g font-size="28" font-weight="700" text-anchor="middle"><g class="{P}bt h"><rect x="1570" y="270" width="160" height="52" rx="26" fill="none" stroke="#FF9F43" stroke-width="3" /><text x="1650" y="307" fill="#FF9F43">未决</text></g><g class="{P}bt h"><rect x="1570" y="440" width="160" height="52" rx="26" fill="none" stroke="#58C4DD" stroke-width="3" /><text x="1650" y="477" fill="#58C4DD">在途</text></g><g class="{P}bt h"><rect x="1570" y="610" width="160" height="52" rx="26" fill="none" stroke="#83C167" stroke-width="3" /><text x="1650" y="647" fill="#83C167">墓碑</text></g></g>
+        <!-- L5–L6 六步跨行切换 -->
+        <g id="{P}six">
+          <g id="{P}bA" class="h"><rect x="140" y="250" width="260" height="120" rx="14" fill="#14161c" stroke="#8a8f99" stroke-width="3" /><text x="270" y="305" font-size="30" fill="#e8e6df" text-anchor="middle" font-weight="700">A 行</text><text id="{P}a1t" x="270" y="345" font-size="28" fill="#FF9F43" text-anchor="middle">A1 超时</text><text id="{P}a1c" x="270" y="345" font-size="28" fill="#83C167" text-anchor="middle" opacity="0">终局取消 ✓</text></g>
+          <g id="{P}bB" class="h"><rect x="440" y="250" width="260" height="120" rx="14" fill="#14161c" stroke="#8a8f99" stroke-width="3" /><text x="570" y="305" font-size="30" fill="#e8e6df" text-anchor="middle" font-weight="700">B 行</text><text id="{P}b1t" x="570" y="345" font-size="28" fill="#8a8f99" text-anchor="middle">B1 ？</text></g>
+          <g id="{P}lock" class="h"><rect x="250" y="470" width="340" height="150" rx="16" fill="#1a1708" stroke="#F0B90B" stroke-width="4" /><rect x="285" y="530" width="56" height="46" rx="6" fill="none" stroke="#F0B90B" stroke-width="5" /><path d="M296 530 V514 a17 17 0 0 1 34 0 V530" fill="none" stroke="#F0B90B" stroke-width="5" /><text x="460" y="540" font-size="30" fill="#F0B90B" text-anchor="middle" font-weight="700">原预留</text><text x="460" y="585" font-size="28" fill="#e8e6df" text-anchor="middle">一直锁住</text></g>
+          <g id="{P}fence" class="h"><path d="M140 420 H400" stroke="#FC6255" stroke-width="5" stroke-dasharray="12 8" /><text x="270" y="450" font-size="26" fill="#FC6255" text-anchor="middle">旧发送端：网络 · 密钥 ✕</text></g>
+          <g font-size="30">
+            <g class="{P}s6 h"><text x="780" y="290" fill="#FF9F43" font-weight="800">1</text><text x="830" y="290" fill="#e8e6df">保留未决，继续锁住资金</text></g>
+            <g class="{P}s6 h"><text x="780" y="390" fill="#FF9F43" font-weight="800">2</text><text x="830" y="390" fill="#e8e6df">独立查询状态，并申请撤销</text></g>
+            <g class="{P}s6 h"><text x="780" y="490" fill="#FF9F43" font-weight="800">3</text><text x="830" y="490" fill="#e8e6df">拿到<tspan fill="#83C167">合同级的终局取消</tspan>，核对流水</text></g>
+            <g class="{P}s6 h"><text x="780" y="590" fill="#FF9F43" font-weight="800">4</text><text x="830" y="590" fill="#e8e6df">封堵旧发送端的网络出口和密钥</text></g>
+            <g class="{P}s6 h"><text x="780" y="690" fill="#FF9F43" font-weight="800">5</text><text x="830" y="690" fill="#e8e6df">在原预留上，原子地终结 A1，只建一条 B1</text></g>
+            <g class="{P}s6 h"><text x="780" y="790" fill="#FF9F43" font-weight="800">6</text><text x="830" y="790" fill="#e8e6df">重验风控、收款人，B 行头寸与限额</text></g>
+          </g>
+          <text id="{P}fen" class="h" x="830" y="636" font-size="26" fill="#8a8f99">银行不认平台内部的任期号</text>
+          <text id="{P}rv" class="h" x="830" y="436" font-size="26" fill="#8a8f99">“撤销处理中”时 A1 仍可能付出</text>
+        </g>
+        <!-- L7 禁止自动切行；批文件 -->
+        <g id="{P}ban">
+          <g id="{P}bn1" class="h"><rect x="160" y="250" width="1600" height="200" rx="16" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="200" y="320" font-size="30" fill="#e8e6df">拿不到终局取消，或者封不住旧发送端</text><text x="200" y="390" font-size="34" fill="#FC6255" font-weight="700">→ 禁止自动切行 · 保持未决 · 人工升级</text></g>
+          <g id="{P}bf" class="h"><rect x="160" y="520" width="560" height="330" rx="14" fill="#14161c" stroke="#8a8f99" stroke-width="3" /><text x="200" y="575" font-size="30" fill="#8a8f99">部分失败的批量文件</text>
+            <g font-size="28"><text x="200" y="635" fill="#83C167">第 1 行 ✓ 成功</text><text x="200" y="690" fill="#83C167">第 2 行 ✓ 成功</text><text x="200" y="745" fill="#FF9F43">第 3 行 ？ 可能仍在排队</text><text x="200" y="800" fill="#FF9F43">第 4 行 ？</text></g></g>
+          <path id="{P}bfa" class="dr" pathLength="1" d="M724 720 H900" stroke="#FC6255" stroke-width="4" fill="none" />
+          <g id="{P}bfx" class="h"><rect x="910" y="660" width="560" height="120" rx="14" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="1190" y="712" font-size="30" fill="#e8e6df" text-anchor="middle">删掉成功行，整批重发</text><text x="1190" y="755" font-size="30" fill="#FC6255" text-anchor="middle" font-weight="700">✕ 禁止</text></g>
+          <text id="{P}bfo" class="h" x="910" y="610" font-size="28" fill="#8a8f99">查不清范围：只停这一批；新付款照常</text>
+        </g>
+//--JS--
+      PIN(); CNT0(1, 1, "eq");
+      // L0 银行通道
+      PULSE("@p-bank", at(0, 0.05), 1.06, 1);
+      FLASH("@b-bank", at(0, 0.05), "#F0B90B", 1);
+      tl.fromTo(S("@l-f"), { strokeDashoffset: 0 }, { strokeDashoffset: -88, duration: 2.5, ease: "none", immediateRender: false }, at(0, 0.05));
+      IN("@rule", at(0, 0.12), 0.4);
+      POP("@nob", at(0, 0.6), 0.4);
+      // L1 一条义务，多条尝试
+      MAPDIM(at(1, 0));
+      UP("@obl", at(1, 0.05), 12, 0.4);
+      const OB = Q("%obr");
+      Q("%att").forEach((e, i) => { DRAW(OB[i], at(1, 0.3 + i * 0.12), 0.3); UP(e, at(1, 0.34 + i * 0.12), 10, 0.35); });
+      UP("@obn", at(1, 0.68), 10, 0.4);
+      PULSE("@obl", at(1, 0.82), 1.04, 1);
+      // L2 先落库再外送
+      tl.to(S("@ob"), { opacity: 0, duration: 0.4 }, at(2, 0));
+      IN("@txb", at(2, 0.03), 0.4);
+      Q("%ts").forEach((e, i) => UP(e, at(2, [0.12, 0.3, 0.5, 0.72][i]), 10, 0.35));
+      DRAW("@ta", at(2, 0.82), 0.3);
+      UP("@bk", at(2, 0.86), 10, 0.35);
+      // L3 先后
+      tl.to(S("@tx"), { opacity: 0, duration: 0.4 }, at(3, 0));
+      UP("@ra", at(3, 0.04), 12, 0.4);
+      tl.set(S(["@rb text:nth-of-type(2)", "@rb text:nth-of-type(3)"]), { opacity: 0 }, 0);
+      UP("@rb", at(3, 0.3), 12, 0.4);
+      IN("@rb text:nth-of-type(2)", at(3, 0.42), 0.35);
+      IN("@rb text:nth-of-type(3)", at(3, 0.56), 0.35);
+      IN("@crash", at(3, 0.72), 0.35);
+      // L4 三条边界
+      tl.to(S("@race"), { opacity: 0, duration: 0.4 }, at(4, 0));
+      Q("%bb").forEach((e, i) => UP(e, at(4, [0.04, 0.3, 0.64][i]), 12, 0.4));
+      Q("%bt").forEach((e, i) => POP(e, at(4, [0.2, 0.5, 0.85][i]), 0.4));
+      // L5 六步（一至三）
+      tl.to(S(["@bd", "%bt"]), { opacity: 0, duration: 0.4 }, at(5, 0));
+      UP("@bA", at(5, 0.04), 10, 0.35); UP("@bB", at(5, 0.08), 10, 0.35);
+      PULSE("@a1t", at(5, 0.12), 1.1, 1);
+      const S6 = Q("%s6");
+      UP(S6[0], at(5, 0.3), 10, 0.35); UP("@lock", at(5, 0.32), 10, 0.35);
+      UP(S6[1], at(5, 0.45), 10, 0.35); IN("@rv", at(5, 0.55), 0.3);
+      UP(S6[2], at(5, 0.62), 10, 0.35);
+      tl.to(S("@a1t"), { opacity: 0, duration: 0.3 }, at(5, 0.85)); IN("@a1c", at(5, 0.88), 0.3);
+      // L6 六步（四至六）
+      UP(S6[3], at(6, 0.02), 10, 0.35); IN("@fence", at(6, 0.06), 0.4); IN("@fen", at(6, 0.2), 0.3);
+      UP(S6[4], at(6, 0.4), 10, 0.35);
+      tl.to(S("@a1c"), { fill: "#8a8f99", duration: 0.3 }, at(6, 0.5));
+      tl.to(S("@b1t"), { fill: "#58C4DD", duration: 0.3 }, at(6, 0.55));
+      PULSE("@lock", at(6, 0.55), 1.04, 1);
+      UP(S6[5], at(6, 0.72), 10, 0.35);
+      FLASH("@bB rect", at(6, 0.82), "#83C167", 1);
+      // L7 禁止自动切行；批文件
+      tl.to(S("@six"), { opacity: 0, duration: 0.4 }, at(7, 0));
+      UP("@bn1", at(7, 0.04), 12, 0.4);
+      UP("@bf", at(7, 0.45), 12, 0.4);
+      IN("@bfo", at(7, 0.55), 0.3);
+      DRAW("@bfa", at(7, 0.68), 0.3);
+      UP("@bfx", at(7, 0.72), 10, 0.4);
+      END();

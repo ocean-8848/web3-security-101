@@ -1,0 +1,90 @@
+        <!-- 实验室比方 -->
+        <g id="{P}lab">
+          <g id="{P}box" class="h">
+            <text x="900" y="290" font-size="30" fill="#83C167" text-anchor="middle" font-weight="700">隔离舱（负压手套箱）</text>
+            <rect x="560" y="320" width="680" height="380" rx="26" fill="#111a11" stroke="#83C167" stroke-width="4" />
+            <circle cx="780" cy="640" r="46" fill="#0f1117" stroke="#83C167" stroke-width="3" />
+            <circle cx="1020" cy="640" r="46" fill="#0f1117" stroke="#83C167" stroke-width="3" />
+          </g>
+          <g id="{P}tube" class="h">
+            <rect x="880" y="400" width="40" height="130" rx="18" fill="#1d1214" stroke="#FC6255" stroke-width="3" />
+            <rect x="884" y="470" width="32" height="56" rx="14" fill="#FC6255" fill-opacity=".6" />
+            <text x="900" y="580" font-size="26" fill="#8a8f99" text-anchor="middle">待检样本</text>
+          </g>
+          <g id="{P}sci" class="h">
+            <circle cx="300" cy="470" r="24" fill="none" stroke="#B48EF0" stroke-width="4" /><path d="M260 540 q40 -46 80 0" fill="none" stroke="#B48EF0" stroke-width="4" />
+            <text x="300" y="600" font-size="28" fill="#B48EF0" text-anchor="middle">研究员</text>
+          </g>
+          <g id="{P}hk" class="h">
+            <circle cx="380" cy="400" r="14" fill="none" stroke="#F0B90B" stroke-width="4" /><path d="M394 400 h28 m-8 0 v10 m-9 -10 v7" fill="none" stroke="#F0B90B" stroke-width="4" />
+            <text x="400" y="370" font-size="26" fill="#F0B90B" text-anchor="middle">家门钥匙</text>
+          </g>
+          <text id="{P}hkx" class="h" x="490" y="414" font-size="40" fill="#FC6255" font-weight="800">✕</text>
+          <g id="{P}book" class="h">
+            <rect x="1400" y="360" width="220" height="280" rx="12" fill="#14161c" stroke="#e8e6df" stroke-width="3" />
+            <text x="1510" y="410" font-size="28" fill="#e8e6df" text-anchor="middle" font-weight="700">操作手册</text>
+            <g stroke-width="5" stroke-linecap="round"><line x1="1430" y1="460" x2="1590" y2="460" stroke="#8a8f99" /><line x1="1430" y1="500" x2="1570" y2="500" stroke="#8a8f99" /><line id="{P}bl" x1="1430" y1="540" x2="1590" y2="540" stroke="#8a8f99" /><line x1="1430" y1="580" x2="1550" y2="580" stroke="#8a8f99" /></g>
+          </g>
+          <path id="{P}rw" class="dr" pathLength="1" d="M922 450 C 1100 380, 1280 560, 1426 540" stroke="#FC6255" stroke-width="4" fill="none" />
+          <g font-size="32" text-anchor="middle">
+            <text id="{P}lim1" class="h" x="900" y="972" fill="#83C167">实验室：样本不会自己改写操作手册</text>
+            <text id="{P}lim2" class="h" x="900" y="1030" fill="#FC6255">仓库：规则文件会改写 AI 助手的操作手册</text>
+          </g>
+        </g>
+
+        <!-- 目标句 -->
+        <g id="{P}goal">
+          <text class="{P}gl h" x="960" y="420" font-size="44" fill="#e8e6df" text-anchor="middle" font-weight="800">不可信的 <tspan fill="#FF9F43">代码 · 依赖 · 提示 · 工具</tspan></text>
+          <text class="{P}gl h" x="960" y="500" font-size="44" fill="#e8e6df" text-anchor="middle" font-weight="800">全部关进<tspan fill="#83C167">没有生产凭证</tspan>的沙箱</text>
+          <text class="{P}gl h" x="960" y="620" font-size="36" fill="#e8e6df" text-anchor="middle">一台研发机失陷，也交不出：</text>
+          <text class="{P}gl h" x="960" y="690" font-size="36" text-anchor="middle" font-weight="700"><tspan fill="#58C4DD">生产权限</tspan><tspan fill="#8a8f99"> · </tspan><tspan fill="#F0B90B">用户资产</tspan><tspan fill="#8a8f99"> · </tspan><tspan fill="#58C4DD">核心源码</tspan></text>
+        </g>
+//--JS--
+      ["@z-in", "@in-repo", "@in-pkg", "@in-mcp", "@heads", "@z-dev", "@ide", "@ai", "@drawer", "@out-git", "@out-llm"].forEach((z) => tl.set(S(z), { opacity: 0 }, 0));
+      Q("@links path").forEach((p) => tl.set(p, { strokeDasharray: 1, strokeDashoffset: 1 }, 0));
+      Q("%slot").forEach((s) => tl.set(s.parentNode, { opacity: 0 }, 0));
+
+      // L0 左边的门：三种不可信输入
+      UP("@z-in", at(0, 0.12), 0.5);
+      UP("@in-repo", at(0, 0.4), 0.4);
+      UP("@in-pkg", at(0, 0.55), 0.4);
+      UP("@in-mcp", at(0, 0.75), 0.4);
+
+      // L1 研发机：IDE、AI 助手、钥匙抽屉
+      IN("@z-dev", at(1, 0.0), 0.5);
+      ["@l-repo", "@l-pkg", "@l-mcp"].forEach((l, i) => DRAW(l, at(1, 0.04 + i * 0.03), 0.4));
+      UP("@ide", at(1, 0.08), 0.5);
+      UP("@ai", at(1, 0.18), 0.5);
+      IN("@drawer", at(1, 0.32), 0.4);
+      [1, 2, 3, 4, 5, 6].forEach((i, k) => POP("@ks" + i, at(1, 0.4 + k * 0.09), 0.4));
+
+      // L2 右边两个出口
+      DRAW("@l-git", at(2, 0.1), 0.4);
+      UP("@out-git", at(2, 0.18), 0.5);
+      DRAW("@l-llm", at(2, 0.5), 0.4);
+      UP("@out-llm", at(2, 0.58), 0.5);
+      IN("@heads", at(2, 0.8), 0.4);
+
+      // L3 实验室比方：隔离舱，研究员不带钥匙进舱
+      DIM("@map", at(3, 0), 0.06, 0.5);
+      UP("@box", at(3, 0.1), 0.6);
+      POP("@tube", at(3, 0.3), 0.45);
+      UP("@sci", at(3, 0.6), 0.5);
+      IN("@hk", at(3, 0.7), 0.4);
+      POP("@hkx", at(3, 0.85), 0.4);
+
+      // L4 比方的局限：样本不会改写手册；规则文件会
+      UP("@book", at(4, 0.05), 0.5);
+      IN("@lim1", at(4, 0.2), 0.4);
+      DRAW("@rw", at(4, 0.5), 0.6);
+      STROKE("@bl", at(4, 0.62), "#FC6255", 0.3);
+      PULSE("@book", at(4, 0.66), 1.04, 1);
+      IN("@lim2", at(4, 0.66), 0.4);
+
+      // L5 目标
+      OUT("@lab", at(5, 0), 0.4);
+      tl.to(S("@map"), { opacity: 0.03, duration: 0.4 }, at(5, 0));
+      Q("%gl").forEach((g, i) => BLUR(g, at(5, [0.05, 0.25, 0.55, 0.68][i]), 0.6));
+      PULSE(Q("%gl").slice(0, 2), at(5, 0.42), 1.04, 1);
+      tl.fromTo(Q("%gl")[3].querySelectorAll("tspan"), { opacity: 0.35 }, { opacity: 1, duration: 0.4, stagger: 0.25, immediateRender: false }, at(5, 0.8));
+      END();

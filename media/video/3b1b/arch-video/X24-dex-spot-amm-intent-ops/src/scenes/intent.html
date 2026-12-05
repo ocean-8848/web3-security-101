@@ -1,0 +1,108 @@
+        <!-- L0 意图卡 -->
+        <g id="{P}ic">
+          <g id="{P}card" class="h">
+            <rect x="200" y="250" width="700" height="460" rx="22" fill="#1a1708" stroke="#F0B90B" stroke-width="4" />
+            <text x="550" y="320" font-size="36" fill="#F0B90B" text-anchor="middle" font-weight="800">用户签的意图（示例）</text>
+            <line x1="240" y1="350" x2="860" y2="350" stroke="#F0B90B" stroke-opacity=".4" stroke-width="2" />
+          </g>
+          <g font-size="32" fill="#e8e6df">
+            <text class="{P}if h" x="250" y="420">卖出：<tspan fill="#F0B90B" font-weight="800">1000 A</tspan></text>
+            <text class="{P}if h" x="250" y="500">至少换到：<tspan fill="#F0B90B" font-weight="800">480 B</tspan></text>
+            <text class="{P}if h" x="250" y="580">截止：<tspan fill="#F0B90B" font-weight="800">这个时间之前</tspan></text>
+          </g>
+          <g id="{P}sgn" class="h"><rect x="250" y="620" width="300" height="60" rx="30" fill="#16131f" stroke="#B48EF0" stroke-width="3" /><text x="400" y="660" font-size="28" fill="#B48EF0" text-anchor="middle">用户签名</text></g>
+          <g id="{P}nop" class="h">
+            <rect x="1060" y="360" width="600" height="110" rx="18" fill="#14161c" stroke="#8a8f99" stroke-width="3" stroke-dasharray="12 8" />
+            <text x="1360" y="428" font-size="32" fill="#8a8f99" text-anchor="middle">路径：不指定 · 交给竞价</text>
+          </g>
+        </g>
+
+        <!-- L1 结算合约自己核对 -->
+        <g id="{P}st">
+          <g id="{P}sb" class="h">
+            <rect x="560" y="240" width="800" height="120" rx="20" fill="#111a22" stroke="#58C4DD" stroke-width="4" />
+            <text x="960" y="315" font-size="36" fill="#58C4DD" text-anchor="middle" font-weight="800">结算合约 · 链上自己核对</text>
+          </g>
+          <g font-size="32">
+            <g class="{P}sc h"><rect x="560" y="390" width="800" height="80" rx="14" fill="#14161c" stroke="#6b6f7a" stroke-width="2" /><text x="600" y="442" fill="#e8e6df">EIP-712 签名</text><text x="1320" y="442" fill="#83C167" text-anchor="end">✓</text></g>
+            <g class="{P}sc h"><rect x="560" y="486" width="800" height="80" rx="14" fill="#14161c" stroke="#6b6f7a" stroke-width="2" /><text x="600" y="538" fill="#e8e6df">订单 nonce</text><text x="1320" y="538" fill="#83C167" text-anchor="end">✓</text></g>
+            <g class="{P}sc h"><rect x="560" y="582" width="800" height="80" rx="14" fill="#14161c" stroke="#6b6f7a" stroke-width="2" /><text x="600" y="634" fill="#e8e6df">过期时间</text><text x="1320" y="634" fill="#83C167" text-anchor="end">✓</text></g>
+            <g class="{P}sc h"><rect x="560" y="678" width="800" height="80" rx="14" fill="#14161c" stroke="#6b6f7a" stroke-width="2" /><text x="600" y="730" fill="#e8e6df">收款人</text><text x="1320" y="730" fill="#83C167" text-anchor="end">✓</text></g>
+          </g>
+          <text id="{P}off" class="h" x="300" y="500" font-size="30" fill="#8a8f99" text-anchor="middle">链下竞价</text>
+          <text id="{P}off2" class="h" x="300" y="550" font-size="30" fill="#8a8f99" text-anchor="middle">再复杂也不算数</text>
+        </g>
+
+        <!-- L2–L4 限价算式 -->
+        <g id="{P}lm">
+          <g id="{P}f" class="h">
+            <rect x="360" y="250" width="1200" height="130" rx="20" fill="#111a11" stroke="#83C167" stroke-width="4" />
+            <text x="960" y="335" font-size="48" fill="#e8e6df" text-anchor="middle" font-weight="800">净到手 <tspan fill="#83C167">≥</tspan> 签名里的限价</text>
+          </g>
+          <line id="{P}nl" class="h" x1="300" y1="600" x2="1620" y2="600" stroke="#6b6f7a" stroke-width="4" />
+          <g id="{P}lim" class="h">
+            <line x1="900" y1="540" x2="900" y2="660" stroke="#83C167" stroke-width="6" />
+            <text x="900" y="700" font-size="30" fill="#83C167" text-anchor="middle" font-weight="700">限价 480 B</text>
+          </g>
+          <g id="{P}m1" class="h">
+            <circle cx="880" cy="600" r="14" fill="#FC6255" />
+            <text x="640" y="520" font-size="30" fill="#FC6255" text-anchor="middle">480 B − 1 wei</text>
+          </g>
+          <g id="{P}rv" class="h">
+            <rect x="300" y="760" width="760" height="100" rx="16" fill="#1d1214" stroke="#FC6255" stroke-width="4" />
+            <text x="680" y="822" font-size="32" fill="#e8e6df" text-anchor="middle"><tspan fill="#FC6255" font-weight="800">直接回滚</tspan> · 用户资产一分不扣</text>
+          </g>
+          <g id="{P}m2" class="h">
+            <circle cx="1220" cy="600" r="14" fill="#83C167" />
+            <text x="1220" y="520" font-size="30" fill="#83C167" text-anchor="middle">成交 495 B</text>
+          </g>
+          <rect id="{P}sp" x="900" y="588" width="0" height="24" rx="6" fill="#F0B90B" fill-opacity=".8" />
+          <g id="{P}spt" class="h">
+            <rect x="1120" y="760" width="500" height="100" rx="16" fill="#1a1708" stroke="#F0B90B" stroke-width="4" />
+            <text x="1370" y="808" font-size="30" fill="#F0B90B" text-anchor="middle" font-weight="800">盈余 15 B → 归用户</text>
+            <text x="1370" y="846" font-size="26" fill="#8a8f99" text-anchor="middle">或按公开比例分配 · 示例</text>
+          </g>
+        </g>
+//--JS--
+      PIN(); GATES0(6);
+      // L0 下面那条路：意图
+      FLOW("l-wi", at(0, 0.04), "#F0B90B", 2.0);
+      FLASH("@b-in", at(0, 0.1), "#FFE08A", 2);
+      UNFLOW("l-wi", at(0, 0.3));
+      MAPDIM(at(0, 0.3));
+      UP("@card", at(0, 0.34), 14, 0.45);
+      Q("%if").forEach((f, i) => IN(f, at(0, [0.48, 0.62, 0.8][i]), 0.3, { x: -12 }, { x: 0 }));
+      UP("@nop", at(0, 0.4), 12, 0.4);
+      POP("@sgn", at(0, 0.9), 0.35);
+
+      // L1 结算合约链上核对四项
+      OUT("@ic", at(1, 0), 0.35);
+      UP("@sb", at(1, 0.04), 14, 0.45);
+      IN("@off", at(1, 0.1), 0.4);
+      IN("@off2", at(1, 0.2), 0.4);
+      Q("%sc").forEach((c, i) => IN(c, at(1, 0.4 + i * 0.13), 0.3, { x: -12 }, { x: 0 }));
+
+      // L2 第七道闸门：净到手 ≥ 签名限价
+      OUT("@st", at(2, 0), 0.35);
+      MAPON(at(2, 0.02));
+      GATE(7, at(2, 0.08));
+      MAPDIM(at(2, 0.4));
+      UP("@f", at(2, 0.45), 14, 0.45);
+      PULSE("@f", at(2, 0.85), 1.04, 1);
+
+      // L3 少 1 wei → 回滚
+      IN("@nl", at(3, 0.02), 0.4);
+      UP("@lim", at(3, 0.08), 10, 0.4);
+      UP("@m1", at(3, 0.3), 10, 0.4);
+      PULSE("@f", at(3, 0.45), 1.03, 1);
+      UP("@rv", at(3, 0.55), 12, 0.45);
+      PULSE("@m1", at(3, 0.8), 1.2, 1);
+
+      // L4 更好的成交 → 盈余归用户
+      UP("@m2", at(4, 0.05), 10, 0.4);
+      tl.to(S("@sp"), { attr: { width: 320 }, duration: 0.8, ease: "power2.out" }, at(4, 0.18));
+      UP("@spt", at(4, 0.4), 12, 0.45);
+      OUT("@lm", at(4, 0.78), 0.35);
+      MAPON(at(4, 0.8));
+      PULSE("@gb7", at(4, 0.86), 1.3, 1);
+      END();

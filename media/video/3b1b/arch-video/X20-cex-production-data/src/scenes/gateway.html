@@ -1,0 +1,188 @@
+        <!-- L0 直连数据库的路 -->
+        <path id="{P}dp" d="M390 495 C 470 520, 540 540, 640 540" fill="none" stroke="#FC6255" stroke-width="5" stroke-dasharray="10 8" opacity="0" />
+        <circle id="{P}dot" cx="390" cy="495" r="11" fill="#FC6255" opacity="0" />
+        <rect id="{P}wall" x="526" y="505" width="14" height="64" rx="5" fill="#83C167" opacity="0" />
+        <text id="{P}dx" class="h" x="460" y="556" font-size="26" fill="#FC6255" text-anchor="middle" font-weight="800">直连 ✕</text>
+        <text id="{P}k0" class="h" x="960" y="1022" font-size="32" fill="#e8e6df" text-anchor="middle">有权账号从办公网<tspan fill="#FC6255">直连数据库</tspan>：实测必须<tspan fill="#83C167">失败</tspan></text>
+        <!-- L1 网关写审计到证据区 -->
+        <path id="{P}aud" pathLength="1" d="M500 254 V 206 H 1600 V 250" fill="none" stroke="#83C167" stroke-width="4" />
+        <text id="{P}audt" class="h" x="1050" y="196" font-size="26" fill="#83C167" text-anchor="middle">审计由网关写，使用者跳不过</text>
+        <text id="{P}k1" class="h" x="960" y="1022" font-size="32" fill="#e8e6df" text-anchor="middle">唯一读取点：<tspan fill="#83C167">脱敏 · 限额 · 留痕</tspan>都在这一个点上</text>
+
+        <!-- L2–L3 标准链路 -->
+        <g id="{P}chain">
+          <g font-size="30" text-anchor="middle">
+            <g class="{P}c1 h"><rect x="200" y="250" width="400" height="130" rx="16" fill="#16131f" stroke="#B48EF0" stroke-width="4" /><text x="400" y="305" fill="#B48EF0" font-weight="800">提交工单</text><text x="400" y="352" font-size="26" fill="#8a8f99">对象 · 理由 · 期限</text></g>
+            <g class="{P}c1 h"><rect x="760" y="250" width="400" height="130" rx="16" fill="#16131f" stroke="#B48EF0" stroke-width="4" /><text x="960" y="305" fill="#B48EF0" font-weight="800">审批人批准</text><text x="960" y="352" font-size="26" fill="#FF9F43">不能是本人</text></g>
+            <g class="{P}c1 h"><rect x="1320" y="250" width="400" height="130" rx="16" fill="#111a11" stroke="#83C167" stroke-width="4" /><text x="1520" y="305" fill="#83C167" font-weight="800">限时授权</text><text x="1520" y="352" font-size="26" fill="#8a8f99">授权服务发放</text></g>
+            <g class="{P}c2 h"><rect x="120" y="470" width="360" height="130" rx="16" fill="#16131f" stroke="#B48EF0" stroke-width="4" /><text x="300" y="525" fill="#B48EF0" font-weight="800">查询</text><text x="300" y="572" font-size="26" fill="#8a8f99">带上工单号</text></g>
+            <g class="{P}c2 h"><rect id="{P}gwc" x="560" y="470" width="360" height="130" rx="16" fill="#111a11" stroke="#83C167" stroke-width="4" /><text x="740" y="525" fill="#83C167" font-weight="800">数据网关</text><text x="740" y="572" font-size="26" fill="#8a8f99">脱敏 · 限额 · 范围</text></g>
+            <g class="{P}c2 h"><rect x="1000" y="470" width="360" height="130" rx="16" fill="#111a11" stroke="#83C167" stroke-width="4" /><text x="1180" y="525" fill="#83C167" font-weight="800">写进证据区</text><text x="1180" y="572" font-size="26" fill="#8a8f99">谁 · 查谁 · 字段 · 条数</text></g>
+            <g class="{P}c2 h"><rect x="1440" y="470" width="360" height="130" rx="16" fill="#111a22" stroke="#58C4DD" stroke-width="4" /><text x="1620" y="525" fill="#58C4DD" font-weight="800">返回结果</text><text x="1620" y="572" font-size="26" fill="#8a8f99">已脱敏</text></g>
+          </g>
+          <g fill="none" stroke="#8a8f99" stroke-width="4">
+            <path class="{P}a1 h" d="M610 315 h140 m-14 -12 l14 12 l-14 12" />
+            <path class="{P}a1 h" d="M1170 315 h140 m-14 -12 l14 12 l-14 12" />
+            <path class="{P}a1 h" d="M1520 390 V 430 H 300 V 462 m-12 -14 l12 14 l12 -14" />
+            <path class="{P}a2 h" d="M486 535 h66 m-14 -12 l14 12 l-14 12" />
+            <path class="{P}a2 h" d="M926 535 h66 m-14 -12 l14 12 l-14 12" />
+            <path class="{P}a2 h" d="M1366 535 h66 m-14 -12 l14 12 l-14 12" />
+          </g>
+          <g id="{P}exp" class="h">
+            <text x="960" y="700" font-size="32" fill="#e8e6df" text-anchor="middle">授权剩余时间</text>
+            <rect x="460" y="730" width="1000" height="40" rx="20" fill="#14161c" stroke="#6b6f7a" stroke-width="2" />
+          </g>
+          <rect id="{P}expb" x="464" y="734" width="992" height="32" rx="16" fill="#83C167" opacity="0" />
+          <text id="{P}expt" class="h" x="960" y="830" font-size="34" fill="#83C167" text-anchor="middle" font-weight="800">到期 → 自动收回 ✓</text>
+        </g>
+
+        <!-- L4 绑定工单，不绑定人；客服预授权 -->
+        <g id="{P}bind">
+          <g id="{P}per" class="h">
+            <circle cx="330" cy="360" r="30" fill="none" stroke="#B48EF0" stroke-width="5" />
+            <path d="M278 446 q52 -60 104 0" fill="none" stroke="#B48EF0" stroke-width="5" />
+            <text x="330" y="500" font-size="30" fill="#B48EF0" text-anchor="middle">客服</text>
+          </g>
+          <text id="{P}nop" class="h" x="330" y="560" font-size="28" fill="#FC6255" text-anchor="middle" font-weight="800">授权绑定到人 ✕</text>
+          <path id="{P}pt" class="dr" pathLength="1" d="M400 400 H 640" stroke="#8a8f99" stroke-width="4" fill="none" />
+          <g id="{P}tk" class="h">
+            <rect x="650" y="300" width="460" height="200" rx="18" fill="#16131f" stroke="#B48EF0" stroke-width="4" />
+            <text x="880" y="370" font-size="34" fill="#B48EF0" text-anchor="middle" font-weight="800">工单（分配时自动授权）</text>
+            <text x="880" y="430" font-size="28" fill="#8a8f99" text-anchor="middle">只限这张工单的用户</text>
+            <text x="880" y="472" font-size="28" fill="#8a8f99" text-anchor="middle">默认脱敏</text>
+          </g>
+          <path id="{P}ta" class="dr" pathLength="1" d="M1110 360 C 1200 360, 1240 340, 1330 340" stroke="#83C167" stroke-width="4" fill="none" />
+          <path id="{P}tb" class="dr" pathLength="1" d="M1110 450 C 1200 450, 1240 500, 1330 500" stroke="#FC6255" stroke-width="4" fill="none" stroke-dasharray="10 8" />
+          <g id="{P}ua" class="h"><rect x="1340" y="306" width="420" height="70" rx="35" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="1550" y="352" font-size="30" fill="#83C167" text-anchor="middle">工单用户 · 脱敏视图 ✓</text></g>
+          <g id="{P}ub" class="h"><rect x="1340" y="466" width="420" height="70" rx="35" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="1550" y="512" font-size="30" fill="#FC6255" text-anchor="middle">其他用户 → 拒绝 ✕</text></g>
+          <g id="{P}tt" class="h">
+            <line x1="400" y1="720" x2="1520" y2="720" stroke="#6b6f7a" stroke-width="4" />
+            <text x="400" y="680" font-size="28" fill="#B48EF0" text-anchor="middle">分配工单</text>
+            <text x="1520" y="680" font-size="28" fill="#8a8f99" text-anchor="middle">关闭或 24 小时</text>
+          </g>
+          <rect id="{P}ttb" x="400" y="712" width="0" height="16" rx="8" fill="#83C167" />
+          <text id="{P}tte" class="h" x="1520" y="780" font-size="30" fill="#83C167" text-anchor="middle" font-weight="800">授权失效 ✓</text>
+        </g>
+
+        <!-- L5 工程师 JIT；全员只读 = 全员拖库 -->
+        <g id="{P}eng">
+          <g id="{P}jit" class="h">
+            <rect x="160" y="290" width="720" height="300" rx="20" fill="#16131f" stroke="#B48EF0" stroke-width="4" />
+            <text x="520" y="360" font-size="36" fill="#B48EF0" text-anchor="middle" font-weight="800">工程师排障</text>
+            <text x="220" y="430" font-size="30" fill="#e8e6df">· 临时授权，非作者审批</text>
+            <text x="220" y="485" font-size="30" fill="#e8e6df">· 最长 <tspan id="{P}h4" fill="#83C167" font-weight="800">4</tspan> 小时</text>
+            <text x="220" y="540" font-size="30" fill="#e8e6df">· 默认看不到个人信息</text>
+          </g>
+          <g id="{P}ro" class="h">
+            <rect id="{P}ror" x="1040" y="290" width="720" height="130" rx="20" fill="#14161c" stroke="#8a8f99" stroke-width="4" />
+            <text id="{P}rot" x="1400" y="370" font-size="36" fill="#e8e6df" text-anchor="middle" font-weight="800">全员只读账号 ✕</text>
+          </g>
+          <text id="{P}roe" class="h" x="1400" y="520" font-size="40" fill="#FC6255" text-anchor="middle" font-weight="800">= 全员都能拖库</text>
+        </g>
+
+        <!-- L6 Bithumb：员工家用电脑；外包用虚拟桌面 -->
+        <g id="{P}bt">
+          <text id="{P}btd" class="h" x="960" y="240" font-size="32" fill="#8a8f99" text-anchor="middle">2017 年 · Bithumb（公司说明与媒体报道）</text>
+          <g id="{P}off" class="h">
+            <rect x="160" y="300" width="620" height="360" rx="22" fill="none" stroke="#58C4DD" stroke-width="3" stroke-dasharray="12 9" />
+            <text x="470" y="350" font-size="30" fill="#58C4DD" text-anchor="middle">公司内网</text>
+            <text x="470" y="620" font-size="28" fill="#83C167" text-anchor="middle">未被入侵 ✓</text>
+            <rect x="350" y="410" width="240" height="140" rx="16" fill="#111a22" stroke="#58C4DD" stroke-width="4" />
+            <text x="470" y="490" font-size="30" fill="#58C4DD" text-anchor="middle">客户信息库</text>
+          </g>
+          <path id="{P}out" class="dr" pathLength="1" d="M590 480 C 800 480, 900 470, 1120 470" stroke="#FC6255" stroke-width="5" fill="none" />
+          <g id="{P}pc" class="h">
+            <rect x="1130" y="380" width="300" height="190" rx="14" fill="#1d1214" stroke="#FC6255" stroke-width="4" />
+            <path d="M1250 570 v40 M1310 570 v40 M1210 612 h140" stroke="#FC6255" stroke-width="4" fill="none" />
+            <text x="1280" y="490" font-size="30" fill="#FC6255" text-anchor="middle">员工家用电脑</text>
+          </g>
+          <text id="{P}btn" class="h" x="1580" y="470" font-size="36" fill="#FC6255" text-anchor="middle" font-weight="800">被盗</text>
+          <text id="{P}btn2" class="h" x="1580" y="520" font-size="30" fill="#FC6255" text-anchor="middle">3 万余人</text>
+          <g id="{P}vd" class="h">
+            <rect x="360" y="740" width="1200" height="110" rx="18" fill="#111a11" stroke="#83C167" stroke-width="4" />
+            <text x="960" y="808" font-size="32" fill="#83C167" text-anchor="middle">外包客服：<tspan font-weight="800">虚拟桌面</tspan> · 只读 · 限额 · 禁止下载和截屏</text>
+          </g>
+        </g>
+//--JS--
+      PIN(); HUD0(4);
+      // L0 直连数据库：红点出发，被网络策略挡下
+      tl.to(S("@dp"), { opacity: 1, duration: 0.3 }, at(0, 0.3));
+      tl.fromTo(S("@dp"), { strokeDashoffset: 0 }, { strokeDashoffset: -90, duration: 3, ease: "none" }, at(0, 0.3));
+      PULSE("@p-eng", at(0, 0.32), 1.04, 1);
+      tl.set(S("@dot"), { opacity: 1 }, at(0, 0.4));
+      MOVE("@dot", "@dp", at(0, 0.4), 1.2, 0, 0.55);
+      RED("pii", at(0, 0.5));
+      POP("@wall", at(0, 0.68), 0.35);
+      tl.to(S("@dot"), { opacity: 0, scale: 2, transformOrigin: "50% 50%", duration: 0.35 }, at(0, 0.72));
+      CLEAR("pii", at(0, 0.74));
+      IN("@dx", at(0, 0.76), 0.3);
+      CAP("@k0", at(0, 0.8));
+
+      // L1 唯一读取点：数据网关；审计由网关写进证据区
+      OUT(["@dp", "@dx", "@wall"], at(1, 0), 0.3);
+      GW(at(1, 0.05));
+      ["@l-sup", "@l-eng", "@l-svc"].forEach((l, i) => FLOW(l, at(1, 0.2 + i * 0.05), "#83C167", 2.5, 4));
+      PULSE("@gw-b", at(1, 0.35), 1.06, 1);
+      DRAW("@aud", at(1, 0.55), 0.8);
+      IN("@audt", at(1, 0.62), 0.35);
+      FLASH("@b-evd", at(1, 0.8), "#c8f0b0", 2);
+      CAP("@k1", at(1, 0.4));
+
+      // L2 标准链路第一行（底图让位到 0）
+      CAPOFF(at(2, 0));
+      OUT(["@aud", "@audt"], at(2, 0), 0.3);
+      MAPDIM(at(2, 0));
+      const c1 = Q("%c1"), a1 = Q("%a1"), c2 = Q("%c2"), a2 = Q("%a2");
+      UP(c1[0], at(2, 0.05), 14, 0.4);
+      IN(a1[0], at(2, 0.3), 0.3); UP(c1[1], at(2, 0.34), 14, 0.4);
+      FLASH(c1[1].querySelector("rect"), at(2, 0.6), "#FF9F43", 2);
+      IN(a1[1], at(2, 0.72), 0.3); UP(c1[2], at(2, 0.76), 14, 0.4);
+
+      // L3 第二行：查询 → 网关 → 写审计 → 返回；到期收回
+      IN(a1[2], at(3, 0.0), 0.3);
+      UP(c2[0], at(3, 0.04), 14, 0.4);
+      IN(a2[0], at(3, 0.14), 0.25); UP(c2[1], at(3, 0.16), 14, 0.4);
+      PULSE("@gwc", at(3, 0.26), 1.04, 1);
+      IN(a2[1], at(3, 0.34), 0.25); UP(c2[2], at(3, 0.36), 14, 0.4);
+      IN(a2[2], at(3, 0.56), 0.25); UP(c2[3], at(3, 0.58), 14, 0.4);
+      IN("@exp", at(3, 0.7), 0.3);
+      tl.set(S("@expb"), { opacity: 1 }, at(3, 0.7));
+      tl.fromTo(S("@expb"), { attr: { width: 992 } }, { attr: { width: 0 }, duration: 1.4, ease: "none", immediateRender: false }, at(3, 0.72));
+      POP("@expt", at(3, 0.9), 0.35);
+
+      // L4 绑定到工单，不绑定到人；客服预授权
+      OUT("@chain", at(4, 0), 0.35);
+      UP("@per", at(4, 0.04), 14, 0.4);
+      IN("@nop", at(4, 0.1), 0.35);
+      DRAW("@pt", at(4, 0.16), 0.4);
+      UP("@tk", at(4, 0.2), 14, 0.45);
+      DRAW("@ta", at(4, 0.42), 0.4); POP("@ua", at(4, 0.48), 0.35);
+      DRAW("@tb", at(4, 0.55), 0.4); POP("@ub", at(4, 0.6), 0.35);
+      IN("@tt", at(4, 0.68), 0.35);
+      tl.to(S("@ttb"), { attr: { width: 1120 }, duration: 1.6, ease: "none" }, at(4, 0.7));
+      IN("@tte", at(4, 0.9), 0.3);
+
+      // L5 工程师 JIT；全员只读 = 全员拖库
+      OUT("@bind", at(5, 0), 0.35);
+      UP("@jit", at(5, 0.04), 14, 0.45);
+      PULSE("@h4", at(5, 0.18), 1.3, 1);
+      UP("@ro", at(5, 0.45), 14, 0.45);
+      tl.to(S("@ror"), { stroke: "#FC6255", fill: "#1d1214", duration: 0.4 }, at(5, 0.62));
+      tl.to(S("@rot"), { fill: "#FC6255", duration: 0.4 }, at(5, 0.62));
+      UP("@roe", at(5, 0.7), 12, 0.4);
+
+      // L6 Bithumb；外包虚拟桌面
+      OUT("@eng", at(6, 0), 0.35);
+      IN("@btd", at(6, 0.02), 0.4);
+      UP("@off", at(6, 0.06), 14, 0.45);
+      DRAW("@out", at(6, 0.2), 0.6);
+      UP("@pc", at(6, 0.24), 14, 0.45);
+      IN("@btn", at(6, 0.38), 0.35);
+      IN("@btn2", at(6, 0.44), 0.35);
+      UP("@vd", at(6, 0.72), 14, 0.45);
+      PULSE("@roe", at(5, 0.88), 1.06, 1);
+      FLASH("@pc rect", at(6, 0.56), "#ffb3ab", 2);
+      PULSE("@vd", at(6, 0.9), 1.03, 1);
+      tl.to(S("@off"), { opacity: 0.5, duration: 0.4 }, at(6, 0.56));
+      tl.to(S(["@pc", "@out", "@btn", "@btn2"]), { opacity: 0.45, duration: 0.4 }, at(6, 0.86));
+      END();

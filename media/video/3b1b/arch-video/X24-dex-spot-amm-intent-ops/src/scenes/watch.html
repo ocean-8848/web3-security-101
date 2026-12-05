@@ -1,0 +1,85 @@
+        <!-- L0 两样都盯 -->
+        <path id="{P}e1" class="h" pathLength="1" d="M1480 238 H1840 V815 H1480 Z" fill="none" stroke="#FF9F43" stroke-width="4" />
+        <path id="{P}e2" class="h" pathLength="1" d="M364 238 H656 V374 H364 Z" fill="none" stroke="#FF9F43" stroke-width="4" />
+        <text id="{P}k0" class="h" x="960" y="1022" font-size="32" fill="#e8e6df" text-anchor="middle">检测同时盯两样：<tspan fill="#F0B90B">链上的账</tspan> · <tspan fill="#FF9F43">链下的入口</tspan></text>
+
+        <!-- L1–L3 告警规则 -->
+        <g id="{P}rules">
+          <g font-size="30">
+            <g class="{P}r h"><rect x="160" y="230" width="1600" height="110" rx="16" fill="#14161c" stroke="#F0B90B" stroke-width="3" /><text x="200" y="280" fill="#F0B90B" font-weight="700">池子 TVL 骤降</text><text class="{P}rd h" x="200" y="322" fill="#e8e6df" font-size="28">单池 5 分钟净流出 &gt; 10% · 没有对应的正常赎回</text><text class="{P}ra h" x="1720" y="300" fill="#FC6255" text-anchor="end" font-weight="800">P1 → 摘掉该池路由</text></g>
+            <g class="{P}r h"><rect x="160" y="360" width="1600" height="110" rx="16" fill="#14161c" stroke="#F0B90B" stroke-width="3" /><text x="200" y="410" fill="#F0B90B" font-weight="700">价格偏离</text><text class="{P}rd h" x="200" y="452" fill="#e8e6df" font-size="28">即时价与外部基准偏离 &gt; 5% · 持续 3 个区块</text><text class="{P}ra h" x="1720" y="430" fill="#FC6255" text-anchor="end" font-weight="800">P1</text></g>
+            <g class="{P}r h"><rect x="160" y="490" width="1600" height="110" rx="16" fill="#14161c" stroke="#58C4DD" stroke-width="3" /><text x="200" y="540" fill="#58C4DD" font-weight="700">路由异常</text><text class="{P}rd h" x="200" y="582" fill="#e8e6df" font-size="28">主流代币余额 &gt; 0 · 大批 transferFrom 集中转往新地址</text><text class="{P}ra h" x="1720" y="560" fill="#FC6255" text-anchor="end" font-weight="800">P1 → 撤权预案</text></g>
+            <g class="{P}r h"><rect x="160" y="620" width="1600" height="110" rx="16" fill="#14161c" stroke="#8a8f99" stroke-width="3" /><text x="200" y="670" fill="#e8e6df" font-weight="700">Hook 与费率变更</text><text class="{P}rd h" x="200" y="712" fill="#e8e6df" font-size="28">Hook 实现或费率突然变更</text><text class="{P}ra h" x="1720" y="690" fill="#FC6255" text-anchor="end" font-weight="800">P1 → 降级该 Hook</text></g>
+            <g class="{P}r h"><rect x="160" y="750" width="1600" height="110" rx="16" fill="#14161c" stroke="#83C167" stroke-width="3" /><text x="200" y="800" fill="#83C167" font-weight="700">前端 5 分钟哨兵</text><text class="{P}rd h" x="200" y="842" fill="#e8e6df" font-size="28">哈希 · DNS · 证书 · 报价仿真</text><text class="{P}ra h" x="1720" y="820" fill="#FC6255" text-anchor="end" font-weight="800">P1 → 切维护页</text></g>
+          </g>
+          <g id="{P}acc" class="h">
+            <rect x="460" y="890" width="1000" height="76" rx="38" fill="#111a11" stroke="#83C167" stroke-width="3" />
+            <text x="960" y="940" font-size="30" fill="#83C167" text-anchor="middle">验收：回放攻击交易 → 5 分钟内出 P1（示例）</text>
+          </g>
+        </g>
+
+        <!-- L4 KyberSwap Elastic -->
+        <g id="{P}ky">
+          <text id="{P}kyt" class="h" x="960" y="260" font-size="34" fill="#8a8f99" text-anchor="middle">2023 年 11 月 · KyberSwap Elastic</text>
+          <g id="{P}kyn" class="h">
+            <text x="960" y="430" font-size="100" fill="#FC6255" text-anchor="middle" font-weight="800">≈ <tspan id="{P}kv">0</tspan> 万美元</text>
+            <text x="960" y="486" font-size="26" fill="#8a8f99" text-anchor="middle">受影响资产 · 官方口径</text>
+          </g>
+          <g font-size="32" text-anchor="middle">
+            <g class="{P}kc h"><rect x="300" y="580" width="600" height="110" rx="18" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="600" y="646" fill="#FC6255">集中流动性 · 边界舍入缺陷</text></g>
+            <g class="{P}kc h"><rect x="1020" y="580" width="600" height="110" rx="18" fill="#1a1610" stroke="#FF9F43" stroke-width="3" /><text x="1320" y="646" fill="#FF9F43">核心池不能暂停</text></g>
+          </g>
+        </g>
+
+        <!-- L5 能抢时间的只剩三样 -->
+        <g id="{P}lv">
+          <text id="{P}lvt" class="h" x="960" y="300" font-size="36" fill="#e8e6df" text-anchor="middle" font-weight="800">核心一旦失守，能抢时间的只剩</text>
+          <g font-size="34" text-anchor="middle" font-weight="700">
+            <g class="{P}l h"><rect x="200" y="400" width="460" height="130" rx="20" fill="#111a22" stroke="#58C4DD" stroke-width="4" /><text x="430" y="478" fill="#58C4DD">监控</text></g>
+            <g class="{P}l h"><rect x="730" y="400" width="460" height="130" rx="20" fill="#111a11" stroke="#83C167" stroke-width="4" /><text x="960" y="478" fill="#83C167">前端熔断</text></g>
+            <g class="{P}l h"><rect x="1260" y="400" width="460" height="130" rx="20" fill="#1a1708" stroke="#F0B90B" stroke-width="4" /><text x="1490" y="478" fill="#F0B90B">引导 LP 撤资</text></g>
+          </g>
+        </g>
+//--JS--
+      PIN(); GATES0(8);
+      // L0 闸门也会失效；盯链上的账与链下的入口
+      [1, 3, 5, 7].forEach((g, i) => tl.to(S("@gb" + g), { fill: "#FC6255", duration: 0.2, yoyo: true, repeat: 1 }, at(0, 0.1 + i * 0.05)));
+      DRAW("@e1", at(0, 0.45), 0.6);
+      tl.set(S("@e1"), { opacity: 1 }, at(0, 0.45));
+      tl.set(S("@e2"), { opacity: 1 }, at(0, 0.62));
+      DRAW("@e2", at(0, 0.62), 0.6);
+      CAP("@k0", at(0, 0.5));
+
+      // L1 TVL 骤降
+      CAPOFF(at(1, 0));
+      OUT(["@e1", "@e2"], at(1, 0), 0.3);
+      MAPDIM(at(1, 0.02));
+      const R = Q("%r"), RD = Q("%rd"), RA = Q("%ra");
+      const ROW = (i, l, f, g = 0.12) => { UP(R[i], at(l, f), 12, 0.4); IN(RD[i], at(l, f + g), 0.35, { x: -12 }, { x: 0 }); POP(RA[i], at(l, f + 2 * g), 0.35); };
+      ROW(0, 1, 0.08, 0.2);
+      FLASH(R[0].querySelector("rect"), at(1, 0.78), "#FC6255", 2);
+
+      // L2 价格偏离；路由异常
+      ROW(1, 2, 0.04, 0.1);
+      FLASH(R[1].querySelector("rect"), at(2, 0.36), "#FC6255", 2);
+      ROW(2, 2, 0.5, 0.12);
+      FLASH(R[2].querySelector("rect"), at(2, 0.86), "#FC6255", 2);
+
+      // L3 Hook 与费率；前端哨兵；验收 5 分钟
+      ROW(3, 3, 0.04, 0.07);
+      ROW(4, 3, 0.3, 0.08);
+      UP("@acc", at(3, 0.62), 10, 0.4);
+      PULSE("@acc", at(3, 0.85), 1.04, 1);
+
+      // L4 KyberSwap Elastic：不可暂停
+      OUT("@rules", at(4, 0), 0.35);
+      IN("@kyt", at(4, 0.04), 0.4);
+      IN("@kyn", at(4, 0.12), 0.4);
+      NUM("@kv", 5620, at(4, 0.14), 2.0, (v) => Math.round(v).toString());
+      Q("%kc").forEach((k, i) => UP(k, at(4, [0.4, 0.75][i]), 12, 0.4));
+
+      // L5 监控、前端熔断、引导 LP 撤资
+      OUT("@ky", at(5, 0), 0.35);
+      IN("@lvt", at(5, 0.04), 0.4);
+      Q("%l").forEach((l, i) => POP(l, at(5, 0.3 + i * 0.14), 0.4));
+      END();

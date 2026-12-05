@@ -1,0 +1,193 @@
+        <g id="{P}who">
+          <g id="{P}pts" fill="#58C4DD"></g>
+        </g>
+        <text id="{P}c0" class="h" x="960" y="840" font-size="34" fill="#e8e6df" text-anchor="middle">检测失灵最常见的根因：<tspan fill="#FF9F43" font-weight="800">事件数据失真</tspan></text>
+        <g id="{P}k4" font-size="28" text-anchor="middle" font-weight="700">
+          <g class="{P}kk h"><rect x="330" y="900" width="250" height="56" rx="28" fill="none" stroke="#FF9F43" stroke-width="2" /><text x="455" y="938" fill="#FF9F43">重送</text></g>
+          <g class="{P}kk h"><rect x="620" y="900" width="250" height="56" rx="28" fill="none" stroke="#FF9F43" stroke-width="2" /><text x="745" y="938" fill="#FF9F43">多阶段叠加</text></g>
+          <g class="{P}kk h"><rect x="910" y="900" width="250" height="56" rx="28" fill="none" stroke="#FF9F43" stroke-width="2" /><text x="1035" y="938" fill="#FF9F43">迟到</text></g>
+          <g class="{P}kk h"><rect x="1200" y="900" width="250" height="56" rx="28" fill="none" stroke="#FF9F43" stroke-width="2" /><text x="1325" y="938" fill="#FF9F43">断流</text></g>
+        </g>
+
+        <!-- L1–L2 重送与冲突 -->
+        <g id="{P}dup">
+          <text id="{P}dt" class="h" x="200" y="250" font-size="36" fill="#e8e6df" font-weight="800">重送：同一来源 + 同一<tspan fill="#58C4DD">事件编号</tspan>，只处理一次</text>
+          <g id="{P}ev1w"><g id="{P}ev1" class="h">
+            <rect x="200" y="330" width="420" height="150" rx="16" fill="#111a22" stroke="#58C4DD" stroke-width="3" />
+            <text x="230" y="385" font-size="28" fill="#58C4DD" class="mono">event_id: wd-evt-7f3a</text>
+            <text x="230" y="440" font-size="28" fill="#e8e6df">金额 2.0 · 地址 A</text>
+          </g></g>
+          <g id="{P}ev2w"><g id="{P}ev2" class="h">
+            <rect x="200" y="510" width="420" height="150" rx="16" fill="#111a22" stroke="#58C4DD" stroke-width="3" />
+            <text x="230" y="565" font-size="28" fill="#58C4DD" class="mono">event_id: wd-evt-7f3a</text>
+            <text x="230" y="620" font-size="28" fill="#e8e6df">金额 2.0 · 地址 A</text>
+          </g></g>
+          <text id="{P}resend" class="h" x="640" y="600" font-size="28" fill="#FF9F43">重送</text>
+          <g id="{P}gate" class="h">
+            <rect x="820" y="330" width="16" height="330" rx="6" fill="#83C167" />
+            <text x="828" y="700" font-size="28" fill="#83C167" text-anchor="middle" font-weight="700">去重</text>
+          </g>
+          <g id="{P}cnt" class="h">
+            <rect x="1060" y="330" width="420" height="150" rx="16" fill="#14161c" stroke="#8a8f99" stroke-width="3" />
+            <text x="1090" y="390" font-size="30" fill="#8a8f99">规则看到的提币</text>
+            <text id="{P}cn2" x="1450" y="452" font-size="44" fill="#FC6255" text-anchor="end" font-weight="800">2 笔 ✕</text>
+            <text id="{P}cn1" x="1450" y="452" font-size="44" fill="#83C167" text-anchor="end" font-weight="800" opacity="0">1 笔 ✓</text>
+          </g>
+          <g id="{P}ev3w"><g id="{P}ev3" class="h">
+            <rect x="200" y="690" width="420" height="150" rx="16" fill="#1a1610" stroke="#FF9F43" stroke-width="3" />
+            <text x="230" y="745" font-size="28" fill="#58C4DD" class="mono">event_id: wd-evt-7f3a</text>
+            <text x="230" y="800" font-size="28" fill="#e8e6df">金额 <tspan fill="#FC6255" font-weight="800">5.0</tspan> · 地址 A</text>
+          </g></g>
+          <g id="{P}quar" class="h">
+            <rect x="1060" y="690" width="420" height="150" rx="16" fill="#1a1610" stroke="#FF9F43" stroke-width="3" stroke-dasharray="12 8" />
+            <text x="1270" y="755" font-size="32" fill="#FF9F43" text-anchor="middle" font-weight="800">异常队列 · 调查</text>
+            <text x="1270" y="805" font-size="28" fill="#e8e6df" text-anchor="middle"><tspan fill="#FC6255">✕</tspan> 覆盖原事件　<tspan fill="#FC6255">✕</tspan> 悄悄丢掉</text>
+          </g>
+          <path id="{P}qa" class="dr" pathLength="1" d="M625 765 H1052" stroke="#FF9F43" stroke-width="4" fill="none" />
+        </g>
+
+        <!-- L3–L4 三个阶段 -->
+        <g id="{P}stg">
+          <text id="{P}st" class="h" x="200" y="250" font-size="36" fill="#e8e6df" font-weight="800">一笔提币，三个阶段，三条事件</text>
+          <text id="{P}bid" class="h" x="200" y="320" font-size="30" fill="#8a8f99">业务编号 <tspan class="mono" fill="#F0B90B">W-20261127-0042</tspan> · 100 单位</text>
+          <g font-size="30" text-anchor="middle" font-weight="700">
+            <g class="{P}sg h"><rect x="200" y="370" width="440" height="130" rx="18" fill="#111a22" stroke="#58C4DD" stroke-width="3" /><text x="420" y="425" fill="#58C4DD">受理</text><text x="420" y="472" font-size="28" fill="#e8e6df" font-weight="400">100</text></g>
+            <g class="{P}sg h"><rect x="740" y="370" width="440" height="130" rx="18" fill="#111a22" stroke="#58C4DD" stroke-width="3" /><text x="960" y="425" fill="#58C4DD">签名</text><text x="960" y="472" font-size="28" fill="#e8e6df" font-weight="400">100</text></g>
+            <g class="{P}sg h"><rect x="1280" y="370" width="440" height="130" rx="18" fill="#111a22" stroke="#58C4DD" stroke-width="3" /><text x="1500" y="425" fill="#58C4DD">实付</text><text x="1500" y="472" font-size="28" fill="#e8e6df" font-weight="400">100</text></g>
+          </g>
+          <path id="{P}sa1" class="dr" pathLength="1" d="M645 435 H732" stroke="#e8e6df" stroke-width="4" fill="none" />
+          <path id="{P}sa2" class="dr" pathLength="1" d="M1185 435 H1272" stroke="#e8e6df" stroke-width="4" fill="none" />
+          <text id="{P}keep" class="h" x="960" y="570" font-size="30" fill="#83C167" text-anchor="middle">三条都留 ✓ · 每个阶段剩下的拦截机会不同</text>
+          <text id="{P}bad" class="h" x="960" y="680" font-size="44" fill="#e8e6df" text-anchor="middle">100 + 100 + 100 = <tspan fill="#FC6255" font-weight="800">300</tspan>　<tspan fill="#FC6255">✕ 误触发阈值</tspan></text>
+          <path id="{P}strike" class="dr" pathLength="1" d="M560 665 H1360" stroke="#FC6255" stroke-width="5" fill="none" />
+          <text id="{P}good" class="h" x="960" y="790" font-size="44" fill="#e8e6df" text-anchor="middle">按业务编号去重 · 只取一个阶段 = <tspan fill="#83C167" font-weight="800">100 ✓</tspan></text>
+          <text id="{P}ex1" class="h" x="960" y="850" font-size="26" fill="#8a8f99" text-anchor="middle">示例</text>
+        </g>
+
+        <!-- L5–L6 迟到 -->
+        <g id="{P}late">
+          <text id="{P}lt" class="h" x="200" y="250" font-size="36" fill="#e8e6df" font-weight="800">迟到：按<tspan fill="#58C4DD">事件发生时间</tspan>补关联</text>
+          <g id="{P}ax" class="h">
+            <path d="M240 600 H1680" stroke="#8a8f99" stroke-width="4" />
+            <g font-size="28" fill="#8a8f99" text-anchor="middle">
+              <path d="M320 590 V610 M800 590 V610 M1120 590 V610 M1600 590 V610" stroke="#8a8f99" stroke-width="3" />
+              <text x="800" y="650">10:06</text><text x="1120" y="650">10:10</text><text x="1600" y="650">10:16</text>
+            </g>
+          </g>
+          <g id="{P}wd8" class="h"><circle cx="960" cy="600" r="14" fill="#F0B90B" /><text x="985" y="570" font-size="30" fill="#F0B90B" font-weight="700">10:08 提币</text></g>
+          <g id="{P}rc0" class="h"><circle cx="320" cy="600" r="14" fill="#B48EF0" /><text x="300" y="560" font-size="28" fill="#B48EF0" text-anchor="end">找回 · 发生于 10:00</text></g>
+          <g id="{P}arr12" class="h"><rect x="1220" y="690" width="280" height="70" rx="14" fill="#16131f" stroke="#B48EF0" stroke-width="3" /><text x="1360" y="736" font-size="28" fill="#B48EF0" text-anchor="middle">10:12 才到达</text></g>
+          <path id="{P}back" class="dr" pathLength="1" d="M1220 725 C900 800 420 800 330 618" stroke="#B48EF0" stroke-width="4" fill="none" />
+          <path id="{P}link" class="dr" pathLength="1" d="M330 590 C500 470 800 470 950 588" stroke="#83C167" stroke-width="4" fill="none" />
+          <text id="{P}upd" class="h" x="640" y="450" font-size="28" fill="#83C167" text-anchor="middle">补上关联 · 更新同一条告警</text>
+          <rect id="{P}blind" class="h" x="960" y="575" width="320" height="50" fill="#FC6255" fill-opacity=".25" />
+          <text id="{P}bl" class="h" x="1120" y="830" font-size="28" fill="#FC6255" text-anchor="middle">签名前的盲区</text>
+          <g id="{P}tr" font-size="36" font-weight="700">
+            <text id="{P}tok" class="h" x="240" y="910" fill="#83C167">发现时间 = 10:12 ✓</text>
+            <text id="{P}tno" class="h" x="900" y="910" fill="#FC6255">“10:08 已拦截” ✕</text>
+            <path id="{P}tstk" class="dr" pathLength="1" d="M900 898 H1215" stroke="#FC6255" stroke-width="4" fill="none" />
+          </g>
+        </g>
+
+        <!-- L7 断流 -->
+        <g id="{P}hb">
+          <text id="{P}ht" class="h" x="200" y="250" font-size="36" fill="#e8e6df" font-weight="800">断流：没有告警 ≠ 没有风险</text>
+          <g font-size="28" fill="#8a8f99">
+            <text class="{P}hl h" x="200" y="360">提币服务</text><text class="{P}hl h" x="200" y="480">认证服务</text><text class="{P}hl h" x="200" y="600">付款服务</text>
+          </g>
+          <path class="{P}hw dr" pathLength="1" d="M360 350 H520 l20 -40 l20 70 l20 -30 H760 l20 -40 l20 70 l20 -30 H1000 l20 -40 l20 70 l20 -30 H1300" stroke="#58C4DD" stroke-width="4" fill="none" />
+          <path class="{P}hw dr" pathLength="1" d="M360 470 H520 l20 -40 l20 70 l20 -30 H700 H1300" stroke="#58C4DD" stroke-width="4" fill="none" />
+          <path class="{P}hw dr" pathLength="1" d="M360 590 H560 l20 -40 l20 70 l20 -30 H820 l20 -40 l20 70 l20 -30 H1080 l20 -40 l20 70 l20 -30 H1300" stroke="#58C4DD" stroke-width="4" fill="none" />
+          <text id="{P}flat" class="h" x="1000" y="440" font-size="28" fill="#FC6255" text-anchor="middle" font-weight="700">停报</text>
+          <g id="{P}ins" class="h">
+            <rect x="1360" y="420" width="380" height="110" rx="16" fill="#1a1610" stroke="#FF9F43" stroke-width="3" />
+            <text x="1550" y="470" font-size="30" fill="#FF9F43" text-anchor="middle" font-weight="800">依据不足</text>
+            <text x="1550" y="510" font-size="26" fill="#8a8f99" text-anchor="middle">依赖它的规则输出</text>
+          </g>
+          <text id="{P}hn" class="h" x="960" y="720" font-size="34" fill="#e8e6df" text-anchor="middle">不按“无风险”放行 · <tspan fill="#FF9F43" font-weight="800">断流本身就告警</tspan></text>
+        </g>
+//--JS--
+      STATE(["on", "off", "off", "off"]);
+      const NS = "http://www.w3.org/2000/svg", pg = document.querySelector(S("@pts")), pts = [];
+      for (let i = 0; i < 6; i++) { const c = document.createElementNS(NS, "circle"); c.setAttribute("cx", 770); c.setAttribute("cy", 445); c.setAttribute("r", "8"); c.setAttribute("opacity", "0"); pg.appendChild(c); pts.push(c); }
+
+      // L0 采集：事件从风控流向安全运营
+      SG(1, "on", at(0, 0.05));
+      pts.forEach((c, i) => { const t0 = at(0, 0.1) + i * 0.3; tl.fromTo(c, { attr: { cy: 445 }, opacity: 1 }, { attr: { cy: 585 }, duration: 0.8, ease: "none", immediateRender: false }, t0); tl.to(c, { opacity: 0, duration: 0.1 }, t0 + 0.8); });
+      FLASH("@b-soc", at(0, 0.3), "#FF9F43", 2);
+      IN("@c0", at(0, 0.45), 0.4);
+      Q("%kk").forEach((k, i) => POP(k, at(0, 0.6 + i * 0.07), 0.3));
+
+      // L1 重送：两条同号事件 → 去重
+      MAPDIM(at(1, 0));
+      OUT(["@c0", "@k4"], at(1, 0), 0.3);
+      IN("@dt", at(1, 0.03), 0.4);
+      UP("@ev1", at(1, 0.12), 14, 0.4);
+      IN("@cnt", at(1, 0.18), 0.4);
+      UP("@ev2", at(1, 0.3), 14, 0.4);
+      IN("@resend", at(1, 0.32), 0.3);
+      PULSE("@cn2", at(1, 0.45), 1.2, 1);
+      POP("@gate", at(1, 0.6), 0.35);
+      tl.to(S("@ev2"), { x: 520, opacity: 0, duration: 0.6, ease: "power2.in" }, at(1, 0.68));
+      tl.to(S("@cn2"), { opacity: 0, duration: 0.15 }, at(1, 0.8));
+      tl.fromTo(S("@cn1"), { opacity: 0, scale: 1.5, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)", immediateRender: false }, at(1, 0.82));
+      OUT("@resend", at(1, 0.7), 0.2);
+
+      // L2 同号不同内容 → 异常队列
+      UP("@ev3", at(2, 0.05), 14, 0.4);
+      FLASH("@ev3 rect", at(2, 0.25), "#FC6255", 2);
+      DRAW("@qa", at(2, 0.4), 0.5);
+      UP("@quar", at(2, 0.5), 14, 0.4);
+      HL("@ev1", at(2, 0.75));
+
+      // L3 三个阶段，三条都留
+      OUT("@dup", at(3, 0), 0.35);
+      IN("@st", at(3, 0.03), 0.4);
+      IN("@bid", at(3, 0.1), 0.4);
+      const sg = Q("%sg");
+      UP(sg[0], at(3, 0.2), 14, 0.4); DRAW("@sa1", at(3, 0.28), 0.3);
+      UP(sg[1], at(3, 0.32), 14, 0.4); DRAW("@sa2", at(3, 0.4), 0.3);
+      UP(sg[2], at(3, 0.44), 14, 0.4);
+      IN("@keep", at(3, 0.7), 0.4);
+
+      // L4 300 ✕ → 100 ✓
+      BLUR("@bad", at(4, 0.05), 0.45);
+      DRIFT("@bad", at(4, 0.12), 3.5, -8);
+      sg.forEach((g, i) => HL(g, at(4, 0.1 + i * 0.05)));
+      DRAW("@strike", at(4, 0.4), 0.4);
+      BLUR("@good", at(4, 0.5), 0.45);
+      tl.to(sg[0].querySelector("rect"), { stroke: "#83C167", strokeWidth: 6, duration: 0.3 }, at(4, 0.55));
+      tl.to([sg[1], sg[2]], { opacity: 0.4, duration: 0.3 }, at(4, 0.6));
+      IN("@ex1", at(4, 0.7), 0.3);
+      PULSE("@good", at(4, 0.85), 1.04, 1);
+
+      // L5 迟到 → 补关联
+      OUT("@stg", at(5, 0), 0.35);
+      IN("@lt", at(5, 0.03), 0.4);
+      IN("@ax", at(5, 0.08), 0.4);
+      POP("@wd8", at(5, 0.14), 0.35);
+      UP("@arr12", at(5, 0.35), 14, 0.4);
+      DRAW("@back", at(5, 0.5), 0.6);
+      POP("@rc0", at(5, 0.6), 0.35);
+      DRAW("@link", at(5, 0.75), 0.5);
+      IN("@upd", at(5, 0.82), 0.35);
+
+      // L6 如实记发现时间
+      IN("@tok", at(6, 0.05), 0.4);
+      FLASH("@arr12 rect", at(6, 0.1), "#83C167", 2);
+      IN("@tno", at(6, 0.3), 0.4);
+      DRAW("@tstk", at(6, 0.45), 0.35);
+      IN("@blind", at(6, 0.6), 0.4);
+      IN("@bl", at(6, 0.65), 0.35);
+      PULSE("@blind", at(6, 0.8), 1.05, 1);
+
+      // L7 断流 → 依据不足
+      OUT("@late", at(7, 0), 0.35);
+      IN("@ht", at(7, 0.03), 0.4);
+      Q("%hl").forEach((h, i) => IN(h, at(7, 0.08 + i * 0.04), 0.3));
+      Q("%hw").forEach((h, i) => DRAW(h, at(7, 0.12 + i * 0.04), 1.4));
+      IN("@flat", at(7, 0.35), 0.3);
+      UP("@ins", at(7, 0.55), 14, 0.4);
+      IN("@hn", at(7, 0.75), 0.4);
+      FLASH("@ins rect", at(7, 0.85), "#FC6255", 2);
+      END();

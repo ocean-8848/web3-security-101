@@ -1,0 +1,25 @@
+        <!-- 封面：系列名 + 章名 + 本集问题 + 常驻画面缩影（交易所全景地图：五档信任带、边界控制点装好，第三方里一个红点被挡在门外，钱包金色） -->
+        <g id="{P}tx">
+          <text class="{P}t h" x="140" y="330" font-size="30" fill="#8a8f99" letter-spacing="2">Web3 架构与运营安全 · 交易所（CEX 与 DEX）</text>
+          <text class="{P}t h" x="140" y="450" font-size="88" fill="#e8e6df" font-weight="800">交易所安全架构总览</text>
+          <rect class="{P}t h" x="140" y="490" width="120" height="6" rx="3" fill="#F0B90B" />
+          <text class="{P}t h" x="140" y="590" font-size="40" fill="#e8e6df"><tspan fill="#FC6255" font-weight="800">一个分区</tspan>被攻破，</text>
+          <text class="{P}t h" x="140" y="650" font-size="40" fill="#e8e6df">损失会<tspan fill="#FF9F43" font-weight="800">停在哪里</tspan>？</text>
+          <g class="{P}t h" font-size="28">
+            <rect x="140" y="730" width="168" height="52" rx="26" fill="none" stroke="#FF9F43" stroke-width="2" /><text x="224" y="766" fill="#FF9F43" text-anchor="middle">信任边界</text>
+            <rect x="328" y="730" width="168" height="52" rx="26" fill="none" stroke="#F0B90B" stroke-width="2" /><text x="412" y="766" fill="#F0B90B" text-anchor="middle">账本绑定</text>
+            <rect x="516" y="730" width="168" height="52" rx="26" fill="none" stroke="#83C167" stroke-width="2" /><text x="600" y="766" fill="#83C167" text-anchor="middle">分级暂停</text>
+          </g>
+        </g>
+        <!-- 缩影上的红点（屏幕坐标：地图缩放 0.46，平移 1010, 300；第三方中心 257,710 → 1128, 627） -->
+        <g id="{P}dot" class="h">
+          <circle cx="1128" cy="612" r="13" fill="#FC6255" fill-opacity=".25" />
+          <circle cx="1128" cy="612" r="7" fill="#FC6255" />
+        </g>
+//--JS--
+      ZONES(); HEADS(); ALLGATES();
+      tl.set(S("@map"), { scale: 0.46, x: 1010, y: 300, svgOrigin: "0 0" }, 0);
+      tl.fromTo(S("@map"), { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 0.05);
+      Q("%t").forEach((t, i) => UP(t, 0.05 + i * 0.06, 14, 0.45));
+      POP("@dot", 0.4, 0.3);
+      END();

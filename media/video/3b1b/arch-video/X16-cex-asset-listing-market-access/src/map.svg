@@ -1,0 +1,128 @@
+<!-- 常驻底图：一块“准入开关板”。{P} 由 build.py 替换为场景前缀。由 .tmp/mkmap.py 生成。
+     左：外部资产（币 coin + 五种风险 rk-*）；中：共享资产定义 def → 七个用途开关 sw-0..6（行 sr-i，开关 pb-i / 旋钮 kn-i）；
+     右：交易所系统 b-trd / b-wal / b-lend / b-tre（红色覆盖 r-*），连线 w-0..6；右上计数器 n0..n7（接入深度）。 -->
+<g id="{P}map">
+  <g id="{P}ext">
+    <rect id="{P}ext-b" x="110" y="200" width="330" height="760" rx="22" fill="#FF9F43" fill-opacity=".035" stroke="#FF9F43" stroke-width="3" stroke-dasharray="12 9" />
+    <text x="275" y="246" font-size="28" fill="#FF9F43" text-anchor="middle" font-weight="700">外部资产</text>
+  </g>
+  <g id="{P}coin">
+    <circle id="{P}coin-c" cx="275" cy="370" r="74" fill="#1a1708" stroke="#F0B90B" stroke-width="5" />
+    <circle cx="275" cy="370" r="56" fill="none" stroke="#F0B90B" stroke-width="2" stroke-opacity=".5" />
+    <text x="275" y="392" font-size="62" fill="#F0B90B" text-anchor="middle" font-weight="800">X</text>
+    <text x="275" y="484" font-size="28" fill="#F0B90B" text-anchor="middle">代币 X</text>
+  </g>
+  <g id="{P}risks">
+    <g id="{P}rk-ctr"><rect id="{P}rkb-ctr" x="155" y="524" width="240" height="62" rx="31" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="275" y="566" font-size="28" fill="#FC6255" text-anchor="middle">合约风险</text></g>
+    <g id="{P}rk-brg"><rect id="{P}rkb-brg" x="155" y="608" width="240" height="62" rx="31" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="275" y="650" font-size="28" fill="#FC6255" text-anchor="middle">桥风险</text></g>
+    <g id="{P}rk-px"><rect id="{P}rkb-px" x="155" y="692" width="240" height="62" rx="31" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="275" y="734" font-size="28" fill="#FC6255" text-anchor="middle">价格风险</text></g>
+    <g id="{P}rk-mm"><rect id="{P}rkb-mm" x="155" y="776" width="240" height="62" rx="31" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="275" y="818" font-size="28" fill="#FC6255" text-anchor="middle">做市风险</text></g>
+    <g id="{P}rk-info"><rect id="{P}rkb-info" x="155" y="860" width="240" height="62" rx="31" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="275" y="902" font-size="28" fill="#FC6255" text-anchor="middle">信息风险</text></g>
+  </g>
+  <path id="{P}l-cd" pathLength="1" d="M351 370 H480" stroke="#F0B90B" stroke-width="4" fill="none" />
+  <g id="{P}def">
+    <rect id="{P}def-b" x="480" y="290" width="280" height="166" rx="16" fill="#111a22" stroke="#58C4DD" stroke-width="4" />
+    <text x="620" y="340" font-size="28" fill="#58C4DD" text-anchor="middle" font-weight="700">共享资产定义</text>
+    <text x="620" y="388" font-size="26" fill="#8a8f99" text-anchor="middle">网络 + 合约地址</text>
+    <text x="620" y="428" font-size="26" fill="#8a8f99" text-anchor="middle">小数位 · 单位</text>
+  </g>
+  <path id="{P}bus" d="M760 373 H800 M800 244 V844 M800 244 H830 M800 344 H830 M800 444 H830 M800 544 H830 M800 644 H830 M800 744 H830 M800 844 H830" stroke="#58C4DD" stroke-opacity=".7" stroke-width="3" fill="none" />
+  <text id="{P}sw-t" x="1060" y="186" font-size="26" fill="#8a8f99" text-anchor="middle">七种用途 · 各自独立的开关</text>
+  <g id="{P}sws">
+    <g id="{P}sw-0">
+      <rect id="{P}sr-0" x="830" y="206" width="460" height="76" rx="14" fill="#14161c" stroke="#6b6f7a" stroke-width="3" />
+      <text id="{P}sl-0" x="856" y="255" font-size="30" fill="#e8e6df" font-weight="700">展示</text>
+      <text x="1000" y="254" font-size="26" fill="#8a8f99">行情页</text>
+      <rect id="{P}pb-0" x="1180" y="224" width="84" height="40" rx="20" fill="#2a2d35" stroke="#8a8f99" stroke-width="2" />
+      <circle id="{P}kn-0" cx="1201" cy="244" r="14" fill="#8a8f99" />
+    </g>
+    <g id="{P}sw-1">
+      <rect id="{P}sr-1" x="830" y="306" width="460" height="76" rx="14" fill="#14161c" stroke="#6b6f7a" stroke-width="3" />
+      <text id="{P}sl-1" x="856" y="355" font-size="30" fill="#e8e6df" font-weight="700">现货</text>
+      <text x="1000" y="354" font-size="26" fill="#8a8f99">撮合</text>
+      <rect id="{P}pb-1" x="1180" y="324" width="84" height="40" rx="20" fill="#2a2d35" stroke="#8a8f99" stroke-width="2" />
+      <circle id="{P}kn-1" cx="1201" cy="344" r="14" fill="#8a8f99" />
+    </g>
+    <g id="{P}sw-2">
+      <rect id="{P}sr-2" x="830" y="406" width="460" height="76" rx="14" fill="#14161c" stroke="#6b6f7a" stroke-width="3" />
+      <text id="{P}sl-2" x="856" y="455" font-size="30" fill="#e8e6df" font-weight="700">充值</text>
+      <text x="1000" y="454" font-size="26" fill="#8a8f99">入账</text>
+      <rect id="{P}pb-2" x="1180" y="424" width="84" height="40" rx="20" fill="#2a2d35" stroke="#8a8f99" stroke-width="2" />
+      <circle id="{P}kn-2" cx="1201" cy="444" r="14" fill="#8a8f99" />
+    </g>
+    <g id="{P}sw-3">
+      <rect id="{P}sr-3" x="830" y="506" width="460" height="76" rx="14" fill="#14161c" stroke="#6b6f7a" stroke-width="3" />
+      <text id="{P}sl-3" x="856" y="555" font-size="30" fill="#e8e6df" font-weight="700">提币</text>
+      <text x="1000" y="554" font-size="26" fill="#8a8f99">出款</text>
+      <rect id="{P}pb-3" x="1180" y="524" width="84" height="40" rx="20" fill="#2a2d35" stroke="#8a8f99" stroke-width="2" />
+      <circle id="{P}kn-3" cx="1201" cy="544" r="14" fill="#8a8f99" />
+    </g>
+    <g id="{P}sw-4">
+      <rect id="{P}sr-4" x="830" y="606" width="460" height="76" rx="14" fill="#14161c" stroke="#6b6f7a" stroke-width="3" />
+      <text id="{P}sl-4" x="856" y="655" font-size="30" fill="#e8e6df" font-weight="700">杠杆</text>
+      <text x="1000" y="654" font-size="26" fill="#8a8f99">合约 · 借币</text>
+      <rect id="{P}pb-4" x="1180" y="624" width="84" height="40" rx="20" fill="#2a2d35" stroke="#8a8f99" stroke-width="2" />
+      <circle id="{P}kn-4" cx="1201" cy="644" r="14" fill="#8a8f99" />
+    </g>
+    <g id="{P}sw-5">
+      <rect id="{P}sr-5" x="830" y="706" width="460" height="76" rx="14" fill="#14161c" stroke="#6b6f7a" stroke-width="3" />
+      <text id="{P}sl-5" x="856" y="755" font-size="30" fill="#e8e6df" font-weight="700">抵押</text>
+      <text x="1000" y="754" font-size="26" fill="#8a8f99">借贷担保</text>
+      <rect id="{P}pb-5" x="1180" y="724" width="84" height="40" rx="20" fill="#2a2d35" stroke="#8a8f99" stroke-width="2" />
+      <circle id="{P}kn-5" cx="1201" cy="744" r="14" fill="#8a8f99" />
+    </g>
+    <g id="{P}sw-6">
+      <rect id="{P}sr-6" x="830" y="806" width="460" height="76" rx="14" fill="#14161c" stroke="#6b6f7a" stroke-width="3" />
+      <text id="{P}sl-6" x="856" y="855" font-size="30" fill="#e8e6df" font-weight="700">固定兑换</text>
+      <text x="1000" y="854" font-size="26" fill="#8a8f99">B → ETH</text>
+      <rect id="{P}pb-6" x="1180" y="824" width="84" height="40" rx="20" fill="#2a2d35" stroke="#8a8f99" stroke-width="2" />
+      <circle id="{P}kn-6" cx="1201" cy="844" r="14" fill="#8a8f99" />
+    </g>
+  </g>
+  <g id="{P}wires" fill="none">
+    <path id="{P}w-0" pathLength="1" d="M1290 244 C 1340 244, 1350 276, 1400 276" stroke="#58C4DD" stroke-opacity=".6" stroke-width="3" />
+    <path id="{P}w-1" pathLength="1" d="M1290 344 C 1340 344, 1350 312, 1400 312" stroke="#58C4DD" stroke-opacity=".6" stroke-width="3" />
+    <path id="{P}w-2" pathLength="1" d="M1290 444 C 1340 444, 1350 476, 1400 476" stroke="#58C4DD" stroke-opacity=".6" stroke-width="3" />
+    <path id="{P}w-3" pathLength="1" d="M1290 544 C 1340 544, 1350 512, 1400 512" stroke="#58C4DD" stroke-opacity=".6" stroke-width="3" />
+    <path id="{P}w-4" pathLength="1" d="M1290 644 C 1340 644, 1350 676, 1400 676" stroke="#58C4DD" stroke-opacity=".6" stroke-width="3" />
+    <path id="{P}w-5" pathLength="1" d="M1290 744 C 1340 744, 1350 712, 1400 712" stroke="#58C4DD" stroke-opacity=".6" stroke-width="3" />
+    <path id="{P}w-6" pathLength="1" d="M1290 844 C 1340 844, 1350 848, 1400 848" stroke="#58C4DD" stroke-opacity=".6" stroke-width="3" />
+  </g>
+  <g id="{P}boxes">
+    <g id="{P}p-trd">
+      <rect id="{P}b-trd" x="1400" y="214" width="420" height="160" rx="16" fill="#111a22" stroke="#58C4DD" stroke-width="4" />
+      <rect id="{P}r-trd" x="1400" y="214" width="420" height="160" rx="16" fill="#FC6255" opacity="0" />
+      <text x="1610" y="288" font-size="30" fill="#58C4DD" text-anchor="middle" font-weight="700">撮合与交易</text>
+      <text x="1610" y="328" font-size="26" fill="#8a8f99" text-anchor="middle">行情 · 现货</text>
+    </g>
+    <g id="{P}p-wal">
+      <rect id="{P}b-wal" x="1400" y="414" width="420" height="160" rx="16" fill="#1a1708" stroke="#F0B90B" stroke-width="4" />
+      <rect id="{P}r-wal" x="1400" y="414" width="420" height="160" rx="16" fill="#FC6255" opacity="0" />
+      <text x="1610" y="488" font-size="30" fill="#F0B90B" text-anchor="middle" font-weight="700">钱包与资金</text>
+      <text x="1610" y="528" font-size="26" fill="#8a8f99" text-anchor="middle">充值 · 提币</text>
+    </g>
+    <g id="{P}p-lend">
+      <rect id="{P}b-lend" x="1400" y="614" width="420" height="160" rx="16" fill="#111a11" stroke="#83C167" stroke-width="4" />
+      <rect id="{P}r-lend" x="1400" y="614" width="420" height="160" rx="16" fill="#FC6255" opacity="0" />
+      <text x="1610" y="688" font-size="30" fill="#83C167" text-anchor="middle" font-weight="700">借贷与风控</text>
+      <text x="1610" y="728" font-size="26" fill="#8a8f99" text-anchor="middle">杠杆 · 抵押</text>
+    </g>
+    <g id="{P}p-tre">
+      <rect id="{P}b-tre" x="1400" y="800" width="420" height="96" rx="16" fill="#1a1708" stroke="#F0B90B" stroke-width="4" />
+      <rect id="{P}r-tre" x="1400" y="800" width="420" height="96" rx="16" fill="#FC6255" opacity="0" />
+      <text x="1440" y="858" font-size="30" fill="#F0B90B" font-weight="700">财资</text>
+      <text x="1790" y="858" font-size="26" fill="#8a8f99" text-anchor="end">兑换库存 · 赎回</text>
+    </g>
+  </g>
+  <g id="{P}cnt" opacity="0">
+    <text x="1736" y="110" font-size="34" fill="#83C167" text-anchor="end" font-weight="800">已开用途：</text>
+    <text x="1850" y="110" font-size="34" fill="#83C167" text-anchor="end" font-weight="800">/ 7</text>
+    <g font-size="40" fill="#83C167" font-weight="800" text-anchor="middle">
+      <text id="{P}n0" x="1762" y="112">0</text><text id="{P}n1" x="1762" y="112" opacity="0">1</text><text id="{P}n2" x="1762" y="112" opacity="0">2</text><text id="{P}n3" x="1762" y="112" opacity="0">3</text><text id="{P}n4" x="1762" y="112" opacity="0">4</text><text id="{P}n5" x="1762" y="112" opacity="0">5</text><text id="{P}n6" x="1762" y="112" opacity="0">6</text><text id="{P}n7" x="1762" y="112" opacity="0">7</text>
+    </g>
+  </g>
+</g>
+<g id="{P}pin" opacity="0">
+  <rect x="70" y="60" width="800" height="84" rx="14" fill="#0f1117" stroke="#FF9F43" stroke-width="3" stroke-dasharray="10 8" />
+  <text x="470" y="114" font-size="32" fill="#e8e6df" text-anchor="middle">一个币接进交易所，能接<tspan fill="#FF9F43" font-weight="800">多深</tspan>？出了事，怎样<tspan fill="#FF9F43" font-weight="800">退出来</tspan>？</text>
+</g>

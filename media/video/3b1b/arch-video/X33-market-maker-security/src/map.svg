@@ -1,0 +1,135 @@
+<!-- 常驻底图：交易台。中间策略机器人（蓝），右边五家交易所与各自资金（金），每根连线一把 API Key（紫）。
+     左：工程师终端（紫）。上：监控 · 熔断（绿，planes 起）。中：下单网关（绿，guard 起）。下：资金平面（橙色墙下，划转服务 + 双人审批 + 链上热钱包，planes 起）。
+     右上：仪表“一把 Key 能动的钱”（desk 末尾起）。第三方工具（橙虚线，planes 末尾起）。 -->
+<g id="{P}map">
+  <!-- 终端 → 机器人 -->
+  <path id="{P}lt" d="M380 480 H600" stroke="#6b6f7a" stroke-width="4" stroke-dasharray="10 8" fill="none" />
+  <text id="{P}ltt" x="490" y="462" font-size="26" fill="#8a8f99" text-anchor="middle">代码 · 参数</text>
+  <g id="{P}term">
+    <rect x="140" y="430" width="240" height="100" rx="14" fill="#17121f" stroke="#B48EF0" stroke-width="4" />
+    <text x="260" y="491" font-size="30" fill="#B48EF0" text-anchor="middle" font-weight="700">工程师终端</text>
+  </g>
+  <!-- 主干与扇出 -->
+  <path id="{P}tr" d="M880 480 H1100" stroke="#58C4DD" stroke-width="4" fill="none" />
+  <path id="{P}cb0" pathLength="1" d="M1100 480 L1240 245 H1420" stroke="#58C4DD" stroke-width="4" fill="none" />
+  <path id="{P}cb1" pathLength="1" d="M1100 480 L1240 365 H1420" stroke="#58C4DD" stroke-width="4" fill="none" />
+  <path id="{P}cb2" pathLength="1" d="M1100 480 L1240 485 H1420" stroke="#58C4DD" stroke-width="4" fill="none" />
+  <path id="{P}cb3" pathLength="1" d="M1100 480 L1240 605 H1420" stroke="#58C4DD" stroke-width="4" fill="none" />
+  <path id="{P}cb4" pathLength="1" d="M1100 480 L1240 725 H1420" stroke="#58C4DD" stroke-width="4" fill="none" />
+  <g id="{P}exs">
+    <g id="{P}ex0"><rect id="{P}exb0" x="1420" y="203" width="220" height="84" rx="12" fill="#111a22" stroke="#58C4DD" stroke-width="4" /><text x="1530" y="255" font-size="30" fill="#e8e6df" text-anchor="middle">交易所 A</text></g>
+    <g id="{P}ex1"><rect id="{P}exb1" x="1420" y="323" width="220" height="84" rx="12" fill="#111a22" stroke="#58C4DD" stroke-width="4" /><text x="1530" y="375" font-size="30" fill="#e8e6df" text-anchor="middle">交易所 B</text></g>
+    <g id="{P}ex2"><rect id="{P}exb2" x="1420" y="443" width="220" height="84" rx="12" fill="#111a22" stroke="#58C4DD" stroke-width="4" /><text x="1530" y="495" font-size="30" fill="#e8e6df" text-anchor="middle">交易所 C</text></g>
+    <g id="{P}ex3"><rect id="{P}exb3" x="1420" y="563" width="220" height="84" rx="12" fill="#111a22" stroke="#58C4DD" stroke-width="4" /><text x="1530" y="615" font-size="30" fill="#e8e6df" text-anchor="middle">交易所 D</text></g>
+    <g id="{P}ex4"><rect id="{P}exb4" x="1420" y="683" width="220" height="84" rx="12" fill="#111a22" stroke="#58C4DD" stroke-width="4" /><text x="1530" y="735" font-size="30" fill="#e8e6df" text-anchor="middle">交易所 E</text></g>
+  </g>
+  <g id="{P}fds">
+    <g id="{P}fd0"><rect x="1670" y="211" width="120" height="68" rx="10" fill="#F0B90B" fill-opacity=".3" stroke="#F0B90B" stroke-width="3" /><rect id="{P}fr0" x="1670" y="211" width="120" height="68" rx="10" fill="#FC6255" opacity="0" /></g>
+    <g id="{P}fd1"><rect x="1670" y="331" width="120" height="68" rx="10" fill="#F0B90B" fill-opacity=".3" stroke="#F0B90B" stroke-width="3" /><rect id="{P}fr1" x="1670" y="331" width="120" height="68" rx="10" fill="#FC6255" opacity="0" /></g>
+    <g id="{P}fd2"><rect x="1670" y="451" width="120" height="68" rx="10" fill="#F0B90B" fill-opacity=".3" stroke="#F0B90B" stroke-width="3" /><rect id="{P}fr2" x="1670" y="451" width="120" height="68" rx="10" fill="#FC6255" opacity="0" /></g>
+    <g id="{P}fd3"><rect x="1670" y="571" width="120" height="68" rx="10" fill="#F0B90B" fill-opacity=".3" stroke="#F0B90B" stroke-width="3" /><rect id="{P}fr3" x="1670" y="571" width="120" height="68" rx="10" fill="#FC6255" opacity="0" /></g>
+    <g id="{P}fd4"><rect x="1670" y="691" width="120" height="68" rx="10" fill="#F0B90B" fill-opacity=".3" stroke="#F0B90B" stroke-width="3" /><rect id="{P}fr4" x="1670" y="691" width="120" height="68" rx="10" fill="#FC6255" opacity="0" /></g>
+    <text id="{P}fdt" x="1730" y="810" font-size="26" fill="#F0B90B" text-anchor="middle">资金</text>
+  </g>
+  <g id="{P}subs" opacity="0">
+    <rect class="{P}sl0" x="1676" y="217" width="32" height="56" rx="6" fill="#0f1117" fill-opacity=".55" stroke="#F0B90B" stroke-width="2" />
+    <rect class="{P}sl1" x="1714" y="217" width="32" height="56" rx="6" fill="#0f1117" fill-opacity=".55" stroke="#F0B90B" stroke-width="2" />
+    <rect class="{P}sl2" x="1752" y="217" width="32" height="56" rx="6" fill="#0f1117" fill-opacity=".55" stroke="#F0B90B" stroke-width="2" />
+    <rect class="{P}sl0" x="1676" y="337" width="32" height="56" rx="6" fill="#0f1117" fill-opacity=".55" stroke="#F0B90B" stroke-width="2" />
+    <rect class="{P}sl1" x="1714" y="337" width="32" height="56" rx="6" fill="#0f1117" fill-opacity=".55" stroke="#F0B90B" stroke-width="2" />
+    <rect class="{P}sl2" x="1752" y="337" width="32" height="56" rx="6" fill="#0f1117" fill-opacity=".55" stroke="#F0B90B" stroke-width="2" />
+    <rect class="{P}sl0" x="1676" y="457" width="32" height="56" rx="6" fill="#0f1117" fill-opacity=".55" stroke="#F0B90B" stroke-width="2" />
+    <rect class="{P}sl1" x="1714" y="457" width="32" height="56" rx="6" fill="#0f1117" fill-opacity=".55" stroke="#F0B90B" stroke-width="2" />
+    <rect class="{P}sl2" x="1752" y="457" width="32" height="56" rx="6" fill="#0f1117" fill-opacity=".55" stroke="#F0B90B" stroke-width="2" />
+    <rect class="{P}sl0" x="1676" y="577" width="32" height="56" rx="6" fill="#0f1117" fill-opacity=".55" stroke="#F0B90B" stroke-width="2" />
+    <rect class="{P}sl1" x="1714" y="577" width="32" height="56" rx="6" fill="#0f1117" fill-opacity=".55" stroke="#F0B90B" stroke-width="2" />
+    <rect class="{P}sl2" x="1752" y="577" width="32" height="56" rx="6" fill="#0f1117" fill-opacity=".55" stroke="#F0B90B" stroke-width="2" />
+    <rect class="{P}sl0" x="1676" y="697" width="32" height="56" rx="6" fill="#0f1117" fill-opacity=".55" stroke="#F0B90B" stroke-width="2" />
+    <rect class="{P}sl1" x="1714" y="697" width="32" height="56" rx="6" fill="#0f1117" fill-opacity=".55" stroke="#F0B90B" stroke-width="2" />
+    <rect class="{P}sl2" x="1752" y="697" width="32" height="56" rx="6" fill="#0f1117" fill-opacity=".55" stroke="#F0B90B" stroke-width="2" />
+  </g>
+  <g id="{P}keys">
+    <g transform="translate(1330 245)"><g id="{P}k0" stroke="#B48EF0" stroke-width="4" fill="none" stroke-linecap="round"><circle cx="-14" cy="0" r="12" fill="#0f1117" /><path d="M-2 0 H28 M20 0 V11 M28 0 V9" /></g></g>
+    <g transform="translate(1330 365)"><g id="{P}k1" stroke="#B48EF0" stroke-width="4" fill="none" stroke-linecap="round"><circle cx="-14" cy="0" r="12" fill="#0f1117" /><path d="M-2 0 H28 M20 0 V11 M28 0 V9" /></g></g>
+    <g transform="translate(1330 485)"><g id="{P}k2" stroke="#B48EF0" stroke-width="4" fill="none" stroke-linecap="round"><circle cx="-14" cy="0" r="12" fill="#0f1117" /><path d="M-2 0 H28 M20 0 V11 M28 0 V9" /></g></g>
+    <g transform="translate(1330 605)"><g id="{P}k3" stroke="#B48EF0" stroke-width="4" fill="none" stroke-linecap="round"><circle cx="-14" cy="0" r="12" fill="#0f1117" /><path d="M-2 0 H28 M20 0 V11 M28 0 V9" /></g></g>
+    <g transform="translate(1330 725)"><g id="{P}k4" stroke="#B48EF0" stroke-width="4" fill="none" stroke-linecap="round"><circle cx="-14" cy="0" r="12" fill="#0f1117" /><path d="M-2 0 H28 M20 0 V11 M28 0 V9" /></g></g>
+  </g>
+  <g id="{P}ktr" opacity="0" font-size="26" fill="#FC6255" text-anchor="middle" font-weight="700">
+    <text x="1330" y="221">交易 + 提币</text>
+    <text x="1330" y="341">交易 + 提币</text>
+    <text x="1330" y="461">交易 + 提币</text>
+    <text x="1330" y="581">交易 + 提币</text>
+    <text x="1330" y="701">交易 + 提币</text>
+  </g>
+  <g id="{P}ktg" opacity="0" font-size="26" fill="#83C167" text-anchor="middle" font-weight="700">
+    <text x="1330" y="221">读取 + 交易</text>
+    <text x="1330" y="341">读取 + 交易</text>
+    <text x="1330" y="461">读取 + 交易</text>
+    <text x="1330" y="581">读取 + 交易</text>
+    <text x="1330" y="701">读取 + 交易</text>
+  </g>
+  <!-- 机器人 -->
+  <g id="{P}bot">
+    <rect id="{P}botb" x="600" y="420" width="280" height="120" rx="16" fill="#111a22" stroke="#58C4DD" stroke-width="4" />
+    <text x="740" y="492" font-size="34" fill="#58C4DD" text-anchor="middle" font-weight="800">策略机器人</text>
+  </g>
+  <!-- 下单网关 -->
+  <g id="{P}gw" opacity="0">
+    <rect id="{P}gwb" x="930" y="432" width="170" height="96" rx="14" fill="#111a11" stroke="#83C167" stroke-width="4" />
+    <text x="1015" y="491" font-size="30" fill="#83C167" text-anchor="middle" font-weight="800">下单网关</text>
+  </g>
+  <!-- 监控 · 熔断 -->
+  <path id="{P}lk" opacity="0" d="M880 281 H1015 V432" stroke="#83C167" stroke-width="4" stroke-dasharray="12 8" fill="none" />
+  <g id="{P}lm" opacity="0">
+    <path d="M740 420 V326" stroke="#6b6f7a" stroke-width="3" fill="none" />
+    <text x="756" y="382" font-size="26" fill="#8a8f99">净值 · 持仓</text>
+  </g>
+  <g id="{P}mon" opacity="0">
+    <rect id="{P}monb" x="600" y="236" width="280" height="90" rx="14" fill="#111a11" stroke="#83C167" stroke-width="4" />
+    <text x="740" y="292" font-size="30" fill="#83C167" text-anchor="middle" font-weight="800">监控 · 熔断</text>
+  </g>
+  <!-- 资金平面 -->
+  <g id="{P}fp" opacity="0">
+    <path id="{P}wall" d="M120 640 H1160" stroke="#FF9F43" stroke-width="4" stroke-dasharray="14 10" fill="none" />
+    <text x="130" y="626" font-size="26" fill="#FF9F43">↑ 交易平面</text>
+    <text x="130" y="674" font-size="26" fill="#FF9F43">↓ 资金平面</text>
+    <path id="{P}lh" d="M740 850 V922 H1420" stroke="#F0B90B" stroke-width="3" stroke-dasharray="10 8" fill="none" />
+    <g id="{P}vault">
+      <rect id="{P}vaultb" x="600" y="740" width="280" height="110" rx="14" fill="#1a1708" stroke="#F0B90B" stroke-width="4" />
+      <text x="740" y="806" font-size="32" fill="#F0B90B" text-anchor="middle" font-weight="800">划转服务</text>
+    </g>
+    <g id="{P}apv">
+      <circle cx="935" cy="790" r="22" fill="#17121f" stroke="#B48EF0" stroke-width="4" />
+      <circle cx="995" cy="790" r="22" fill="#17121f" stroke="#B48EF0" stroke-width="4" />
+      <text x="965" y="852" font-size="26" fill="#B48EF0" text-anchor="middle">双人审批</text>
+    </g>
+    <g id="{P}hw">
+      <rect id="{P}hwb" x="1420" y="880" width="240" height="84" rx="12" fill="#1a1708" stroke="#F0B90B" stroke-width="4" />
+      <text x="1540" y="932" font-size="30" fill="#F0B90B" text-anchor="middle" font-weight="700">链上热钱包</text>
+    </g>
+  </g>
+  <!-- 第三方工具 -->
+  <g id="{P}ven" opacity="0">
+    <path id="{P}lvn" d="M1180 185 H1530 V203" stroke="#FF9F43" stroke-width="3" stroke-dasharray="10 6" fill="none" />
+    <text x="1355" y="172" font-size="26" fill="#FF9F43" text-anchor="middle">托管 Key</text>
+    <rect id="{P}venb" x="940" y="150" width="240" height="70" rx="12" fill="#0f1117" stroke="#FF9F43" stroke-width="3" stroke-dasharray="10 6" />
+    <text x="1060" y="196" font-size="28" fill="#FF9F43" text-anchor="middle" font-weight="700">第三方工具</text>
+  </g>
+  <!-- 仪表 -->
+  <g id="{P}gauge" opacity="0">
+    <text x="1480" y="92" font-size="28" fill="#8a8f99">一把 Key 能动的钱</text>
+    <rect x="1480" y="108" width="360" height="20" rx="10" fill="#23262e" />
+    <rect id="{P}gbar" x="1480" y="108" width="360" height="20" rx="10" fill="#FC6255" />
+    <g font-size="28" text-anchor="end" font-weight="800">
+      <text id="{P}g0" x="1840" y="166" fill="#FC6255" opacity="0">全部资金</text>
+      <text id="{P}g1" x="1840" y="166" fill="#FF9F43" opacity="0">一个子账户</text>
+      <text id="{P}g2" x="1840" y="166" fill="#83C167" opacity="0">≤ 日亏损上限</text>
+      <text id="{P}g3" x="1840" y="166" fill="#83C167" opacity="0">提币 0 · 亏损有上限</text>
+    </g>
+  </g>
+</g>
+<g id="{P}pin" opacity="0">
+  <rect x="70" y="60" width="700" height="84" rx="14" fill="#0f1117" stroke="#FF9F43" stroke-width="3" stroke-dasharray="10 8" />
+  <text x="420" y="114" font-size="32" fill="#e8e6df" text-anchor="middle">一把 Key 被偷，最多能<tspan fill="#FF9F43" font-weight="800">动走多少钱</tspan>？</text>
+</g>

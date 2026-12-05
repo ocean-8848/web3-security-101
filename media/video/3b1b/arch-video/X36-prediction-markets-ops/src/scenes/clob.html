@@ -1,0 +1,120 @@
+        <!-- L0 链下撮合、链上结算 -->
+        <g id="{P}l0">
+          <g id="{P}off" class="h"><rect x="200" y="330" width="620" height="200" rx="18" fill="#111a22" stroke="#58C4DD" stroke-width="4" stroke-dasharray="12 8" /><text x="510" y="415" font-size="34" fill="#58C4DD" text-anchor="middle" font-weight="700">链下订单簿</text><text x="510" y="475" font-size="30" fill="#8a8f99" text-anchor="middle">撮合：快</text></g>
+          <path id="{P}oa" class="dr" pathLength="1" d="M826 430 H1094" stroke="#8a8f99" stroke-width="4" fill="none" />
+          <g id="{P}on" class="h"><rect x="1100" y="330" width="620" height="200" rx="18" fill="#1a1708" stroke="#F0B90B" stroke-width="4" /><text x="1410" y="415" font-size="34" fill="#F0B90B" text-anchor="middle" font-weight="700">链上合约</text><text x="1410" y="475" font-size="30" fill="#8a8f99" text-anchor="middle">原子结算</text></g>
+        </g>
+        <!-- L1 签名订单 -->
+        <g id="{P}l1">
+          <g id="{P}ord" class="h"><rect x="160" y="230" width="640" height="560" rx="18" fill="#17121f" stroke="#B48EF0" stroke-width="4" /><text x="480" y="295" font-size="32" fill="#B48EF0" text-anchor="middle" font-weight="700">EIP-712 签名订单</text><path d="M200 320 H760" stroke="#8a8f99" stroke-width="2" /></g>
+          <g font-size="30" fill="#e8e6df">
+            <text class="{P}of h" x="210" y="375">市场</text><text class="{P}of h" x="210" y="430">份额</text><text class="{P}of h" x="210" y="485">价格 · 数量</text><text class="{P}of h" x="210" y="540">过期时间</text><text class="{P}of h" x="210" y="595">nonce</text><text class="{P}of h" x="210" y="650">链 ID</text>
+          </g>
+          <text id="{P}sgn" class="h" x="480" y="740" font-size="28" fill="#B48EF0" text-anchor="middle">用户离线签名</text>
+          <g id="{P}eng" class="h"><rect x="960" y="330" width="420" height="160" rx="18" fill="#111a22" stroke="#58C4DD" stroke-width="4" /><text x="1170" y="400" font-size="32" fill="#58C4DD" text-anchor="middle" font-weight="700">撮合引擎</text><text x="1170" y="450" font-size="28" fill="#8a8f99" text-anchor="middle">买单与卖单配对</text></g>
+          <path id="{P}e1" class="dr" pathLength="1" d="M806 410 H954" stroke="#B48EF0" stroke-width="4" fill="none" />
+          <path id="{P}e2" class="dr" pathLength="1" d="M1170 496 V600" stroke="#8a8f99" stroke-width="4" fill="none" />
+          <g id="{P}ct" class="h"><rect x="960" y="606" width="420" height="140" rx="18" fill="#1a1708" stroke="#F0B90B" stroke-width="4" /><text x="1170" y="686" font-size="32" fill="#F0B90B" text-anchor="middle" font-weight="700">链上合约交割</text></g>
+        </g>
+        <!-- L2 能做 / 不能做 -->
+        <g id="{P}l2">
+          <g id="{P}cant" class="h"><rect x="160" y="300" width="760" height="230" rx="18" fill="#101a12" stroke="#83C167" stroke-width="4" /><text x="540" y="370" font-size="32" fill="#83C167" text-anchor="middle" font-weight="700">撮合台做不到</text><text x="540" y="430" font-size="30" fill="#e8e6df" text-anchor="middle">托管用户资产 ×</text><text x="540" y="485" font-size="30" fill="#e8e6df" text-anchor="middle">伪造用户签名 ×</text></g>
+          <g id="{P}brk" class="h"><rect x="1000" y="300" width="760" height="290" rx="18" fill="#1d1214" stroke="#FC6255" stroke-width="4" /><text x="1380" y="370" font-size="32" fill="#FC6255" text-anchor="middle" font-weight="700">被攻破或者宕机</text></g>
+          <g font-size="30" fill="#FC6255" text-anchor="middle">
+            <text class="{P}bk h" x="1380" y="430">撮合停摆</text><text class="{P}bk h" x="1380" y="485">撤单失败</text><text class="{P}bk h" x="1380" y="540">显示错误的赔率</text>
+          </g>
+        </g>
+        <!-- L3 “撤单成功” -->
+        <g id="{P}l3">
+          <g id="{P}bub" class="h"><rect x="200" y="300" width="560" height="130" rx="65" fill="#14161c" stroke="#8a8f99" stroke-width="3" /><text x="480" y="378" font-size="34" fill="#e8e6df" text-anchor="middle">接口：“撤单成功”</text></g>
+          <path id="{P}bx" class="dr" pathLength="1" d="M220 365 H740" stroke="#FC6255" stroke-width="5" fill="none" />
+          <text id="{P}bxt" class="h" x="480" y="490" font-size="28" fill="#FC6255" text-anchor="middle">只是一句口头状态</text>
+          <g id="{P}nc" class="h"><rect x="960" y="270" width="760" height="190" rx="18" fill="#101a12" stroke="#83C167" stroke-width="4" /><text x="1340" y="335" font-size="30" fill="#83C167" text-anchor="middle" font-weight="700">链上递增 nonce（示例）</text><text x="1340" y="415" font-size="56" fill="#e8e6df" text-anchor="middle" font-weight="800"><tspan id="{P}nn">7</tspan></text></g>
+          <text id="{P}or" class="h" x="1340" y="510" font-size="28" fill="#8a8f99" text-anchor="middle">或者：把订单哈希标记为已取消</text>
+          <g id="{P}old" class="h"><rect x="960" y="560" width="760" height="110" rx="16" fill="#151620" stroke="#8a8f99" stroke-width="3" /><text x="1340" y="626" font-size="30" fill="#8a8f99" text-anchor="middle">旧订单（nonce 7）</text></g>
+          <text id="{P}oldx" class="h" x="1340" y="730" font-size="32" fill="#83C167" text-anchor="middle" font-weight="700">再也不能被撮合 ✓</text>
+        </g>
+        <!-- L4 自主撤单入口 -->
+        <g id="{P}l4">
+          <g id="{P}usr" class="h"><circle cx="300" cy="470" r="56" fill="none" stroke="#B48EF0" stroke-width="5" /><path d="M210 640 C 210 560, 390 560, 390 640" stroke="#B48EF0" stroke-width="5" fill="none" /><text x="300" y="700" font-size="30" fill="#B48EF0" text-anchor="middle">用户</text></g>
+          <g id="{P}api" class="h"><rect x="720" y="260" width="480" height="140" rx="18" fill="#1d1214" stroke="#FC6255" stroke-width="4" /><text x="960" y="345" font-size="32" fill="#FC6255" text-anchor="middle" font-weight="700">链下接口：离线 / 被控</text></g>
+          <path id="{P}ua" class="dr" pathLength="1" d="M360 430 C 480 330, 560 330, 714 330" stroke="#8a8f99" stroke-width="4" stroke-dasharray="0.03 0.02" fill="none" />
+          <text id="{P}uax" class="h" x="520" y="320" font-size="40" fill="#FC6255" text-anchor="middle" font-weight="800">×</text>
+          <g id="{P}sc" class="h"><rect x="1300" y="440" width="460" height="160" rx="18" fill="#1a1708" stroke="#F0B90B" stroke-width="4" /><text x="1530" y="510" font-size="32" fill="#F0B90B" text-anchor="middle" font-weight="700">合约</text><text x="1530" y="560" font-size="28" fill="#e8e6df" text-anchor="middle">自主撤单入口</text></g>
+          <path id="{P}ub" class="dr" pathLength="1" d="M366 520 H1294" stroke="#83C167" stroke-width="5" fill="none" />
+          <text id="{P}ubt" class="h" x="830" y="500" font-size="30" fill="#83C167" text-anchor="middle">直接作废自己的挂单 ✓</text>
+          <g id="{P}al" class="h"><rect x="560" y="760" width="800" height="100" rx="16" fill="#1a1610" stroke="#FF9F43" stroke-width="3" /><text x="960" y="822" font-size="30" fill="#FF9F43" text-anchor="middle">示例告警：撤单延迟 ＞ <tspan id="{P}dl">0</tspan> 秒</text></g>
+        </g>
+        <!-- L5 域分隔 -->
+        <g id="{P}l5">
+          <g id="{P}od" class="h"><rect x="200" y="380" width="520" height="200" rx="18" fill="#17121f" stroke="#B48EF0" stroke-width="4" /><text x="460" y="460" font-size="32" fill="#B48EF0" text-anchor="middle" font-weight="700">签好的订单</text><text x="460" y="520" font-size="28" fill="#8a8f99" text-anchor="middle">绑定：这条链 · 这个市场</text></g>
+          <path id="{P}r1" class="dr" pathLength="1" d="M726 430 H1080" stroke="#FC6255" stroke-width="4" stroke-dasharray="0.03 0.02" fill="none" />
+          <path id="{P}r2" class="dr" pathLength="1" d="M726 530 H1080" stroke="#FC6255" stroke-width="4" stroke-dasharray="0.03 0.02" fill="none" />
+          <g id="{P}x1" class="h"><rect x="1090" y="385" width="460" height="90" rx="16" fill="#151620" stroke="#8a8f99" stroke-width="3" /><text x="1320" y="442" font-size="30" fill="#8a8f99" text-anchor="middle">别的链：重放 <tspan fill="#FC6255">×</tspan></text></g>
+          <g id="{P}x2" class="h"><rect x="1090" y="485" width="460" height="90" rx="16" fill="#151620" stroke="#8a8f99" stroke-width="3" /><text x="1320" y="542" font-size="30" fill="#8a8f99" text-anchor="middle">别的市场：重放 <tspan fill="#FC6255">×</tspan></text></g>
+          <text id="{P}ds" class="h" x="960" y="700" font-size="34" fill="#83C167" text-anchor="middle" font-weight="700">严格的域分隔</text>
+        </g>
+        <g id="{P}cap5" class="h"><text x="760" y="1010" font-size="32" fill="#e8e6df" text-anchor="middle">账实守恒 · 用户能在链上<tspan fill="#83C167">自主撤单</tspan></text></g>
+//--JS--
+      PIN();
+      LIT(2);
+      SHOW("@mvoid");
+      tl.set(S(["@ndr1", "@ndr5"]), { stroke: "#83C167" }, 0);
+      tl.set(S("@lc-3"), { attr: { stroke: "#FF9F43" } }, 0);
+      tl.set(S(["@lr-1", "@lr-2", "@lr-4"]), { opacity: 0.3 }, 0);
+      // L0 撮合台
+      FLASH("@mclob rect", at(0, 0.03), "#ffffff", 2);
+      PULSE("@mclob", at(0, 0.08), 1.05, 1);
+      MAPDIM(at(0, 0.35));
+      UP("@off", at(0, 0.4), 10, 0.4);
+      DRAW("@oa", at(0, 0.6), 0.4);
+      UP("@on", at(0, 0.66), 10, 0.4);
+      // L1 签名订单
+      tl.to(S("@l0"), { opacity: 0, duration: 0.4 }, at(1, 0));
+      UP("@ord", at(1, 0.04), 10, 0.4);
+      Q("%of").forEach((e, i) => IN(e, at(1, 0.1 + i * 0.06), 0.3));
+      IN("@sgn", at(1, 0.5), 0.3);
+      DRAW("@e1", at(1, 0.6), 0.3);
+      UP("@eng", at(1, 0.62), 10, 0.4);
+      DRAW("@e2", at(1, 0.8), 0.3);
+      UP("@ct", at(1, 0.84), 10, 0.4);
+      // L2 能做 / 不能做
+      tl.to(S("@l1"), { opacity: 0, duration: 0.4 }, at(2, 0));
+      UP("@cant", at(2, 0.05), 10, 0.4);
+      UP("@brk", at(2, 0.45), 10, 0.4);
+      Q("%bk").forEach((e, i) => IN(e, at(2, 0.55 + i * 0.1), 0.3));
+      // L3 “撤单成功”
+      tl.to(S("@l2"), { opacity: 0, duration: 0.4 }, at(3, 0));
+      UP("@bub", at(3, 0.04), 10, 0.4);
+      DRAW("@bx", at(3, 0.2), 0.3);
+      IN("@bxt", at(3, 0.25), 0.3);
+      UP("@nc", at(3, 0.35), 10, 0.4);
+      NUM("@nn", 8, at(3, 0.45), 0.6, (v) => Math.round(v), 7);
+      IN("@or", at(3, 0.55), 0.3);
+      UP("@old", at(3, 0.66), 8, 0.35);
+      DIM("@old", at(3, 0.78), 0.35);
+      IN("@oldx", at(3, 0.8), 0.35);
+      // L4 自主撤单入口
+      tl.to(S("@l3"), { opacity: 0, duration: 0.4 }, at(4, 0));
+      UP("@usr", at(4, 0.04), 10, 0.4);
+      UP("@api", at(4, 0.14), 10, 0.4);
+      DRAW("@ua", at(4, 0.18), 0.4);
+      POP("@uax", at(4, 0.28), 0.35);
+      UP("@sc", at(4, 0.36), 10, 0.4);
+      DRAW("@ub", at(4, 0.42), 0.6);
+      IN("@ubt", at(4, 0.5), 0.35);
+      UP("@al", at(4, 0.75), 10, 0.4);
+      NUM("@dl", 3, at(4, 0.78), 0.6);
+      // L5 域分隔 → 底图，第三盏灯
+      tl.to(S("@l4"), { opacity: 0, duration: 0.4 }, at(5, 0));
+      UP("@od", at(5, 0.04), 10, 0.4);
+      DRAW("@r1", at(5, 0.15), 0.4);
+      UP("@x1", at(5, 0.2), 8, 0.35);
+      DRAW("@r2", at(5, 0.25), 0.4);
+      UP("@x2", at(5, 0.3), 8, 0.35);
+      IN("@ds", at(5, 0.4), 0.35);
+      tl.to(S("@l5"), { opacity: 0, duration: 0.4 }, at(5, 0.6));
+      MAPON(at(5, 0.62));
+      CAP("@cap5", at(5, 0.64));
+      LAMP(3, at(5, 0.7));
+      END();

@@ -1,0 +1,142 @@
+        <!-- 平台证明的定义 -->
+        <g id="{P}def">
+          <text id="{P}d0" class="h" x="960" y="260" font-size="56" fill="#e8e6df" text-anchor="middle" font-weight="800">平台证明</text>
+          <text id="{P}d1" class="h" x="960" y="340" font-size="32" fill="#8a8f99" text-anchor="middle">由系统或硬件出具 · 服务端能验证的一份声明</text>
+          <g id="{P}d2" class="h"><rect x="460" y="420" width="1000" height="110" rx="20" fill="#111a22" stroke="#58C4DD" stroke-width="3" /><text x="960" y="488" font-size="36" fill="#e8e6df" text-anchor="middle">这个 <tspan fill="#58C4DD" font-weight="800">App</tspan>：处于什么状态</text></g>
+          <g id="{P}d3" class="h"><rect x="460" y="560" width="1000" height="110" rx="20" fill="#111a22" stroke="#58C4DD" stroke-width="3" /><text x="960" y="628" font-size="36" fill="#e8e6df" text-anchor="middle">这台<tspan fill="#58C4DD" font-weight="800">设备</tspan>：处于什么状态</text></g>
+        </g>
+        <!-- 时序图 -->
+        <g id="{P}seq">
+          <g font-size="30" text-anchor="middle" font-weight="700">
+            <g class="{P}hd h"><rect x="200" y="200" width="200" height="66" rx="14" fill="#16131f" stroke="#B48EF0" stroke-width="3" /><text x="300" y="244" fill="#B48EF0">用户</text></g>
+            <g class="{P}hd h"><rect x="660" y="200" width="200" height="66" rx="14" fill="#111a22" stroke="#58C4DD" stroke-width="3" /><text x="760" y="244" fill="#58C4DD">App</text></g>
+            <g class="{P}hd h"><rect x="1060" y="200" width="280" height="66" rx="14" fill="#14161c" stroke="#8a8f99" stroke-width="3" /><text x="1200" y="244" fill="#e8e6df">平台证明服务</text></g>
+            <g class="{P}hd h"><rect x="1520" y="200" width="200" height="66" rx="14" fill="#111a22" stroke="#58C4DD" stroke-width="3" /><text x="1620" y="244" fill="#58C4DD">服务端</text></g>
+          </g>
+          <g stroke="#6b6f7a" stroke-width="2" stroke-dasharray="8 8">
+            <line class="{P}ll h" x1="300" y1="268" x2="300" y2="900" /><line class="{P}ll h" x1="760" y1="268" x2="760" y2="900" /><line class="{P}ll h" x1="1200" y1="268" x2="1200" y2="900" /><line class="{P}ll h" x1="1620" y1="268" x2="1620" y2="900" />
+          </g>
+          <text id="{P}pv" class="h" x="1200" y="940" font-size="26" fill="#8a8f99" text-anchor="middle">Play Integrity · App Attest</text>
+          <g fill="none" stroke-width="4">
+            <path id="{P}m1" class="dr" pathLength="1" d="M300 340 L750 340" stroke="#B48EF0" />
+            <path id="{P}m2" class="dr" pathLength="1" d="M760 430 L1610 430" stroke="#58C4DD" />
+            <path id="{P}m3" class="dr" pathLength="1" d="M1620 520 L770 520" stroke="#83C167" />
+            <path id="{P}m4" class="dr" pathLength="1" d="M760 610 L1190 610" stroke="#58C4DD" />
+            <path id="{P}m5" class="dr" pathLength="1" d="M1200 700 L770 700" stroke="#83C167" />
+            <path id="{P}m6" class="dr" pathLength="1" d="M760 790 L1610 790" stroke="#58C4DD" />
+          </g>
+          <g font-size="28" text-anchor="middle">
+            <text id="{P}mt1" class="h" x="525" y="325" fill="#B48EF0">发起提币</text>
+            <text id="{P}mt2" class="h" x="1190" y="415" fill="#e8e6df">申请挑战（含请求摘要）</text>
+            <text id="{P}mt3" class="h" x="1190" y="505" fill="#83C167">一次性挑战</text>
+            <text id="{P}mt4" class="h" x="980" y="595" fill="#e8e6df">用挑战生成证明</text>
+            <text id="{P}mt5" class="h" x="980" y="685" fill="#83C167">证明令牌</text>
+            <text id="{P}mt6" class="h" x="1190" y="775" fill="#e8e6df">请求 + 令牌</text>
+          </g>
+        </g>
+        <!-- 核对：摘要 -->
+        <g id="{P}chk">
+          <text id="{P}cc0" class="h" x="960" y="230" font-size="40" fill="#e8e6df" text-anchor="middle" font-weight="800">服务端核对：签名 · 挑战 · 摘要 · 版本</text>
+          <g id="{P}cc1" class="h"><text x="560" y="390" font-size="28" fill="#8a8f99" text-anchor="middle">挑战里绑定的摘要</text><rect x="380" y="410" width="360" height="100" rx="16" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="560" y="474" font-size="36" fill="#83C167" text-anchor="middle" class="mono">a3f9…</text></g>
+          <g id="{P}cc2" class="h"><text x="1360" y="390" font-size="28" fill="#8a8f99" text-anchor="middle">sha256（实际请求）</text><rect id="{P}nowb" x="1180" y="410" width="360" height="100" rx="16" fill="#111a11" stroke="#83C167" stroke-width="3" /><text id="{P}h1" x="1360" y="474" font-size="36" fill="#83C167" text-anchor="middle" class="mono">a3f9…</text><text id="{P}h2" x="1360" y="474" font-size="36" fill="#FC6255" text-anchor="middle" class="mono" opacity="0">7c21…</text></g>
+          <text id="{P}eq" class="h" x="960" y="478" font-size="60" fill="#83C167" text-anchor="middle" font-weight="800">=</text>
+          <text id="{P}ne" class="h" x="960" y="478" font-size="60" fill="#FC6255" text-anchor="middle" font-weight="800">≠</text>
+          <text id="{P}swap" class="h" x="1360" y="580" font-size="28" fill="#FC6255" text-anchor="middle">好设备的令牌，配上另一笔请求</text>
+          <g id="{P}deny" class="h"><rect x="660" y="660" width="600" height="110" rx="18" fill="#1d1214" stroke="#FC6255" stroke-width="4" /><text x="960" y="730" font-size="40" fill="#FC6255" text-anchor="middle" font-weight="800">直接拒绝</text></g>
+          <text id="{P}ex" class="h" x="1540" y="340" font-size="26" fill="#8a8f99" text-anchor="end">示例值</text>
+        </g>
+        <!-- 分级：信号 → 档位 -->
+        <g font-size="26" font-weight="700">
+          <g id="{P}sa" class="h"><rect x="900" y="526" width="350" height="68" rx="14" fill="#0f1117" stroke="#FF9F43" stroke-width="3" /><text x="918" y="570" fill="#FF9F43">完整性弱 · 能控屏的应用</text></g>
+          <g id="{P}sb" class="h"><rect x="900" y="618" width="350" height="68" rx="14" fill="#0f1117" stroke="#FF9F43" stroke-width="3" /><text x="918" y="662" fill="#FF9F43">应用未被商店识别</text></g>
+          <g id="{P}sc" class="h"><rect x="900" y="710" width="350" height="68" rx="14" fill="#0f1117" stroke="#FF9F43" stroke-width="3" /><text x="918" y="754" fill="#FF9F43">版本太旧</text></g>
+        </g>
+        <g stroke="#FF9F43" stroke-width="4" fill="none">
+          <path id="{P}pa" class="dr" pathLength="1" d="M1252 560 L1356 560" /><path id="{P}pb" class="dr" pathLength="1" d="M1252 652 L1356 652" /><path id="{P}pc" class="dr" pathLength="1" d="M1252 744 L1356 744" />
+        </g>
+        <text id="{P}tier" class="h" x="1090" y="1036" font-size="32" fill="#e8e6df" text-anchor="middle">输出的是<tspan fill="#FF9F43" font-weight="800">分级决定</tspan>，不是只有放行和拒绝</text>
+        <!-- 仿冒客户端 -->
+        <circle id="{P}req" cx="852" cy="206" r="12" fill="#FC6255" opacity="0" />
+        <path id="{P}rq2" class="dr" pathLength="1" d="M1340 206 C 1300 300, 1300 600, 1356 652" stroke="#FC6255" stroke-width="4" fill="none" />
+        <text id="{P}f1" class="h" x="1090" y="1036" font-size="32" fill="#e8e6df" text-anchor="middle">账户型 App：仿冒客户端<tspan fill="#FF9F43" font-weight="800">只能看，不能动钱</tspan></text>
+        <g id="{P}f2" class="h">
+          <rect x="360" y="300" width="1200" height="380" rx="26" fill="#14161c" stroke="#FF9F43" stroke-width="4" stroke-dasharray="14 10" />
+          <text x="960" y="390" font-size="38" fill="#FF9F43" text-anchor="middle" font-weight="800">但对本机持有私钥的钱包</text>
+          <text x="960" y="470" font-size="32" fill="#e8e6df" text-anchor="middle">助记词一旦输进冒牌 App，服务端也救不回来</text>
+          <text x="960" y="590" font-size="34" fill="#83C167" text-anchor="middle" font-weight="800">渠道声明 + 仿冒下架，一样要做</text>
+        </g>
+        <!-- 三条规矩 -->
+        <g id="{P}rules">
+          <text class="{P}r h" x="960" y="240" font-size="42" fill="#e8e6df" text-anchor="middle" font-weight="800">落地的三条规矩</text>
+          <g class="{P}r h"><rect x="300" y="310" width="1320" height="130" rx="20" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="350" y="370" font-size="34" fill="#83C167" font-weight="800">先只记录、不拦截</text><text x="350" y="418" font-size="28" fill="#8a8f99">看清真实用户的分布（旧设备 · 定制系统 · 无障碍用户），再定拦截线</text></g>
+          <g class="{P}r h"><rect x="300" y="470" width="1320" height="130" rx="20" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="350" y="530" font-size="34" fill="#83C167" font-weight="800">每次高价值操作单独取证明</text><text x="350" y="578" font-size="28" fill="#8a8f99">提币 · 改安全设置 · 绑定新设备；判定不缓存</text></g>
+          <g class="{P}r h"><rect x="300" y="630" width="1320" height="130" rx="20" fill="#1a1610" stroke="#FF9F43" stroke-width="3" /><text x="350" y="690" font-size="34" fill="#FF9F43" font-weight="800">证明服务不可用时：沿用最近一次的低一级放行</text><text x="350" y="738" font-size="28" fill="#8a8f99">不全放，也不全拒</text></g>
+        </g>
+//--JS--
+      EXPO(1); WALLS(4); SHOW("@cnt");
+      // L0 平台证明是什么
+      PULSE("@srv", at(0, 0.03), 1.02, 1);
+      FLASH("@r-att", at(0, 0.05), "#83C167", 2);
+      DIM("@map", at(0, 0.2), 0.03, 0.4);
+      BLUR("@d0", at(0, 0.22), 0.5);
+      IN("@d1", at(0, 0.38), 0.4);
+      UP("@d2", at(0, 0.6), 14, 0.45);
+      UP("@d3", at(0, 0.75), 14, 0.45);
+      // L1 时序图：提币 → 申请挑战 → 一次性挑战
+      OUT("@def", at(1, 0), 0.3);
+      Q("%hd").forEach((h, i) => UP(h, at(1, 0.02 + i * 0.04), 12, 0.4));
+      Q("%ll").forEach((l, i) => IN(l, at(1, 0.06 + i * 0.03), 0.3));
+      DRAW("@m1", at(1, 0.25), 0.4); IN("@mt1", at(1, 0.28), 0.3);
+      DRAW("@m2", at(1, 0.45), 0.5); IN("@mt2", at(1, 0.48), 0.3);
+      DRAW("@m3", at(1, 0.75), 0.5); IN("@mt3", at(1, 0.78), 0.3);
+      // L2 去平台取证明 → 交给服务端
+      DRAW("@m4", at(2, 0.1), 0.4); IN("@mt4", at(2, 0.12), 0.3);
+      IN("@pv", at(2, 0.3), 0.4);
+      PULSE(Q("%hd")[2], at(2, 0.32), 1.05, 1);
+      DRAW("@m5", at(2, 0.55), 0.4); IN("@mt5", at(2, 0.57), 0.3);
+      DRAW("@m6", at(2, 0.75), 0.5); IN("@mt6", at(2, 0.78), 0.3);
+      // L3 摘要核对：= → ≠ → 拒绝
+      OUT("@seq", at(3, 0), 0.3);
+      BLUR("@cc0", at(3, 0.03), 0.5);
+      UP("@cc1", at(3, 0.15), 14, 0.4);
+      UP("@cc2", at(3, 0.2), 14, 0.4);
+      IN("@ex", at(3, 0.2), 0.3);
+      POP("@eq", at(3, 0.3), 0.35);
+      tl.to(S("@h1"), { opacity: 0, duration: 0.2 }, at(3, 0.45));
+      tl.to(S("@h2"), { opacity: 1, duration: 0.2 }, at(3, 0.45));
+      STROKE("@nowb", at(3, 0.45), "#FC6255", 0.2);
+      IN("@swap", at(3, 0.45), 0.3);
+      tl.to(S("@eq"), { opacity: 0, duration: 0.15 }, at(3, 0.47));
+      POP("@ne", at(3, 0.48), 0.35);
+      UP("@deny", at(3, 0.7), 14, 0.4);
+      // L4 分级放行
+      OUT("@chk", at(4, 0), 0.3);
+      tl.to(S("@map"), { opacity: 1, duration: 0.4 }, at(4, 0.02));
+      tl.fromTo(S("@w-att"), { opacity: 0, scale: 1.3, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.6)" }, at(4, 0.05));
+      DIM("@slots", at(4, 0.08), 0);
+      UP("@sb", at(4, 0.2), 12, 0.4); DRAW("@pb", at(4, 0.24), 0.3); FLASH("@tr3", at(4, 0.28), "#e8e6df", 1);
+      UP("@sc", at(4, 0.38), 12, 0.4); DRAW("@pc", at(4, 0.42), 0.3); FLASH("@tr4", at(4, 0.46), "#e8e6df", 1);
+      UP("@sa", at(4, 0.6), 12, 0.4); DRAW("@pa", at(4, 0.64), 0.3); FLASH("@tr2", at(4, 0.68), "#e8e6df", 1);
+      BLUR("@tier", at(4, 0.82), 0.4);
+      // L5 仿冒客户端的请求 → 只读；本机钱包的边界
+      OUT(["@sa", "@sc", "@pa", "@pc", "@tier"], at(5, 0), 0.3);
+      tl.to(S("@r-app-red"), { opacity: 0.35, duration: 0.4 }, at(5, 0.02));
+      STROKE("@r-app", at(5, 0.02), "#FC6255", 0.3);
+      tl.fromTo(S("@req"), { opacity: 0, attr: { cx: 852 } }, { opacity: 1, duration: 0.1, immediateRender: false }, at(5, 0.08));
+      tl.to(S("@req"), { attr: { cx: 1330 }, duration: 0.7, ease: "power1.inOut" }, at(5, 0.08));
+      tl.to(S("@req"), { opacity: 0, duration: 0.2 }, at(5, 0.08) + 0.7);
+      DRAW("@rq2", at(5, 0.08) + 0.7, 0.5);
+      FFLASH("@tr3", at(5, 0.2), "#3a2a14", 2);
+      PULSE("@t3", at(5, 0.22), 1.04, 1);
+      IN("@f1", at(5, 0.25), 0.4);
+      OUT(["@f1", "@rq2", "@sb", "@pb"], at(5, 0.5), 0.3);
+      DIM("@map", at(5, 0.5), 0.03, 0.4);
+      UP("@f2", at(5, 0.52), 16, 0.5);
+      FFLASH("@f2 text:last-child", at(5, 0.85), "#e8e6df", 1);
+      // L6 三条规矩
+      OUT("@f2", at(6, 0), 0.3);
+      Q("%r").forEach((r, i) => UP(r, at(6, [0.02, 0.08, 0.35, 0.6][i]), 14, 0.45));
+      PULSE(Q("%r")[1], at(6, 0.76), 1.05, 1);
+      FLASH(Q("%r")[2].querySelector("rect"), at(6, 0.84), "#e8e6df", 1);
+      PULSE(Q("%r")[3], at(6, 0.92), 1.05, 1);
+      END();

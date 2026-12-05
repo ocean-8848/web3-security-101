@@ -1,0 +1,137 @@
+        <!-- L0 同一毫秒 -->
+        <g id="{P}r0">
+          <g id="{P}svc" class="h"><rect x="760" y="380" width="400" height="160" rx="20" fill="#111a22" stroke="#58C4DD" stroke-width="4" /><text x="960" y="450" font-size="34" fill="#58C4DD" text-anchor="middle" font-weight="800">提款服务</text><text x="960" y="500" font-size="28" fill="#8a8f99" text-anchor="middle">账户 A-1082</text></g>
+          <g id="{P}fzw"><g id="{P}fz" class="h"><rect x="180" y="300" width="300" height="80" rx="16" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="330" y="352" font-size="30" fill="#83C167" text-anchor="middle" font-weight="700">冻结令</text></g></g>
+          <g id="{P}wdw"><g id="{P}wd" class="h"><rect x="180" y="540" width="300" height="80" rx="16" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="330" y="592" font-size="30" fill="#FC6255" text-anchor="middle" font-weight="700">提币请求</text></g></g>
+          <text id="{P}ms" class="h" x="960" y="300" font-size="34" fill="#FF9F43" text-anchor="middle" font-weight="800">同一毫秒到达</text>
+          <text id="{P}who1" class="h" x="960" y="620" font-size="40" fill="#e8e6df" text-anchor="middle" font-weight="800">谁先？</text>
+        </g>
+        <!-- L1 同一事务串行 -->
+        <g id="{P}r1">
+          <g id="{P}tx" class="h"><rect x="1240" y="300" width="520" height="320" rx="20" fill="#14161c" stroke="#83C167" stroke-width="4" stroke-dasharray="14 8" /><text x="1500" y="350" font-size="28" fill="#83C167" text-anchor="middle" font-weight="700">同一事务 · 账户级串行</text></g>
+          <g id="{P}s1" class="h"><rect x="1280" y="380" width="440" height="90" rx="14" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="1310" y="437" font-size="30" fill="#e8e6df">先：限制登记 · 落盘</text></g>
+          <g id="{P}s2" class="h"><rect x="1280" y="500" width="440" height="90" rx="14" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="1310" y="557" font-size="30" fill="#e8e6df">后：生成签名请求 <tspan fill="#FC6255" font-weight="800">✕</tspan></text></g>
+          <text id="{P}rule" class="h" x="960" y="760" font-size="34" fill="#e8e6df" text-anchor="middle">先落盘的限制，<tspan fill="#83C167" font-weight="800">必然挡住</tspan>后面的签名</text>
+        </g>
+        <!-- L2 200 轮 -->
+        <g id="{P}r2">
+          <text id="{P}rt" class="h" x="960" y="250" font-size="34" fill="#e8e6df" text-anchor="middle">验收示例：冻结令与提币<tspan fill="#FF9F43">同毫秒并发</tspan>，重复 <tspan id="{P}rn" fill="#FF9F43" font-weight="800">0</tspan> 轮</text>
+          <g id="{P}grid"></g>
+          <g id="{P}zero" class="h"><rect x="560" y="760" width="800" height="120" rx="20" fill="#111a11" stroke="#83C167" stroke-width="4" /><text x="960" y="838" font-size="40" fill="#e8e6df" text-anchor="middle">冻结生效后签出的提币 = <tspan fill="#83C167" font-weight="800">0 笔</tspan></text></g>
+        </g>
+        <!-- L3 撤单直转 -->
+        <g id="{P}r3">
+          <text id="{P}ot" class="h" x="200" y="250" font-size="34" fill="#e8e6df" font-weight="800">争议款被挂单占着：撤单之后</text>
+          <g font-size="30" text-anchor="middle" font-weight="700">
+            <g class="{P}ob h"><rect x="200" y="320" width="340" height="110" rx="16" fill="#111a22" stroke="#58C4DD" stroke-width="3" /><text x="370" y="386" fill="#58C4DD">挂单占用</text></g>
+            <g class="{P}ob h"><rect x="1380" y="320" width="340" height="110" rx="16" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="1550" y="386" fill="#83C167">受限占用 ✓</text></g>
+            <g class="{P}bb h"><rect x="790" y="560" width="340" height="110" rx="16" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="960" y="626" fill="#FC6255">可用余额</text></g>
+            <g class="{P}bb h"><rect x="1380" y="560" width="340" height="110" rx="16" fill="#14161c" stroke="#8a8f99" stroke-width="3" /><text x="1550" y="626" fill="#8a8f99">再补加限制</text></g>
+          </g>
+          <path id="{P}oa" class="dr" pathLength="1" d="M545 375 H1372" stroke="#83C167" stroke-width="5" fill="none" />
+          <text id="{P}oal" class="h" x="960" y="355" font-size="28" fill="#83C167" text-anchor="middle">直接转</text>
+          <path class="{P}ba dr" pathLength="1" d="M370 435 C370 615 600 615 782 615" stroke="#FC6255" stroke-width="4" fill="none" />
+          <path class="{P}ba dr" pathLength="1" d="M1135 615 H1372" stroke="#8a8f99" stroke-width="4" fill="none" />
+          <path id="{P}leak" class="dr" pathLength="1" d="M960 675 V800" stroke="#FC6255" stroke-width="5" fill="none" />
+          <text id="{P}leakt" class="h" x="990" y="790" font-size="30" fill="#FC6255" font-weight="700">中间那一瞬间，钱被提走</text>
+          <text id="{P}bx" class="h" x="200" y="560" font-size="30" fill="#FC6255" font-weight="700">先释放 ✕</text>
+          <!-- L4 -->
+          <text id="{P}sent" class="h" x="200" y="910" font-size="30" fill="#e8e6df">已签出或已交外部的付款：<tspan fill="#FF9F43" font-weight="800">另查能否截停</tspan> · 保留资金占用</text>
+        </g>
+        <!-- L5 管理端显示 ≠ 生效 -->
+        <g id="{P}r5">
+          <g id="{P}adm" class="h"><rect x="200" y="300" width="520" height="200" rx="20" fill="#14161c" stroke="#8a8f99" stroke-width="3" /><text x="460" y="370" font-size="30" fill="#8a8f99" text-anchor="middle">管理端</text><text x="460" y="450" font-size="44" fill="#83C167" text-anchor="middle" font-weight="800">已冻结 ✓</text></g>
+          <text id="{P}neq" class="h" x="830" y="420" font-size="60" fill="#FF9F43" text-anchor="middle" font-weight="800">≠</text>
+          <g font-size="30" font-weight="700">
+            <g class="{P}lk h"><rect x="960" y="260" width="460" height="80" rx="14" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="1000" y="312" fill="#e8e6df">缓存</text></g>
+            <g class="{P}lk h"><rect x="960" y="360" width="460" height="80" rx="14" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="1000" y="412" fill="#e8e6df">旧版 App</text></g>
+            <g class="{P}lk h"><rect x="960" y="460" width="460" height="80" rx="14" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="1000" y="512" fill="#e8e6df">在途的队列</text></g>
+          </g>
+          <g stroke="#FC6255" stroke-width="5" fill="none">
+            <path class="{P}lka dr" pathLength="1" d="M1425 300 H1700" /><path class="{P}lka dr" pathLength="1" d="M1425 400 H1700" /><path class="{P}lka dr" pathLength="1" d="M1425 500 H1700" />
+          </g>
+          <text id="{P}stl" class="h" x="1700" y="580" font-size="30" fill="#FC6255" text-anchor="end" font-weight="700">继续放行</text>
+        </g>
+        <!-- L6 独立回读 -->
+        <g id="{P}r6">
+          <g id="{P}ppl" class="h" font-size="30" font-weight="700" text-anchor="middle">
+            <rect x="200" y="640" width="330" height="100" rx="16" fill="#16131f" stroke="#B48EF0" stroke-width="3" /><text x="365" y="702" fill="#B48EF0">执行人</text>
+            <text x="600" y="705" fill="#e8e6df" font-size="44">≠</text>
+            <rect x="670" y="640" width="330" height="100" rx="16" fill="#16131f" stroke="#B48EF0" stroke-width="3" /><text x="835" y="702" fill="#B48EF0">复核人</text>
+          </g>
+          <text id="{P}nrc" class="h" x="200" y="800" font-size="28" fill="#8a8f99">不信执行器的回执 · 直接从业务系统回读</text>
+          <g font-size="30" font-weight="700">
+            <g class="{P}rb h"><rect x="1100" y="620" width="300" height="70" rx="35" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="1250" y="667" fill="#83C167" text-anchor="middle">提币 ✓</text></g>
+            <g class="{P}rb h"><rect x="1100" y="705" width="300" height="70" rx="35" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="1250" y="752" fill="#83C167" text-anchor="middle">交易 ✓</text></g>
+            <g class="{P}rb h"><rect x="1100" y="790" width="300" height="70" rx="35" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="1250" y="837" fill="#FC6255" text-anchor="middle">内部划转 ✕</text></g>
+          </g>
+          <path id="{P}rba" class="dr" pathLength="1" d="M1005 690 C1050 690 1050 740 1092 740" stroke="#e8e6df" stroke-width="4" fill="none" />
+          <text id="{P}back" class="h" x="1440" y="837" font-size="30" fill="#FC6255" font-weight="800">→ 退回重做</text>
+        </g>
+//--JS--
+      STATE(["ok", "ok", "ok", "on"]);
+      tl.set(S("@map"), { opacity: 0 }, 0);
+      // L0 同一毫秒
+      UP("@svc", at(0, 0.05), 14, 0.4);
+      UP("@fz", at(0, 0.15), 12, 0.35);
+      UP("@wd", at(0, 0.15), 12, 0.35);
+      tl.to(S("@fz"), { x: 270, y: 80, duration: 0.7, ease: "power2.in" }, at(0, 0.35));
+      tl.to(S("@wd"), { x: 270, y: -70, duration: 0.7, ease: "power2.in" }, at(0, 0.35));
+      IN("@ms", at(0, 0.5), 0.35);
+      FLASH("@svc rect", at(0, 0.6), "#FF9F43", 2);
+      BLUR("@who1", at(0, 0.75), 0.35);
+
+      // L1 同一事务串行
+      OUT("@who1", at(1, 0), 0.25);
+      tl.to(S(["@fz", "@wd"]), { opacity: 0, duration: 0.3 }, at(1, 0.05));
+      IN("@tx", at(1, 0.15), 0.4);
+      UP("@s1", at(1, 0.35), 12, 0.4);
+      UP("@s2", at(1, 0.55), 12, 0.4);
+      FLASH("@s2 rect", at(1, 0.72), "#FC6255", 2);
+      IN("@rule", at(1, 0.8), 0.4);
+
+      // L2 200 轮 → 0 笔
+      OUT(["@r0", "@r1"], at(2, 0), 0.35);
+      IN("@rt", at(2, 0.03), 0.4);
+      NUM("@rn", 200, at(2, 0.05), 2.2);
+      const NS = "http://www.w3.org/2000/svg", gg = document.querySelector(S("@grid")), cells = [];
+      for (let i = 0; i < 200; i++) { const r = document.createElementNS(NS, "rect"); r.setAttribute("x", 360 + (i % 25) * 48); r.setAttribute("y", 320 + Math.floor(i / 25) * 50); r.setAttribute("width", "38"); r.setAttribute("height", "40"); r.setAttribute("rx", "6"); r.setAttribute("fill", "#83C167"); r.setAttribute("fill-opacity", ".6"); r.setAttribute("opacity", "0"); gg.appendChild(r); cells.push(r); }
+      cells.forEach((c, i) => tl.to(c, { opacity: 1, duration: 0.05 }, at(2, 0.06) + i * 0.011));
+      UP("@zero", at(2, 0.7), 14, 0.45);
+      PULSE("@zero", at(2, 0.88), 1.04, 1);
+
+      // L3 撤单直转受限占用
+      OUT("@r2", at(3, 0), 0.35);
+      IN("@ot", at(3, 0.03), 0.4);
+      const ob = Q("%ob"), bb = Q("%bb"), ba = Q("%ba");
+      UP(ob[0], at(3, 0.08), 12, 0.35);
+      DRAW("@oa", at(3, 0.18), 0.5); IN("@oal", at(3, 0.2), 0.3);
+      UP(ob[1], at(3, 0.26), 12, 0.35);
+      IN("@bx", at(3, 0.45), 0.3);
+      DRAW(ba[0], at(3, 0.48), 0.4); UP(bb[0], at(3, 0.52), 10, 0.35);
+      DRAW("@leak", at(3, 0.62), 0.35);
+      IN("@leakt", at(3, 0.66), 0.3);
+      DRAW(ba[1], at(3, 0.78), 0.3); UP(bb[1], at(3, 0.8), 10, 0.35);
+
+      // L4 已签出的另查截停
+      IN("@sent", at(4, 0.08), 0.45);
+      PULSE(ob[1], at(4, 0.4), 1.05, 1);
+      HL("@sent", at(4, 0.7));
+      FLASH(ob[1].querySelector("rect"), at(4, 0.9), "#e8e6df", 2);
+
+      // L5 管理端显示 ≠ 生效
+      OUT("@r3", at(5, 0), 0.35);
+      UP("@adm", at(5, 0.05), 14, 0.4);
+      POP("@neq", at(5, 0.25), 0.35);
+      const lk = Q("%lk"), lka = Q("%lka");
+      lk.forEach((l, i) => { UP(l, at(5, 0.4 + i * 0.12), 10, 0.35); DRAW(lka[i], at(5, 0.46 + i * 0.12), 0.35); });
+      IN("@stl", at(5, 0.85), 0.3);
+
+      // L6 两个人 + 独立回读三条路径
+      IN("@ppl", at(6, 0.03), 0.4);
+      IN("@nrc", at(6, 0.2), 0.35);
+      DRAW("@rba", at(6, 0.35), 0.3);
+      Q("%rb").forEach((r, i) => POP(r, at(6, 0.45 + i * 0.1), 0.3));
+      IN("@back", at(6, 0.8), 0.3);
+      SG(4, "ok", at(6, 0.9));
+      END();

@@ -1,0 +1,78 @@
+<!-- 常驻底图：一张发行地图。左用户侧（钱包、官方渠道），中链下项目方（铸造前端 · 域名、白名单签名服务、元数据存储、游戏服务器），
+     右链上（铸造合约、市场合约、游戏代币 · 道具、资产桥）。实线 = 资金与授权，虚线 = 用户凭信任相信的信息。
+     红色覆盖 r-*；五条链路的绿色阀门 g-*、应急开关 g-pz（默认隐藏，各场景装上）；右上角五条链路胶囊与钉住的问题在底图之外。{P} 由 build.py 替换。 -->
+<g id="{P}map">
+  <g id="{P}zones" fill="none" stroke-width="3" stroke-dasharray="12 9">
+    <rect id="{P}z-user" x="70" y="230" width="350" height="660" rx="22" stroke="#B48EF0" stroke-opacity=".55" fill="#B48EF0" fill-opacity=".025" />
+    <rect id="{P}z-off" x="480" y="230" width="600" height="660" rx="22" stroke="#58C4DD" stroke-opacity=".5" fill="#58C4DD" fill-opacity=".025" />
+    <rect id="{P}z-on" x="1140" y="230" width="710" height="660" rx="22" stroke="#F0B90B" stroke-opacity=".5" fill="#F0B90B" fill-opacity=".02" />
+  </g>
+  <g font-size="26">
+    <text id="{P}zl-user" x="94" y="268" fill="#B48EF0">用户侧</text>
+    <text id="{P}zl-off" x="504" y="268" fill="#58C4DD">链下 · 项目方</text>
+    <text id="{P}zl-on" x="1164" y="268" fill="#F0B90B">链上</text>
+  </g>
+  <g id="{P}links" fill="none" stroke-linecap="round">
+    <path id="{P}l-wf" pathLength="1" d="M390 350 H504" stroke="#e8e6df" stroke-opacity=".75" stroke-width="4" />
+    <path id="{P}l-fm" pathLength="1" d="M1050 350 H1174" stroke="#e8e6df" stroke-opacity=".75" stroke-width="4" />
+    <path id="{P}l-sf" pathLength="1" d="M780 430 V408" stroke="#e8e6df" stroke-opacity=".6" stroke-width="4" />
+    <path id="{P}l-gt" pathLength="1" d="M1050 755 H1174" stroke="#e8e6df" stroke-opacity=".75" stroke-width="4" />
+    <path id="{P}l-tb" pathLength="1" d="M1488 755 H1512" stroke="#e8e6df" stroke-opacity=".75" stroke-width="4" />
+    <path id="{P}l-mw" pathLength="1" d="M1670 300 V212 H245 V294" stroke="#e8e6df" stroke-opacity=".6" stroke-width="4" />
+    <path id="{P}l-mm" pathLength="1" d="M1050 595 C 1120 595, 1330 560, 1330 436" stroke="#e8e6df" stroke-opacity=".7" stroke-width="4" stroke-dasharray="0.03 0.025" />
+    <path id="{P}l-dw" pathLength="1" d="M245 690 V436" stroke="#e8e6df" stroke-opacity=".7" stroke-width="4" stroke-dasharray="0.04 0.03" />
+    <g id="{P}heads" fill="#e8e6df" fill-opacity=".8" stroke="none">
+      <path d="M498 341 L512 350 L498 359 z" />
+      <path d="M1168 341 L1182 350 L1168 359 z" />
+      <path d="M771 410 L780 398 L789 410 z" />
+      <path d="M1168 746 L1182 755 L1168 764 z" />
+      <path d="M1494 746 L1482 755 L1494 764 z" />
+      <path d="M1506 746 L1518 755 L1506 764 z" />
+      <path d="M236 290 L245 302 L254 290 z" />
+      <path d="M1321 440 L1330 428 L1339 440 z" />
+      <path d="M236 440 L245 428 L254 440 z" />
+    </g>
+    <text id="{P}nftl" x="960" y="200" font-size="26" fill="#8a8f99" text-anchor="middle" stroke="none">NFT 转移</text>
+  </g>
+  <g id="{P}boxes" font-weight="700" text-anchor="middle">
+    <g id="{P}p-wal"><rect id="{P}b-wal" x="100" y="300" width="290" height="130" rx="14" fill="#16131f" stroke="#B48EF0" stroke-width="4" /><rect id="{P}r-wal" x="100" y="300" width="290" height="130" rx="14" fill="#FC6255" opacity="0" /><text x="245" y="356" font-size="30" fill="#B48EF0">用户钱包</text><text x="245" y="398" font-size="26" fill="#8a8f99" font-weight="400">NFT · 授权</text></g>
+    <g id="{P}p-dc"><rect id="{P}b-dc" x="100" y="690" width="290" height="130" rx="14" fill="#16131f" stroke="#B48EF0" stroke-width="4" /><rect id="{P}r-dc" x="100" y="690" width="290" height="130" rx="14" fill="#FC6255" opacity="0" /><text x="245" y="746" font-size="30" fill="#B48EF0">Discord · X</text><text x="245" y="788" font-size="26" fill="#8a8f99" font-weight="400">官方渠道</text></g>
+    <g id="{P}p-fe"><rect id="{P}b-fe" x="510" y="300" width="540" height="100" rx="14" fill="#111a22" stroke="#58C4DD" stroke-width="4" /><rect id="{P}r-fe" x="510" y="300" width="540" height="100" rx="14" fill="#FC6255" opacity="0" /><text x="780" y="361" font-size="30" fill="#58C4DD">铸造前端 · 域名</text></g>
+    <g id="{P}p-sig"><rect id="{P}b-sig" x="510" y="430" width="540" height="90" rx="14" fill="#111a22" stroke="#58C4DD" stroke-opacity=".8" stroke-width="3" /><rect id="{P}r-sig" x="510" y="430" width="540" height="90" rx="14" fill="#FC6255" opacity="0" /><text x="780" y="486" font-size="30" fill="#58C4DD">白名单签名服务</text></g>
+    <g id="{P}p-meta"><rect id="{P}b-meta" x="510" y="550" width="540" height="90" rx="14" fill="#111a22" stroke="#58C4DD" stroke-opacity=".8" stroke-width="3" /><rect id="{P}r-meta" x="510" y="550" width="540" height="90" rx="14" fill="#FC6255" opacity="0" /><text x="780" y="606" font-size="30" fill="#58C4DD">元数据存储</text></g>
+    <g id="{P}p-gs"><rect id="{P}b-gs" x="510" y="690" width="540" height="130" rx="14" fill="#111a22" stroke="#58C4DD" stroke-width="4" /><rect id="{P}r-gs" x="510" y="690" width="540" height="130" rx="14" fill="#FC6255" opacity="0" /><text x="780" y="746" font-size="30" fill="#58C4DD">游戏服务器</text><text x="780" y="788" font-size="26" fill="#8a8f99" font-weight="400">链下 · 中心化</text></g>
+    <g id="{P}p-mint"><rect id="{P}b-mint" x="1180" y="300" width="300" height="130" rx="14" fill="#1a1708" stroke="#F0B90B" stroke-width="4" /><rect id="{P}r-mint" x="1180" y="300" width="300" height="130" rx="14" fill="#FC6255" opacity="0" /><text x="1330" y="356" font-size="30" fill="#F0B90B">铸造合约</text><text x="1330" y="398" font-size="26" fill="#8a8f99" font-weight="400">募资 · 金库</text></g>
+    <g id="{P}p-mkt"><rect id="{P}b-mkt" x="1520" y="300" width="300" height="130" rx="14" fill="#111a22" stroke="#58C4DD" stroke-width="4" /><rect id="{P}r-mkt" x="1520" y="300" width="300" height="130" rx="14" fill="#FC6255" opacity="0" /><text x="1670" y="356" font-size="30" fill="#58C4DD">市场合约</text><text x="1670" y="398" font-size="26" fill="#8a8f99" font-weight="400">订单 · 授权</text></g>
+    <g id="{P}p-tok"><rect id="{P}b-tok" x="1180" y="690" width="300" height="130" rx="14" fill="#1a1708" stroke="#F0B90B" stroke-width="4" /><rect id="{P}r-tok" x="1180" y="690" width="300" height="130" rx="14" fill="#FC6255" opacity="0" /><text x="1330" y="746" font-size="30" fill="#F0B90B">游戏代币 · 道具</text><text x="1330" y="788" font-size="26" fill="#8a8f99" font-weight="400">每日产出</text></g>
+    <g id="{P}p-br"><rect id="{P}b-br" x="1520" y="690" width="300" height="130" rx="14" fill="#111a22" stroke="#58C4DD" stroke-width="4" /><rect id="{P}r-br" x="1520" y="690" width="300" height="130" rx="14" fill="#FC6255" opacity="0" /><text x="1670" y="746" font-size="30" fill="#58C4DD">资产桥</text><text x="1670" y="788" font-size="26" fill="#8a8f99" font-weight="400">验证者</text></g>
+  </g>
+  <!-- 五条链路的阀门：装在链路的连线上 -->
+  <g id="{P}gates" stroke-width="3">
+    <g id="{P}g-mint" opacity="0"><circle cx="1112" cy="350" r="19" fill="#111a11" stroke="#83C167" /><path d="M1103 350 l6 7 l12 -14" fill="none" stroke="#83C167" stroke-width="4" /></g>
+    <g id="{P}g-reveal" opacity="0"><circle cx="1123" cy="588" r="19" fill="#111a11" stroke="#83C167" /><path d="M1114 588 l6 7 l12 -14" fill="none" stroke="#83C167" stroke-width="4" /></g>
+    <g id="{P}g-mkt" opacity="0"><circle cx="1400" cy="212" r="19" fill="#111a11" stroke="#83C167" /><path d="M1391 212 l6 7 l12 -14" fill="none" stroke="#83C167" stroke-width="4" /></g>
+    <g id="{P}g-set" opacity="0"><circle cx="1112" cy="755" r="19" fill="#111a11" stroke="#83C167" /><path d="M1103 755 l6 7 l12 -14" fill="none" stroke="#83C167" stroke-width="4" /></g>
+    <g id="{P}g-com" opacity="0"><circle cx="245" cy="520" r="19" fill="#111a11" stroke="#83C167" /><path d="M236 520 l6 7 l12 -14" fill="none" stroke="#83C167" stroke-width="4" /></g>
+    <!-- 应急开关：铸造、交易、结算、桥各一个 -->
+    <g id="{P}g-pz" opacity="0" fill="#111a11" stroke="#83C167">
+      <rect x="1426" y="312" width="42" height="22" rx="11" /><circle cx="1457" cy="323" r="7" fill="#83C167" stroke="none" />
+      <rect x="1766" y="312" width="42" height="22" rx="11" /><circle cx="1797" cy="323" r="7" fill="#83C167" stroke="none" />
+      <rect x="1426" y="702" width="42" height="22" rx="11" /><circle cx="1457" cy="713" r="7" fill="#83C167" stroke="none" />
+      <rect x="1766" y="702" width="42" height="22" rx="11" /><circle cx="1797" cy="713" r="7" fill="#83C167" stroke="none" />
+    </g>
+  </g>
+</g>
+<g id="{P}hud" opacity="0">
+  <text x="1850" y="104" font-size="30" fill="#e8e6df" text-anchor="end" font-weight="800">五条链路</text>
+  <g font-size="26" text-anchor="middle">
+    <g id="{P}ck-0"><rect id="{P}ckb-0" x="1250" y="128" width="112" height="44" rx="22" fill="#1a1610" stroke="#FF9F43" stroke-width="2" /><text id="{P}ckt-0" x="1306" y="159" fill="#FF9F43">铸造</text></g>
+    <g id="{P}ck-1"><rect id="{P}ckb-1" x="1372" y="128" width="112" height="44" rx="22" fill="#1a1610" stroke="#FF9F43" stroke-width="2" /><text id="{P}ckt-1" x="1428" y="159" fill="#FF9F43">揭示</text></g>
+    <g id="{P}ck-2"><rect id="{P}ckb-2" x="1494" y="128" width="112" height="44" rx="22" fill="#1a1610" stroke="#FF9F43" stroke-width="2" /><text id="{P}ckt-2" x="1550" y="159" fill="#FF9F43">市场</text></g>
+    <g id="{P}ck-3"><rect id="{P}ckb-3" x="1616" y="128" width="112" height="44" rx="22" fill="#1a1610" stroke="#FF9F43" stroke-width="2" /><text id="{P}ckt-3" x="1672" y="159" fill="#FF9F43">结算</text></g>
+    <g id="{P}ck-4"><rect id="{P}ckb-4" x="1738" y="128" width="112" height="44" rx="22" fill="#1a1610" stroke="#FF9F43" stroke-width="2" /><text id="{P}ckt-4" x="1794" y="159" fill="#FF9F43">沟通</text></g>
+  </g>
+</g>
+<g id="{P}pin" opacity="0">
+  <rect x="70" y="56" width="610" height="84" rx="14" fill="#0f1117" stroke="#FF9F43" stroke-width="3" stroke-dasharray="10 8" />
+  <text x="375" y="110" font-size="30" fill="#e8e6df" text-anchor="middle">合约审计过了，资产还会从哪里<tspan fill="#FF9F43" font-weight="800">丢</tspan>？</text>
+</g>

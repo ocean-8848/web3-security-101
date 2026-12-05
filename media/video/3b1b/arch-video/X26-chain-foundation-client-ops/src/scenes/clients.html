@@ -1,0 +1,168 @@
+        <text id="{P}t0" class="h" x="160" y="260" font-size="36" fill="#e8e6df" font-weight="800">协议层的独立校验：多客户端</text>
+        <!-- L1 以太坊客户端 -->
+        <g id="{P}eth">
+          <g id="{P}el" class="h"><text x="160" y="340" font-size="30" fill="#58C4DD" font-weight="800">执行层</text></g>
+          <g id="{P}cl" class="h"><text x="560" y="340" font-size="30" fill="#B48EF0" font-weight="800">共识层</text></g>
+          <g font-size="28" fill="#e8e6df">
+            <text class="{P}en h" x="160" y="400">Besu</text><text class="{P}en h" x="160" y="450">Erigon</text><text class="{P}en h" x="160" y="500">ethrex</text>
+            <text class="{P}en h" x="160" y="550">Geth</text><text class="{P}en h" x="160" y="600">Nethermind</text><text class="{P}en h" x="160" y="650">Reth</text>
+            <text class="{P}cn h" x="560" y="400">Grandine</text><text class="{P}cn h" x="560" y="450">Lighthouse</text><text class="{P}cn h" x="560" y="500">Lodestar</text>
+            <text class="{P}cn h" x="560" y="550">Nimbus</text><text class="{P}cn h" x="560" y="600">Prysm</text><text class="{P}cn h" x="560" y="650">Teku</text>
+          </g>
+          <text id="{P}rej" class="h" x="160" y="740" font-size="30" fill="#e8e6df">一个客户端的共识 bug → <tspan fill="#83C167" font-weight="800">其他客户端拒绝</tspan></text>
+          <text id="{P}esrc" class="h" x="160" y="790" font-size="22" fill="#8a8f99">来源：ethereum.org 漏洞赏金页（2026-11 核对）</text>
+        </g>
+        <!-- L2 按客户端上色 -->
+        <g id="{P}leg2" font-size="28" font-weight="700">
+          <g class="{P}lg h"><rect x="160" y="330" width="40" height="40" rx="8" fill="#58C4DD" /><text x="220" y="362" fill="#58C4DD">客户端甲 30%</text></g>
+          <g class="{P}lg h"><rect x="160" y="400" width="40" height="40" rx="8" fill="#B48EF0" /><text x="220" y="432" fill="#B48EF0">客户端乙 28%</text></g>
+          <g class="{P}lg h"><rect x="160" y="470" width="40" height="40" rx="8" fill="#F0B90B" /><text x="220" y="502" fill="#F0B90B">客户端丙 25%</text></g>
+          <g class="{P}lg h"><rect x="160" y="540" width="40" height="40" rx="8" fill="#8a8f99" /><text x="220" y="572" fill="#8a8f99">客户端丁 17%</text></g>
+          <text id="{P}lgn" class="h" x="160" y="625" font-size="26" fill="#8a8f99" font-weight="400">份额为示例</text>
+        </g>
+        <g id="{P}bugB">
+          <text id="{P}bb1" class="h" x="160" y="720" font-size="32" fill="#e8e6df">乙出错：受影响 <tspan fill="#FC6255" font-weight="800">28%</tspan> &lt; 1/3</text>
+          <text id="{P}bb2" class="h" x="160" y="780" font-size="32" fill="#83C167" font-weight="800">其余 72% ≥ 2/3 · 终局性不受影响 ✓</text>
+        </g>
+        <!-- L3 单一实现 -->
+        <g id="{P}mono">
+          <text id="{P}mt" class="h" x="160" y="720" font-size="32" fill="#e8e6df">2024 年 2 月 Solana 停机时：</text>
+          <text id="{P}mt2" class="h" x="160" y="780" font-size="32" fill="#e8e6df"><tspan fill="#FC6255" font-weight="800">&gt; 95%</tspan> 的质押运行同一版本</text>
+          <text id="{P}mt3" class="h" x="160" y="850" font-size="34" fill="#FC6255" font-weight="800">单一实现 = 系统性风险</text>
+        </g>
+        <!-- L4 份额监控 -->
+        <g id="{P}mon">
+          <text id="{P}mot" class="h" x="160" y="330" font-size="34" fill="#e8e6df" font-weight="800">客户端份额监控</text>
+          <g font-size="28" text-anchor="middle">
+            <g class="{P}bar"><rect id="{P}b0" x="300" y="800" width="160" height="0" rx="8" fill="#58C4DD" /><text class="{P}bt h" x="380" y="850" fill="#58C4DD">甲</text></g>
+            <g class="{P}bar"><rect id="{P}b1" x="560" y="800" width="160" height="0" rx="8" fill="#B48EF0" /><text class="{P}bt h" x="640" y="850" fill="#B48EF0">乙</text></g>
+            <g class="{P}bar"><rect id="{P}b2" x="820" y="800" width="160" height="0" rx="8" fill="#F0B90B" /><text class="{P}bt h" x="900" y="850" fill="#F0B90B">丙</text></g>
+            <g class="{P}bar"><rect id="{P}b3" x="1080" y="800" width="160" height="0" rx="8" fill="#8a8f99" /><text class="{P}bt h" x="1160" y="850" fill="#8a8f99">丁</text></g>
+          </g>
+          <path id="{P}base" class="dr" pathLength="1" d="M240 800 H1300" stroke="#8a8f99" stroke-width="3" fill="none" />
+          <g id="{P}l40" class="h"><path d="M240 400 H1300" stroke="#FF9F43" stroke-width="4" stroke-dasharray="14 10" /><text x="1330" y="410" font-size="30" fill="#FF9F43" font-weight="800">40% · 通知（示例规则）</text></g>
+          <g id="{P}l33" class="h"><path d="M240 467 H1300" stroke="#83C167" stroke-width="4" stroke-dasharray="14 10" /><text x="1330" y="477" font-size="30" fill="#83C167" font-weight="800">1/3 · 建议目标</text></g>
+        </g>
+        <!-- L5 协调成本 -->
+        <g id="{P}cost">
+          <text id="{P}cst" class="h" x="160" y="330" font-size="34" fill="#e8e6df" font-weight="800">代价：每多一个客户端</text>
+          <g font-size="30" text-anchor="middle" font-weight="700">
+            <g class="{P}cc h"><rect x="200" y="400" width="440" height="100" rx="18" fill="#111a22" stroke="#58C4DD" stroke-width="3" /><text x="420" y="462" fill="#58C4DD">+ 一个团队</text></g>
+            <g class="{P}cc h"><rect x="740" y="400" width="440" height="100" rx="18" fill="#1a1708" stroke="#F0B90B" stroke-width="3" /><text x="960" y="462" fill="#F0B90B">+ 一条发布流程</text></g>
+            <g class="{P}cc h"><rect x="1280" y="400" width="440" height="100" rx="18" fill="#16131f" stroke="#B48EF0" stroke-width="3" /><text x="1500" y="462" fill="#B48EF0">+ 一份披露协调</text></g>
+          </g>
+          <text id="{P}csum" class="h" x="960" y="580" font-size="32" fill="#FF9F43" text-anchor="middle">协调成本跟着上升</text>
+        </g>
+        <!-- L6 升级排练 -->
+        <g id="{P}reh">
+          <text id="{P}rht" class="h" x="160" y="330" font-size="34" fill="#e8e6df" font-weight="800">硬分叉之前，一起排练</text>
+          <g font-size="28" text-anchor="middle" font-weight="700">
+            <g class="{P}st h"><rect x="120" y="400" width="300" height="100" rx="18" fill="#111a22" stroke="#58C4DD" stroke-width="3" /><text x="270" y="460" fill="#58C4DD">开发网多轮互联</text></g>
+            <g class="{P}st h"><rect x="480" y="400" width="280" height="100" rx="18" fill="#111a22" stroke="#58C4DD" stroke-width="3" /><text x="620" y="460" fill="#58C4DD">公共测试网一</text></g>
+            <g class="{P}st h"><rect x="820" y="400" width="280" height="100" rx="18" fill="#111a22" stroke="#58C4DD" stroke-width="3" /><text x="960" y="460" fill="#58C4DD">公共测试网二</text></g>
+            <g class="{P}st h"><rect x="1160" y="400" width="280" height="100" rx="18" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="1300" y="460" fill="#83C167">审计或竞赛</text></g>
+            <g class="{P}st h"><rect x="1500" y="400" width="300" height="100" rx="18" fill="#1a1708" stroke="#F0B90B" stroke-width="3" /><text x="1650" y="460" fill="#F0B90B">主网</text></g>
+          </g>
+          <g fill="#8a8f99"><path class="{P}sa h" d="M428 440 L468 450 L428 460 z" /><path class="{P}sa h" d="M768 440 L808 450 L768 460 z" /><path class="{P}sa h" d="M1108 440 L1148 450 L1108 460 z" /><path class="{P}sa h" d="M1448 440 L1488 450 L1448 460 z" /></g>
+          <g id="{P}fus" class="h"><rect x="900" y="540" width="800" height="120" rx="18" fill="#14161c" stroke="#83C167" stroke-width="3" /><text x="940" y="595" font-size="28" fill="#8a8f99">2025 年 Fusaka 审计竞赛 · 奖池上限</text><text x="940" y="642" font-size="34" fill="#F0B90B" font-weight="800"><tspan id="{P}fv">0</tspan> 万美元</text></g>
+        </g>
+        <!-- L7 Prysm 参与率 -->
+        <g id="{P}pr">
+          <text id="{P}prt" class="h" x="160" y="720" font-size="30" fill="#e8e6df">Fusaka 上线约 5 小时后 · Prysm 的 bug · 参与率</text>
+          <path id="{P}pax" class="dr" pathLength="1" d="M160 960 H1000" stroke="#8a8f99" stroke-width="3" fill="none" />
+          <g id="{P}p23" class="h"><path d="M160 870 H1000" stroke="#FF9F43" stroke-width="3" stroke-dasharray="10 8" /><text x="1020" y="880" font-size="28" fill="#FF9F43">2/3</text></g>
+          <path id="{P}pln" class="dr" pathLength="1" d="M160 780 H520 C600 780 620 845 700 845 H1000" stroke="#FC6255" stroke-width="5" fill="none" />
+          <text id="{P}p75" class="h" x="1020" y="840" font-size="30" fill="#FC6255" font-weight="800">≈ 75%</text>
+          <text id="{P}pnot" class="h" x="1140" y="840" font-size="30" fill="#8a8f99">测试不是万能的</text>
+        </g>
+        <!-- L8 Glamsterdam 推迟 -->
+        <g id="{P}gla">
+          <g id="{P}gate" class="h"><rect x="1240" y="560" width="560" height="380" rx="20" fill="#111a11" stroke="#83C167" stroke-width="4" /><text x="1520" y="625" font-size="30" fill="#83C167" text-anchor="middle" font-weight="800">2026 年 10 月 · Glamsterdam</text><text x="1520" y="680" font-size="28" fill="#e8e6df" text-anchor="middle">Hoodi 测试网激活推迟</text><text x="1520" y="725" font-size="26" fill="#8a8f99" text-anchor="middle">继续调查 EIP-8037 与主网合约</text></g>
+          <path id="{P}bar2" class="dr" pathLength="1" d="M1300 800 H1740" stroke="#83C167" stroke-width="10" stroke-linecap="round" fill="none" />
+          <text id="{P}gok" class="h" x="1520" y="880" font-size="32" fill="#83C167" text-anchor="middle" font-weight="800">推迟 ≠ 失败 · 关口在起作用</text>
+        </g>
+//--JS--
+      STATE(["ok", "on", "off"]);
+      ARC0(RANGE(0, 26), "#4a4f5a");
+      UP0(0);
+      tl.set(S("@map"), { opacity: 0 }, 0);
+      tl.set(S(["@ctr", "@leg"]), { opacity: 0 }, 0);
+      const CC = { A: "#58C4DD", B: "#B48EF0", C: "#F0B90B", D: "#8a8f99" };
+
+      // L0 多客户端
+      BLUR("@t0", at(0, 0.3), 0.5);
+      NUDGE("@t0", at(0, 0.5));
+
+      // L1 以太坊 6 + 6
+      IN("@el", at(1, 0.05), 0.3);
+      Q("%en").forEach((e, i) => IN(e, at(1, 0.08 + i * 0.035), 0.25, { x: -10 }, { x: 0 }));
+      IN("@cl", at(1, 0.25), 0.3);
+      Q("%cn").forEach((e, i) => IN(e, at(1, 0.28 + i * 0.035), 0.25, { x: -10 }, { x: 0 }));
+      IN("@esrc", at(1, 0.4), 0.3);
+      UP("@rej", at(1, 0.6), 12, 0.4);
+      HL(Q("%cn")[4], at(1, 0.75));
+
+      // L2 按客户端上色；乙出错
+      OUT("@eth", at(2, 0), 0.35);
+      tl.to(S("@map"), { opacity: 1, duration: 0.4 }, at(2, 0.02));
+      ["A", "B", "C", "D"].forEach((k, i) => { tl.to(S("%c" + k), { stroke: CC[k], duration: 0.4 }, at(2, 0.1 + i * 0.07)); UP(Q("%lg")[i], at(2, 0.1 + i * 0.07), 10, 0.3); });
+      IN("@lgn", at(2, 0.4), 0.3);
+      tl.to(S("%cB"), { stroke: "#FC6255", duration: 0.35 }, at(2, 0.5));
+      FLASH("%cB", at(2, 0.55), "#e8e6df", 1);
+      IN("@bb1", at(2, 0.55), 0.35);
+      IN("@bb2", at(2, 0.78), 0.35);
+      PULSE("@t23", at(2, 0.9), 1.15, 1);
+
+      // L3 单一实现：全部同色，一个 bug 全红
+      OUT(["@bugB", "@leg2"], at(3, 0), 0.35);
+      tl.to(S("@arcs path"), { stroke: "#58C4DD", duration: 0.5 }, at(3, 0.05));
+      IN("@mt", at(3, 0.08), 0.35);
+      IN("@mt2", at(3, 0.3), 0.35);
+      tl.to(S("@arcs path"), { stroke: "#FC6255", duration: 0.3, stagger: 0.03 }, at(3, 0.55));
+      UP("@mt3", at(3, 0.75), 12, 0.4);
+
+      // L4 份额监控：40% 预警、1/3 目标
+      OUT(["@mono"], at(4, 0), 0.35);
+      tl.to(S("@map"), { opacity: 0, duration: 0.4 }, at(4, 0));
+      IN("@mot", at(4, 0.03), 0.35);
+      DRAW("@base", at(4, 0.08), 0.4);
+      [[30, 0], [28, 1], [25, 2], [17, 3]].forEach(([v, i]) => { tl.to(S("@b" + i), { attr: { height: v * 10, y: 800 - v * 10 }, duration: 0.6, ease: "power2.out" }, at(4, 0.15 + i * 0.06)); IN(Q("%bt")[i], at(4, 0.15 + i * 0.06), 0.3); });
+      IN("@l40", at(4, 0.5), 0.35);
+      IN("@l33", at(4, 0.72), 0.35);
+      tl.to(S("@b0"), { attr: { height: 420, y: 380 }, fill: "#FC6255", duration: 0.6 }, at(4, 0.58));
+      tl.to(S("@b0"), { attr: { height: 300, y: 500 }, fill: "#58C4DD", duration: 0.6 }, at(4, 0.88));
+
+      // L5 协调成本
+      OUT("@mon", at(5, 0), 0.35);
+      IN("@cst", at(5, 0.03), 0.35);
+      Q("%cc").forEach((c, i) => UP(c, at(5, 0.25 + i * 0.13), 12, 0.35));
+      IN("@csum", at(5, 0.75), 0.35);
+
+      // L6 排练流程 + Fusaka 竞赛
+      OUT("@cost", at(6, 0), 0.35);
+      IN("@rht", at(6, 0.03), 0.35);
+      const st = Q("%st"), sa = Q("%sa");
+      st.forEach((s, i) => { UP(s, at(6, 0.08 + i * 0.09), 10, 0.35); if (i) IN(sa[i - 1], at(6, 0.05 + i * 0.09), 0.2); });
+      UP("@fus", at(6, 0.6), 12, 0.4);
+      NUM("@fv", 200, at(6, 0.65), 1.0);
+
+      NUDGE("@fus", at(6, 0.8));
+      // L7 Prysm bug：参与率跌到约 75%
+      DIM("@fus", at(7, 0), 0.3);
+      IN("@prt", at(7, 0.03), 0.35);
+      DRAW("@pax", at(7, 0.1), 0.4);
+      IN("@p23", at(7, 0.18), 0.3);
+      DRAW("@pln", at(7, 0.3), 1.2);
+      IN("@p75", at(7, 0.6), 0.3);
+      IN("@pnot", at(7, 0.8), 0.35);
+
+      // L8 Glamsterdam 推迟 = 关口起作用
+      OUT(["@fus", "@pnot"], at(8, 0), 0.3);
+      DIM("@pr", at(8, 0.02), 0.3);
+      UP("@gate", at(8, 0.05), 12, 0.4);
+      DRAW("@bar2", at(8, 0.4), 0.4);
+      NUDGE("@gate", at(8, 0.16), 1.03);
+      NUDGE("@p75", at(8, 0.42));
+      IN("@gok", at(8, 0.68), 0.4);
+      FLASH("@gate rect", at(8, 0.85), "#e8e6df", 1);
+      END();

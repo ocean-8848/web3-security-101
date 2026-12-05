@@ -1,0 +1,119 @@
+        <text id="{P}fork" class="h" x="815" y="252" font-size="26" fill="#FC6255" text-anchor="end" font-weight="700">验证者分叉</text>
+        <text id="{P}orc" class="h" x="585" y="400" font-size="26" fill="#FC6255" text-anchor="middle" font-weight="700">预言机集体中断</text>
+        <text id="{P}first" class="h" x="960" y="1000" font-size="34" fill="#FF9F43" text-anchor="middle" font-weight="800">第一反应应该是什么？</text>
+        <g id="{P}pz" class="h"><rect x="590" y="270" width="220" height="56" rx="12" fill="#0f1117" stroke="#FF9F43" stroke-width="3" /><text x="700" y="308" font-size="28" fill="#FF9F43" text-anchor="middle" font-weight="800">‖ 暂停撮合</text></g>
+        <g id="{P}pw" class="h"><rect x="1150" y="810" width="260" height="56" rx="12" fill="#0f1117" stroke="#FF9F43" stroke-width="3" /><text x="1280" y="848" font-size="28" fill="#FF9F43" text-anchor="middle" font-weight="800">‖ 暂停提现</text></g>
+        <g id="{P}blk">
+          <rect class="{P}b3 h" x="460" y="950" width="60" height="44" rx="6" fill="#1d1214" stroke="#FC6255" stroke-width="3" />
+          <rect class="{P}b3 h" x="540" y="950" width="60" height="44" rx="6" fill="#1d1214" stroke="#FC6255" stroke-width="3" />
+          <rect class="{P}b3 h" x="620" y="950" width="60" height="44" rx="6" fill="#1d1214" stroke="#FC6255" stroke-width="3" />
+          <text id="{P}b3t" class="h" x="710" y="982" font-size="30" fill="#e8e6df">连续 3 个块超时 → <tspan fill="#83C167" font-weight="800">自动停机保护</tspan></text>
+        </g>
+
+        <!-- L2–L3 陈旧报价 -->
+        <g id="{P}ob">
+          <text class="{P}ot h" x="960" y="250" font-size="36" fill="#e8e6df" text-anchor="middle" font-weight="800">难的是恢复<tspan font-size="28" fill="#8a8f99" font-weight="400">（示例）</tspan></text>
+          <g class="{P}ot h"><path d="M300 320 V860" stroke="#6b6f7a" stroke-width="3" /><text x="280" y="345" font-size="26" fill="#8a8f99" text-anchor="end">价格</text></g>
+          <g class="{P}ot h" font-size="28" fill="#8a8f99" text-anchor="end"><text x="280" y="420">110</text><text x="280" y="720">100</text></g>
+          <path class="{P}ot h" d="M300 410 H1700" stroke="#6b6f7a" stroke-width="2" stroke-dasharray="6 8" />
+          <path class="{P}ot h" d="M300 710 H1700" stroke="#6b6f7a" stroke-width="2" stroke-dasharray="6 8" />
+          <g id="{P}ask"><g id="{P}askI" class="h"><rect id="{P}askR" x="340" y="680" width="420" height="60" rx="12" fill="#1a1708" stroke="#F0B90B" stroke-width="3" /><text x="550" y="720" font-size="28" fill="#F0B90B" text-anchor="middle">做市商卖单 @ 100</text></g></g>
+          <text id="{P}stale" class="h" x="780" y="720" font-size="28" fill="#FF9F43" font-weight="700">旧报价，还留在订单簿上</text>
+          <g id="{P}ext" class="h"><circle cx="1500" cy="710" r="14" fill="#FF9F43" /><text x="1530" y="700" font-size="28" fill="#FF9F43">外部价格</text></g>
+          <path id="{P}extp" class="dr" pathLength="1" d="M1500 710 C 1500 600, 1500 500, 1500 420" stroke="#FF9F43" stroke-width="4" stroke-dasharray="0.03 0.02" fill="none" />
+          <circle id="{P}extd" cx="1500" cy="410" r="14" fill="#FF9F43" opacity="0" />
+          <text id="{P}extt" class="h" x="1530" y="400" font-size="28" fill="#FF9F43" font-weight="700">停机期间涨到 110</text>
+          <g fill="none" stroke="#FC6255" stroke-width="5"><path class="{P}tk h" d="M760 560 L620 670 m10 -30 l-10 30 l30 -8" /><path class="{P}tk h" d="M860 560 L700 670 m10 -30 l-10 30 l30 -8" /><path class="{P}tk h" d="M960 560 L740 670 m8 -30 l-8 30 l30 -6" /></g>
+          <text id="{P}tkt" class="h" x="860" y="540" font-size="28" fill="#FC6255" font-weight="700">恢复瞬间：第一批吃单扫光旧报价</text>
+          <text id="{P}mm" class="h" x="550" y="800" font-size="30" fill="#FC6255" text-anchor="middle" font-weight="800">做市商单边亏损</text>
+          <text id="{P}liq" class="h" x="1100" y="800" font-size="30" fill="#FC6255" font-weight="800">→ 盘口流动性被摧毁</text>
+        </g>
+
+        <!-- L4 仅撤单窗口 -->
+        <g id="{P}co">
+          <text class="{P}ct h" x="960" y="250" font-size="36" fill="#e8e6df" text-anchor="middle" font-weight="800">恢复时先开<tspan fill="#83C167">仅撤单窗口</tspan></text>
+          <g font-size="30" text-anchor="middle" font-weight="700">
+            <g class="{P}ph h"><rect x="200" y="320" width="380" height="110" rx="16" fill="#1a1610" stroke="#FF9F43" stroke-width="4" /><text x="390" y="388" fill="#FF9F43">停机</text></g>
+            <g class="{P}ph h"><rect id="{P}cwin" x="640" y="320" width="640" height="110" rx="16" fill="#111a11" stroke="#83C167" stroke-width="4" /><text x="960" y="366" fill="#83C167">仅撤单 · 至少 3 分钟</text><text x="960" y="408" font-size="26" fill="#8a8f99" font-weight="400">示例：180 秒</text></g>
+            <g class="{P}ph h"><rect x="1340" y="320" width="380" height="110" rx="16" fill="#111a22" stroke="#58C4DD" stroke-width="4" /><text x="1530" y="388" fill="#58C4DD">逐步恢复撮合</text></g>
+          </g>
+          <g fill="none" stroke="#8a8f99" stroke-width="4"><path class="{P}pa h" d="M584 375 h44 m-12 -10 l12 10 l-12 10" /><path class="{P}pa h" d="M1284 375 h44 m-12 -10 l12 10 l-12 10" /></g>
+          <text id="{P}cd" class="h" x="960" y="520" font-size="56" fill="#83C167" text-anchor="middle" font-weight="800"><tspan id="{P}cdn">180</tspan> 秒</text>
+          <g id="{P}c1" class="h"><rect x="300" y="600" width="600" height="90" rx="14" fill="#1a1708" stroke="#F0B90B" stroke-width="3" /><text x="600" y="656" font-size="28" fill="#F0B90B" text-anchor="middle">做市商：撤掉旧报价 ✓</text></g>
+          <g id="{P}c2" class="h"><rect id="{P}c2r" x="1020" y="600" width="600" height="90" rx="14" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="1320" y="656" font-size="28" fill="#FC6255" text-anchor="middle">新开仓 · 吃单 → 拒绝 ✕</text></g>
+        </g>
+
+        <!-- L5 演练 -->
+        <g id="{P}dr">
+          <text class="{P}dt h" x="960" y="250" font-size="36" fill="#e8e6df" text-anchor="middle" font-weight="800">测试网演练</text>
+          <g font-size="30" text-anchor="middle" font-weight="700">
+            <g class="{P}ds h"><rect x="200" y="330" width="420" height="110" rx="16" fill="#111a22" stroke="#58C4DD" stroke-width="4" /><text x="410" y="398" fill="#58C4DD">重启节点</text></g>
+            <g class="{P}ds h"><rect x="750" y="330" width="420" height="110" rx="16" fill="#1d1214" stroke="#FC6255" stroke-width="4" /><text x="960" y="398" fill="#FC6255">立刻市价扫盘</text></g>
+            <g class="{P}ds h"><rect x="1300" y="330" width="420" height="110" rx="16" fill="#111a11" stroke="#83C167" stroke-width="4" /><text x="1510" y="380" fill="#83C167">系统拒绝 ✓</text><text x="1510" y="420" font-size="26" fill="#e8e6df" font-weight="400">只放行撤单</text></g>
+          </g>
+          <g fill="none" stroke="#8a8f99" stroke-width="4"><path class="{P}da h" d="M628 385 h110 m-14 -12 l14 12 l-14 12" /><path class="{P}da h" d="M1178 385 h110 m-14 -12 l14 12 l-14 12" /></g>
+          <text id="{P}rule" class="h" x="960" y="580" font-size="40" fill="#e8e6df" text-anchor="middle" font-weight="800">宁可停机，<tspan fill="#83C167">不可带伤撮合</tspan></text>
+        </g>
+//--JS--
+      PIN(); HUD0(3); GATES("bridge", "price", "oi", "vault");
+      // L0 链出了问题：验证者分叉，或预言机集体中断
+      RED("clob", at(0, 0.15)); IN("@fork", at(0, 0.18), 0.3);
+      FLASH("@b-clob", at(0, 0.2), "#FC6255", 2);
+      RED("mark", at(0, 0.4)); IN("@orc", at(0, 0.42), 0.3);
+      ["l-sa", "l-sb", "l-sc"].forEach((l) => tl.to(S("@" + l), { strokeOpacity: 0.15, duration: 0.3 }, at(0, 0.44)));
+      POP("@first", at(0, 0.75), 0.4);
+
+      // L1 宁可停机：暂停撮合与提现；连续 3 个块超时自动停机
+      OUT("@first", at(1, 0), 0.3);
+      POP("@pz", at(1, 0.2), 0.4);
+      POP("@pw", at(1, 0.32), 0.4);
+      Q("%b3").forEach((b, i) => POP(b, at(1, 0.55 + i * 0.06), 0.3));
+      IN("@b3t", at(1, 0.74), 0.35);
+
+      // L2 陈旧报价：做市商卖单 @100，外部价格涨到 110（底图让位到 0）
+      OUT(["@pz", "@pw", "@blk", "@fork", "@orc"], at(2, 0), 0.3);
+      ["clob", "mark"].forEach((z) => CLEAR(z, at(2, 0)));
+      ["l-sa", "l-sb", "l-sc"].forEach((l) => tl.to(S("@" + l), { strokeOpacity: 0.75, duration: 0.3 }, at(2, 0.1)));
+      MAPDIM(at(2, 0));
+      Q("%ot").forEach((t, i) => IN(t, at(2, 0.03 + i * 0.02), 0.35));
+      UP("@askI", at(2, 0.2), 10, 0.4);
+      IN("@ext", at(2, 0.35), 0.35);
+      DRAW("@extp", at(2, 0.5), 0.8);
+      tl.set(S("@extd"), { opacity: 1 }, at(2, 0.66));
+      IN("@extt", at(2, 0.66), 0.3);
+      IN("@stale", at(2, 0.82), 0.35);
+      FLASH("@askR", at(2, 0.86), "#FF9F43", 2);
+
+      // L3 直接恢复：吃单扫光旧报价，流动性被摧毁
+      OUT("@stale", at(3, 0), 0.3);
+      Q("%tk").forEach((t, i) => IN(t, at(3, 0.08 + i * 0.06), 0.25));
+      IN("@tkt", at(3, 0.1), 0.3);
+      tl.to(S("@askR"), { fill: "#2a1212", stroke: "#FC6255", duration: 0.4 }, at(3, 0.3));
+      tl.to(S("@askI"), { opacity: 0.2, duration: 0.6 }, at(3, 0.5));
+      IN("@mm", at(3, 0.5), 0.3);
+      IN("@liq", at(3, 0.75), 0.35);
+
+      // L4 仅撤单窗口：至少 3 分钟，示例 180 秒
+      OUT("@ob", at(4, 0), 0.35);
+      tl.set(S("@extd"), { opacity: 0 }, at(4, 0.3));
+      IN("%ct", at(4, 0.02), 0.4);
+      const ph = Q("%ph"), pa = Q("%pa");
+      UP(ph[0], at(4, 0.08), 10, 0.35); IN(pa[0], at(4, 0.12), 0.25);
+      UP(ph[1], at(4, 0.14), 10, 0.35);
+      IN("@cd", at(4, 0.3), 0.3);
+      NUM("@cdn", 0, at(4, 0.32), 2.6, (v) => Math.round(v), 180);
+      UP("@c1", at(4, 0.4), 10, 0.35);
+      UP("@c2", at(4, 0.52), 10, 0.35);
+      FLASH("@c2r", at(4, 0.6), "#ffffff", 2);
+      IN(pa[1], at(4, 0.78), 0.25); UP(ph[2], at(4, 0.8), 10, 0.35);
+      FLASH("@cwin", at(4, 0.9), "#d8ffc0", 1);
+
+      // L5 测试网演练；回到底图
+      OUT("@co", at(5, 0), 0.35);
+      IN("%dt", at(5, 0.02), 0.35);
+      const ds = Q("%ds"), da = Q("%da");
+      UP(ds[0], at(5, 0.08), 10, 0.35); IN(da[0], at(5, 0.2), 0.25);
+      UP(ds[1], at(5, 0.24), 10, 0.35); IN(da[1], at(5, 0.4), 0.25);
+      UP(ds[2], at(5, 0.44), 10, 0.35);
+      UP("@rule", at(5, 0.7), 10, 0.4);
+      END();

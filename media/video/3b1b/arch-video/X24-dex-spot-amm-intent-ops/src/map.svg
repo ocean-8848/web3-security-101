@@ -1,0 +1,109 @@
+<!-- 常驻底图：两条成交路径 + 不可变核心池 + 八道闸门。{P} 由 build.py 替换为场景前缀。由 .tmp/mkmap.py 生成。
+     上：直接兑换 wal → fe → ap → rt → core；下：意图 wal → in → ofa → sol → st → core；中：Hook hk ↔ core。
+     方框 p-<id> / b-<id>，红色覆盖 r-<id>；闸门 g1..g8（gb 为闸条）；计数器 n0..n8；资金点 dot-t / dot-b 沿 path-t / path-b。 -->
+<g id="{P}map">
+  <g id="{P}lanes" font-size="26" fill="#8a8f99"><text id="{P}lane-t" x="510" y="412" text-anchor="middle">直接兑换</text><text id="{P}lane-b" x="485" y="664" text-anchor="middle">意图成交</text></g>
+  <g id="{P}links" fill="none" stroke-width="4">
+    <path id="{P}l-wf" pathLength="1" d="M190 470 V305 H376" stroke="#e8e6df" stroke-opacity=".6" />
+    <path id="{P}l-wi" pathLength="1" d="M190 580 V745 H376" stroke="#e8e6df" stroke-opacity=".6" />
+    <path id="{P}l-fa" pathLength="1" d="M640 305 H756" stroke="#e8e6df" stroke-opacity=".6" />
+    <path id="{P}l-ar" pathLength="1" d="M1020 305 H1136" stroke="#e8e6df" stroke-opacity=".6" />
+    <path id="{P}l-rc" pathLength="1" d="M1400 305 H1496" stroke="#e8e6df" stroke-opacity=".6" />
+    <path id="{P}l-io" pathLength="1" d="M590 745 H646" stroke="#e8e6df" stroke-opacity=".6" />
+    <path id="{P}l-os" pathLength="1" d="M860 745 H916" stroke="#e8e6df" stroke-opacity=".6" />
+    <path id="{P}l-ss" pathLength="1" d="M1130 745 H1186" stroke="#e8e6df" stroke-opacity=".6" />
+    <path id="{P}l-sc" pathLength="1" d="M1400 745 H1496" stroke="#e8e6df" stroke-opacity=".6" />
+    <path id="{P}l-hc" pathLength="1" d="M1404 525 H1496" stroke="#8a8f99" stroke-opacity=".8" stroke-dasharray="10 7" />
+  </g>
+  <g id="{P}heads" fill="#e8e6df" fill-opacity=".8"><path d="M366 296 L380 305 L366 314 z" /><path d="M746 296 L760 305 L746 314 z" /><path d="M1126 296 L1140 305 L1126 314 z" /><path d="M1486 296 L1500 305 L1486 314 z" /><path d="M366 736 L380 745 L366 754 z" /><path d="M636 736 L650 745 L636 754 z" /><path d="M906 736 L920 745 L906 754 z" /><path d="M1176 736 L1190 745 L1176 754 z" /><path d="M1486 736 L1500 745 L1486 754 z" /></g>
+  <path id="{P}path-t" d="M190 525 V305 H1500" fill="none" stroke="none" />
+  <path id="{P}path-b" d="M190 525 V745 H1500" fill="none" stroke="none" />
+  <g id="{P}parts">
+    <g id="{P}p-wal">
+      <rect id="{P}b-wal" x="90" y="470" width="200" height="110" rx="16" fill="#16131f" stroke="#B48EF0" stroke-width="4" />
+      <rect id="{P}r-wal" x="90" y="470" width="200" height="110" rx="16" fill="#FC6255" opacity="0" />
+      <text x="190" y="518" font-size="30" fill="#B48EF0" text-anchor="middle" font-weight="700">用户钱包</text>
+      <text x="190" y="558" font-size="26" fill="#8a8f99" text-anchor="middle">自托管</text>
+    </g>
+    <g id="{P}p-fe">
+      <rect id="{P}b-fe" x="380" y="250" width="260" height="110" rx="16" fill="#14161c" stroke="#8a8f99" stroke-width="4" />
+      <rect id="{P}r-fe" x="380" y="250" width="260" height="110" rx="16" fill="#FC6255" opacity="0" />
+      <text x="510" y="298" font-size="30" fill="#e8e6df" text-anchor="middle" font-weight="700">前端 · 报价</text>
+      <text x="510" y="338" font-size="26" fill="#8a8f99" text-anchor="middle">域名 · 报价接口</text>
+    </g>
+    <g id="{P}p-ap">
+      <rect id="{P}b-ap" x="760" y="250" width="260" height="110" rx="16" fill="#1a1708" stroke="#F0B90B" stroke-width="4" />
+      <rect id="{P}r-ap" x="760" y="250" width="260" height="110" rx="16" fill="#FC6255" opacity="0" />
+      <text x="890" y="298" font-size="30" fill="#F0B90B" text-anchor="middle" font-weight="700">授权</text>
+      <text x="890" y="338" font-size="26" fill="#8a8f99" text-anchor="middle">approve · Permit2</text>
+    </g>
+    <g id="{P}p-rt">
+      <rect id="{P}b-rt" x="1140" y="250" width="260" height="110" rx="16" fill="#111a22" stroke="#58C4DD" stroke-width="4" />
+      <rect id="{P}r-rt" x="1140" y="250" width="260" height="110" rx="16" fill="#FC6255" opacity="0" />
+      <text x="1270" y="298" font-size="30" fill="#58C4DD" text-anchor="middle" font-weight="700">外围路由</text>
+      <text x="1270" y="338" font-size="26" fill="#8a8f99" text-anchor="middle">多跳 · 聚合</text>
+    </g>
+    <g id="{P}p-in">
+      <rect id="{P}b-in" x="380" y="690" width="210" height="110" rx="16" fill="#1a1708" stroke="#F0B90B" stroke-width="4" />
+      <rect id="{P}r-in" x="380" y="690" width="210" height="110" rx="16" fill="#FC6255" opacity="0" />
+      <text x="485" y="738" font-size="30" fill="#F0B90B" text-anchor="middle" font-weight="700">意图签名</text>
+      <text x="485" y="778" font-size="26" fill="#8a8f99" text-anchor="middle">至少换到多少</text>
+    </g>
+    <g id="{P}p-ofa">
+      <rect id="{P}b-ofa" x="650" y="690" width="210" height="110" rx="16" fill="#111a22" stroke="#58C4DD" stroke-width="4" />
+      <rect id="{P}r-ofa" x="650" y="690" width="210" height="110" rx="16" fill="#FC6255" opacity="0" />
+      <text x="755" y="738" font-size="30" fill="#58C4DD" text-anchor="middle" font-weight="700">竞价</text>
+      <text x="755" y="778" font-size="26" fill="#8a8f99" text-anchor="middle">RFQ · OFA</text>
+    </g>
+    <g id="{P}p-sol">
+      <rect id="{P}b-sol" x="920" y="690" width="210" height="110" rx="16" fill="#14161c" stroke="#8a8f99" stroke-width="4" stroke-dasharray="12 8" />
+      <rect id="{P}r-sol" x="920" y="690" width="210" height="110" rx="16" fill="#FC6255" opacity="0" />
+      <text x="1025" y="738" font-size="30" fill="#8a8f99" text-anchor="middle" font-weight="700">Solver</text>
+      <text x="1025" y="778" font-size="26" fill="#8a8f99" text-anchor="middle">外部履约方</text>
+    </g>
+    <g id="{P}p-st">
+      <rect id="{P}b-st" x="1190" y="690" width="210" height="110" rx="16" fill="#111a22" stroke="#58C4DD" stroke-width="4" />
+      <rect id="{P}r-st" x="1190" y="690" width="210" height="110" rx="16" fill="#FC6255" opacity="0" />
+      <text x="1295" y="738" font-size="30" fill="#58C4DD" text-anchor="middle" font-weight="700">结算合约</text>
+      <text x="1295" y="778" font-size="26" fill="#8a8f99" text-anchor="middle">链上划转</text>
+    </g>
+    <g id="{P}p-hk">
+      <rect id="{P}b-hk" x="1180" y="470" width="220" height="110" rx="16" fill="#14161c" stroke="#8a8f99" stroke-width="4" stroke-dasharray="12 8" />
+      <rect id="{P}r-hk" x="1180" y="470" width="220" height="110" rx="16" fill="#FC6255" opacity="0" />
+      <text x="1290" y="518" font-size="30" fill="#8a8f99" text-anchor="middle" font-weight="700">Hook</text>
+      <text x="1290" y="558" font-size="26" fill="#8a8f99" text-anchor="middle">第三方插件</text>
+    </g>
+    <g id="{P}p-core">
+      <rect id="{P}b-core" x="1500" y="250" width="320" height="550" rx="20" fill="#1a1708" stroke="#F0B90B" stroke-width="5" />
+      <rect id="{P}r-core" x="1500" y="250" width="320" height="550" rx="20" fill="#FC6255" opacity="0" />
+      <text x="1660" y="340" font-size="40" fill="#F0B90B" text-anchor="middle" font-weight="800">核心池</text>
+      <text x="1660" y="384" font-size="26" fill="#8a8f99" text-anchor="middle">Singleton · 资金</text>
+      <g id="{P}lock"><rect x="1618" y="480" width="84" height="66" rx="10" fill="none" stroke="#F0B90B" stroke-width="5" /><path d="M1636 480 v-22 a24 24 0 0 1 48 0 v22" fill="none" stroke="#F0B90B" stroke-width="5" /><circle cx="1660" cy="512" r="7" fill="#F0B90B" /></g>
+      <text x="1660" y="640" font-size="28" fill="#e8e6df" text-anchor="middle">不可升级</text>
+      <text id="{P}nopause" x="1660" y="686" font-size="28" fill="#FF9F43" text-anchor="middle">无暂停开关</text>
+    </g>
+  </g>
+  <g id="{P}gates" font-size="26" font-weight="700" fill="#83C167">
+    <g id="{P}g1" opacity="0"><rect id="{P}gb1" x="1434" y="262" width="12" height="86" rx="5" fill="#83C167" /><text x="1440" y="228" text-anchor="middle">回调校验</text></g>
+    <g id="{P}g2" opacity="0"><rect id="{P}gb2" x="1230" y="366" width="80" height="12" rx="5" fill="#83C167" /><text x="1270" y="426" text-anchor="middle">零残余</text></g>
+    <g id="{P}g3" opacity="0"><rect id="{P}gb3" x="1074" y="262" width="12" height="86" rx="5" fill="#83C167" /><text x="1080" y="228" text-anchor="middle">短签名 · witness</text></g>
+    <g id="{P}g4" opacity="0"><rect id="{P}gb4" x="694" y="262" width="12" height="86" rx="5" fill="#83C167" /><text x="700" y="228" text-anchor="middle">报价复核</text></g>
+    <g id="{P}g5" opacity="0"><rect id="{P}gb5" x="294" y="262" width="12" height="86" rx="5" fill="#83C167" /><text x="300" y="228" text-anchor="middle">域名锁 · 巡检</text></g>
+    <g id="{P}g6" opacity="0"><rect id="{P}gb6" x="1434" y="482" width="12" height="86" rx="5" fill="#83C167" /><text x="1290" y="626" text-anchor="middle">Hook 分级</text></g>
+    <g id="{P}g7" opacity="0"><rect id="{P}gb7" x="1434" y="702" width="12" height="86" rx="5" fill="#83C167" /><text x="1440" y="852" text-anchor="middle">限价硬校验</text></g>
+    <g id="{P}g8" opacity="0"><rect id="{P}gb8" x="1154" y="702" width="12" height="86" rx="5" fill="#83C167" /><text x="1160" y="852" text-anchor="middle">保证金 · 罚没</text></g>
+  </g>
+  <circle id="{P}dot-t" cx="190" cy="525" r="13" fill="#F0B90B" opacity="0" />
+  <circle id="{P}dot-b" cx="190" cy="525" r="13" fill="#F0B90B" opacity="0" />
+  <g id="{P}cnt" opacity="0">
+    <text x="1736" y="110" font-size="34" fill="#83C167" text-anchor="end" font-weight="800">已装闸门：</text>
+    <text x="1850" y="110" font-size="34" fill="#83C167" text-anchor="end" font-weight="800">/ 8</text>
+    <g font-size="40" fill="#83C167" font-weight="800" text-anchor="middle">
+      <text id="{P}n0" x="1762" y="112">0</text><text id="{P}n1" x="1762" y="112" opacity="0">1</text><text id="{P}n2" x="1762" y="112" opacity="0">2</text><text id="{P}n3" x="1762" y="112" opacity="0">3</text><text id="{P}n4" x="1762" y="112" opacity="0">4</text><text id="{P}n5" x="1762" y="112" opacity="0">5</text><text id="{P}n6" x="1762" y="112" opacity="0">6</text><text id="{P}n7" x="1762" y="112" opacity="0">7</text><text id="{P}n8" x="1762" y="112" opacity="0">8</text>
+    </g>
+  </g>
+</g>
+<g id="{P}pin" opacity="0">
+  <rect x="70" y="60" width="800" height="84" rx="14" fill="#0f1117" stroke="#FF9F43" stroke-width="3" stroke-dasharray="10 8" />
+  <text x="470" y="113" font-size="30" fill="#e8e6df" text-anchor="middle">核心池没漏洞，用户的钱<tspan fill="#FF9F43" font-weight="800">从哪儿漏</tspan>？停不了，<tspan fill="#FF9F43" font-weight="800">怎么止血</tspan>？</text>
+</g>

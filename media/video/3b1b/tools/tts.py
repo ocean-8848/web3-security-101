@@ -26,7 +26,10 @@ os.makedirs(voice_dir, exist_ok=True)
 
 
 # Pronunciation fixes: applied only to the text sent to the voice, never to subtitles.
+# An episode may add its own rules in <ep>/pronounce.json (same format); they run before the shared ones.
 RULES = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "pronounce.json")))["rules"]
+if os.path.exists(os.path.join(ep, "pronounce.json")):
+    RULES = json.load(open(os.path.join(ep, "pronounce.json")))["rules"] + RULES
 
 
 def say(text):
@@ -68,7 +71,8 @@ for sc in cfg["scenes"]:
         lines.append({"s": round(cur, 2), "e": round(cur + d, 2), "text": text})
         placements.append((f, start + cur))
         cur += d + GAP
-    total = round(cur - GAP + TAIL, 2)
+    # A scene with no lines and a "hold" (seconds) is a silent card, e.g. the 3-second cover.
+    total = round(sc["hold"], 2) if not sc["lines"] and sc.get("hold") else round(cur - GAP + TAIL, 2)
     cues["scenes"].append({"id": sc["id"], "start": round(start, 2), "duration": total, "lines": lines})
     t = start + total
 cues["duration"] = round(t, 2)

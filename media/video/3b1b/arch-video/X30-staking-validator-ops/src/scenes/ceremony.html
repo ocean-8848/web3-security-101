@@ -1,0 +1,93 @@
+        <text class="{P}tt h" x="960" y="250" font-size="38" fill="#e8e6df" text-anchor="middle" font-weight="800">密钥仪式与存款前核对</text>
+        <!-- L0 存款数据 -->
+        <g id="{P}dep" class="h">
+          <rect x="760" y="300" width="400" height="200" rx="14" fill="#14161c" stroke="#8a8f99" stroke-width="3" />
+          <text x="960" y="350" font-size="30" fill="#e8e6df" text-anchor="middle" font-weight="700">存款数据</text>
+          <text x="790" y="410" font-size="26" fill="#8a8f99">提款凭证</text>
+          <text id="{P}wc" x="790" y="456" font-size="30" fill="#F0B90B" class="mono">0x01…ab12</text>
+        </g>
+        <text id="{P}perm" class="h" x="960" y="560" font-size="30" fill="#FC6255" text-anchor="middle" font-weight="700">设错 → 本金可能永久取不回</text>
+
+        <!-- L1 离线、双人、存证；提款地址预先建好 -->
+        <g id="{P}off" class="h">
+          <rect x="150" y="300" width="480" height="300" rx="18" fill="#14161c" stroke="#6b6f7a" stroke-width="3" stroke-dasharray="12 8" />
+          <text x="390" y="350" font-size="30" fill="#e8e6df" text-anchor="middle" font-weight="700">离线机器</text>
+          <g fill="none" stroke="#B48EF0" stroke-width="5"><circle cx="300" cy="420" r="24" /><path d="M258 492 q42 -52 84 0" /><circle cx="420" cy="420" r="24" /><path d="M378 492 q42 -52 84 0" /></g>
+          <text x="360" y="540" font-size="26" fill="#B48EF0" text-anchor="middle">至少两人在场</text>
+          <g id="{P}rec"><circle cx="540" cy="430" r="12" fill="#FC6255" /><text x="540" y="480" font-size="26" fill="#8a8f99" text-anchor="middle">存证</text></g>
+        </g>
+        <path id="{P}od" class="dr" pathLength="1" d="M632 400 H754" stroke="#e8e6df" stroke-width="4" fill="none" />
+        <g id="{P}hw" class="h">
+          <rect x="1290" y="300" width="480" height="200" rx="18" fill="#1a1708" stroke="#F0B90B" stroke-width="4" />
+          <text x="1530" y="350" font-size="30" fill="#F0B90B" text-anchor="middle" font-weight="700">提款地址 · 预先建好</text>
+          <text x="1530" y="400" font-size="26" fill="#8a8f99" text-anchor="middle">硬件钱包 / 多签</text>
+          <text x="1530" y="456" font-size="30" fill="#F0B90B" text-anchor="middle" class="mono">0x…ab12</text>
+        </g>
+
+        <!-- L2 第二套工具核对 -->
+        <g id="{P}tool" class="h">
+          <rect x="760" y="640" width="400" height="100" rx="14" fill="#111a22" stroke="#58C4DD" stroke-width="3" />
+          <text x="960" y="700" font-size="30" fill="#58C4DD" text-anchor="middle" font-weight="700">第二套独立工具</text>
+        </g>
+        <path id="{P}tl" class="dr" pathLength="1" d="M960 504 V634" stroke="#58C4DD" stroke-width="4" fill="none" />
+        <text id="{P}eq" class="h" x="960" y="820" font-size="40" fill="#e8e6df" text-anchor="middle"><tspan fill="#F0B90B" class="mono">0x…ab12</tspan> = <tspan fill="#F0B90B" class="mono">0x…ab12</tspan> <tspan fill="#83C167" font-weight="800">✓</tspan></text>
+        <text id="{P}stop" class="h" x="960" y="890" font-size="28" fill="#FF9F43" text-anchor="middle">对不上 → 停</text>
+
+        <!-- L3 导入密钥库；离线机器清除；先小批 -->
+        <g id="{P}batch">
+          <text id="{P}ks" class="h" x="390" y="660" font-size="28" fill="#B48EF0" text-anchor="middle">签名密钥 → 签名器加密密钥库</text>
+          <text id="{P}wipe" class="h" x="390" y="710" font-size="28" fill="#FC6255" text-anchor="middle">离线机器：清除 ✕</text>
+          <text id="{P}b1t" class="h" x="1300" y="650" font-size="28" fill="#e8e6df">小批测试存款</text>
+          <rect id="{P}b1" x="1300" y="670" width="0" height="34" rx="8" fill="#F0B90B" fill-opacity=".8" />
+          <text id="{P}act" class="h" x="1300" y="750" font-size="26" fill="#83C167">链上激活 ✓</text>
+          <text id="{P}b2t" class="h" x="1300" y="800" font-size="28" fill="#e8e6df">再发大批量</text>
+          <rect id="{P}b2" x="1300" y="820" width="0" height="34" rx="8" fill="#F0B90B" fill-opacity=".8" />
+        </g>
+        <text id="{P}first" class="h" x="960" y="1000" font-size="30" fill="#e8e6df" text-anchor="middle">第一道校验，也是<tspan fill="#FF9F43" font-weight="800">最贵</tspan>的一道</text>
+//--JS--
+      PIN(); HUD0(1, 0);
+      // L0 存款那一刻定下提款地址
+      FLASH("@b-cer", at(0, 0.03), "#ffffff", 1);
+      FLASH("@b-wd", at(0, 0.08), "#FFE38A", 1);
+      MAPDIM(at(0, 0.2));
+      IN("%tt", at(0, 0.25), 0.4);
+      UP("@dep", at(0, 0.32), 12, 0.4);
+      PULSE("@wc", at(0, 0.55), 1.1, 1);
+      IN("@perm", at(0, 0.7), 0.35);
+      FLASH("@perm", at(0, 0.78), "#FC6255", 1);
+
+      // L1 离线、双人、存证；提款地址预先建好
+      OUT("@perm", at(1, 0), 0.3);
+      UP("@off", at(1, 0.05), 12, 0.45);
+      DRAW("@od", at(1, 0.3), 0.4);
+      tl.fromTo(S("@rec"), { opacity: 1 }, { opacity: 0.2, duration: 0.3, yoyo: true, repeat: 5, ease: "none", immediateRender: false }, at(1, 0.4));
+      UP("@hw", at(1, 0.68), 12, 0.45);
+
+      // L2 第二套工具读出凭证：必须等于预期地址
+      DRAW("@tl", at(2, 0.05), 0.4);
+      UP("@tool", at(2, 0.12), 12, 0.4);
+      BLUR("@eq", at(2, 0.4), 0.5);
+      PULSE("@eq", at(2, 0.62), 1.04, 1);
+      IN("@stop", at(2, 0.8), 0.35);
+
+      // L3 导入密钥库，离线机器清除；先小批，再大批
+      OUT(["@tool", "@tl", "@eq", "@stop"], at(3, 0), 0.3);
+      IN("@ks", at(3, 0.05), 0.35);
+      IN("@wipe", at(3, 0.22), 0.35);
+      tl.to(S("@off"), { opacity: 0.3, duration: 0.4 }, at(3, 0.28));
+      IN("@b1t", at(3, 0.45), 0.3);
+      tl.to(S("@b1"), { attr: { width: 80 }, duration: 0.5, ease: "power2.out" }, at(3, 0.5));
+      IN("@act", at(3, 0.66), 0.3);
+      IN("@b2t", at(3, 0.78), 0.3);
+      tl.to(S("@b2"), { attr: { width: 440 }, duration: 0.7, ease: "power2.out" }, at(3, 0.82));
+
+      // L4 最贵的一道；回到底图：冷区只离线接触；第一道防线
+      UP("@first", at(4, 0.03), 10, 0.4);
+      OUT(["@dep", "@off", "@od", "@hw", "@batch", "%tt", "@b1", "@b2"], at(4, 0.3), 0.35);
+      MAPON(at(4, 0.35));
+      FLASH("@b-wd", at(4, 0.45), "#FFE38A", 2);
+      RED("a", at(4, 0.5)); RED("bn", at(4, 0.5));
+      CLEAR("a", at(4, 0.68)); CLEAR("bn", at(4, 0.68));
+      GATE("layer", at(4, 0.72));
+      HOLD(0, at(4, 0.88));
+      END();

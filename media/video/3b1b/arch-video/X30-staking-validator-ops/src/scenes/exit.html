@@ -1,0 +1,139 @@
+        <!-- L0–L2 事故状态机 -->
+        <g id="{P}sm">
+          <text class="{P}tt h" x="960" y="250" font-size="36" fill="#e8e6df" text-anchor="middle" font-weight="800">事故状态机</text>
+          <g font-size="30" font-weight="700" text-anchor="middle">
+            <g id="{P}s0" class="h"><rect id="{P}s0r" x="100" y="340" width="280" height="100" rx="50" fill="#111a11" stroke="#83C167" stroke-width="4" /><text x="240" y="400" fill="#83C167">正常</text></g>
+            <g id="{P}s1" class="h"><rect id="{P}s1r" x="540" y="340" width="280" height="100" rx="50" fill="#1a1610" stroke="#FF9F43" stroke-width="4" /><text x="680" y="400" fill="#FF9F43">疑似异常</text></g>
+            <g id="{P}s2" class="h"><rect id="{P}s2r" x="980" y="340" width="280" height="100" rx="50" fill="#14161c" stroke="#e8e6df" stroke-width="4" /><text x="1120" y="400" fill="#e8e6df">已围栏</text></g>
+            <g id="{P}s3" class="h"><rect id="{P}s3r" x="1420" y="340" width="280" height="100" rx="50" fill="#111a22" stroke="#58C4DD" stroke-width="4" /><text x="1560" y="400" fill="#58C4DD">恢复中</text></g>
+            <g id="{P}s4" class="h"><rect id="{P}s4r" x="980" y="640" width="280" height="100" rx="50" fill="#1d1214" stroke="#FC6255" stroke-width="4" /><text x="1120" y="700" fill="#FC6255">计划退出</text></g>
+            <g id="{P}s5" class="h"><rect x="1420" y="640" width="280" height="100" rx="50" fill="#1a1708" stroke="#F0B90B" stroke-width="4" /><text x="1560" y="700" fill="#F0B90B">资金回流</text></g>
+          </g>
+          <g fill="none" stroke="#8a8f99" stroke-width="4">
+            <path id="{P}a01" class="dr" pathLength="1" d="M384 390 H534" /><path id="{P}a12" class="dr" pathLength="1" d="M824 390 H974" /><path id="{P}a23" class="dr" pathLength="1" d="M1264 390 H1414" />
+            <path id="{P}a30" class="dr" pathLength="1" d="M1560 336 C 1560 270, 240 270, 240 336" />
+            <path id="{P}a24" class="dr" pathLength="1" d="M1120 444 V634" stroke="#FC6255" />
+            <path id="{P}a45" class="dr" pathLength="1" d="M1264 690 H1414" stroke="#F0B90B" />
+          </g>
+          <g font-size="26">
+            <text id="{P}l01" class="h" x="459" y="480" fill="#8a8f99" text-anchor="middle">告警触发</text>
+            <text id="{P}l12" class="h" x="899" y="480" fill="#8a8f99" text-anchor="middle">值班确认 · 停签</text>
+            <text id="{P}l23" class="h" x="1339" y="480" fill="#8a8f99" text-anchor="middle">导入防罚没数据</text>
+            <text id="{P}l24" class="h" x="1140" y="560" fill="#FC6255">签名密钥疑似泄露</text>
+          </g>
+          <text id="{P}rest" class="h" x="680" y="600" font-size="30" fill="#e8e6df" text-anchor="middle">安全的休息态：</text>
+          <text id="{P}rest2" class="h" x="680" y="650" font-size="30" fill="#e8e6df" text-anchor="middle">错过奖励 <tspan fill="#83C167" font-weight="800">≪</tspan> 罚没</text>
+          <text id="{P}noswap" class="h" x="400" y="820" font-size="30" fill="#FC6255">不是原地换机，继续用同一把密钥 ✕</text>
+          <rect id="{P}dot" x="88" y="328" width="304" height="124" rx="62" fill="none" stroke="#e8e6df" stroke-width="3" stroke-dasharray="10 8" opacity="0" />
+        </g>
+        <!-- L3–L5 时间尺度：天 -->
+        <g id="{P}tm">
+          <text class="{P}mt h" x="960" y="250" font-size="36" fill="#e8e6df" text-anchor="middle" font-weight="800">退出不是即时的 · 公开报道</text>
+          <g class="{P}mt h">
+            <path d="M300 820 H1720" stroke="#6b6f7a" stroke-width="3" />
+            <g font-size="26" fill="#8a8f99" text-anchor="middle"><text x="300" y="860">0 天</text><text x="767" y="860">15</text><text x="1233" y="860">30</text><text x="1700" y="860">45 天</text></g>
+          </g>
+          <!-- 1 天 = 31.1 px，起点 x 300 -->
+          <text class="{P}rw h" x="270" y="352" font-size="28" fill="#e8e6df" text-anchor="end">Kiln 每个验证者</text>
+          <rect id="{P}k1" x="611" y="325" width="0" height="40" rx="8" fill="#FF9F43" fill-opacity=".75" />
+          <text id="{P}k1t" class="h" x="611" y="310" font-size="26" fill="#FF9F43">10 – 42 天</text>
+          <text class="{P}rw h" x="270" y="482" font-size="28" fill="#e8e6df" text-anchor="end">退出队列</text>
+          <rect id="{P}q1" x="300" y="455" width="0" height="40" rx="8" fill="#FC6255" fill-opacity=".7" />
+          <rect id="{P}q2" x="717" y="455" width="0" height="40" rx="8" fill="#F0B90B" fill-opacity=".7" />
+          <text id="{P}q1t" class="h" x="300" y="440" font-size="26" fill="#FC6255">约 13 天 10 小时 · 队列约 77.3 万 ETH</text>
+          <text id="{P}q2t" class="h" x="960" y="532" font-size="26" fill="#F0B90B">+ 约 7.6 天提款扫描</text>
+          <text class="{P}rw h" x="270" y="622" font-size="28" fill="#e8e6df" text-anchor="end">Lido 估计</text>
+          <rect id="{P}l1" x="300" y="595" width="0" height="40" rx="8" fill="#B48EF0" fill-opacity=".7" />
+          <text id="{P}l1t" class="h" x="300" y="580" font-size="26" fill="#B48EF0">退出 · 提款 · 再进入：最长约 45 天</text>
+          <text class="{P}rw h" x="270" y="742" font-size="28" fill="#83C167" text-anchor="end">停签</text>
+          <rect id="{P}stp" class="h" x="300" y="715" width="6" height="40" fill="#83C167" />
+          <text id="{P}stpt" class="h" x="330" y="745" font-size="28" fill="#83C167" font-weight="800">即时</text>
+        </g>
+        <g id="{P}mmx" class="h">
+          <rect x="1010" y="695" width="700" height="90" rx="16" fill="#14161c" stroke="#6b6f7a" stroke-width="3" />
+          <text x="1360" y="750" font-size="28" fill="#e8e6df" text-anchor="middle">约 <tspan id="{P}nv" fill="#FF9F43" font-weight="800">0</tspan> 万个验证者 · 约 <tspan id="{P}ne" fill="#FF9F43" font-weight="800">0</tspan> 万 ETH</text>
+        </g>
+        <text id="{P}mmxn" class="h" x="1360" y="678" font-size="26" fill="#8a8f99" text-anchor="middle">MetaMask 预防性退出 · 研究者估计</text>
+        <text id="{P}safe" class="h" x="960" y="960" font-size="32" fill="#e8e6df" text-anchor="middle">本金安全，<tspan fill="#FF9F43" font-weight="800">却必须撤出</tspan>：预案要覆盖</text>
+        <!-- L6 两个时间尺度 -->
+        <g id="{P}two">
+          <g class="{P}tw h"><rect x="200" y="330" width="700" height="220" rx="20" fill="#111a11" stroke="#83C167" stroke-width="4" /><text x="550" y="410" font-size="36" fill="#83C167" text-anchor="middle" font-weight="800">停签 · 即时</text><text x="550" y="475" font-size="30" fill="#e8e6df" text-anchor="middle">保护自己</text></g>
+          <g class="{P}tw h"><rect x="1020" y="330" width="700" height="220" rx="20" fill="#1a1708" stroke="#F0B90B" stroke-width="4" /><text x="1370" y="410" font-size="36" fill="#F0B90B" text-anchor="middle" font-weight="800">退出 · 几周</text><text x="1370" y="475" font-size="30" fill="#e8e6df" text-anchor="middle">带走本金</text></g>
+          <text class="{P}tw h" x="960" y="660" font-size="30" fill="#e8e6df" text-anchor="middle">值班：至少一人<tspan fill="#83C167" font-weight="800">有权直接停签</tspan>，不用再找人审批</text>
+          <text class="{P}tw h" x="960" y="740" font-size="30" fill="#e8e6df" text-anchor="middle">发现罚没：先<tspan fill="#FF9F43" font-weight="800">冻结</tspan>同一签名器下其他批次的变更</text>
+        </g>
+//--JS--
+      PIN(); HUD0(1, 4); GATES("layer", "db", "watch");
+      // L0 状态机
+      FLASH("@b-wat", at(0, 0.02), "#FC6255", 2);
+      MAPDIM(at(0, 0.3));
+      IN("%tt", at(0, 0.35), 0.35);
+      UP("@s0", at(0, 0.5), 10, 0.35);
+      tl.set(S("@dot"), { opacity: 1 }, at(0, 0.6));
+
+      // L1 告警 → 疑似异常 → 停签 → 已围栏
+      DRAW("@a01", at(1, 0.02), 0.35); IN("@l01", at(1, 0.04), 0.3);
+      UP("@s1", at(1, 0.06), 10, 0.35);
+      tl.to(S("@dot"), { attr: { x: 528 }, duration: 0.6, ease: "power2.inOut" }, at(1, 0.1));
+      DRAW("@a12", at(1, 0.3), 0.35); IN("@l12", at(1, 0.32), 0.3);
+      UP("@s2", at(1, 0.34), 10, 0.35);
+      tl.to(S("@dot"), { attr: { x: 968 }, duration: 0.6, ease: "power2.inOut" }, at(1, 0.38));
+      CNT(0, at(1, 0.42));
+      IN("@rest", at(1, 0.6), 0.35);
+      IN("@rest2", at(1, 0.72), 0.35);
+      FLASH("@s2r", at(1, 0.78), "#83C167", 2);
+
+      // L2 恢复，或计划退出
+      OUT(["@rest", "@rest2"], at(2, 0), 0.25);
+      DRAW("@a23", at(2, 0.02), 0.35); IN("@l23", at(2, 0.04), 0.3);
+      UP("@s3", at(2, 0.06), 10, 0.35);
+      tl.to(S("@dot"), { attr: { x: 1408 }, duration: 0.5, ease: "power2.inOut" }, at(2, 0.1));
+      DRAW("@a30", at(2, 0.22), 0.6);
+      CNT(1, at(2, 0.3));
+      tl.set(S("@dot"), { attr: { x: 968, y: 328 } }, at(2, 0.45));
+      DRAW("@a24", at(2, 0.5), 0.4); IN("@l24", at(2, 0.5), 0.3);
+      UP("@s4", at(2, 0.55), 10, 0.35);
+      tl.to(S("@dot"), { attr: { y: 628 }, duration: 0.6, ease: "power2.inOut" }, at(2, 0.6));
+      CNT(0, at(2, 0.62));
+      IN("@noswap", at(2, 0.78), 0.35);
+      DRAW("@a45", at(2, 0.88), 0.3);
+      UP("@s5", at(2, 0.9), 10, 0.3);
+
+      // L3 退出要多久：Kiln 10–42 天
+      OUT("@sm", at(3, 0), 0.35);
+      IN("%mt", at(3, 0.03), 0.35);
+      const rw = Q("%rw");
+      IN(rw[0], at(3, 0.3), 0.3);
+      tl.to(S("@k1"), { attr: { width: 995 }, duration: 0.9, ease: "power2.out" }, at(3, 0.5));
+      IN("@k1t", at(3, 0.6), 0.3);
+
+      // L4 退出队列 + 提款扫描；Lido 最长约 45 天
+      IN(rw[1], at(4, 0.02), 0.3);
+      tl.to(S("@q1"), { attr: { width: 417 }, duration: 0.8, ease: "power2.out" }, at(4, 0.06));
+      IN("@q1t", at(4, 0.1), 0.3);
+      tl.to(S("@q2"), { attr: { width: 236 }, duration: 0.6, ease: "power2.out" }, at(4, 0.38));
+      IN("@q2t", at(4, 0.42), 0.3);
+      IN(rw[2], at(4, 0.6), 0.3);
+      tl.to(S("@l1"), { attr: { width: 1400 }, duration: 0.9, ease: "power2.out" }, at(4, 0.64));
+      IN("@l1t", at(4, 0.7), 0.3);
+
+      // L5 MetaMask：本金没丢，也被预防性退出
+      IN("@mmxn", at(5, 0.02), 0.3);
+      UP("@mmx", at(5, 0.04), 10, 0.35);
+      NUM("@nv", 1.7, at(5, 0.12), 1.0, (v) => v.toFixed(1));
+      NUM("@ne", 52.3, at(5, 0.25), 1.0, (v) => v.toFixed(1));
+      UP("@safe", at(5, 0.6), 10, 0.4);
+      IN(rw[3], at(5, 0.8), 0.3);
+      IN(["@stp", "@stpt"], at(5, 0.84), 0.3);
+
+      // L6 停签即时，退出几周；值班与冻结
+      OUT(["@tm", "@mmx", "@mmxn", "@safe", "@k1", "@q1", "@q2", "@l1"], at(6, 0), 0.35);
+      CNT(1, at(6, 0));
+      const tw = Q("%tw");
+      UP(tw[0], at(6, 0.04), 12, 0.4);
+      UP(tw[1], at(6, 0.2), 12, 0.4);
+      UP(tw[2], at(6, 0.45), 10, 0.4);
+      UP(tw[3], at(6, 0.7), 10, 0.4);
+      BREATHE(Q("%tw")[3], at(6, 0.75), at(6, 0.99), 1.015);
+      PULSE(Q("%tw")[0], at(6, 0.85), 1.03, 1);
+      END();

@@ -1,0 +1,86 @@
+<!-- 常驻底图：三层水箱（交易所全景地图里“钱包与资金 + 冷钱包”两块放大）。{P} 由 build.py 替换为场景前缀。
+     水箱 t-c 冷 / t-w 温 / t-h 热（水位 wl-*，红色覆盖 r-*）；充值地址池 dep；用户地址 usr；
+     管道 p-cw 冷→温、p-dw 充值→温、p-wh 温→热、p-hu 热→用户（流动层 f-*，阀门 v-*）；回收虚线 rets；
+     右上四个胶囊 chips（多快 / 多少 / 谁 / 核对）。 -->
+<g id="{P}map">
+  <g id="{P}pipes" fill="none" stroke-linecap="round">
+    <path d="M450 580 H760" stroke="#2a2d35" stroke-width="16" />
+    <path d="M450 840 H760" stroke="#2a2d35" stroke-width="16" />
+    <path d="M1020 860 H1260" stroke="#2a2d35" stroke-width="16" />
+    <path d="M1440 860 H1640" stroke="#2a2d35" stroke-width="16" />
+  </g>
+  <g id="{P}flows" fill="none" stroke-linecap="butt">
+    <path id="{P}f-cw" pathLength="1" d="M450 580 H760" stroke="#F0B90B" stroke-width="8" opacity="0" />
+    <path id="{P}f-dw" pathLength="1" d="M450 840 H760" stroke="#F0B90B" stroke-width="8" opacity="0" />
+    <path id="{P}f-wh" pathLength="1" d="M1020 860 H1260" stroke="#F0B90B" stroke-width="8" opacity="0" />
+    <path id="{P}f-hu" pathLength="1" d="M1440 860 H1640" stroke="#F0B90B" stroke-width="8" opacity="0" />
+  </g>
+  <g id="{P}rets" opacity="0" fill="none" stroke="#8a8f99" stroke-width="3" stroke-dasharray="10 8">
+    <path id="{P}ret-hw" d="M1350 640 V560 H1020" />
+    <path id="{P}ret-wc" d="M890 420 V340 H450" />
+    <path d="M1032 552 L1020 560 L1032 568" stroke-dasharray="none" />
+    <path d="M462 332 L450 340 L462 348" stroke-dasharray="none" />
+    <text x="1185" y="545" font-size="26" fill="#8a8f99" text-anchor="middle" stroke="none">超水位回收</text>
+    <text x="670" y="325" font-size="26" fill="#8a8f99" text-anchor="middle" stroke="none">超水位回收</text>
+  </g>
+
+  <g id="{P}t-c">
+    <text x="300" y="228" font-size="30" fill="#F0B90B" text-anchor="middle" font-weight="700">冷钱包</text>
+    <rect x="150" y="250" width="300" height="370" rx="16" fill="#1a1708" stroke="#F0B90B" stroke-width="4" />
+    <rect id="{P}wl-c" x="156" y="305.5" width="288" height="308.5" rx="10" fill="#F0B90B" fill-opacity=".42" />
+    <rect id="{P}r-c" x="150" y="250" width="300" height="370" rx="16" fill="#FC6255" opacity="0" />
+    <text x="300" y="658" font-size="26" fill="#8a8f99" text-anchor="middle">大部分资产 · 离线</text>
+  </g>
+  <g id="{P}t-w">
+    <text x="890" y="398" font-size="30" fill="#F0B90B" text-anchor="middle" font-weight="700">温钱包</text>
+    <rect x="760" y="420" width="260" height="480" rx="16" fill="#1a1708" stroke="#F0B90B" stroke-width="4" />
+    <rect id="{P}wl-w" x="766" y="660" width="248" height="234" rx="10" fill="#F0B90B" fill-opacity=".42" />
+    <rect id="{P}r-w" x="760" y="420" width="260" height="480" rx="16" fill="#FC6255" opacity="0" />
+    <text x="890" y="938" font-size="26" fill="#8a8f99" text-anchor="middle">补给与中转</text>
+  </g>
+  <g id="{P}t-h">
+    <text x="1350" y="618" font-size="30" fill="#F0B90B" text-anchor="middle" font-weight="700">热钱包</text>
+    <rect x="1260" y="640" width="180" height="260" rx="16" fill="#1a1708" stroke="#F0B90B" stroke-width="4" />
+    <rect id="{P}wl-h" x="1266" y="763" width="168" height="131" rx="10" fill="#F0B90B" fill-opacity=".42" />
+    <rect id="{P}r-h" x="1260" y="640" width="180" height="260" rx="16" fill="#FC6255" opacity="0" />
+    <text x="1350" y="938" font-size="26" fill="#8a8f99" text-anchor="middle">自动提币</text>
+  </g>
+  <g id="{P}dep">
+    <rect id="{P}dep-b" x="150" y="730" width="300" height="170" rx="16" fill="#111a22" stroke="#58C4DD" stroke-width="4" />
+    <text x="300" y="776" font-size="30" fill="#58C4DD" text-anchor="middle" font-weight="700">充值地址</text>
+    <g fill="#1a1708" stroke="#F0B90B" stroke-width="3">
+      <circle cx="195" cy="818" r="12" /><circle cx="237" cy="818" r="12" /><circle cx="279" cy="818" r="12" /><circle cx="321" cy="818" r="12" /><circle cx="363" cy="818" r="12" /><circle cx="405" cy="818" r="12" />
+      <circle cx="195" cy="862" r="12" /><circle cx="237" cy="862" r="12" /><circle cx="279" cy="862" r="12" /><circle cx="321" cy="862" r="12" /><circle cx="363" cy="862" r="12" /><circle cx="405" cy="862" r="12" />
+    </g>
+    <text x="300" y="938" font-size="26" fill="#8a8f99" text-anchor="middle">只进不出</text>
+  </g>
+  <g id="{P}usr">
+    <rect x="1640" y="800" width="200" height="110" rx="16" fill="#14161c" stroke="#8a8f99" stroke-width="4" />
+    <text x="1740" y="850" font-size="30" fill="#e8e6df" text-anchor="middle" font-weight="700">用户地址</text>
+    <text x="1740" y="888" font-size="26" fill="#8a8f99" text-anchor="middle">链上</text>
+  </g>
+
+  <g id="{P}valves">
+    <g transform="translate(605 580)"><g id="{P}v-cw"><circle id="{P}vc-cw" r="22" fill="#0f1117" stroke="#83C167" stroke-width="4" /><path id="{P}vb-cw" d="M-11 -10 L11 10 L11 -10 L-11 10 Z" fill="#83C167" /></g></g>
+    <g transform="translate(605 840)"><g id="{P}v-dw"><circle id="{P}vc-dw" r="22" fill="#0f1117" stroke="#83C167" stroke-width="4" /><path id="{P}vb-dw" d="M-11 -10 L11 10 L11 -10 L-11 10 Z" fill="#83C167" /></g></g>
+    <g transform="translate(1140 860)"><g id="{P}v-wh"><circle id="{P}vc-wh" r="22" fill="#0f1117" stroke="#83C167" stroke-width="4" /><path id="{P}vb-wh" d="M-11 -10 L11 10 L11 -10 L-11 10 Z" fill="#83C167" /></g></g>
+    <g transform="translate(1540 860)"><g id="{P}v-hu"><circle id="{P}vc-hu" r="22" fill="#0f1117" stroke="#83C167" stroke-width="4" /><path id="{P}vb-hu" d="M-11 -10 L11 10 L11 -10 L-11 10 Z" fill="#83C167" /></g></g>
+  </g>
+  <g id="{P}vlabels" font-size="26" fill="#83C167" text-anchor="middle">
+    <text id="{P}vl-cw" x="605" y="540">双人审批 · 时间窗</text>
+    <text id="{P}vl-dw" x="605" y="800">自动归集</text>
+    <text id="{P}vl-wh" x="1140" y="820">限额补水</text>
+    <text id="{P}vl-hu" x="1540" y="820">策略引擎</text>
+  </g>
+
+  <g id="{P}chips" opacity="0" font-size="28" text-anchor="middle" font-weight="700">
+    <g id="{P}ch-0"><rect id="{P}chb-0" x="1190" y="74" width="150" height="56" rx="28" fill="#14161c" stroke="#6b6f7a" stroke-width="3" /><text id="{P}cht-0" x="1265" y="112" fill="#8a8f99">多快</text></g>
+    <g id="{P}ch-1"><rect id="{P}chb-1" x="1354" y="74" width="150" height="56" rx="28" fill="#14161c" stroke="#6b6f7a" stroke-width="3" /><text id="{P}cht-1" x="1429" y="112" fill="#8a8f99">多少</text></g>
+    <g id="{P}ch-2"><rect id="{P}chb-2" x="1518" y="74" width="150" height="56" rx="28" fill="#14161c" stroke="#6b6f7a" stroke-width="3" /><text id="{P}cht-2" x="1593" y="112" fill="#8a8f99">谁</text></g>
+    <g id="{P}ch-3"><rect id="{P}chb-3" x="1682" y="74" width="150" height="56" rx="28" fill="#14161c" stroke="#6b6f7a" stroke-width="3" /><text id="{P}cht-3" x="1757" y="112" fill="#8a8f99">核对</text></g>
+  </g>
+</g>
+<g id="{P}pin" opacity="0">
+  <rect x="70" y="60" width="680" height="84" rx="14" fill="#0f1117" stroke="#FF9F43" stroke-width="3" stroke-dasharray="10 8" />
+  <text x="410" y="114" font-size="32" fill="#e8e6df" text-anchor="middle">钱能走<tspan fill="#FF9F43" font-weight="800">多快</tspan>、一次走<tspan fill="#FF9F43" font-weight="800">多少</tspan>、<tspan fill="#FF9F43" font-weight="800">谁</tspan>能让它走？</text>
+</g>

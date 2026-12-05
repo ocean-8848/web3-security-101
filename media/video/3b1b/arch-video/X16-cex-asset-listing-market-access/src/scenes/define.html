@@ -1,0 +1,186 @@
+        <!-- L0 每个系统各自猜名字 -->
+        <g font-size="28" font-weight="700" fill="#FF9F43" text-anchor="middle">
+          <text class="{P}gs h" x="1610" y="200">“好像是 X？”</text>
+          <text class="{P}gs h" x="1610" y="600">“好像是 X？”</text>
+        </g>
+
+        <!-- L1 同名同符号：按网络 + 合约识别 -->
+        <g id="{P}p1">
+          <text id="{P}idt" class="h" x="960" y="270" font-size="36" fill="#e8e6df" text-anchor="middle">识别 = <tspan fill="#58C4DD" font-weight="800">网络 + 获准合约地址</tspan>，不看名称和符号</text>
+          <g class="{P}tk h">
+            <rect id="{P}tka" x="240" y="350" width="620" height="330" rx="20" fill="#14161c" stroke="#83C167" stroke-width="4" />
+            <text x="290" y="420" font-size="32" fill="#e8e6df">名称：代币 X</text>
+            <text x="290" y="480" font-size="32" fill="#e8e6df">符号：XT</text>
+            <text x="290" y="540" font-size="32" fill="#e8e6df">网络：以太坊</text>
+            <text x="290" y="600" font-size="32" fill="#e8e6df" class="mono">合约：0x7a3…c1</text>
+            <text x="550" y="652" font-size="30" fill="#83C167" font-weight="800" text-anchor="middle">获准 ✓</text>
+          </g>
+          <g class="{P}tk h">
+            <rect id="{P}tkb" x="1060" y="350" width="620" height="330" rx="20" fill="#14161c" stroke="#FC6255" stroke-width="4" />
+            <text x="1110" y="420" font-size="32" fill="#e8e6df">名称：代币 X</text>
+            <text x="1110" y="480" font-size="32" fill="#e8e6df">符号：XT</text>
+            <text x="1110" y="540" font-size="32" fill="#e8e6df">网络：以太坊</text>
+            <text x="1110" y="600" font-size="32" fill="#FC6255" class="mono">合约：0x9f1…02</text>
+            <text x="1370" y="652" font-size="30" fill="#FC6255" font-weight="800" text-anchor="middle">假币 ✕</text>
+          </g>
+          <rect id="{P}hl1" class="h" x="270" y="384" width="1390" height="114" rx="12" fill="#FF9F43" fill-opacity=".1" stroke="#FF9F43" stroke-width="3" stroke-dasharray="8 6" />
+          <text id="{P}same" class="h" x="960" y="460" font-size="30" fill="#FF9F43" text-anchor="middle" font-weight="800">相同</text>
+          <text id="{P}dif" class="h" x="960" y="612" font-size="30" fill="#FC6255" text-anchor="middle" font-weight="800">≠</text>
+          <text id="{P}ex1" class="h" x="960" y="760" font-size="26" fill="#8a8f99" text-anchor="middle">地址为示例</text>
+        </g>
+
+        <!-- L2 事件过滤 -->
+        <g id="{P}p2">
+          <g font-size="28" text-anchor="middle">
+            <g class="{P}ev h"><rect x="200" y="360" width="300" height="80" rx="12" fill="#14161c" stroke="#83C167" stroke-width="3" /><text x="350" y="396" fill="#e8e6df">转账事件</text><text x="350" y="428" fill="#83C167" font-size="26">来自 0x7a3…c1</text></g>
+            <g class="{P}ev h"><rect x="200" y="480" width="300" height="80" rx="12" fill="#14161c" stroke="#FC6255" stroke-width="3" /><text x="350" y="516" fill="#e8e6df">转账事件</text><text x="350" y="548" fill="#FC6255" font-size="26">来自 0x9f1…02</text></g>
+            <g class="{P}ev h"><rect x="200" y="600" width="300" height="80" rx="12" fill="#14161c" stroke="#FC6255" stroke-width="3" /><text x="350" y="636" fill="#e8e6df">转账事件</text><text x="350" y="668" fill="#FC6255" font-size="26">来自 未知合约</text></g>
+          </g>
+          <g id="{P}flt" class="h">
+            <rect x="820" y="330" width="300" height="380" rx="20" fill="#111a22" stroke="#58C4DD" stroke-width="4" />
+            <text x="970" y="500" font-size="32" fill="#58C4DD" text-anchor="middle" font-weight="800">获准合约？</text>
+            <text x="970" y="550" font-size="26" fill="#8a8f99" text-anchor="middle">先核对发出者</text>
+          </g>
+          <g id="{P}inok" class="h"><rect x="1400" y="360" width="320" height="80" rx="12" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="1560" y="412" font-size="30" fill="#83C167" text-anchor="middle">入账 ✓</text></g>
+          <g id="{P}drop" class="h"><text x="1560" y="620" font-size="30" fill="#FC6255" text-anchor="middle" font-weight="800">丢弃 ✕</text></g>
+        </g>
+
+        <!-- L3–L4 小数位 -->
+        <g id="{P}p3">
+          <g id="{P}dq" class="h">
+            <rect x="260" y="250" width="1400" height="100" rx="18" fill="#14161c" stroke="#58C4DD" stroke-width="3" />
+            <text x="960" y="315" font-size="36" fill="#e8e6df" text-anchor="middle" class="mono">decimals() → <tspan fill="#FF9F43">读不到</tspan></text>
+          </g>
+          <g id="{P}d18" class="h">
+            <text x="560" y="440" font-size="34" fill="#8a8f99" text-anchor="middle">默认按 18 位</text>
+            <line x1="430" y1="428" x2="690" y2="428" stroke="#FC6255" stroke-width="5" />
+          </g>
+          <g id="{P}stop" class="h">
+            <rect x="900" y="390" width="700" height="80" rx="14" fill="#111a11" stroke="#83C167" stroke-width="3" />
+            <text x="1250" y="442" font-size="32" fill="#83C167" text-anchor="middle">停止自动入账 → 人工核对批准</text>
+          </g>
+          <g id="{P}calc" class="h">
+            <text x="960" y="560" font-size="30" fill="#8a8f99" text-anchor="middle">示例：一个 6 位小数的币，链上 1,000,000 个最小单位</text>
+            <text class="{P}cl h" x="960" y="660" font-size="46" fill="#83C167" text-anchor="middle" font-weight="800">1,000,000 ÷ 10<tspan font-size="30" dy="-20">6</tspan><tspan dy="20"> = 1 个</tspan></text>
+            <text class="{P}cl h" x="960" y="760" font-size="46" fill="#FC6255" text-anchor="middle" font-weight="800">1,000,000 ÷ 10<tspan font-size="30" dy="-20">18</tspan><tspan dy="20"> = 10</tspan><tspan font-size="32" dy="-20">−12</tspan><tspan dy="20"> 个</tspan></text>
+            <text class="{P}cl h" x="960" y="870" font-size="40" fill="#FF9F43" text-anchor="middle" font-weight="800">差 10<tspan font-size="30" dy="-18">12</tspan><tspan dy="18"> 倍：一万亿倍</tspan></text>
+          </g>
+        </g>
+
+        <!-- L5 回执与余额差 -->
+        <g id="{P}p5">
+          <g id="{P}rc" class="h">
+            <rect x="200" y="300" width="700" height="250" rx="20" fill="#14161c" stroke="#6b6f7a" stroke-width="3" />
+            <text x="250" y="370" font-size="32" fill="#e8e6df" class="mono">transfer() → <tspan fill="#FC6255">false</tspan></text>
+            <text x="250" y="430" font-size="28" fill="#8a8f99">失败了，却没有回滚</text>
+            <text id="{P}st" x="250" y="500" font-size="32" fill="#83C167" class="mono" opacity="0">回执 status = 1 ✓</text>
+          </g>
+          <text id="{P}rcx" class="h" x="550" y="620" font-size="30" fill="#FC6255" text-anchor="middle" font-weight="800">出款：不能只看回执状态</text>
+          <g id="{P}bal" class="h">
+            <rect x="1020" y="300" width="700" height="250" rx="20" fill="#14161c" stroke="#6b6f7a" stroke-width="3" />
+            <text x="1370" y="370" font-size="32" fill="#e8e6df" text-anchor="middle">余额(后) − 余额(前)</text>
+            <text x="1370" y="440" font-size="28" fill="#FF9F43" text-anchor="middle">＋ 并发入金</text>
+            <text x="1370" y="490" font-size="28" fill="#FF9F43" text-anchor="middle">− 归集转走</text>
+          </g>
+          <text id="{P}balx" class="h" x="1370" y="620" font-size="30" fill="#FC6255" text-anchor="middle" font-weight="800">入账：认领不了单笔充值</text>
+          <text id="{P}each" class="h" x="960" y="760" font-size="34" fill="#83C167" text-anchor="middle">按具体转账和交易，逐笔归因实收与实付</text>
+        </g>
+
+        <!-- L6 桥接 B ≠ 原生 ETH；历史分录 -->
+        <g id="{P}p6">
+          <g id="{P}eth" class="h"><rect x="130" y="480" width="300" height="120" rx="16" fill="#1a1708" stroke="#F0B90B" stroke-width="4" /><text x="280" y="532" font-size="30" fill="#F0B90B" text-anchor="middle" font-weight="700">原生 ETH</text><text x="280" y="574" font-size="26" fill="#8a8f99" text-anchor="middle">以太坊 · 原生</text></g>
+          <text id="{P}neq" class="h" x="480" y="556" font-size="48" fill="#FC6255" text-anchor="middle" font-weight="800">≠</text>
+          <g id="{P}bb" class="h"><rect x="530" y="480" width="260" height="120" rx="16" fill="#1a1610" stroke="#FF9F43" stroke-width="4" /><text x="660" y="532" font-size="30" fill="#FF9F43" text-anchor="middle" font-weight="700">桥接 B</text><text x="660" y="574" font-size="26" fill="#8a8f99" text-anchor="middle">网络 + 合约</text></g>
+          <text id="{P}nm" class="h" x="460" y="660" font-size="28" fill="#e8e6df" text-anchor="middle">各自记账，绝不合并余额</text>
+          <g id="{P}led" class="h">
+            <rect x="130" y="720" width="660" height="200" rx="16" fill="#14161c" stroke="#6b6f7a" stroke-width="3" />
+            <text x="170" y="770" font-size="28" fill="#8a8f99">历史分录</text>
+            <text x="170" y="822" font-size="28" fill="#e8e6df" class="mono">#1  1.000000  单位：6 位</text>
+            <text x="170" y="872" font-size="28" fill="#e8e6df" class="mono">#2  2.500000  单位：6 位</text>
+            <text id="{P}keep" x="750" y="770" font-size="28" fill="#83C167" text-anchor="end" font-weight="800" opacity="0">原单位保留 ✓</text>
+          </g>
+        </g>
+
+        <g font-size="32" text-anchor="middle">
+          <text id="{P}k1" class="h" x="960" y="1022" fill="#e8e6df">所有系统指向<tspan fill="#58C4DD">同一份资产定义</tspan>，不按页面名字去猜</text>
+          <text id="{P}k2" class="h" x="960" y="1022" fill="#e8e6df">任何合约都能发出一条伪造的转账事件</text>
+          <text id="{P}k3" class="h" x="960" y="1022" fill="#FF9F43">回执也会骗人</text>
+        </g>
+//--JS--
+      PIN(); CNT0(1); SW0(1, "on");
+
+      // L0 所有系统指向同一份定义
+      PULSE("@def", at(0, 0.05), 1.06, 1);
+      FLASH("@def-b", at(0, 0.1), "#FFFFFF", 2);
+      for (let i = 0; i < 7; i++) FLOW(i, at(0, 0.2 + i * 0.03), "#58C4DD", 2.5);
+      CAP("@k1", at(0, 0.3));
+      Q("%gs").forEach((g, i) => POP(g, at(0, 0.55 + i * 0.08), 0.4));
+      tl.to(S("%gs"), { opacity: 0, duration: 0.3 }, at(0, 0.88));
+      for (let i = 0; i < 7; i++) UNFLOW(i, at(0, 0.9));
+
+      // L1 同名同符号，合约不同
+      MAPDIM(at(1, 0));
+      CAPOFF(at(1, 0));
+      BLUR("@idt", at(1, 0.04), 0.5);
+      Q("%tk").forEach((t, i) => UP(t, at(1, 0.15 + i * 0.12), 16, 0.5));
+      IN("@hl1", at(1, 0.48), 0.4);
+      POP("@same", at(1, 0.52), 0.35);
+      POP("@dif", at(1, 0.68), 0.35);
+      FLASH("@tkb", at(1, 0.72), "#FFD08A", 2);
+      IN("@ex1", at(1, 0.8), 0.3);
+
+      // L2 先核对发出事件的合约
+      OUT("@p1", at(2, 0), 0.35);
+      UP("@flt", at(2, 0.05), 14, 0.45);
+      const evs = Q("%ev");
+      evs.forEach((e, i) => IN(e, at(2, 0.12 + i * 0.06), 0.35, { x: -60 }, { x: 0 }));
+      tl.to(evs[0], { x: 1200, duration: 0.9, ease: "power2.inOut" }, at(2, 0.35));
+      tl.to(evs[0], { opacity: 0, duration: 0.25 }, at(2, 0.35) + 0.8);
+      POP("@inok", at(2, 0.35) + 0.85, 0.35);
+      tl.to(evs[1], { x: 560, duration: 0.6, ease: "power2.in" }, at(2, 0.55));
+      tl.to(evs[1], { y: 260, opacity: 0, duration: 0.6, ease: "power2.in" }, at(2, 0.55) + 0.6);
+      tl.to(evs[2], { x: 560, duration: 0.6, ease: "power2.in" }, at(2, 0.62));
+      tl.to(evs[2], { y: 200, opacity: 0, duration: 0.6, ease: "power2.in" }, at(2, 0.62) + 0.6);
+      FLASH("@flt rect", at(2, 0.6), "#FC6255", 2);
+      POP("@drop", at(2, 0.7), 0.4);
+      CAP("@k2", at(2, 0.72));
+
+      // L3 读不到小数位：不默认 18，停止自动入账
+      OUT("@p2", at(3, 0), 0.35);
+      CAPOFF(at(3, 0));
+      UP("@dq", at(3, 0.04), 14, 0.45);
+      IN("@d18", at(3, 0.3), 0.4);
+      UP("@stop", at(3, 0.6), 14, 0.45);
+
+      // L4 差多少：示例算式
+      IN("@calc", at(4, 0.02), 0.4);
+      UP(Q("%cl")[0], at(4, 0.22), 14, 0.45);
+      UP(Q("%cl")[1], at(4, 0.5), 14, 0.45);
+      POP(Q("%cl")[2], at(4, 0.8), 0.5);
+
+      // L5 回执会骗人；余额相减认领不了单笔
+      OUT("@p3", at(5, 0), 0.35);
+      CAP("@k3", at(5, 0.03));
+      UP("@rc", at(5, 0.05), 14, 0.45);
+      tl.to(S("@st"), { opacity: 1, duration: 0.3 }, at(5, 0.22));
+      FLASH("@rc rect", at(5, 0.28), "#FC6255", 2);
+      IN("@rcx", at(5, 0.36), 0.4);
+      UP("@bal", at(5, 0.55), 14, 0.45);
+      IN("@balx", at(5, 0.75), 0.4);
+      BLUR("@each", at(5, 0.78), 0.5);
+
+      // L6 桥接 B 不并入原生 ETH；历史分录保留原单位
+      OUT("@p5", at(6, 0), 0.35);
+      CAPOFF(at(6, 0));
+      MAPON(at(6, 0.02));
+      DIM(["@ext", "@coin", "@risks", "@l-cd"], at(6, 0.02), 0);
+      UP("@eth", at(6, 0.08), 14, 0.4);
+      UP("@bb", at(6, 0.16), 14, 0.4);
+      POP("@neq", at(6, 0.26), 0.4);
+      IN("@nm", at(6, 0.32), 0.4);
+      FLOW(3, at(6, 0.3), "#F0B90B", 2.0);
+      UP("@led", at(6, 0.58), 14, 0.45);
+      tl.to(S("@keep"), { opacity: 1, duration: 0.3 }, at(6, 0.78));
+      PULSE("@keep", at(6, 0.8), 1.08, 1);
+      UNFLOW(3, at(6, 0.85));
+      END();

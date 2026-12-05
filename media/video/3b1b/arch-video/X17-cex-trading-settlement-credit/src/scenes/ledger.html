@@ -1,0 +1,160 @@
+        <!-- L0 双分录 -->
+        <g id="{P}de">
+          <text id="{P}det" class="h" x="960" y="300" font-size="40" fill="#e8e6df" text-anchor="middle">双分录：<tspan fill="#F0B90B">借方合计</tspan> = <tspan fill="#F0B90B">贷方合计</tspan></text>
+          <g id="{P}beam" class="h">
+            <path d="M960 640 L920 720 H1000 Z" fill="#8a8f99" />
+            <g id="{P}bar"><path d="M640 620 H1280" stroke="#e8e6df" stroke-width="6" /><rect x="580" y="560" width="160" height="60" rx="10" fill="#1a1708" stroke="#F0B90B" stroke-width="3" /><text x="660" y="600" font-size="30" fill="#F0B90B" text-anchor="middle">借</text><rect x="1180" y="560" width="160" height="60" rx="10" fill="#1a1708" stroke="#F0B90B" stroke-width="3" /><text x="1260" y="600" font-size="30" fill="#F0B90B" text-anchor="middle">贷</text></g>
+          </g>
+        </g>
+
+        <!-- L1–L3 甲的账户：含费冻结、部分成交、撤单 -->
+        <g id="{P}acc">
+          <text id="{P}ex" class="h" x="960" y="230" font-size="30" fill="#8a8f99" text-anchor="middle">示例：甲有 1,000 USDT，限价买 10 枚 A @ 50 USDT，手续费 0.2%</text>
+          <text id="{P}fz" class="h" x="960" y="310" font-size="38" fill="#e8e6df" text-anchor="middle">冻结 = 10 × 50 × <tspan fill="#FF9F43">1.002</tspan> = <tspan fill="#F0B90B" font-weight="800">501</tspan></text>
+          <g id="{P}eqg" class="h">
+            <text x="200" y="420" font-size="30" fill="#e8e6df">甲</text>
+            <rect id="{P}eq" x="300" y="380" width="1200" height="64" rx="10" fill="none" stroke="#e8e6df" stroke-width="3" />
+          </g>
+          <rect id="{P}hold" class="h" x="300" y="380" width="601" height="64" rx="10" fill="#F0B90B" fill-opacity=".55" />
+          <rect id="{P}avail" class="h" x="901" y="380" width="599" height="64" rx="10" fill="#83C167" fill-opacity=".5" />
+          <g font-size="30">
+            <text id="{P}hl1" class="h" x="300" y="490" fill="#F0B90B">占用 501</text>
+            <text id="{P}al1" class="h" x="1500" y="490" fill="#83C167" text-anchor="end">可用 499</text>
+            <text id="{P}hl2" class="h" x="300" y="490" fill="#F0B90B">占用 200.4（余下 4 枚）</text>
+            <text id="{P}al2" class="h" x="1139" y="490" fill="#83C167" text-anchor="end">可用 499</text>
+            <text id="{P}eql" class="h" x="1160" y="422" fill="#e8e6df">权益 699.4</text>
+            <text id="{P}al3" class="h" x="1139" y="490" fill="#83C167" text-anchor="end">可用 699.4</text>
+          </g>
+          <!-- 分录表 -->
+          <g id="{P}jt" font-size="30">
+            <g id="{P}jh" class="h" fill="#8a8f99"><text x="200" y="590">成交 6 枚</text><text x="420" y="590">借方</text><text x="860" y="590">贷方</text><path d="M200 610 H1720" stroke="#3a3f4a" stroke-width="2" /></g>
+            <g id="{P}j1" class="h"><text x="200" y="670" fill="#e8e6df">USDT</text><text x="420" y="670" fill="#e8e6df">应付甲 300.6</text><text x="860" y="670" fill="#e8e6df">应付乙 299.4 + 手续费收入 1.2</text></g>
+            <text id="{P}k1" class="h" x="1500" y="670" fill="#83C167">✓ 平衡</text>
+            <g id="{P}j2" class="h"><text x="200" y="750" fill="#e8e6df">A（枚）</text><text x="420" y="750" fill="#e8e6df">应付乙 6</text><text x="860" y="750" fill="#e8e6df">应付甲 6</text></g>
+            <text id="{P}k2" class="h" x="1500" y="750" fill="#83C167">✓ 平衡</text>
+            <text id="{P}noadd" class="h" x="960" y="850" fill="#FF9F43" text-anchor="middle">两种资产各自平衡，不能相加</text>
+          </g>
+          <text id="{P}once" class="h" x="960" y="850" font-size="32" fill="#83C167" text-anchor="middle">撤单核齐后只释放 200.4，钱不会再入一次账</text>
+        </g>
+
+        <!-- L4 三个不变量 -->
+        <g id="{P}inv">
+          <g class="{P}iv h"><rect x="160" y="320" width="500" height="340" rx="18" fill="#14161c" stroke="#F0B90B" stroke-width="3" /><text x="410" y="390" font-size="34" fill="#F0B90B" text-anchor="middle" font-weight="700">借贷平衡</text><text x="410" y="460" font-size="28" fill="#e8e6df" text-anchor="middle">每笔：借 = 贷</text><text x="410" y="610" font-size="28" fill="#83C167" text-anchor="middle">自动检查 ✓</text></g>
+          <g class="{P}iv h"><rect x="710" y="320" width="500" height="340" rx="18" fill="#14161c" stroke="#F0B90B" stroke-width="3" /><text x="960" y="390" font-size="34" fill="#F0B90B" text-anchor="middle" font-weight="700">守恒</text><text x="960" y="460" font-size="28" fill="#e8e6df" text-anchor="middle">用户余额 + 平台账户</text><text x="960" y="505" font-size="28" fill="#e8e6df" text-anchor="middle">= 钱包 + 银行（含在途）</text><text x="960" y="610" font-size="28" fill="#83C167" text-anchor="middle">自动检查 ✓</text></g>
+          <g class="{P}iv h"><rect x="1260" y="320" width="500" height="340" rx="18" fill="#14161c" stroke="#F0B90B" stroke-width="3" /><text x="1510" y="390" font-size="34" fill="#F0B90B" text-anchor="middle" font-weight="700">幂等</text><text x="1510" y="460" font-size="28" fill="#e8e6df" text-anchor="middle">同一业务事件</text><text x="1510" y="505" font-size="28" fill="#e8e6df" text-anchor="middle">只记一次</text><text x="1510" y="610" font-size="28" fill="#83C167" text-anchor="middle">自动检查 ✓</text></g>
+        </g>
+
+        <!-- L5 借贷平衡 ≠ 偿付能力 -->
+        <g id="{P}solv">
+          <text id="{P}st" class="h" x="960" y="270" font-size="40" fill="#e8e6df" text-anchor="middle">借贷平衡 <tspan fill="#FC6255">≠</tspan> 偿付能力</text>
+          <g id="{P}fake" class="h">
+            <rect x="200" y="360" width="700" height="300" rx="16" fill="#1d1214" stroke="#FC6255" stroke-width="3" />
+            <text x="550" y="420" font-size="30" fill="#FC6255" text-anchor="middle" font-weight="700">伪造一笔成交</text>
+            <text x="550" y="490" font-size="28" fill="#e8e6df" text-anchor="middle">甲的钱 → 关联账户</text>
+            <text x="550" y="600" font-size="30" fill="#83C167" text-anchor="middle">分录：借 = 贷 ✓</text>
+          </g>
+          <g id="{P}lost" class="h">
+            <rect x="1020" y="360" width="700" height="300" rx="16" fill="#14161c" stroke="#8a8f99" stroke-width="3" />
+            <text x="1370" y="420" font-size="30" fill="#e8e6df" text-anchor="middle" font-weight="700">钱包丢了 100 USDT</text>
+            <text x="1080" y="500" font-size="28" fill="#F0B90B">分户账</text><rect x="1220" y="478" width="440" height="30" rx="5" fill="#F0B90B" fill-opacity=".6" />
+            <text x="1080" y="560" font-size="28" fill="#F0B90B">钱包</text><rect id="{P}wb" x="1220" y="538" width="440" height="30" rx="5" fill="#F0B90B" fill-opacity=".6" />
+            <text x="1370" y="630" font-size="30" fill="#83C167" text-anchor="middle">分户账：仍然平衡 ✓</text>
+          </g>
+          <rect id="{P}hole" class="h" x="1580" y="538" width="80" height="30" rx="5" fill="none" stroke="#FC6255" stroke-width="3" stroke-dasharray="6 4" />
+          <text id="{P}chk" class="h" x="960" y="760" font-size="30" fill="#e8e6df" text-anchor="middle">还要分别核对：成交是否真实 · 逐客户权益 · 外部托管资产</text>
+        </g>
+
+        <!-- L6 只追加 -->
+        <g id="{P}who">
+          <g id="{P}ops" class="h"><circle cx="1640" cy="232" r="24" fill="none" stroke="#B48EF0" stroke-width="4" /><path d="M1604 290 q36 -40 72 0" fill="none" stroke="#B48EF0" stroke-width="4" /><text x="1580" y="250" font-size="28" fill="#B48EF0" text-anchor="end">运维账号：UPDATE 流水</text></g>
+          <path id="{P}upd" class="dr" pathLength="1" d="M1610 300 C 1540 340, 1460 360, 1420 392" stroke="#FC6255" stroke-width="4" fill="none" />
+          <text id="{P}rej" class="h" x="1490" y="372" font-size="34" fill="#FC6255" font-weight="800">✕</text>
+        </g>
+        <text id="{P}app" class="h" x="960" y="950" font-size="30" fill="#83C167" text-anchor="middle">只追加 · 写权限只给账务服务 · 人工调账：审批 + 留痕</text>
+
+        <!-- L7 Kraken：先到账后确认 -->
+        <g id="{P}kr">
+          <text id="{P}kt" class="h" x="960" y="250" font-size="34" fill="#e8e6df" text-anchor="middle">2024 年 6 月 · Kraken 披露：<tspan fill="#FC6255">先到账、后确认</tspan></text>
+          <g id="{P}tl1" class="h"><text x="260" y="380" font-size="28" fill="#8a8f99">链上</text><rect x="400" y="356" width="1100" height="34" rx="6" fill="none" stroke="#8a8f99" stroke-width="2" /><rect id="{P}conf" x="400" y="356" width="0" height="34" rx="6" fill="#8a8f99" fill-opacity=".5" /><text x="1520" y="382" font-size="28" fill="#8a8f99">确认</text></g>
+          <g id="{P}tl2" class="h"><text x="260" y="470" font-size="28" fill="#F0B90B">余额</text><rect x="400" y="446" width="300" height="34" rx="6" fill="#FC6255" fill-opacity=".55" /><text x="720" y="472" font-size="28" fill="#FC6255">界面改动后：提前入账</text></g>
+          <g id="{P}wd" class="h"><text x="960" y="610" font-size="54" fill="#FC6255" text-anchor="middle" font-weight="800">近 <tspan id="{P}wv">0</tspan> 万美元</text><text x="960" y="660" font-size="28" fill="#8a8f99" text-anchor="middle">三个账户据称借此提走；Kraken 称来自自有财资</text></g>
+          <text id="{P}disp" class="h" x="960" y="730" font-size="26" fill="#8a8f99" text-anchor="middle">说法有分歧：报告方 CertiK 称在做漏洞测试，双方对经过说法冲突</text>
+          <g id="{P}rule" class="h"><rect x="460" y="800" width="1000" height="90" rx="16" fill="#111a11" stroke="#83C167" stroke-width="4" /><text x="960" y="857" font-size="34" fill="#83C167" text-anchor="middle" font-weight="700">确认之前：不能交易，也不能提币</text></g>
+        </g>
+//--JS--
+      PIN(); GATES("sig", "band", "liq"); DIAL0("px", "g");
+      // L0 双分录
+      PULSE("@p-led", at(0, 0.02), 1.05, 1);
+      PULSE("@dl-bal", at(0, 0.06), 1.08, 1);
+      MAPDIM(at(0, 0.2));
+      BLUR("@det", at(0, 0.25), 0.5);
+      IN("@beam", at(0, 0.5), 0.4);
+      tl.fromTo(S("@bar"), { rotation: -8, svgOrigin: "960 620" }, { rotation: 0, svgOrigin: "960 620", duration: 1.0, ease: "elastic.out(1, 0.5)" }, at(0, 0.6));
+      // L1 含费冻结
+      tl.to(S("@de"), { opacity: 0, duration: 0.4 }, at(1, 0));
+      IN("@ex", at(1, 0.02), 0.4);
+      IN("@eqg", at(1, 0.12), 0.4);
+      UP("@fz", at(1, 0.3), 12, 0.45);
+      BREATHE("@fz", at(1, 0.36), at(1, 0.75), 1.04);
+      BREATHE("@eqg", at(1, 0.9), at(1, 1), 1.01);
+      IN("@hold", at(1, 0.75), 0.5, { scaleX: 0, svgOrigin: "300 412" }, { scaleX: 1 });
+      IN("@hl1", at(1, 0.8), 0.3);
+      IN("@avail", at(1, 0.88), 0.4); IN("@al1", at(1, 0.9), 0.3);
+      // L2 成交 6 枚的分录
+      DIM(["@ex", "@fz"], at(2, 0), 0.3);
+      IN("@jh", at(2, 0.02), 0.3);
+      UP("@j1", at(2, 0.1), 12, 0.4);
+      POP("@k1", at(2, 0.4), 0.35);
+      UP("@j2", at(2, 0.52), 12, 0.4);
+      POP("@k2", at(2, 0.7), 0.35);
+      IN("@noadd", at(2, 0.82), 0.4);
+      BREATHE("@jt", at(2, 0.45), at(2, 1), 1.01);
+      // L3 余下 4 枚；撤单释放
+      tl.to(S("@jt"), { opacity: 0, duration: 0.4 }, at(3, 0));
+      tl.to(S("@eq"), { attr: { width: 839 }, duration: 0.6 }, at(3, 0.02));
+      tl.to(S("@hold"), { attr: { width: 240 }, duration: 0.6 }, at(3, 0.02));
+      tl.to(S("@avail"), { attr: { x: 540 }, duration: 0.6 }, at(3, 0.02));
+      OUT(["@hl1", "@al1"], at(3, 0.02), 0.2);
+      IN("@eql", at(3, 0.1), 0.3); IN("@hl2", at(3, 0.12), 0.3); IN("@al2", at(3, 0.12), 0.3);
+      tl.to(S("@hold"), { attr: { width: 0 }, duration: 0.6 }, at(3, 0.55));
+      tl.to(S("@avail"), { attr: { x: 300, width: 839 }, duration: 0.6 }, at(3, 0.55));
+      OUT(["@hl2", "@al2"], at(3, 0.55), 0.2); IN("@al3", at(3, 0.62), 0.3);
+      UP("@once", at(3, 0.72), 12, 0.4);
+      BREATHE("@once", at(3, 0.78), at(3, 1), 1.03);
+      // L4 三个不变量
+      tl.to(S("@acc"), { opacity: 0, duration: 0.4 }, at(4, 0));
+      SHOW("@p-wal");
+      Q("%iv").forEach((g, i) => UP(g, at(4, [0.05, 0.25, 0.6][i]), 14, 0.45));
+      Q("%iv rect").forEach((r, i) => FLASH(r, at(4, 0.85 + i * 0.03), "#83C167", 1));
+      // L5 借贷平衡 ≠ 偿付能力
+      tl.to(S("@inv"), { opacity: 0, duration: 0.4 }, at(5, 0));
+      BLUR("@st", at(5, 0.03), 0.4);
+      UP("@fake", at(5, 0.25), 14, 0.45);
+      FLASH("@fake rect", at(5, 0.45), "#FC6255", 1);
+      UP("@lost", at(5, 0.58), 14, 0.45);
+      tl.to(S("@wb"), { attr: { width: 360 }, duration: 0.6 }, at(5, 0.72));
+      IN("@hole", at(5, 0.78), 0.3);
+      IN("@chk", at(5, 0.88), 0.4);
+      // L6 只追加；运维账号改流水被拒
+      tl.to(S("@solv"), { opacity: 0, duration: 0.4 }, at(6, 0));
+      MAPON(at(6, 0.02));
+      GATE("led", at(6, 0.1));
+      UP("@ops", at(6, 0.3), 12, 0.4);
+      DRAW("@upd", at(6, 0.42), 0.4);
+      POP("@rej", at(6, 0.52), 0.35);
+      FLASH("@g-led rect", at(6, 0.54), "#e8e6df", 1);
+      UP("@app", at(6, 0.7), 12, 0.4);
+      // L7 Kraken
+      OUT("@app", at(7, 0), 0.3);
+      MAPDIM(at(7, 0));
+      BLUR("@kt", at(7, 0.03), 0.4);
+      IN("@tl1", at(7, 0.12), 0.3);
+      tl.to(S("@conf"), { attr: { width: 1100 }, duration: 2.6, ease: "none" }, at(7, 0.14));
+      IN("@tl2", at(7, 0.2), 0.4, { scaleX: 0, svgOrigin: "400 463" }, { scaleX: 1 });
+      DIAL("bal", "r", at(7, 0.24));
+      IN("@wd", at(7, 0.36), 0.4);
+      NUM("@wv", 300, at(7, 0.36), 1.2);
+      IN("@disp", at(7, 0.55), 0.4);
+      UP("@rule", at(7, 0.78), 14, 0.45);
+      DIAL("bal", "g", at(7, 0.84));
+      END();

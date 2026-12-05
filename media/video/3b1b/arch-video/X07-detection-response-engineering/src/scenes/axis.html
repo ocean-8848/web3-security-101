@@ -1,0 +1,152 @@
+        <!-- 定义：两段时间 -->
+        <g id="{P}def">
+          <g id="{P}d1" class="h">
+            <rect x="260" y="300" width="620" height="230" rx="22" fill="#1d1214" stroke="#FC6255" stroke-width="4" />
+            <text x="570" y="380" font-size="40" fill="#FC6255" text-anchor="middle" font-weight="800">发现时间</text>
+            <text x="570" y="450" font-size="34" fill="#e8e6df" text-anchor="middle">平均值：MTTD</text>
+            <text x="570" y="500" font-size="26" fill="#8a8f99" text-anchor="middle">攻击开始 → 被确认</text>
+          </g>
+          <g id="{P}d2" class="h">
+            <rect x="1040" y="300" width="620" height="230" rx="22" fill="#1a1610" stroke="#FF9F43" stroke-width="4" />
+            <text x="1350" y="380" font-size="40" fill="#FF9F43" text-anchor="middle" font-weight="800">响应时间</text>
+            <text x="1350" y="450" font-size="34" fill="#e8e6df" text-anchor="middle">平均值：MTTR</text>
+            <text x="1350" y="500" font-size="26" fill="#8a8f99" text-anchor="middle">确认 → 遏制</text>
+          </g>
+          <path id="{P}k1" class="dr" pathLength="1" d="M570 540 L600 900" stroke="#FC6255" stroke-width="3" fill="none" stroke-dasharray="1" />
+          <path id="{P}k2" class="dr" pathLength="1" d="M1350 540 L1100 900" stroke="#FF9F43" stroke-width="3" fill="none" />
+        </g>
+        <text id="{P}goal" class="h" x="960" y="560" font-size="40" fill="#e8e6df" text-anchor="middle" font-weight="800">这一集：把<tspan fill="#FC6255">两段</tspan>都缩短</text>
+        <!-- Ronin / Balancer 读数 -->
+        <g id="{P}ron" class="h">
+          <text x="960" y="330" font-size="44" fill="#e8e6df" text-anchor="middle" font-weight="800">Ronin</text>
+          <text x="960" y="410" font-size="36" fill="#8a8f99" text-anchor="middle">发现：<tspan fill="#FC6255" font-weight="800">6 天之后</tspan></text>
+        </g>
+        <g id="{P}ghost">
+          <circle class="{P}gh h" cx="560" cy="800" r="12" fill="#FC6255" /><circle class="{P}gh h" cx="800" cy="770" r="12" fill="#FC6255" />
+          <circle class="{P}gh h" cx="1040" cy="805" r="12" fill="#FC6255" /><circle class="{P}gh h" cx="1280" cy="775" r="12" fill="#FC6255" /><circle class="{P}gh h" cx="1480" cy="800" r="12" fill="#FC6255" />
+          <text id="{P}ghost-t" class="h" x="1020" y="720" font-size="32" fill="#FC6255" text-anchor="middle">攻击者做什么，都没人看见</text>
+        </g>
+        <g id="{P}bal" class="h">
+          <text x="960" y="330" font-size="44" fill="#e8e6df" text-anchor="middle" font-weight="800">Balancer</text>
+          <text x="960" y="410" font-size="36" fill="#8a8f99" text-anchor="middle">发现：<tspan fill="#83C167" font-weight="800">几分钟</tspan>　·　止血：<tspan fill="#FC6255" font-weight="800">没有开关</tspan></text>
+        </g>
+        <g id="{P}nocon" class="h">
+          <text x="1500" y="760" font-size="80" fill="#FC6255" text-anchor="middle" font-weight="800">✕</text>
+          <text x="1500" y="820" font-size="30" fill="#FC6255" text-anchor="middle">止血旗插不下去</text>
+        </g>
+        <!-- 急诊比方 -->
+        <g id="{P}er">
+          <g class="{P}eg h">
+            <rect x="200" y="250" width="380" height="240" rx="20" fill="#111a22" stroke="#58C4DD" stroke-width="4" />
+            <path d="M230 380 h80 l20 -50 l30 100 l25 -70 l20 20 h135" fill="none" stroke="#83C167" stroke-width="5" />
+            <text x="390" y="540" font-size="32" fill="#58C4DD" text-anchor="middle" font-weight="700">监护仪</text>
+            <text x="390" y="590" font-size="28" fill="#8a8f99" text-anchor="middle">= 检测规则</text>
+          </g>
+          <g class="{P}eg h">
+            <rect x="770" y="250" width="380" height="240" rx="20" fill="#1a1610" stroke="#FF9F43" stroke-width="4" />
+            <g font-size="30" font-weight="800"><text x="830" y="320" fill="#FC6255">P1</text><text x="830" y="370" fill="#FF9F43">P2</text><text x="830" y="420" fill="#F0B90B">P3</text><text x="830" y="470" fill="#8a8f99">P4</text></g>
+            <rect x="900" y="300" width="200" height="22" rx="6" fill="#FC6255" /><rect x="900" y="350" width="150" height="22" rx="6" fill="#FF9F43" /><rect x="900" y="400" width="100" height="22" rx="6" fill="#F0B90B" /><rect x="900" y="450" width="60" height="22" rx="6" fill="#8a8f99" />
+            <text x="960" y="540" font-size="32" fill="#FF9F43" text-anchor="middle" font-weight="700">分诊台</text>
+            <text x="960" y="590" font-size="28" fill="#8a8f99" text-anchor="middle">= 告警分级</text>
+          </g>
+          <g class="{P}eg h">
+            <rect x="1340" y="250" width="380" height="240" rx="20" fill="#16131f" stroke="#B48EF0" stroke-width="4" />
+            <g fill="none" stroke="#B48EF0" stroke-width="4">
+              <circle cx="1450" cy="340" r="22" /><path d="M1414 400 q36 -40 72 0" />
+              <circle cx="1530" cy="340" r="22" /><path d="M1494 400 q36 -40 72 0" />
+              <circle cx="1610" cy="340" r="22" /><path d="M1574 400 q36 -40 72 0" />
+            </g>
+            <text x="1530" y="540" font-size="32" fill="#B48EF0" text-anchor="middle" font-weight="700">抢救团队</text>
+            <text x="1530" y="590" font-size="28" fill="#8a8f99" text-anchor="middle">= 值班与响应</text>
+          </g>
+          <path class="{P}ea dr" pathLength="1" d="M590 370 L760 370" stroke="#8a8f99" stroke-width="4" fill="none" />
+          <path class="{P}ea dr" pathLength="1" d="M1160 370 L1330 370" stroke="#8a8f99" stroke-width="4" fill="none" />
+        </g>
+        <!-- 比方的局限 -->
+        <g id="{P}lim">
+          <g id="{P}mask" class="h">
+            <circle cx="360" cy="330" r="60" fill="none" stroke="#FC6255" stroke-width="5" />
+            <path d="M270 470 q90 -100 180 0" fill="none" stroke="#FC6255" stroke-width="5" />
+            <rect id="{P}mk" x="290" y="300" width="140" height="50" rx="20" fill="#83C167" fill-opacity=".85" />
+            <text x="360" y="540" font-size="30" fill="#FC6255" text-anchor="middle">伪装成“健康”</text>
+          </g>
+          <g font-size="32">
+            <text class="{P}lg h" x="560" y="300" fill="#e8e6df">合法签名 <tspan fill="#83C167">✓</tspan></text>
+            <text class="{P}lg h" x="560" y="370" fill="#e8e6df">合法 API Key <tspan fill="#83C167">✓</tspan></text>
+            <text class="{P}lg h" x="560" y="440" fill="#e8e6df">合法客服账号 <tspan fill="#83C167">✓</tspan></text>
+          </g>
+          <g id="{P}ask1" class="h"><text x="1300" y="300" font-size="36" fill="#8a8f99" text-anchor="middle">合不合法？</text><line id="{P}ax" x1="1190" y1="288" x2="1410" y2="288" stroke="#FC6255" stroke-width="4" opacity="0" /></g>
+          <text id="{P}ask2" class="h" x="1300" y="380" font-size="36" fill="#83C167" text-anchor="middle" font-weight="800">像不像它平时的样子？</text>
+          <!-- 基线带 -->
+          <g id="{P}base" class="h">
+            <rect x="560" y="560" width="1100" height="100" rx="10" fill="#58C4DD" fill-opacity=".12" stroke="#58C4DD" stroke-width="2" stroke-dasharray="8 6" />
+            <text x="560" y="700" font-size="26" fill="#58C4DD">这个主体的基线</text>
+          </g>
+          <path id="{P}spark" class="dr" pathLength="1" d="M560 620 L640 600 L720 625 L800 595 L880 615 L960 600 L1040 620 L1120 605 L1200 618 L1280 600 L1360 612 L1440 598 L1500 610 L1560 470 L1620 610" stroke="#e8e6df" stroke-width="4" fill="none" />
+          <circle id="{P}spk" class="h" cx="1560" cy="470" r="16" fill="#FC6255" />
+          <text id="{P}spkt" class="h" x="1560" y="440" font-size="28" fill="#FC6255" text-anchor="middle" font-weight="800">偏离</text>
+        </g>
+//--JS--
+      SHOW("@pin");
+      // L0 时间轴 + 攻击旗
+      DRAW("@axis", at(0, 0.05), 0.9);
+      IN(["@axh", "@axt"], at(0, 0.4), 0.3);
+      TL({ atk: 300, det: 300, con: 300 }, 0);
+      POP("@m-atk", at(0, 0.6), 0.45);
+
+      // L1 发现旗、止血旗，两段
+      TL({ det: 900 }, at(1, 0.05), 0.8);
+      IN(["@m-det", "@b-det"], at(1, 0.05), 0.4);
+      TL({ con: 1300 }, at(1, 0.35), 0.8);
+      IN(["@m-con", "@b-con"], at(1, 0.35), 0.4);
+      PULSE(["@b-det", "@b-con"], at(1, 0.55), 1.06, 1);
+      BLUR("@goal", at(1, 0.65), 0.5);
+      OUT("@goal", at(2, 0), 0.3);
+
+      // L2 两个名字：MTTD / MTTR
+      UP("@d1", at(2, 0.02), 18, 0.5);
+      IN("@t-det", at(2, 0.1), 0.4);
+      DRAW("@k1", at(2, 0.15), 0.5);
+      UP("@d2", at(2, 0.48), 18, 0.5);
+      IN("@t-con", at(2, 0.55), 0.4);
+      DRAW("@k2", at(2, 0.6), 0.5);
+
+      // L3 Ronin：发现旗插在 6 天之后
+      OUT("@def", at(3, 0), 0.3);
+      IN("@ron", at(3, 0.02), 0.4);
+      OUT(["@m-con", "@b-con", "@t-con"], at(3, 0.02), 0.3);
+      TL({ det: 1640, con: 1640 }, at(3, 0.12), 1.4);
+      Q("%gh").forEach((g, i) => POP(g, at(3, 0.45 + i * 0.06), 0.3));
+      IN("@ghost-t", at(3, 0.75), 0.4);
+
+      // L4 Balancer：几分钟发现，止血旗插不下去
+      OUT(["@ron", "@ghost"], at(4, 0), 0.3);
+      IN("@bal", at(4, 0.04), 0.4);
+      TL({ det: 390, con: 390 }, at(4, 0.08), 1.0);
+      FLASH("@b-det", at(4, 0.3), "#83C167", 1);
+      TL({ con: 1500 }, at(4, 0.5), 0.9);
+      IN("@b-con", at(4, 0.5), 0.3);
+      IN("@m-con", at(4, 0.55), 0.3);
+      tl.to(S("@m-con"), { opacity: 0.2, duration: 0.3 }, at(4, 0.85));
+      POP("@nocon", at(4, 0.85), 0.4);
+
+      // L5 急诊分诊
+      OUT(["@bal", "@nocon"], at(5, 0), 0.3);
+      TL({ det: 900, con: 1300 }, at(5, 0.02), 0.8);
+      IN(["@m-con", "@t-det", "@t-con"], at(5, 0.05), 0.4);
+      Q("%eg").forEach((g, i) => UP(g, at(5, 0.1 + i * 0.22), 18, 0.5));
+      Q("%ea").forEach((a, i) => DRAW(a, at(5, 0.28 + i * 0.22), 0.4));
+
+      // L6 局限：攻击者会伪装；规则要看基线
+      OUT("@er", at(6, 0), 0.35);
+      UP("@mask", at(6, 0.04), 18, 0.5);
+      Q("%lg").forEach((g, i) => UP(g, at(6, 0.1 + i * 0.05), 10, 0.4));
+      IN("@ask1", at(6, 0.32), 0.4);
+      tl.to(S("@ax"), { opacity: 1, duration: 0.3 }, at(6, 0.45));
+      BLUR("@ask2", at(6, 0.5), 0.5);
+      IN("@base", at(6, 0.58), 0.4);
+      DRAW("@spark", at(6, 0.62), 1.6);
+      POP("@spk", at(6, 0.82), 0.4);
+      IN("@spkt", at(6, 0.84), 0.3);
+      FFLASH("@mk", at(6, 0.88), "#FC6255", 2);
+      END();

@@ -1,0 +1,137 @@
+        <!-- L0–L1 可付上限 -->
+        <g id="{P}cap">
+          <g id="{P}fm" class="h"><text x="960" y="260" font-size="42" fill="#e8e6df" text-anchor="middle"><tspan fill="#83C167" font-weight="800">可付上限</tspan> = min(<tspan fill="#F0B90B">现金</tspan> − <tspan fill="#FF9F43">未决</tspan>, <tspan fill="#58C4DD">日额度</tspan> − <tspan fill="#FF9F43">未决</tspan>)</text></g>
+          <text id="{P}unit" class="h" x="1740" y="330" font-size="26" fill="#8a8f99" text-anchor="end">示例 · 单位：万港元</text>
+          <g font-size="30" fill="#e8e6df" text-anchor="end">
+            <text class="{P}cl h" x="380" y="432">专户现金</text>
+            <text class="{P}cl h" x="380" y="582">银行日剩余额度</text>
+          </g>
+          <rect id="{P}cb" x="410" y="396" width="0" height="54" rx="8" fill="#F0B90B" fill-opacity=".75" />
+          <rect id="{P}lb" x="410" y="546" width="0" height="54" rx="8" fill="#58C4DD" fill-opacity=".75" />
+          <rect id="{P}cp" x="1210" y="396" width="200" height="54" rx="8" fill="#FF9F43" fill-opacity=".85" opacity="0" />
+          <rect id="{P}lp" x="960" y="546" width="200" height="54" rx="8" fill="#FF9F43" fill-opacity=".85" opacity="0" />
+          <g font-size="30" font-weight="800">
+            <text class="{P}cv h" x="1430" y="433" fill="#F0B90B">200</text>
+            <text class="{P}cv h" x="1180" y="583" fill="#58C4DD">150</text>
+            <text class="{P}pv h" x="1310" y="490" fill="#FF9F43" text-anchor="middle">在途未决 40</text>
+            <text class="{P}pv h" x="1060" y="640" fill="#FF9F43" text-anchor="middle">在途未决 40</text>
+          </g>
+          <g id="{P}r160" class="h"><text x="810" y="433" font-size="34" fill="#0f1117" text-anchor="middle" font-weight="800">160</text></g>
+          <g id="{P}r110" class="h"><text x="685" y="583" font-size="34" fill="#0f1117" text-anchor="middle" font-weight="800">110</text></g>
+          <line id="{P}minl" x1="960" y1="370" x2="960" y2="680" stroke="#83C167" stroke-width="5" stroke-dasharray="10 8" opacity="0" />
+          <g id="{P}res" class="h"><rect x="460" y="720" width="1000" height="110" rx="18" fill="#111a11" stroke="#83C167" stroke-width="4" /><text x="960" y="790" font-size="38" fill="#e8e6df" text-anchor="middle">min(160, 110) = <tspan fill="#83C167" font-weight="800">今天最多再付 110</tspan></text></g>
+        </g>
+
+        <!-- L2 截单时间 -->
+        <g id="{P}co">
+          <g id="{P}cax" class="h">
+            <line x1="260" y1="480" x2="1660" y2="480" stroke="#6b6f7a" stroke-width="4" />
+            <text x="260" y="540" font-size="28" fill="#8a8f99" text-anchor="middle">15:00</text>
+            <text x="1660" y="540" font-size="28" fill="#8a8f99" text-anchor="middle">17:00</text>
+          </g>
+          <g id="{P}cut" class="h"><line x1="960" y1="360" x2="960" y2="600" stroke="#FF9F43" stroke-width="5" /><text x="960" y="340" font-size="30" fill="#FF9F43" text-anchor="middle" font-weight="800">跨行截单 16:00（示例）</text></g>
+          <g id="{P}p1" class="h"><circle cx="610" cy="480" r="16" fill="#83C167" /><text x="610" y="430" font-size="28" fill="#83C167" text-anchor="middle">15:30 ✓ 当日发出</text></g>
+          <g id="{P}p2" class="h"><circle id="{P}p2c" cx="1018" cy="480" r="16" fill="#FC6255" /><text x="1200" y="430" font-size="28" fill="#FC6255" text-anchor="middle">16:05 → 排到第二天</text></g>
+          <g id="{P}chk" class="h"><text x="960" y="700" font-size="34" fill="#e8e6df" text-anchor="middle">头寸够 <tspan fill="#83C167">✓</tspan>　额度够 <tspan fill="#83C167">✓</tspan>　截单已过 <tspan fill="#FC6255">✕</tspan></text></g>
+        </g>
+
+        <!-- L3 账户台账 -->
+        <g id="{P}reg">
+          <g id="{P}rh" class="h">
+            <text x="200" y="250" font-size="34" fill="#e8e6df" font-weight="700">银行账户台账（示例）</text>
+            <g font-size="26" fill="#8a8f99"><text x="200" y="312">账户</text><text x="760" y="312">权属</text><text x="1160" y="312">允许用途</text></g>
+            <line x1="200" y1="328" x2="1720" y2="328" stroke="#6b6f7a" stroke-width="2" />
+          </g>
+          <g font-size="30" fill="#e8e6df">
+            <g class="{P}rr h"><text x="200" y="386">A 行 · 专户</text><text x="760" y="386" fill="#83C167">客户资金</text><text x="1160" y="386">客户出入金</text></g>
+            <g class="{P}rr h"><text x="200" y="450">B 行 · 专户</text><text x="760" y="450" fill="#83C167">客户资金</text><text x="1160" y="450">客户出入金</text></g>
+            <g class="{P}rr h"><text x="200" y="514">A 行 · 营运</text><text x="760" y="514" fill="#F0B90B">平台自有</text><text x="1160" y="514">费用 · 营运</text></g>
+          </g>
+          <g id="{P}sign" class="h">
+            <circle cx="420" cy="640" r="26" fill="none" stroke="#B48EF0" stroke-width="5" /><path d="M374 712 q46 -54 92 0" fill="none" stroke="#B48EF0" stroke-width="5" />
+            <circle cx="580" cy="640" r="26" fill="none" stroke="#B48EF0" stroke-width="5" /><path d="M534 712 q46 -54 92 0" fill="none" stroke="#B48EF0" stroke-width="5" />
+            <text x="500" y="760" font-size="28" fill="#B48EF0" text-anchor="middle">财资 + 财务负责人：开户、销户签批</text>
+          </g>
+          <g id="{P}unreg" class="h"><rect id="{P}unregr" x="1000" y="610" width="720" height="110" rx="16" fill="#1d1214" stroke="#FC6255" stroke-width="3" stroke-dasharray="10 7" /><text x="1360" y="676" font-size="32" fill="#FC6255" text-anchor="middle">未登记的账户 → 不许接入付款 ✕</text></g>
+        </g>
+
+        <!-- L4 客户资金隔离 -->
+        <g id="{P}seg">
+          <g id="{P}sc" class="h"><rect x="160" y="400" width="480" height="200" rx="20" fill="#111a11" stroke="#83C167" stroke-width="4" /><text x="400" y="490" font-size="36" fill="#83C167" text-anchor="middle" font-weight="800">客户资金专户</text><text x="400" y="540" font-size="28" fill="#8a8f99" text-anchor="middle">只放客户的钱</text></g>
+          <g id="{P}so" class="h"><rect x="1280" y="400" width="480" height="200" rx="20" fill="#1a1708" stroke="#F0B90B" stroke-width="4" /><text x="1520" y="490" font-size="36" fill="#F0B90B" text-anchor="middle" font-weight="800">营运账户</text><text x="1520" y="540" font-size="28" fill="#8a8f99" text-anchor="middle">平台自有资金</text></g>
+          <g id="{P}a1" class="h"><path d="M400 260 V392" stroke="#83C167" stroke-width="4" /><path d="M390 380 L400 396 L410 380 z" fill="#83C167" /><text x="420" y="300" font-size="28" fill="#e8e6df">收到的客户款项 · 下一个工作日内归入</text></g>
+          <g id="{P}a2" class="h"><path d="M646 450 H1272" stroke="#F0B90B" stroke-width="4" /><path d="M1260 440 L1276 450 L1260 460 z" fill="#F0B90B" /><text x="960" y="436" font-size="28" fill="#e8e6df" text-anchor="middle">误入的平台费用 · 下一个工作日内划出</text></g>
+          <g id="{P}a3" class="h"><path d="M1272 560 H646" stroke="#B48EF0" stroke-width="4" stroke-dasharray="10 8" /><path d="M660 550 L644 560 L660 570 z" fill="#B48EF0" /><text x="960" y="606" font-size="28" fill="#B48EF0" text-anchor="middle">往专户补款 · 单独批准</text></g>
+        </g>
+
+        <!-- L5 上游清算行集中度 -->
+        <g id="{P}cc">
+          <g id="{P}ba" class="h"><rect id="{P}bar_" x="360" y="600" width="400" height="140" rx="18" fill="#1a1610" stroke="#FF9F43" stroke-width="4" stroke-dasharray="12 8" /><rect id="{P}bar" x="360" y="600" width="400" height="140" rx="18" fill="#FC6255" opacity="0" /><text x="560" y="684" font-size="34" fill="#FF9F43" text-anchor="middle" font-weight="700">A 行</text></g>
+          <g id="{P}bb" class="h"><rect x="1160" y="600" width="400" height="140" rx="18" fill="#1a1610" stroke="#FF9F43" stroke-width="4" stroke-dasharray="12 8" /><rect id="{P}bbr" x="1160" y="600" width="400" height="140" rx="18" fill="#FC6255" opacity="0" /><text x="1360" y="684" font-size="34" fill="#FF9F43" text-anchor="middle" font-weight="700">B 行</text></g>
+          <text id="{P}look" class="h" x="960" y="830" font-size="32" fill="#83C167" text-anchor="middle">客户资金分放两家：看起来分散了</text>
+          <g id="{P}up" class="h"><rect id="{P}upr" x="710" y="250" width="500" height="130" rx="18" fill="#14161c" stroke="#8a8f99" stroke-width="4" /><text x="960" y="330" font-size="34" fill="#e8e6df" text-anchor="middle" font-weight="700">同一家上游清算行</text></g>
+          <path id="{P}ua" class="dr" pathLength="1" d="M560 594 C 560 480, 760 440, 800 386" stroke="#8a8f99" stroke-width="4" fill="none" />
+          <path id="{P}ub" class="dr" pathLength="1" d="M1360 594 C 1360 480, 1160 440, 1120 386" stroke="#8a8f99" stroke-width="4" fill="none" />
+          <text id="{P}both" class="h" x="960" y="830" font-size="34" fill="#FC6255" text-anchor="middle" font-weight="800">清算行一停，两条通道一起瘫痪</text>
+        </g>
+//--JS--
+      PIN(); GATES0(7);
+      // L0 第八道闸门：财资
+      FLASH("@b-tre", at(0, 0.02), "#FFFFFF", 2);
+      GATE(8, at(0, 0.1));
+      MAPDIM(at(0, 0.3));
+      BLUR("@fm", at(0, 0.34), 0.6);
+      UP(Q("%cl")[0], at(0, 0.55), 10, 0.35);
+      tl.to(S("@cb"), { attr: { width: 1000 }, duration: 0.7, ease: "power2.out" }, at(0, 0.55)); IN(Q("%cv")[0], at(0, 0.62), 0.3);
+      UP(Q("%cl")[1], at(0, 0.75), 10, 0.35);
+      tl.to(S("@lb"), { attr: { width: 750 }, duration: 0.7, ease: "power2.out" }, at(0, 0.75)); IN(Q("%cv")[1], at(0, 0.82), 0.3);
+
+      // L1 示例：200 − 40 = 160；150 − 40 = 110；取小 110
+      IN("@unit", at(1, 0.02), 0.3);
+      tl.to(S("@cp"), { opacity: 1, duration: 0.35 }, at(1, 0.2)); IN(Q("%pv")[0], at(1, 0.22), 0.3);
+      tl.to(S("@lp"), { opacity: 1, duration: 0.35 }, at(1, 0.3)); IN(Q("%pv")[1], at(1, 0.32), 0.3);
+      IN("@r160", at(1, 0.45), 0.3);
+      IN("@r110", at(1, 0.55), 0.3);
+      tl.to(S("@minl"), { opacity: 1, duration: 0.3 }, at(1, 0.66));
+      PULSE("@r110", at(1, 0.7), 1.25, 1);
+      tl.to(S("@r160"), { opacity: 0.4, duration: 0.3 }, at(1, 0.72));
+      UP("@res", at(1, 0.8), 12, 0.4);
+
+      // L2 截单：16:05 的付款排到第二天
+      OUT("@cap", at(2, 0), 0.35);
+      IN("@cax", at(2, 0.03), 0.35);
+      IN("@cut", at(2, 0.12), 0.35, { scaleY: 0, svgOrigin: "960 600" }, { scaleY: 1 });
+      POP("@p1", at(2, 0.3), 0.35);
+      POP("@p2", at(2, 0.5), 0.35);
+      PULSE("@p2", at(2, 0.64), 1.08, 1);
+      UP("@chk", at(2, 0.76), 12, 0.4);
+
+      // L3 账户台账 + 双人签批；未登记账户不许接入
+      OUT("@co", at(3, 0), 0.35);
+      IN("@rh", at(3, 0.03), 0.4);
+      Q("%rr").forEach((r, i) => IN(r, at(3, 0.15 + i * 0.07), 0.3, { x: -12 }, { x: 0 }));
+      UP("@sign", at(3, 0.45), 14, 0.4);
+      UP("@unreg", at(3, 0.72), 14, 0.4);
+      FLASH("@unregr", at(3, 0.85), "#FFB0A8", 2);
+
+      // L4 客户款项下一个工作日内归入专户；费用划出；补款单独批准
+      OUT("@reg", at(4, 0), 0.35);
+      UP("@sc", at(4, 0.03), 14, 0.4);
+      UP("@so", at(4, 0.1), 14, 0.4);
+      IN("@a1", at(4, 0.2), 0.4, { y: -20 }, { y: 0 });
+      IN("@a2", at(4, 0.48), 0.4, { x: -20 }, { x: 0 });
+      IN("@a3", at(4, 0.75), 0.4, { x: 20 }, { x: 0 });
+
+      // L5 上游清算行：A、B 共用 → 一起瘫痪
+      OUT("@seg", at(5, 0), 0.35);
+      UP("@ba", at(5, 0.04), 14, 0.4);
+      UP("@bb", at(5, 0.1), 14, 0.4);
+      IN("@look", at(5, 0.18), 0.35);
+      UP("@up", at(5, 0.4), 14, 0.4);
+      DRAW("@ua", at(5, 0.45), 0.5); DRAW("@ub", at(5, 0.48), 0.5);
+      tl.to(S("@upr"), { stroke: "#FC6255", fill: "#2a1416", duration: 0.35 }, at(5, 0.7));
+      tl.to(S(["@ua", "@ub"]), { stroke: "#FC6255", duration: 0.35 }, at(5, 0.74));
+      tl.to(S(["@bar", "@bbr"]), { opacity: 0.35, duration: 0.35 }, at(5, 0.78));
+      OUT("@look", at(5, 0.78), 0.25);
+      IN("@both", at(5, 0.82), 0.35);
+      END();

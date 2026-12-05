@@ -1,0 +1,76 @@
+        <g id="{P}who">
+          <g fill="none" stroke="#83C167" stroke-width="4" stroke-dasharray="10 8">
+            <path id="{P}rm" d="M1540 740 V712 H1080 V528" opacity="0" />
+            <path id="{P}rl" d="M1600 740 V726 H1290 V528" opacity="0" />
+            <path id="{P}rw" d="M1510 800 H1454" opacity="0" />
+          </g>
+          <g font-size="28" fill="#FC6255" text-anchor="middle">
+            <g class="{P}bug h"><circle class="{P}bd" cx="290" cy="410" r="13" fill="#FC6255" /><text x="210" y="372">重放的请求</text></g>
+            <g class="{P}bug h"><circle class="{P}bd" cx="570" cy="410" r="13" fill="#FC6255" /><text x="480" y="372">伪造的网关</text></g>
+            <g class="{P}bug h"><circle class="{P}bd" cx="850" cy="750" r="13" fill="#FC6255" /><text x="760" y="905">偏离的价格源</text></g>
+            <g class="{P}bug h"><circle class="{P}bd" cx="1430" cy="410" r="13" fill="#FC6255" /><text x="1330" y="240">先到账的充值</text></g>
+            <g class="{P}bug h"><circle class="{P}bd" cx="900" cy="335" r="13" fill="#FC6255" /><text x="900" y="240">同时争款</text></g>
+            <g class="{P}bug h"><circle class="{P}bd" cx="1130" cy="510" r="13" fill="#FC6255" /><text x="1040" y="645">一次跳档</text></g>
+            <g class="{P}bug h"><circle class="{P}bd" cx="570" cy="750" r="13" fill="#FC6255" /><text x="480" y="905">一个豁免账户</text></g>
+          </g>
+        </g>
+        <text id="{P}ind" class="h" x="960" y="980" font-size="32" fill="#e8e6df" text-anchor="middle">价格服务<tspan fill="#83C167">独立于</tspan>撮合 · 对账<tspan fill="#83C167">独立于</tspan>账务 · 参数中心<tspan fill="#83C167">独立于</tspan>代码</text>
+        <text id="{P}ind0" class="h" x="960" y="980" font-size="32" fill="#e8e6df" text-anchor="middle">做检查的服务，<tspan fill="#FF9F43">不能被它检查的服务改写</tspan></text>
+
+        <!-- L4 成立条件 -->
+        <g id="{P}cond">
+          <text id="{P}ct" class="h" x="200" y="270" font-size="36" fill="#FF9F43" font-weight="700">成立条件</text>
+          <g font-size="32" fill="#e8e6df">
+            <text class="{P}cl h" x="200" y="370">· 和风控、账务、撮合团队一起评审</text>
+            <text class="{P}cl h" x="200" y="450">· 先只告警跑两到四周，再切成拦截</text>
+            <text class="{P}cl h" x="200" y="530">· 定期回放极端行情，演练对账差异</text>
+            <text class="{P}cl h" x="200" y="610" fill="#8a8f99">· 片中的阈值和参数都是示例值</text>
+          </g>
+        </g>
+        <!-- L5 预告 -->
+        <g id="{P}next" class="h">
+          <text x="960" y="500" font-size="34" fill="#8a8f99" text-anchor="middle">下一集</text>
+          <text x="960" y="590" font-size="60" fill="#e8e6df" text-anchor="middle" font-weight="800">CEX 钱包与链上托管</text>
+          <text x="960" y="660" font-size="32" fill="#F0B90B" text-anchor="middle">资产离开账本、走上链的那一段</text>
+        </g>
+//--JS--
+      PIN(); SHOW("@p-recon");
+      // L0 问题回到中央，再回去
+      tl.to(S("@pin"), { x: 570, y: 420, scale: 1.4, transformOrigin: "50% 50%", duration: 0.7, ease: "power2.inOut" }, at(0, 0.05));
+      MAPDIM(at(0, 0.05), 0.15);
+      BREATHE("@pin", at(0, 0.3), at(0, 0.82), 1.04);
+      tl.to(S("@pin"), { x: 0, y: 0, scale: 1, duration: 0.7, ease: "power2.inOut" }, at(0, 0.85));
+      MAPON(at(0, 0.85));
+      // L1 七个错误同时放回
+      Q("%bug").forEach((b, i) => POP(b, at(1, 0.22 + i * 0.1), 0.35));
+      DIAL("px", "r", at(1, 0.3)); DIAL("bal", "r", at(1, 0.5)); DIAL("par", "r", at(1, 0.9));
+      // L2 每一个都停在一道检查前；对账从外面看着
+      const BT = Q("%bug text"), G = ["sig", "sig", "band", "led", "funds", "fair", "par"], B = Q("%bug"), BD = Q("%bd");
+      ["sig", "band", "led", "funds", "fair", "par", "liq"].forEach((g, i) => GATE(g, at(2, 0.05 + i * 0.1)));
+      G.forEach((g, i) => {
+        const t = at(2, 0.08 + [0, 0, 0.1, 0.2, 0.3, 0.4, 0.5][i]);
+        tl.to(BD[i], { fill: "#8a8f99", duration: 0.3 }, t + 0.1);
+        tl.to(BT[i], { opacity: 0, duration: 0.3 }, t + 0.1);
+      });
+      tl.fromTo(S("@p-recon"), { opacity: 0 }, { opacity: 1, duration: 0.4, immediateRender: false }, at(2, 0.76));
+      tl.to(S(["@rm", "@rl", "@rw"]), { opacity: 1, duration: 0.4 }, at(2, 0.8));
+      tl.fromTo(S(["@rm", "@rl", "@rw"]), { strokeDashoffset: 0 }, { strokeDashoffset: -60, duration: 2, ease: "none", immediateRender: false }, at(2, 0.8));
+      DIAL("px", "g", at(2, 0.3)); DIAL("bal", "g", at(2, 0.5)); DIAL("par", "g", at(2, 0.7));
+      // L3 关键在独立
+      tl.to(S("%bug"), { opacity: 0, duration: 0.4 }, at(3, 0));
+      IN("@ind0", at(3, 0.04), 0.4);
+      OUT("@ind0", at(3, 0.42), 0.25);
+      IN("@ind", at(3, 0.46), 0.4);
+      FLASH("@b-price", at(3, 0.5), "#e8e6df", 1); FLASH("@b-match", at(3, 0.5), "#e8e6df", 1);
+      FLASH("@b-recon", at(3, 0.7), "#e8e6df", 1); FLASH("@b-led", at(3, 0.7), "#e8e6df", 1);
+      FLASH("@b-param", at(3, 0.88), "#e8e6df", 1);
+      // L4 成立条件
+      OUT("@ind", at(4, 0), 0.3);
+      MAPDIM(at(4, 0));
+      IN("@ct", at(4, 0.02), 0.3);
+      Q("%cl").forEach((c, i) => UP(c, at(4, [0.05, 0.3, 0.6, 0.85][i]), 10, 0.4));
+      BREATHE("@cond", at(4, 0.4), at(4, 1), 1.01);
+      // L5 预告
+      tl.to(S("@cond"), { opacity: 0, duration: 0.4 }, at(5, 0));
+      BLUR("@next", at(5, 0.05), 0.6);
+      END();

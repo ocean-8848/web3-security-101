@@ -1,0 +1,109 @@
+        <!-- L0 挤兑 ≠ 资不抵债 -->
+        <g id="{P}liq">
+          <text id="{P}lt" class="h" x="1410" y="230" font-size="34" fill="#e8e6df" text-anchor="middle" font-weight="800">挤兑 <tspan fill="#FF9F43">≠</tspan> 资不抵债</text>
+          <line id="{P}lb" class="h" x1="1040" y1="660" x2="1780" y2="660" stroke="#8a8f99" stroke-width="3" />
+          <rect id="{P}b1" x="1110" y="660" width="160" height="0" rx="6" fill="#F0B90B" fill-opacity=".45" stroke="#F0B90B" stroke-width="3" />
+          <rect id="{P}b2" x="1530" y="660" width="160" height="0" rx="6" fill="#FC6255" fill-opacity=".35" stroke="#FC6255" stroke-width="3" />
+          <text id="{P}b1t" class="h" x="1190" y="704" font-size="28" fill="#F0B90B" text-anchor="middle">一时能调出的</text>
+          <text id="{P}b2t" class="h" x="1610" y="704" font-size="28" fill="#FC6255" text-anchor="middle">同时要提的</text>
+          <path id="{P}gapb" class="h" d="M1290 560 H1310 V320 H1290" fill="none" stroke="#FF9F43" stroke-width="4" />
+          <text id="{P}gapt" class="h" x="1330" y="450" font-size="28" fill="#FF9F43" font-weight="800">流动性缺口</text>
+          <g id="{P}stop" class="h"><rect x="1210" y="760" width="400" height="90" rx="45" fill="#1d1214" stroke="#FC6255" stroke-width="4" /><text x="1410" y="818" font-size="34" fill="#FC6255" text-anchor="middle" font-weight="800">停提</text></g>
+        </g>
+
+        <!-- L1 速率预警 -->
+        <g id="{P}rate">
+          <text id="{P}rh" class="h" x="1000" y="230" font-size="30" fill="#e8e6df">1 小时提币量 ÷ 总负债 <tspan font-size="26" fill="#8a8f99">（示例）</tspan></text>
+          <g id="{P}ax" class="h" stroke="#8a8f99" stroke-width="3" fill="none"><path d="M1000 280 V660 H1820" /></g>
+          <line id="{P}base" class="h" x1="1000" y1="600" x2="1820" y2="600" stroke="#83C167" stroke-width="3" stroke-dasharray="10 8" />
+          <text id="{P}baset" class="h" x="1810" y="640" font-size="26" fill="#83C167" text-anchor="end">基线</text>
+          <line id="{P}x3" class="h" x1="1000" y1="420" x2="1820" y2="420" stroke="#FF9F43" stroke-width="3" stroke-dasharray="10 8" />
+          <text id="{P}x3t" class="h" x="1020" y="404" font-size="28" fill="#FF9F43" font-weight="800">基线 × 3 → 黄灯</text>
+          <path id="{P}cv" class="dr" pathLength="1" d="M1000 600 C 1150 596, 1250 606, 1350 594 S 1520 590, 1580 540 S 1660 380, 1720 330" stroke="#FC6255" stroke-width="5" fill="none" />
+          <circle id="{P}lamp" class="h" cx="1662" cy="420" r="22" fill="#FF9F43" />
+          <text id="{P}rw" class="h" x="1410" y="740" font-size="32" fill="#FF9F43" text-anchor="middle" font-weight="800">挤兑预警</text>
+        </g>
+
+        <!-- L2–L5 四件事 -->
+        <g id="{P}prep" font-size="28">
+          <g class="{P}pc h"><rect x="980" y="200" width="860" height="140" rx="16" fill="#14161c" stroke="#FF9F43" stroke-width="3" />
+            <text x="1010" y="250" font-size="30" fill="#FF9F43" font-weight="800">一 · 分级限额</text>
+            <g id="{P}tiers" font-size="26"><rect x="1010" y="276" width="160" height="44" rx="22" fill="#111a11" stroke="#83C167" stroke-width="2" /><text x="1090" y="306" fill="#83C167" text-anchor="middle">正常</text><rect x="1190" y="276" width="160" height="44" rx="22" fill="#1a1610" stroke="#FF9F43" stroke-width="2" /><text x="1270" y="306" fill="#FF9F43" text-anchor="middle">预警</text><rect x="1370" y="276" width="160" height="44" rx="22" fill="#1d1214" stroke="#FC6255" stroke-width="2" /><text x="1450" y="306" fill="#FC6255" text-anchor="middle">受限</text><text x="1550" y="306" fill="#8a8f99">条件写进授权表</text></g></g>
+          <g class="{P}pc h"><rect x="980" y="356" width="860" height="140" rx="16" fill="#14161c" stroke="#B48EF0" stroke-width="3" />
+            <text x="1010" y="406" font-size="30" fill="#B48EF0" font-weight="800">二 · 排队规则</text>
+            <text x="1010" y="458" fill="#e8e6df">按申请时间先后，不按金额或客户等级</text></g>
+          <g class="{P}pc h"><rect x="980" y="512" width="860" height="140" rx="16" fill="#14161c" stroke="#F0B90B" stroke-width="3" />
+            <text x="1010" y="562" font-size="30" fill="#F0B90B" font-weight="800">三 · 24 小时内能动用的资金</text>
+            <text x="1010" y="614" fill="#e8e6df">热钱包 · 托管可赎回额度 · 银行授信</text></g>
+          <g class="{P}pc h"><rect x="980" y="668" width="860" height="140" rx="16" fill="#14161c" stroke="#58C4DD" stroke-width="3" />
+            <text x="1010" y="718" font-size="30" fill="#58C4DD" font-weight="800">四 · 三份沟通稿，提前写好</text>
+            <text x="1010" y="770" fill="#e8e6df">提币延迟 · 限额调整 · 储备情况</text></g>
+          <text id="{P}exc" class="h" x="1820" y="458" font-size="26" fill="#8a8f99" text-anchor="end">例外写进规则</text>
+          <text id="{P}cold" class="h" x="1820" y="614" font-size="26" fill="#FC6255" text-anchor="end">冷钱包不为救急绕审批</text>
+          <g id="{P}q" class="h" font-size="26" text-anchor="middle">
+            <circle cx="1720" cy="420" r="16" fill="none" stroke="#B48EF0" stroke-width="3" /><text x="1720" y="429" fill="#B48EF0">1</text>
+            <circle cx="1765" cy="420" r="16" fill="none" stroke="#B48EF0" stroke-width="3" /><text x="1765" y="429" fill="#B48EF0">2</text>
+            <circle cx="1810" cy="420" r="16" fill="none" stroke="#B48EF0" stroke-width="3" /><text x="1810" y="429" fill="#B48EF0">3</text>
+          </g>
+        </g>
+
+        <!-- L6 公告怎么写 -->
+        <g id="{P}ann">
+          <g id="{P}bad" class="h"><rect x="980" y="220" width="860" height="140" rx="16" fill="#1d1214" stroke="#FC6255" stroke-width="3" />
+            <text x="1020" y="280" font-size="30" fill="#e8e6df">“资金安全，一切正常”</text>
+            <text x="1020" y="330" font-size="28" fill="#FC6255" font-weight="800">没法核对 ✕</text></g>
+          <g id="{P}good" class="h"><rect x="980" y="390" width="860" height="200" rx="16" fill="#111a11" stroke="#83C167" stroke-width="3" />
+            <text x="1020" y="450" font-size="30" fill="#e8e6df">“截至某时点，BTC 的确认储备</text>
+            <text x="1020" y="500" font-size="30" fill="#e8e6df">为负债的 X%，数据见附件”</text>
+            <text x="1020" y="560" font-size="28" fill="#83C167" font-weight="800">能出示证据 ✓</text></g>
+          <g id="{P}wait" class="h"><rect x="980" y="620" width="860" height="120" rx="16" fill="#14161c" stroke="#FF9F43" stroke-width="3" />
+            <text x="1020" y="694" font-size="30" fill="#e8e6df">证据不够：“正在核对，<tspan fill="#FF9F43" font-weight="800">几点更新</tspan>”</text></g>
+        </g>
+//--JS--
+      PIN(); CHIPS0(0, 1, 2);
+      STK0("L", 260); STK0("R", 260);
+      CAM0(...SIDE);
+      // L0 挤兑不等于资不抵债，但会停提
+      IN("@lt", at(0, 0.05), 0.4);
+      PULSE("@needle", at(0, 0.15), 1.05, 1);
+      IN("@lb", at(0, 0.3), 0.3);
+      tl.to(S("@b1"), { attr: { y: 560, height: 100 }, duration: 0.6, ease: "power2.out" }, at(0, 0.35));
+      IN("@b1t", at(0, 0.38), 0.3);
+      tl.to(S("@b2"), { attr: { y: 320, height: 340 }, duration: 0.9, ease: "power2.out" }, at(0, 0.48));
+      IN("@b2t", at(0, 0.52), 0.3);
+      IN(["@gapb", "@gapt"], at(0, 0.66), 0.35);
+      POP("@stop", at(0, 0.82), 0.45);
+      FLASH("@trR", at(0, 0.85), "#FC6255", 2);
+
+      // L1 速率预警
+      OUT("@liq", at(1, 0), 0.35);
+      IN(["@rh", "@ax"], at(1, 0.05), 0.35);
+      IN(["@base", "@baset"], at(1, 0.15), 0.35);
+      IN(["@x3", "@x3t"], at(1, 0.45), 0.35);
+      DRAW("@cv", at(1, 0.3), 1.6);
+      POP("@lamp", at(1, 0.75), 0.35);
+      IN("@rw", at(1, 0.8), 0.35);
+
+      // L2–L5 四件事
+      OUT("@rate", at(2, 0), 0.35);
+      const pc = Q("%pc");
+      UP(pc[0], at(2, 0.25), 12, 0.4);
+      PULSE("@tiers", at(2, 0.6), 1.03, 1);
+      UP(pc[1], at(3, 0.05), 12, 0.4);
+      IN("@q", at(3, 0.3), 0.35);
+      OUT("@q", at(3, 0.6), 0.25);
+      IN("@exc", at(3, 0.65), 0.35);
+      UP(pc[2], at(4, 0.05), 12, 0.4);
+      IN("@cold", at(4, 0.75), 0.35);
+      UP(pc[3], at(5, 0.08), 12, 0.4);
+
+      // L6 公告
+      OUT("@prep", at(6, 0), 0.35);
+      UP("@bad", at(6, 0.05), 12, 0.4);
+      UP("@good", at(6, 0.35), 12, 0.4);
+      UP("@wait", at(6, 0.75), 12, 0.4);
+      Q("@tiers rect").forEach((r, i) => PULSE(r, at(2, 0.42 + i * 0.13), 1.1, 1));
+      PULSE(pc[2], at(4, 0.35), 1.02, 1); FLASH(pc[2].querySelector("rect"), at(4, 0.55), "#83C167", 2);
+      PULSE(pc[3], at(5, 0.5), 1.02, 1); FLASH(pc[3].querySelector("rect"), at(5, 0.8), "#83C167", 2);
+      PULSE("@good", at(6, 0.55), 1.02, 1);
+      END();

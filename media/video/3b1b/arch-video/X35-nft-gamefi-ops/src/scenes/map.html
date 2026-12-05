@@ -1,0 +1,97 @@
+        <!-- L3 / L4 连线说明（只在本场景） -->
+        <g font-size="26" text-anchor="middle">
+          <text id="{P}lb1" class="h" x="447" y="333" fill="#e8e6df">签名</text>
+          <text id="{P}lb2" class="h" x="1112" y="333" fill="#e8e6df">调用</text>
+          <text id="{P}lb3" class="h" x="1112" y="738" fill="#e8e6df">结算</text>
+          <text id="{P}lb4" class="h" x="1372" y="520" fill="#FF9F43" text-anchor="start">元数据</text>
+          <text id="{P}lb5" class="h" x="262" y="578" fill="#FF9F43" text-anchor="start">公告链接</text>
+        </g>
+        <g id="{P}legend" class="h" font-size="28">
+          <path d="M520 950 H600" stroke="#e8e6df" stroke-width="4" /><text x="616" y="960" fill="#e8e6df">资金与授权</text>
+          <path d="M900 950 H980" stroke="#FF9F43" stroke-width="4" stroke-dasharray="10 8" /><text x="996" y="960" fill="#FF9F43">凭信任相信 · 最容易出事</text>
+        </g>
+
+        <!-- L5 演唱会开票 -->
+        <g id="{P}con">
+          <text class="{P}ct h" x="960" y="260" font-size="38" fill="#e8e6df" text-anchor="middle" font-weight="800">打个比方：一场演唱会开票</text>
+          <g font-size="30" text-anchor="middle">
+            <g class="{P}cc h"><rect x="150" y="330" width="380" height="250" rx="20" fill="#16131f" stroke="#B48EF0" stroke-width="3" /><text x="340" y="400" fill="#B48EF0" font-weight="800">门票</text><text x="340" y="450" font-size="26" fill="#8a8f99">NFT</text><text x="340" y="530" fill="#e8e6df">防假票 · 黄牛</text></g>
+            <g class="{P}cc h"><rect x="570" y="330" width="380" height="250" rx="20" fill="#1a1708" stroke="#F0B90B" stroke-width="3" /><text x="760" y="400" fill="#F0B90B" font-weight="800">售票窗口</text><text x="760" y="450" font-size="26" fill="#8a8f99">铸造</text><text x="760" y="530" fill="#e8e6df">防崩溃</text></g>
+            <g class="{P}cc h"><rect x="990" y="330" width="380" height="250" rx="20" fill="#111a22" stroke="#58C4DD" stroke-width="3" /><text x="1180" y="400" fill="#58C4DD" font-weight="800">场内消费</text><text x="1180" y="450" font-size="26" fill="#8a8f99">游戏经济</text><text x="1180" y="530" fill="#e8e6df">防通胀</text></g>
+            <g class="{P}cc h"><rect x="1410" y="330" width="380" height="250" rx="20" fill="#1a1610" stroke="#FF9F43" stroke-width="3" /><text x="1600" y="400" fill="#FF9F43" font-weight="800">官方公告</text><text x="1600" y="450" font-size="26" fill="#8a8f99">官方渠道</text><text x="1600" y="530" fill="#e8e6df">防假公告</text></g>
+          </g>
+        </g>
+        <!-- L6 不成立之处 -->
+        <g id="{P}lim" font-size="30">
+          <g class="{P}lm h"><text x="300" y="680" fill="#8a8f99">演唱会</text><text x="960" y="680" fill="#8a8f99">链上</text></g>
+          <g class="{P}lm h"><text x="300" y="740" fill="#83C167">撤票 ✓</text><text x="960" y="740" fill="#FC6255">NFT 转出去，撤不回 ×</text></g>
+          <g class="{P}lm h"><text x="300" y="800" fill="#83C167">退钱 ✓</text><text x="960" y="800" fill="#FC6255">合约卡死，钱退不回 ×</text></g>
+          <g class="{P}lm h"><text x="300" y="860" fill="#83C167">报警 ✓</text><text x="960" y="860" fill="#FC6255">授权被钓鱼，几分钟就被转走 ×</text></g>
+        </g>
+        <g id="{P}pre" class="h"><rect x="560" y="900" width="800" height="72" rx="16" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="960" y="948" font-size="32" fill="#83C167" text-anchor="middle" font-weight="800">事前验收，比事后补救重要得多</text></g>
+        <text id="{P}orange" class="h" x="960" y="960" font-size="30" fill="#FF9F43" text-anchor="middle">每条链路：门禁 · 监控 · 应急开关 —— 现在全是橙色</text>
+//--JS--
+      PIN();
+      const DASH = (s, t, d, da) => { DRAW(s, t, d); tl.set(S(s), { strokeDasharray: da }, t + d + 0.02); };
+      // L0 用户侧
+      IN("@z-user", at(0, 0.05), 0.5); IN("@zl-user", at(0, 0.1), 0.4);
+      UP("@p-wal", at(0, 0.25), 12, 0.45);
+      UP("@p-dc", at(0, 0.6), 12, 0.45);
+      // L1 链下
+      IN("@z-off", at(1, 0.02), 0.5); IN("@zl-off", at(1, 0.06), 0.4);
+      UP("@p-fe", at(1, 0.18), 12, 0.4);
+      UP("@p-sig", at(1, 0.38), 12, 0.4);
+      UP("@p-meta", at(1, 0.6), 12, 0.4);
+      UP("@p-gs", at(1, 0.8), 12, 0.4);
+      // L2 链上
+      IN("@z-on", at(2, 0.02), 0.5); IN("@zl-on", at(2, 0.06), 0.4);
+      UP("@p-mint", at(2, 0.14), 12, 0.4);
+      UP("@p-mkt", at(2, 0.36), 12, 0.4);
+      UP("@p-tok", at(2, 0.58), 12, 0.4);
+      UP("@p-br", at(2, 0.84), 12, 0.4);
+      // L3 实线：资金与授权
+      tl.set(S("@heads"), { opacity: 0 }, 0);
+      tl.set(S("@nftl"), { opacity: 0 }, 0);
+      DRAW("@l-wf", at(3, 0.08), 0.4); IN("@lb1", at(3, 0.1), 0.3);
+      DRAW("@l-fm", at(3, 0.28), 0.4); IN("@lb2", at(3, 0.3), 0.3);
+      DRAW("@l-sf", at(3, 0.4), 0.3);
+      DRAW("@l-gt", at(3, 0.62), 0.4); IN("@lb3", at(3, 0.64), 0.3);
+      DRAW("@l-tb", at(3, 0.75), 0.3);
+      DRAW("@l-mw", at(3, 0.8), 0.6); IN("@nftl", at(3, 0.85), 0.3);
+      IN("@heads", at(3, 0.5), 0.6);
+      FLOW("@l-wf", at(3, 0.15), "#F0B90B", 2.0, 5);
+      FLOW("@l-fm", at(3, 0.35), "#F0B90B", 2.0, 5);
+      FLOW("@l-gt", at(3, 0.7), "#F0B90B", 1.6, 5);
+      tl.to(S(["@l-wf", "@l-fm", "@l-gt"]), { stroke: "#e8e6df", strokeDasharray: "none", strokeWidth: 4, duration: 0.3 }, at(4, 0));
+      // L4 虚线：凭信任相信
+      OUT(["@lb1", "@lb2", "@lb3"], at(4, 0), 0.3);
+      IN("@l-mm", at(4, 0.05), 0.6); IN("@lb4", at(4, 0.1), 0.35);
+      IN("@l-dw", at(4, 0.35), 0.5); IN("@lb5", at(4, 0.4), 0.35);
+      STROKE(["@l-mm", "@l-dw"], at(4, 0.7), "#FF9F43", 0.3);
+      PULSE(["@lb4", "@lb5"], at(4, 0.72), 1.12, 1);
+      IN("@legend", at(4, 0.78), 0.4);
+      // L5 演唱会比方：底图让位
+      OUT(["@lb4", "@lb5", "@legend"], at(5, 0), 0.3);
+      MAPDIM(at(5, 0));
+      IN("%ct", at(5, 0.05), 0.4);
+      Q("%cc").forEach((c, i) => UP(c, at(5, 0.15 + i * 0.18), 14, 0.45));
+      // L6 比方的局限
+      tl.to(S("%cc"), { y: -20, opacity: 0.45, duration: 0.4 }, at(6, 0));
+      const lm = Q("%lm");
+      IN(lm[0], at(6, 0.03), 0.35);
+      UP(lm[1], at(6, 0.15), 8, 0.35);
+      UP(lm[2], at(6, 0.33), 8, 0.35);
+      UP(lm[3], at(6, 0.5), 8, 0.35);
+      POP("@pre", at(6, 0.78), 0.45);
+      // L7 五条链路，全是橙色
+      OUT(["@con", "@pre", "@lim"], at(7, 0), 0.35);
+      MAPON(at(7, 0.05));
+      tl.set(S(["@l-mm", "@l-dw"]), { stroke: "#e8e6df" }, at(7, 0));
+      IN("@hud", at(7, 0.1), 0.45);
+      const hl = [["@ck-0", "@l-fm"], ["@ck-1", "@l-mm"], ["@ck-2", "@l-mw"], ["@ck-3", "@l-gt"], ["@ck-4", "@l-dw"]];
+      hl.forEach(([c, l], i) => { PULSE(c, at(7, 0.18 + i * 0.07), 1.15, 1); FLASH(l, at(7, 0.18 + i * 0.07), "#FF9F43", 1); });
+      IN("@orange", at(7, 0.62), 0.4);
+      PULSE(["@ck-0", "@ck-1", "@ck-2", "@ck-3", "@ck-4"], at(7, 0.8), 1.08, 1);
+      TICK("@lim", at(6, 0.5), at(6, 0.78));
+      TICK("@orange", at(7, 0.68), at(7, 1));
+      END();

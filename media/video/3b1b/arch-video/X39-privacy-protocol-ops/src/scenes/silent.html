@@ -1,0 +1,189 @@
+        <!-- L0 普通 bug vs 证明系统缺陷 -->
+        <g id="{P}cmp">
+          <g id="{P}l0" class="h">
+            <rect x="160" y="220" width="780" height="330" rx="20" fill="#111a22" stroke="#58C4DD" stroke-width="4" />
+            <text x="550" y="285" font-size="34" fill="#58C4DD" text-anchor="middle" font-weight="800">普通合约出 bug</text>
+            <text x="550" y="370" font-size="30" fill="#e8e6df" text-anchor="middle">链上留下异常</text>
+            <text x="550" y="430" font-size="28" fill="#8a8f99" text-anchor="middle">余额变化 · 事件</text>
+            <text x="550" y="510" font-size="32" fill="#83C167" text-anchor="middle" font-weight="800">看得见</text>
+          </g>
+          <g id="{P}r0" class="h">
+            <rect x="980" y="220" width="780" height="330" rx="20" fill="#1d1214" stroke="#FC6255" stroke-width="4" />
+            <text x="1370" y="285" font-size="34" fill="#FC6255" text-anchor="middle" font-weight="800">零知识系统的缺陷</text>
+            <text x="1370" y="370" font-size="30" fill="#e8e6df" text-anchor="middle">能证明<tspan fill="#FC6255" font-weight="800">假命题</tspan></text>
+            <text x="1370" y="430" font-size="28" fill="#8a8f99" text-anchor="middle">可能没有任何外部迹象</text>
+            <text x="1370" y="510" font-size="32" fill="#FF9F43" text-anchor="middle" font-weight="800">静默</text>
+          </g>
+        </g>
+        <!-- L1 独立审计 -->
+        <g id="{P}au">
+          <text id="{P}aut" class="h" x="960" y="640" font-size="36" fill="#83C167" text-anchor="middle" font-weight="800">第一道控制：独立审计（事前）</text>
+          <g font-size="30" text-anchor="middle" font-weight="700">
+            <g class="{P}ac h"><rect x="400" y="680" width="300" height="64" rx="32" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="550" y="723" fill="#83C167">电路</text></g>
+            <g class="{P}ac h"><rect x="810" y="680" width="300" height="64" rx="32" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="960" y="723" fill="#83C167">合约</text></g>
+            <g class="{P}ac h"><rect x="1220" y="680" width="300" height="64" rx="32" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="1370" y="723" fill="#83C167">可信设置</text></g>
+          </g>
+          <text id="{P}tsd" class="h" x="1370" y="790" font-size="26" fill="#8a8f99" text-anchor="middle">启动前生成公共参数的仪式</text>
+          <text id="{P}fm" class="h" x="960" y="870" font-size="30" fill="#e8e6df" text-anchor="middle">再配上：<tspan fill="#83C167" font-weight="800">形式化验证</tspan> 或 <tspan fill="#83C167" font-weight="800">差分测试</tspan></text>
+        </g>
+        <!-- L2–L5 总账面板（池子下方） -->
+        <g id="{P}led">
+          <g id="{P}pn" class="h">
+            <rect x="420" y="740" width="1080" height="180" rx="20" fill="#14161c" stroke="#83C167" stroke-width="3" />
+          </g>
+          <g id="{P}e1" class="h">
+            <text x="960" y="805" font-size="40" fill="#e8e6df" text-anchor="middle">Σ 存入 <tspan fill="#83C167" font-weight="800">≥</tspan> Σ 提出</text>
+            <text x="960" y="870" font-size="28" fill="#8a8f99" text-anchor="middle">每种资产分别对账 · 链上可算</text>
+          </g>
+          <g id="{P}e2" class="h">
+            <text x="960" y="805" font-size="38" fill="#e8e6df" text-anchor="middle">池余额 <tspan fill="#83C167" font-weight="800">=</tspan> 存入 － 提出 － 手续费</text>
+            <text x="960" y="870" font-size="28" fill="#8a8f99" text-anchor="middle">每个区块，或每隔几分钟，对一次账</text>
+          </g>
+          <g id="{P}e3" class="h">
+            <text x="960" y="800" font-size="34" fill="#FC6255" text-anchor="middle" font-weight="800">不成立 → 呼叫值班 → 守护多签提议暂停</text>
+            <text x="960" y="868" font-size="28" fill="#e8e6df" text-anchor="middle">范围：<tspan fill="#FF9F43" font-weight="800">只限这一种资产</tspan></text>
+          </g>
+          <rect id="{P}u4" x="652" y="884" width="0" height="5" rx="2.5" fill="#FF9F43" />
+        <g id="{P}e4" class="h">
+            <text x="960" y="800" font-size="34" fill="#e8e6df" text-anchor="middle">屏蔽池：靠<tspan fill="#83C167" font-weight="800">公开的总量</tspan>和<tspan fill="#83C167" font-weight="800">存取事件</tspan>来算</text>
+            <text x="960" y="868" font-size="28" fill="#FF9F43" text-anchor="middle">可对账的公开量：设计时就留出来，事后补不上</text>
+          </g>
+        </g>
+        <!-- 池上的两根柱（示例） -->
+        <g id="{P}bars" class="h">
+          <rect x="120" y="170" width="260" height="230" rx="14" fill="#0f1117" stroke="#6b6f7a" stroke-width="2" />
+          <text x="250" y="204" font-size="24" fill="#8a8f99" text-anchor="middle">累计（示例）</text>
+          <rect id="{P}bd" x="180" y="360" width="44" height="0" fill="#F0B90B" />
+          <rect id="{P}bw" x="276" y="360" width="44" height="0" fill="#F0B90B" fill-opacity=".5" />
+          <text x="202" y="390" font-size="24" fill="#8a8f99" text-anchor="middle">存</text><text x="298" y="390" font-size="24" fill="#8a8f99" text-anchor="middle">取</text>
+        </g>
+        <g id="{P}ivr" class="h">
+          <rect x="830" y="642" width="260" height="44" rx="22" fill="#1d1214" stroke="#FC6255" stroke-width="3" />
+          <text x="960" y="673" font-size="26" fill="#FC6255" text-anchor="middle" font-weight="700">总账：存入 &lt; 提出</text>
+        </g>
+        <g id="{P}pz" class="h">
+          <rect x="860" y="530" width="200" height="64" rx="12" fill="#1a1610" stroke="#FF9F43" stroke-width="4" />
+          <text x="960" y="573" font-size="30" fill="#FF9F43" text-anchor="middle" font-weight="800">暂停</text>
+        </g>
+        <g id="{P}c0" class="h"><text x="960" y="1036" font-size="30" fill="#e8e6df" text-anchor="middle">验证：回放历史，再<tspan fill="#FF9F43" font-weight="800">注入一笔超额提款</tspan>，看告警与暂停是否触发</text></g>
+        <!-- L6 协调披露 -->
+        <g id="{P}ds">
+          <line id="{P}dax" class="h" x1="300" y1="520" x2="1620" y2="520" stroke="#6b6f7a" stroke-width="4" />
+          <g id="{P}d0" class="h"><circle cx="380" cy="520" r="16" fill="#FC6255" /><text x="380" y="470" font-size="30" fill="#e8e6df" text-anchor="middle">发现缺陷</text></g>
+          <g id="{P}d1" class="h"><circle cx="960" cy="520" r="16" fill="#FF9F43" /><text x="960" y="470" font-size="30" fill="#e8e6df" text-anchor="middle">先通知受影响项目</text><text x="960" y="580" font-size="28" fill="#FF9F43" text-anchor="middle">Horizen · Komodo</text></g>
+          <g id="{P}d2" class="h"><circle cx="1540" cy="520" r="16" fill="#58C4DD" /><text x="1540" y="470" font-size="30" fill="#e8e6df" text-anchor="middle">再公开</text></g>
+          <text id="{P}dt" class="h" x="960" y="300" font-size="40" fill="#e8e6df" text-anchor="middle">另一条经验：<tspan fill="#FF9F43" font-weight="800">披露要协调</tspan></text>
+        </g>
+        <g font-size="26" text-anchor="middle" font-weight="700">
+          <g id="{P}tt0" class="h"><rect x="1600" y="270" width="140" height="44" rx="22" fill="#0f1117" stroke="#FC6255" stroke-width="3" /><text x="1670" y="301" fill="#FC6255">T+0</text></g>
+          <g id="{P}tt1" class="h"><rect x="1600" y="370" width="140" height="44" rx="22" fill="#0f1117" stroke="#FF9F43" stroke-width="3" /><text x="1670" y="401" fill="#FF9F43">+20 分钟</text></g>
+          <g id="{P}tt2" class="h"><rect x="1600" y="470" width="140" height="44" rx="22" fill="#0f1117" stroke="#FF9F43" stroke-width="3" /><text x="1670" y="501" fill="#FF9F43">要两天</text></g>
+        </g>
+        <!-- L7–L9 演练 -->
+        <g id="{P}dr">
+          <text id="{P}drt" class="h" x="960" y="215" font-size="34" fill="#e8e6df" text-anchor="middle" font-weight="800">演练剧本：池总账告警（桌面推演 30 分钟）</text>
+          <g font-size="28">
+            <g class="{P}ij h"><rect x="160" y="250" width="1600" height="84" rx="16" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="200" y="302" fill="#FC6255" font-weight="800">注入一</text><text x="360" y="302" fill="#e8e6df">累计提出比累计存入多出一小部分；无投诉，链上无明显异常</text></g>
+            <g class="{P}ij h"><rect x="160" y="350" width="1600" height="84" rx="16" fill="#1a1610" stroke="#FF9F43" stroke-width="3" /><text x="200" y="402" fill="#FF9F43" font-weight="800">注入二</text><text x="360" y="402" fill="#e8e6df">二十分钟后：社区开始发问，池子是不是有问题？</text></g>
+            <g class="{P}ij h"><rect x="160" y="450" width="1600" height="84" rx="16" fill="#1a1610" stroke="#FF9F43" stroke-width="3" /><text x="200" y="502" fill="#FF9F43" font-weight="800">注入三</text><text x="360" y="502" fill="#e8e6df">审计方：要两天，才能判断是不是证明缺陷</text></g>
+          </g>
+          <g font-size="28">
+            <g class="{P}sc h"><text x="200" y="612" fill="#83C167">✓</text><text x="240" y="612" fill="#e8e6df"><tspan fill="#83C167" font-weight="800">15 分钟</tspan>内召集多签持有人，定下暂停范围</text></g>
+            <g class="{P}sc h"><text x="200" y="662" fill="#83C167">✓</text><text x="240" y="662" fill="#e8e6df">暂停决定有书面依据</text></g>
+            <g class="{P}sc h"><text x="200" y="712" fill="#83C167">✓</text><text x="240" y="712" fill="#e8e6df">链上与日志证据全部保留</text></g>
+            <g class="{P}sc h"><text x="200" y="762" fill="#83C167">✓</text><text x="240" y="762" fill="#e8e6df">公告说清：已知什么 · 未知什么 · 用户能做什么</text></g>
+            <g class="{P}sc h"><text x="200" y="812" fill="#83C167">✓</text><text x="240" y="812" fill="#e8e6df">恢复条件由<tspan fill="#83C167" font-weight="800">独立复核方</tspan>给出，不由提出暂停的人宣布</text></g>
+          </g>
+          <g id="{P}clk" class="h">
+            <circle cx="1560" cy="720" r="90" fill="#14161c" stroke="#83C167" stroke-width="4" />
+            <path id="{P}hand" d="M1560 720 V650" stroke="#83C167" stroke-width="6" stroke-linecap="round" />
+            <text x="1560" y="850" font-size="28" fill="#83C167" text-anchor="middle">15 分钟</text>
+          </g>
+          <g id="{P}fin" class="h">
+            <rect x="260" y="880" width="1400" height="90" rx="20" fill="#14161c" stroke="#B48EF0" stroke-width="3" />
+            <text x="960" y="938" font-size="34" fill="#e8e6df" text-anchor="middle">练的不是找答案，而是<tspan fill="#B48EF0" font-weight="800">在信息不完整时做决定</tspan></text>
+          </g>
+        </g>
+//--JS--
+      PIN(); BANK("nodes");
+      // L0 对比：普通 bug vs 静默缺陷
+      FLASH("@m-np rect", at(0, 0.02), "#FC6255", 2);
+      MAPDIM(at(0, 0.15));
+      UP("@l0", at(0, 0.2), 14, 0.45);
+      UP("@r0", at(0, 0.55), 14, 0.45);
+      PULSE(Q("@r0 text")[3], at(0, 0.85), 1.15, 2);
+      // L1 独立审计
+      DIM("@cmp", at(1, 0), 0.3);
+      UP("@aut", at(1, 0.04), 10, 0.4);
+      Q("%ac").forEach((c, i) => POP(c, at(1, 0.12 + i * 0.1), 0.4));
+      IN("@tsd", at(1, 0.4), 0.4);
+      PULSE(Q("%ac")[2], at(1, 0.5), 1.06, 1);
+      UP("@fm", at(1, 0.8), 8, 0.4);
+      // L2 回到池子：总账不变式
+      OUT(["@cmp", "@au"], at(2, 0), 0.35);
+      MAPON(at(2, 0.05));
+      OK("p", at(2, 0.1));
+      UP("@pn", at(2, 0.3), 10, 0.4);
+      IN("@e1", at(2, 0.35), 0.45);
+      OUT("@m-blind", at(2, 0.5), 0.3);
+      IN("@m-inv", at(2, 0.55), 0.5);
+      IN("@bars", at(2, 0.6), 0.4);
+      tl.to(S("@bd"), { attr: { y: 230, height: 130 }, duration: 1.2, ease: "power2.out" }, at(2, 0.65));
+      tl.to(S("@bw"), { attr: { y: 250, height: 110 }, duration: 1.2, ease: "power2.out" }, at(2, 0.7));
+      // L3 对账公式
+      SW("@e1", "@e2", at(3, 0.02), 0.4);
+      PULSE("@m-inv", at(3, 0.5), 1.08, 2);
+      PULSE("@pn", at(3, 0.8), 1.02, 1);
+      // L4 不成立 → 暂停（单一资产）；注入验证
+      tl.to(S("@bw"), { attr: { y: 215, height: 145 }, duration: 0.8, ease: "power2.inOut" }, at(4, 0.02));
+      OUT("@m-inv", at(4, 0.08), 0.2);
+      POP("@ivr", at(4, 0.1), 0.35);
+      SW("@e2", "@e3", at(4, 0.1), 0.4);
+      STROKE(Q("@pn rect")[0], at(4, 0.1), "#FC6255", 0.3);
+      FLASH("@m-poolb", at(4, 0.15), "#FC6255", 2);
+      POP("@pz", at(4, 0.35), 0.4);
+      CAP("@c0", at(4, 0.6));
+      // L5 屏蔽池：公开量要设计进去
+      CAPOFF(at(5, 0));
+      OUT(["@pz", "@ivr"], at(5, 0), 0.3);
+      tl.to(S("@bw"), { attr: { y: 250, height: 110 }, duration: 0.6 }, at(5, 0));
+      IN("@m-inv", at(5, 0.1), 0.3);
+      STROKE(Q("@pn rect")[0], at(5, 0.05), "#83C167", 0.3);
+      SW("@e3", "@e4", at(5, 0.05), 0.4);
+      tl.to(Q("@m-pts circle"), { fillOpacity: 0.12, duration: 0.6 }, at(5, 0.2));
+      PULSE("@bars", at(5, 0.45), 1.04, 1);
+      PULSE("@e4", at(5, 0.8), 1.03, 1);
+      FLASH(Q("@pn rect")[0], at(5, 0.32), "#e8e6df", 2);
+      PULSE("@m-inv", at(5, 0.58), 1.15, 2);
+      BLINK(Q("@e4 tspan"), at(5, 0.7), "#e8e6df", 2);
+      GROW("@u4", at(5, 0.52), 616, 1.6);
+      STROKE(Q("@pn rect")[0], at(5, 0.85), "#FF9F43", 0.5);
+      // L6 协调披露
+      MAPDIM(at(6, 0));
+      OUT(["@led", "@bars", "@u4"], at(6, 0), 0.3);
+      UP("@dt", at(6, 0.04), 10, 0.4);
+      IN("@dax", at(6, 0.1), 0.4);
+      POP("@d0", at(6, 0.15), 0.4);
+      POP("@d1", at(6, 0.4), 0.4);
+      PULSE("@d1", at(6, 0.55), 1.08, 1);
+      POP("@d2", at(6, 0.8), 0.4);
+      // L7 演练：三个注入
+      OUT("@ds", at(7, 0), 0.35);
+      UP("@drt", at(7, 0.03), 10, 0.4);
+      const ij = Q("%ij");
+      UP(ij[0], at(7, 0.08), 10, 0.4);
+      POP("@tt0", at(7, 0.25), 0.4);
+      POP("@tt1", at(7, 0.6), 0.4);
+      POP("@tt2", at(7, 0.85), 0.4);
+      UP(ij[1], at(7, 0.55), 10, 0.4);
+      UP(ij[2], at(7, 0.8), 10, 0.4);
+      // L8 评分点
+      Q("%sc").forEach((c, i) => UP(c, at(8, 0.04 + i * 0.17), 8, 0.35));
+      IN("@clk", at(8, 0.05), 0.4);
+      tl.fromTo(S("@hand"), { rotation: 0, svgOrigin: "1560 720" }, { rotation: 90, svgOrigin: "1560 720", duration: 2.5, ease: "none" }, at(8, 0.08));
+      // L9 收束
+      DIM(Q("%ij"), at(9, 0), 0.35);
+      DIM(Q("@tt0, @tt1, @tt2"), at(9, 0), 0.35);
+      UP("@fin", at(9, 0.05), 10, 0.45);
+      PULSE("@fin", at(9, 0.6), 1.03, 1);
+      END();

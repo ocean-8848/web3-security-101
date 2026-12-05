@@ -1,0 +1,21 @@
+        <!-- 封面：章名 + 核心问题 + 四区底图缩影（绿色部件已装好） -->
+        <g id="{P}tx">
+          <text class="{P}t h" x="120" y="330" font-size="30" fill="#8a8f99" letter-spacing="2">Web3 架构与运营安全 · 公链与项目方</text>
+          <text class="{P}t h" x="120" y="450" font-size="72" fill="#e8e6df" font-weight="800">质押、节点与验证者运营</text>
+          <rect class="{P}t h" x="120" y="490" width="120" height="6" rx="3" fill="#B48EF0" />
+          <text class="{P}t h" x="120" y="590" font-size="40" fill="#e8e6df">有备用机房、有签名器、有监控，</text>
+          <text class="{P}t h" x="120" y="650" font-size="40" fill="#e8e6df">为什么还会<tspan fill="#FF9F43" font-weight="800">被罚没</tspan>？</text>
+          <g class="{P}t h" font-size="28">
+            <rect x="120" y="730" width="168" height="52" rx="26" fill="none" stroke="#83C167" stroke-width="2" /><text x="204" y="766" fill="#83C167" text-anchor="middle">签名唯一</text>
+            <rect x="308" y="730" width="168" height="52" rx="26" fill="none" stroke="#FF9F43" stroke-width="2" /><text x="392" y="766" fill="#FF9F43" text-anchor="middle">先围栏</text>
+            <rect x="496" y="730" width="168" height="52" rx="26" fill="none" stroke="#B48EF0" stroke-width="2" /><text x="580" y="766" fill="#B48EF0" text-anchor="middle">钥匙分层</text>
+          </g>
+          <g class="{P}t h"><text x="1400" y="790" font-size="28" fill="#e8e6df" text-anchor="middle" font-weight="700">同一密钥的签名者：<tspan fill="#83C167" font-size="40" font-weight="800">1</tspan></text></g>
+        </g>
+//--JS--
+      tl.set(S("@map"), { scale: 0.47, x: 985, y: 250, svgOrigin: "0 0" }, 0);
+      GATES("layer", "db", "fence", "watch");
+      tl.fromTo(S("@map"), { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 0.05);
+      Q("%t").forEach((t, i) => UP(t, 0.05 + i * 0.06, 14, 0.45));
+      PULSE("@p-db", 0.2, 1.05, 1);
+      END();

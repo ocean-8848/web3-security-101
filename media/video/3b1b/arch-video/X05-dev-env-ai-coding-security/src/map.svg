@@ -1,0 +1,149 @@
+<!-- 共享底图：一台研发机。{P} 由 build.py 替换为场景前缀；所有场景用同一套几何。
+     左：不可信输入（仓库 / 依赖包 / MCP 工具）→ 中：研发机（IDE · AI 助手 · 钥匙抽屉）→ 右：出口（企业 Git / 公网大模型）。
+     6 把钥匙（计数）：1 云会话 · 2 SSH 私钥 · 3 Git 令牌 · 4 npm 令牌 · 5 生产配置 · 6 多签钱包。
+     墙（默认隐藏，按场景顺序装上）：w-chamber + w-repo 隔离舱 · w-ide 工作区信任 · w-ai 工作区硬隔离 · w-mcp 哈希锁定 · w-pkg 私有代理 · w-llm AI 网关 · w-git 硬件签名。 -->
+<g id="{P}map">
+  <!-- 连线 -->
+  <g id="{P}links" fill="none" stroke-linecap="round">
+    <path id="{P}l-repo" pathLength="1" d="M320 345 L450 345" stroke="#FF9F43" stroke-width="4" />
+    <path id="{P}l-pkg" pathLength="1" d="M320 555 L450 555" stroke="#FF9F43" stroke-width="4" />
+    <path id="{P}l-mcp" pathLength="1" d="M320 765 L450 765" stroke="#FF9F43" stroke-width="4" />
+    <path id="{P}l-git" pathLength="1" d="M1330 335 L1440 335" stroke="#58C4DD" stroke-width="4" />
+    <path id="{P}l-llm" pathLength="1" d="M1330 605 L1440 605" stroke="#8a8f99" stroke-width="4" />
+    <path id="{P}l-sink" pathLength="1" d="M1300 470 C 1370 470, 1360 825, 1440 825" stroke="#FC6255" stroke-width="4" stroke-dasharray="12 9" opacity="0" />
+  </g>
+  <g id="{P}heads">
+    <path d="M450 345 l-16 -9 v18 z" fill="#FF9F43" />
+    <path d="M450 555 l-16 -9 v18 z" fill="#FF9F43" />
+    <path d="M450 765 l-16 -9 v18 z" fill="#FF9F43" />
+    <path d="M1440 335 l-16 -9 v18 z" fill="#58C4DD" />
+    <path d="M1440 605 l-16 -9 v18 z" fill="#8a8f99" />
+  </g>
+
+  <!-- 不可信输入 -->
+  <g id="{P}z-in">
+    <rect x="60" y="210" width="260" height="700" rx="22" fill="#1a1610" stroke="#FF9F43" stroke-width="3" stroke-dasharray="12 9" />
+    <text x="190" y="256" font-size="30" fill="#FF9F43" text-anchor="middle" font-weight="700">不可信输入</text>
+  </g>
+  <g id="{P}in-repo">
+    <rect id="{P}r-repo" x="110" y="300" width="160" height="90" rx="10" fill="#0f1117" stroke="#e8e6df" stroke-width="3" />
+    <circle cx="150" cy="330" r="9" fill="none" stroke="#e8e6df" stroke-width="3" /><circle cx="150" cy="364" r="9" fill="none" stroke="#e8e6df" stroke-width="3" /><circle cx="196" cy="330" r="9" fill="none" stroke="#e8e6df" stroke-width="3" />
+    <path d="M150 339 v16 M196 339 c0 14 -46 6 -46 16" fill="none" stroke="#e8e6df" stroke-width="3" />
+    <line x1="216" y1="330" x2="252" y2="330" stroke="#8a8f99" stroke-width="3" /><line x1="216" y1="350" x2="246" y2="350" stroke="#8a8f99" stroke-width="3" /><line x1="216" y1="370" x2="252" y2="370" stroke="#8a8f99" stroke-width="3" />
+    <text x="190" y="430" font-size="28" fill="#e8e6df" text-anchor="middle">外部仓库</text>
+  </g>
+  <g id="{P}in-pkg">
+    <path id="{P}r-pkg" d="M190 506 l50 22 v50 l-50 22 l-50 -22 v-50 z M140 528 l50 22 l50 -22 M190 550 v50" fill="#0f1117" stroke="#e8e6df" stroke-width="3" stroke-linejoin="round" />
+    <text x="190" y="640" font-size="28" fill="#e8e6df" text-anchor="middle">公共依赖包</text>
+  </g>
+  <g id="{P}in-mcp">
+    <rect id="{P}r-mcp" x="130" y="726" width="120" height="78" rx="12" fill="#0f1117" stroke="#e8e6df" stroke-width="3" />
+    <path d="M250 752 h18 M250 778 h18" stroke="#e8e6df" stroke-width="4" />
+    <text x="190" y="776" font-size="28" fill="#e8e6df" text-anchor="middle" font-weight="700">MCP</text>
+    <text x="190" y="850" font-size="28" fill="#e8e6df" text-anchor="middle">第三方工具</text>
+  </g>
+
+  <!-- 研发机 -->
+  <g id="{P}z-dev">
+    <rect id="{P}r-dev" x="450" y="210" width="880" height="700" rx="24" fill="#12151c" stroke="#58C4DD" stroke-width="4" />
+    <text x="480" y="258" font-size="32" fill="#58C4DD" font-weight="700">研发机</text>
+  </g>
+  <g id="{P}ide">
+    <rect id="{P}r-ide" x="480" y="290" width="380" height="250" rx="14" fill="#0f1117" stroke="#58C4DD" stroke-width="3" />
+    <text x="506" y="334" font-size="30" fill="#58C4DD" font-weight="700">IDE</text>
+    <g stroke-width="5" stroke-linecap="round">
+      <line class="{P}cl" x1="506" y1="376" x2="700" y2="376" stroke="#58C4DD" />
+      <line class="{P}cl" x1="530" y1="408" x2="780" y2="408" stroke="#8a8f99" />
+      <line class="{P}cl" x1="530" y1="440" x2="720" y2="440" stroke="#8a8f99" />
+      <line class="{P}cl" x1="506" y1="472" x2="640" y2="472" stroke="#58C4DD" />
+      <line class="{P}cl" x1="530" y1="504" x2="760" y2="504" stroke="#8a8f99" />
+    </g>
+  </g>
+  <g id="{P}ai">
+    <rect id="{P}r-ai" x="890" y="290" width="410" height="250" rx="14" fill="#0f1117" stroke="#58C4DD" stroke-width="3" />
+    <text x="916" y="334" font-size="30" fill="#58C4DD" font-weight="700">AI 编程助手</text>
+    <path id="{P}spark" d="M1095 380 q8 42 50 50 q-42 8 -50 50 q-8 -42 -50 -50 q42 -8 50 -50 z" fill="#58C4DD" fill-opacity=".25" stroke="#58C4DD" stroke-width="3" />
+    <text x="1095" y="518" font-size="26" fill="#8a8f99" text-anchor="middle">读仓库 · 调工具 · 跑命令</text>
+  </g>
+
+  <!-- 钥匙抽屉 -->
+  <g id="{P}drawer">
+    <rect id="{P}r-drawer" x="480" y="580" width="820" height="300" rx="16" fill="#15140f" stroke="#6b6f7a" stroke-width="3" />
+    <text x="506" y="622" font-size="26" fill="#8a8f99">抽屉：这台机器摸得到的钥匙</text>
+    <g id="{P}slots">
+      <g id="{P}ks1"><rect class="{P}slot" x="494" y="644" width="122" height="220" rx="12" fill="#0f1117" stroke="#6b6f7a" stroke-width="2" /><rect id="{P}kr1" x="494" y="644" width="122" height="220" rx="12" fill="#FC6255" opacity="0" /><g id="{P}kg1" class="{P}kg"><circle cx="541" cy="716" r="16" fill="none" stroke="#F0B90B" stroke-width="4" /><path d="M557 716 h30 m-8 0 v12 m-10 -12 v8" fill="none" stroke="#F0B90B" stroke-width="4" /></g><text x="555" y="790" font-size="26" fill="#e8e6df" text-anchor="middle">云会话</text></g>
+      <g id="{P}ks2"><rect class="{P}slot" x="628" y="644" width="122" height="220" rx="12" fill="#0f1117" stroke="#6b6f7a" stroke-width="2" /><rect id="{P}kr2" x="628" y="644" width="122" height="220" rx="12" fill="#FC6255" opacity="0" /><g id="{P}kg2" class="{P}kg"><circle cx="675" cy="716" r="16" fill="none" stroke="#F0B90B" stroke-width="4" /><path d="M691 716 h30 m-8 0 v12 m-10 -12 v8" fill="none" stroke="#F0B90B" stroke-width="4" /></g><text x="689" y="790" font-size="26" fill="#e8e6df" text-anchor="middle">SSH 私钥</text></g>
+      <g id="{P}ks3"><rect class="{P}slot" x="762" y="644" width="122" height="220" rx="12" fill="#0f1117" stroke="#6b6f7a" stroke-width="2" /><rect id="{P}kr3" x="762" y="644" width="122" height="220" rx="12" fill="#FC6255" opacity="0" /><g id="{P}kg3" class="{P}kg"><circle cx="809" cy="716" r="16" fill="none" stroke="#F0B90B" stroke-width="4" /><path d="M825 716 h30 m-8 0 v12 m-10 -12 v8" fill="none" stroke="#F0B90B" stroke-width="4" /></g><text x="823" y="790" font-size="26" fill="#e8e6df" text-anchor="middle">Git 令牌</text></g>
+      <g id="{P}ks4"><rect class="{P}slot" x="896" y="644" width="122" height="220" rx="12" fill="#0f1117" stroke="#6b6f7a" stroke-width="2" /><rect id="{P}kr4" x="896" y="644" width="122" height="220" rx="12" fill="#FC6255" opacity="0" /><g id="{P}kg4" class="{P}kg"><circle cx="943" cy="716" r="16" fill="none" stroke="#F0B90B" stroke-width="4" /><path d="M959 716 h30 m-8 0 v12 m-10 -12 v8" fill="none" stroke="#F0B90B" stroke-width="4" /></g><text x="957" y="790" font-size="26" fill="#e8e6df" text-anchor="middle">npm 令牌</text></g>
+      <g id="{P}ks5"><rect class="{P}slot" x="1030" y="644" width="122" height="220" rx="12" fill="#0f1117" stroke="#6b6f7a" stroke-width="2" /><rect id="{P}kr5" x="1030" y="644" width="122" height="220" rx="12" fill="#FC6255" opacity="0" /><g id="{P}kg5" class="{P}kg"><circle cx="1077" cy="716" r="16" fill="none" stroke="#F0B90B" stroke-width="4" /><path d="M1093 716 h30 m-8 0 v12 m-10 -12 v8" fill="none" stroke="#F0B90B" stroke-width="4" /></g><text x="1091" y="790" font-size="26" fill="#e8e6df" text-anchor="middle">生产配置</text></g>
+      <g id="{P}ks6"><rect class="{P}slot" x="1164" y="644" width="122" height="220" rx="12" fill="#0f1117" stroke="#6b6f7a" stroke-width="2" /><rect id="{P}kr6" x="1164" y="644" width="122" height="220" rx="12" fill="#FC6255" opacity="0" /><g id="{P}kg6" class="{P}kg"><circle cx="1211" cy="716" r="16" fill="none" stroke="#F0B90B" stroke-width="4" /><path d="M1227 716 h30 m-8 0 v12 m-10 -12 v8" fill="none" stroke="#F0B90B" stroke-width="4" /></g><text x="1225" y="790" font-size="26" fill="#e8e6df" text-anchor="middle">多签钱包</text></g>
+    </g>
+    <!-- 钥匙状态角标 -->
+    <g font-size="26" text-anchor="middle" font-weight="700">
+      <text id="{P}kb1" x="555" y="840" fill="#83C167" opacity="0">≤ 1 小时</text>
+      <text id="{P}kb2" x="689" y="840" fill="#B48EF0" opacity="0">在硬件里</text>
+      <text id="{P}kb3" x="823" y="840" fill="#83C167" opacity="0">需签名</text>
+      <text id="{P}kb4" x="957" y="840" fill="#8a8f99" opacity="0">已清出</text>
+      <text id="{P}kb5" x="1091" y="840" fill="#8a8f99" opacity="0">已清出</text>
+      <text id="{P}kb6" x="1225" y="840" fill="#8a8f99" opacity="0">已清出</text>
+    </g>
+  </g>
+
+  <!-- 出口 -->
+  <g id="{P}out-git">
+    <rect id="{P}r-git" x="1440" y="250" width="400" height="170" rx="20" fill="#111a22" stroke="#58C4DD" stroke-width="4" />
+    <text x="1640" y="326" font-size="32" fill="#58C4DD" text-anchor="middle" font-weight="700">企业 Git</text>
+    <text x="1640" y="372" font-size="26" fill="#8a8f99" text-anchor="middle">主干 · 分支保护</text>
+  </g>
+  <g id="{P}out-llm">
+    <rect id="{P}r-llm" x="1440" y="520" width="400" height="170" rx="20" fill="#14161c" stroke="#8a8f99" stroke-width="3" stroke-dasharray="12 9" />
+    <text x="1640" y="596" font-size="32" fill="#8a8f99" text-anchor="middle" font-weight="700">公网大模型</text>
+    <text x="1640" y="642" font-size="26" fill="#8a8f99" text-anchor="middle">外部厂商</text>
+  </g>
+  <g id="{P}z-sink" opacity="0">
+    <rect x="1440" y="760" width="400" height="130" rx="20" fill="#1d1214" stroke="#FC6255" stroke-width="3" stroke-dasharray="12 9" />
+    <text x="1640" y="836" font-size="32" fill="#FC6255" text-anchor="middle" font-weight="700">远程地址</text>
+  </g>
+
+  <!-- 墙（场景按顺序装上） -->
+  <g id="{P}walls">
+    <g id="{P}w-chamber" opacity="0">
+      <rect x="86" y="284" width="208" height="166" rx="14" fill="none" stroke="#83C167" stroke-width="4" />
+      <rect x="380" y="310" width="10" height="70" rx="4" fill="#83C167" />
+      <text x="385" y="410" font-size="26" fill="#83C167" text-anchor="middle" font-weight="700">隔离舱</text>
+    </g>
+    <g id="{P}w-ide" opacity="0">
+      <rect x="480" y="290" width="380" height="250" rx="14" fill="none" stroke="#83C167" stroke-width="5" />
+      <text x="840" y="334" font-size="26" fill="#83C167" text-anchor="end" font-weight="700">工作区信任 ✓</text>
+    </g>
+    <g id="{P}w-ai" opacity="0">
+      <rect x="890" y="556" width="410" height="10" rx="4" fill="#83C167" />
+      <text x="1280" y="334" font-size="26" fill="#83C167" text-anchor="end" font-weight="700">只读本项目</text>
+    </g>
+    <g id="{P}w-mcp" opacity="0">
+      <rect x="380" y="730" width="10" height="70" rx="4" fill="#83C167" />
+      <text x="385" y="830" font-size="26" fill="#83C167" text-anchor="middle" font-weight="700">哈希锁定</text>
+    </g>
+    <g id="{P}w-pkg" opacity="0">
+      <rect x="380" y="520" width="10" height="70" rx="4" fill="#83C167" />
+      <text x="385" y="620" font-size="26" fill="#83C167" text-anchor="middle" font-weight="700">私有代理</text>
+    </g>
+    <g id="{P}w-llm" opacity="0">
+      <rect x="1380" y="570" width="10" height="70" rx="4" fill="#83C167" />
+      <text x="1378" y="670" font-size="26" fill="#83C167" text-anchor="middle" font-weight="700">AI 网关</text>
+    </g>
+    <g id="{P}w-git" opacity="0">
+      <rect x="1380" y="300" width="10" height="70" rx="4" fill="#83C167" />
+      <text x="1385" y="400" font-size="26" fill="#83C167" text-anchor="middle" font-weight="700">硬件签名</text>
+    </g>
+  </g>
+
+  <!-- 计数器 -->
+  <g id="{P}cnt" opacity="0">
+    <text x="1736" y="110" font-size="34" fill="#FC6255" text-anchor="end" font-weight="800">被带走：</text>
+    <text x="1840" y="110" font-size="34" fill="#FC6255" text-anchor="end" font-weight="800">/ 6</text>
+    <g font-size="40" fill="#FC6255" font-weight="800" text-anchor="middle">
+      <text id="{P}c0" x="1760" y="112">0</text><text id="{P}c1" x="1760" y="112" opacity="0">1</text><text id="{P}c2" x="1760" y="112" opacity="0">2</text><text id="{P}c3" x="1760" y="112" opacity="0">3</text><text id="{P}c4" x="1760" y="112" opacity="0">4</text><text id="{P}c5" x="1760" y="112" opacity="0">5</text><text id="{P}c6" x="1760" y="112" opacity="0">6</text>
+    </g>
+  </g>
+</g>

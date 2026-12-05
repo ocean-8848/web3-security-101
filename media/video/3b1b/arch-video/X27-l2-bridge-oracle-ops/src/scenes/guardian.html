@@ -1,0 +1,117 @@
+        <!-- L0–L1 守护者：只能暂停；两把钥匙分开 -->
+        <g id="{P}g0">
+          <text id="{P}gt" class="h" x="960" y="260" font-size="38" fill="#e8e6df" text-anchor="middle">守护者：响应最快，<tspan fill="#83C167">权力最小</tspan></text>
+          <g id="{P}bp" class="h"><rect x="520" y="360" width="380" height="110" rx="55" fill="#111a11" stroke="#83C167" stroke-width="4" /><text x="710" y="428" font-size="36" fill="#83C167" text-anchor="middle" font-weight="700">暂停 ✓</text></g>
+          <g id="{P}bu" class="h"><rect x="1020" y="360" width="380" height="110" rx="55" fill="#1d1214" stroke="#FC6255" stroke-width="4" /><text x="1210" y="428" font-size="36" fill="#FC6255" text-anchor="middle" font-weight="700">升级 ✕</text></g>
+          <g id="{P}k1" class="h"><rect x="300" y="600" width="560" height="120" rx="16" fill="#111a11" stroke="#83C167" stroke-width="4" /><text x="580" y="674" font-size="34" fill="#83C167" text-anchor="middle" font-weight="700">守护者密钥</text></g>
+          <g id="{P}k2" class="h"><rect x="1060" y="600" width="560" height="120" rx="16" fill="#17121f" stroke="#B48EF0" stroke-width="4" /><text x="1340" y="674" font-size="34" fill="#B48EF0" text-anchor="middle" font-weight="700">升级密钥</text></g>
+          <path id="{P}wall" class="dr" pathLength="1" d="M960 570 V880" stroke="#FF9F43" stroke-width="6" fill="none" />
+          <text id="{P}kw1" class="h" x="580" y="800" font-size="30" fill="#e8e6df" text-anchor="middle">失陷：最坏<tspan fill="#83C167">一次暂停</tspan></text>
+          <text id="{P}kw2" class="h" x="1340" y="800" font-size="30" fill="#e8e6df" text-anchor="middle">不会变成<tspan fill="#FC6255">一次升级</tspan></text>
+          <rect id="{P}k1r" x="300" y="600" width="560" height="120" rx="16" fill="#FC6255" opacity="0" />
+        </g>
+
+        <!-- L2–L5 暂停的状态机（示例合约） -->
+        <g id="{P}sm">
+          <text id="{P}smt" class="h" x="960" y="240" font-size="34" fill="#e8e6df" text-anchor="middle">暂停的状态<tspan fill="#8a8f99">（示例合约）</tspan></text>
+          <g id="{P}run" class="h"><rect x="140" y="400" width="300" height="120" rx="16" fill="#111a22" stroke="#58C4DD" stroke-width="4" /><text x="290" y="472" font-size="34" fill="#58C4DD" text-anchor="middle" font-weight="700">运行中</text></g>
+          <g id="{P}pau" class="h"><rect id="{P}paur" x="810" y="400" width="300" height="120" rx="16" fill="#1a1610" stroke="#FF9F43" stroke-width="4" /><text x="960" y="452" font-size="34" fill="#FF9F43" text-anchor="middle" font-weight="700">已暂停</text><text x="960" y="498" font-size="28" fill="#e8e6df" text-anchor="middle">剩余 <tspan id="{P}hrs">72</tspan> 小时</text></g>
+          <g id="{P}cool" class="h"><rect id="{P}coolr" x="1480" y="400" width="300" height="120" rx="16" fill="#14161c" stroke="#8a8f99" stroke-width="4" /><text x="1630" y="452" font-size="34" fill="#e8e6df" text-anchor="middle" font-weight="700">冷却期</text><text x="1630" y="498" font-size="28" fill="#8a8f99" text-anchor="middle">7 天</text></g>
+          <path id="{P}e1" class="dr" pathLength="1" d="M444 460 H800" stroke="#83C167" stroke-width="4" fill="none" />
+          <path id="{P}e1h" class="h" d="M792 451 L808 460 L792 469 z" fill="#83C167" />
+          <text id="{P}e1t" class="h" x="622" y="440" font-size="28" fill="#83C167" text-anchor="middle">守护者暂停</text>
+          <path id="{P}loop" class="dr" pathLength="1" d="M900 396 C 900 300, 1020 300, 1020 390" stroke="#B48EF0" stroke-width="4" fill="none" />
+          <path id="{P}looph" class="h" d="M1011 380 L1020 396 L1029 380 z" fill="#B48EF0" />
+          <text id="{P}loopt" class="h" x="1050" y="320" font-size="28" fill="#B48EF0">委员会延期</text>
+          <g id="{P}self" class="h"><text x="960" y="610" font-size="30" fill="#FC6255" text-anchor="middle">守护者给自己续命 ✕</text></g>
+          <path id="{P}e2" class="dr" pathLength="1" d="M1114 460 H1470" stroke="#8a8f99" stroke-width="4" fill="none" />
+          <path id="{P}e2h" class="h" d="M1462 451 L1478 460 L1462 469 z" fill="#8a8f99" />
+          <text id="{P}e2t" class="h" x="1292" y="440" font-size="28" fill="#e8e6df" text-anchor="middle">72 小时到期</text>
+          <g id="{P}back">
+            <path id="{P}e3" class="dr" pathLength="1" d="M1630 524 C 1630 720, 290 720, 290 530" stroke="#58C4DD" stroke-width="4" fill="none" />
+            <path id="{P}e3h" class="h" d="M281 540 L290 524 L299 540 z" fill="#58C4DD" />
+            <text id="{P}e3t" class="h" x="960" y="730" font-size="28" fill="#58C4DD" text-anchor="middle">冷却期过后，才能再暂停</text>
+          </g>
+          <circle id="{P}tok" class="h" cx="290" cy="380" r="12" fill="#e8e6df" />
+          <!-- L5 冷却期内的新攻击 -->
+          <g id="{P}atk" class="h"><path d="M1730 290 L1700 340 L1725 340 L1695 388" stroke="#FC6255" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round" /><text x="1670" y="340" font-size="28" fill="#FC6255" text-anchor="end">新攻击</text></g>
+          <g id="{P}cant" class="h"><rect x="1460" y="580" width="340" height="64" rx="32" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="1630" y="622" font-size="28" fill="#FC6255" text-anchor="middle">守护者按不了</text></g>
+          <path id="{P}tc" class="dr" pathLength="1" d="M1630 648 V760" stroke="#B48EF0" stroke-width="4" fill="none" />
+          <g id="{P}cnc" class="h"><rect x="1460" y="770" width="340" height="90" rx="16" fill="#17121f" stroke="#B48EF0" stroke-width="4" /><text x="1630" y="826" font-size="30" fill="#B48EF0" text-anchor="middle" font-weight="700">只能走委员会</text></g>
+          <text id="{P}adj" class="h" x="140" y="930" font-size="28" fill="#8a8f99">72 小时、7 天都是示例值：按自己的风险调整</text>
+        </g>
+
+        <!-- L6–L7 暂停也会被利用 -->
+        <g id="{P}ab">
+          <text id="{P}abt" class="h" x="960" y="250" font-size="36" fill="#e8e6df" text-anchor="middle">暂停本身<tspan fill="#FC6255">也可能被利用</tspan></text>
+          <g id="{P}ab1" class="h"><rect x="260" y="330" width="560" height="120" rx="16" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="540" y="404" font-size="32" fill="#FC6255" text-anchor="middle" font-weight="700">先：暂停协议</text></g>
+          <path id="{P}aba" class="dr" pathLength="1" d="M826 390 H1094" stroke="#FC6255" stroke-width="4" fill="none" />
+          <g id="{P}ab2" class="h"><rect x="1100" y="330" width="560" height="120" rx="16" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="1380" y="404" font-size="32" fill="#FC6255" text-anchor="middle" font-weight="700">再：假的“恢复”通知</text></g>
+          <text id="{P}ab3" class="h" x="1380" y="500" font-size="28" fill="#8a8f99" text-anchor="middle">骗用户</text>
+          <g font-size="32" fill="#e8e6df">
+            <text class="{P}rl h" x="260" y="600">· 守护者密钥：和升级密钥<tspan fill="#83C167">同等保护</tspan></text>
+            <text class="{P}rl h" x="260" y="670">· 每一次暂停：<tspan fill="#83C167">触发告警</tspan></text>
+          </g>
+          <g id="{P}eq" class="h"><rect x="260" y="740" width="1400" height="120" rx="18" fill="#0f1117" stroke="#FF9F43" stroke-width="3" /><text x="960" y="815" font-size="38" fill="#e8e6df" text-anchor="middle">暂停权 <tspan fill="#8a8f99">−</tspan> 到期 <tspan fill="#8a8f99">−</tspan> 记录 <tspan fill="#8a8f99">=</tspan> <tspan fill="#FC6255" font-weight="800">一种新的风险</tspan></text></g>
+        </g>
+//--JS--
+      PIN();
+      // L0 放大第一层 → 只能暂停
+      DIM(["@t-2", "@t-3", "@t-4", "@a-2", "@a-3", "@a-4", "@h-2", "@h-3", "@h-4"], at(0, 0.02), 0.2);
+      ZOOM(305, 550, 1.5, at(0, 0.06), 0.9);
+      MAPDIM(at(0, 0.35));
+      IN("@gt", at(0, 0.4), 0.4);
+      POP("@bp", at(0, 0.55), 0.4);
+      POP("@bu", at(0, 0.72), 0.4);
+      PULSE("@bp", at(0, 0.88), 1.06, 1);
+      // L1 两把钥匙分开
+      UP("@k1", at(1, 0.04), 12, 0.4);
+      UP("@k2", at(1, 0.12), 12, 0.4);
+      DRAW("@wall", at(1, 0.22), 0.5);
+      tl.to(S("@k1r"), { opacity: 0.3, duration: 0.4 }, at(1, 0.4));
+      IN("@kw1", at(1, 0.48), 0.35);
+      IN("@kw2", at(1, 0.72), 0.35);
+      FLASH("@k2 rect", at(1, 0.8), "#83C167", 1);
+      // L2 状态机：暂停 72 小时
+      tl.to(S("@g0"), { opacity: 0, duration: 0.4 }, at(2, 0));
+      IN("@smt", at(2, 0.03), 0.4);
+      UP("@run", at(2, 0.08), 10, 0.4);
+      IN("@tok", at(2, 0.12), 0.3);
+      DRAW("@e1", at(2, 0.4), 0.4); IN("@e1h", at(2, 0.5), 0.2); IN("@e1t", at(2, 0.42), 0.3);
+      UP("@pau", at(2, 0.5), 10, 0.4);
+      tl.to(S("@tok"), { attr: { cx: 960 }, duration: 0.6, ease: "power2.inOut" }, at(2, 0.5));
+      NUM("@hrs", 0, at(2, 0.78), 8, (v) => String(Math.round(v)), 72);
+      // L3 延期只能委员会
+      DRAW("@loop", at(3, 0.05), 0.5); IN("@looph", at(3, 0.18), 0.2); IN("@loopt", at(3, 0.12), 0.3);
+      PULSE("@pau", at(3, 0.3), 1.05, 1);
+      UP("@self", at(3, 0.55), 10, 0.35);
+      // L4 到期 → 冷却期
+      OUT("@self", at(4, 0), 0.3);
+      DRAW("@e2", at(4, 0.05), 0.4); IN("@e2h", at(4, 0.15), 0.2); IN("@e2t", at(4, 0.08), 0.3);
+      UP("@cool", at(4, 0.12), 10, 0.4);
+      tl.to(S("@tok"), { attr: { cx: 1630 }, duration: 0.6, ease: "power2.inOut" }, at(4, 0.15));
+      DIM("@pau", at(4, 0.25), 0.5);
+      FLASH("@coolr", at(4, 0.4), "#FF9F43", 1);
+      DRAW("@e3", at(4, 0.6), 0.6); IN("@e3h", at(4, 0.75), 0.2); IN("@e3t", at(4, 0.65), 0.35);
+      // L5 代价：冷却期内的新攻击
+      OUT("@back", at(5, 0), 0.3);
+      OUT("@tok", at(5, 0), 0.3);
+      IN("@atk", at(5, 0.05), 0.3);
+      FLASH("@coolr", at(5, 0.1), "#FC6255", 2);
+      UP("@cant", at(5, 0.2), 8, 0.35);
+      DRAW("@tc", at(5, 0.35), 0.35);
+      UP("@cnc", at(5, 0.4), 8, 0.35);
+      IN("@adj", at(5, 0.7), 0.4);
+      // L6 暂停被利用
+      tl.to(S("@sm"), { opacity: 0, duration: 0.4 }, at(6, 0));
+      IN("@abt", at(6, 0.03), 0.4);
+      UP("@ab1", at(6, 0.2), 10, 0.4);
+      DRAW("@aba", at(6, 0.45), 0.35);
+      UP("@ab2", at(6, 0.55), 10, 0.4);
+      IN("@ab3", at(6, 0.75), 0.3);
+      // L7 同等保护 + 告警；算式
+      DIM(["@ab1", "@ab2", "@aba", "@ab3"], at(7, 0), 0.35);
+      Q("%rl").forEach((e, i) => UP(e, at(7, 0.05 + i * 0.22), 8, 0.35));
+      UP("@eq", at(7, 0.55), 10, 0.45);
+      PULSE("@eq", at(7, 0.85), 1.03, 1);
+      END();

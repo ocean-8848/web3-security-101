@@ -1,0 +1,224 @@
+        <text id="{P}ttl" class="h" x="110" y="150" font-size="34" fill="#8a8f99" letter-spacing="2">④ 恢复</text>
+
+        <!-- L0 RPO / RTO 时间轴 -->
+        <g id="{P}axis">
+          <path id="{P}ax" class="dr" pathLength="1" d="M200 480 H1720" stroke="#8a8f99" stroke-width="4" fill="none" />
+          <g id="{P}pb" class="h"><circle cx="500" cy="480" r="16" fill="#58C4DD" /><text x="500" y="420" font-size="28" fill="#58C4DD" text-anchor="middle">最后一次备份</text></g>
+          <g id="{P}pf" class="h"><circle cx="960" cy="480" r="20" fill="#FC6255" /><text x="960" y="420" font-size="30" fill="#FC6255" text-anchor="middle" font-weight="800">故障</text></g>
+          <g id="{P}pr" class="h"><circle cx="1500" cy="480" r="16" fill="#83C167" /><text x="1500" y="420" font-size="28" fill="#83C167" text-anchor="middle">服务恢复</text></g>
+          <g id="{P}rpo" class="h">
+            <path d="M500 530 v20 H960 v-20" fill="none" stroke="#58C4DD" stroke-width="4" />
+            <text x="730" y="600" font-size="36" fill="#58C4DD" text-anchor="middle" font-weight="800">RPO</text>
+            <text x="730" y="645" font-size="28" fill="#e8e6df" text-anchor="middle">最多能丢多久的数据</text>
+          </g>
+          <g id="{P}rto" class="h">
+            <path d="M960 530 v20 H1500 v-20" fill="none" stroke="#83C167" stroke-width="4" />
+            <text x="1230" y="600" font-size="36" fill="#83C167" text-anchor="middle" font-weight="800">RTO</text>
+            <text x="1230" y="645" font-size="28" fill="#e8e6df" text-anchor="middle">最长多久要恢复</text>
+          </g>
+        </g>
+
+        <!-- L1–L2 示例目标 -->
+        <g id="{P}bars" font-size="30">
+          <text id="{P}ex" class="h" x="1720" y="190" font-size="28" fill="#8a8f99" text-anchor="end">示例值 · 按业务调整</text>
+          <g id="{P}hd" class="h"><text x="560" y="270" fill="#8a8f99" font-size="28">RTO</text><text x="1640" y="270" fill="#8a8f99" font-size="28" text-anchor="middle">RPO</text></g>
+          <g class="{P}br h"><text x="200" y="350" fill="#e8e6df">行情与前端</text><rect x="560" y="318" width="110" height="44" rx="8" fill="#58C4DD" fill-opacity=".5" /><text x="690" y="350" fill="#58C4DD">1 小时</text><text x="1640" y="350" fill="#8a8f99" text-anchor="middle">不适用</text></g>
+          <g class="{P}br h"><text x="200" y="440" fill="#e8e6df">撮合与交易</text><rect x="560" y="408" width="110" height="44" rx="8" fill="#58C4DD" fill-opacity=".5" /><text x="690" y="440" fill="#58C4DD">15 分钟–1 小时</text><text x="1640" y="440" fill="#83C167" text-anchor="middle" font-weight="800">0</text></g>
+          <g class="{P}br h"><text x="200" y="530" fill="#e8e6df">账务与清结算</text><rect x="560" y="498" width="260" height="44" rx="8" fill="#58C4DD" fill-opacity=".5" /><text x="840" y="530" fill="#58C4DD">1–4 小时</text><text x="1640" y="530" fill="#83C167" text-anchor="middle" font-weight="800">0</text></g>
+          <g class="{P}br h"><text x="200" y="620" fill="#F0B90B" font-weight="800">提币与签名</text><rect id="{P}sb" x="560" y="588" width="820" height="44" rx="8" fill="#F0B90B" fill-opacity=".55" /><text id="{P}sbt" x="1400" y="620" fill="#F0B90B" font-weight="800">4–24 小时</text><text x="1640" y="620" fill="#83C167" text-anchor="middle" font-weight="800">0</text></g>
+          <g id="{P}slow" class="h">
+            <rect x="560" y="690" width="900" height="110" rx="16" fill="#1a1708" stroke="#F0B90B" stroke-width="3" />
+            <text x="1010" y="740" font-size="34" fill="#F0B90B" text-anchor="middle" font-weight="800">宁可慢，不要错</text>
+            <text x="1010" y="782" font-size="28" fill="#e8e6df" text-anchor="middle">恢复期间保持暂停</text>
+            <rect x="620" y="722" width="12" height="44" rx="3" fill="#F0B90B" /><rect x="642" y="722" width="12" height="44" rx="3" fill="#F0B90B" />
+          </g>
+        </g>
+
+        <!-- L3 不可变备份 -->
+        <g id="{P}imm">
+          <g id="{P}adm" class="h">
+            <rect x="180" y="260" width="520" height="300" rx="18" fill="#111a22" stroke="#58C4DD" stroke-width="3" />
+            <text x="440" y="320" font-size="30" fill="#58C4DD" text-anchor="middle">生产账号</text>
+            <circle cx="440" cy="400" r="24" fill="none" stroke="#B48EF0" stroke-width="4" /><path d="M404 462 q36 -42 72 0" fill="none" stroke="#B48EF0" stroke-width="4" />
+            <text x="440" y="520" font-size="28" fill="#B48EF0" text-anchor="middle">生产管理员的凭证</text>
+          </g>
+          <g id="{P}vault" class="h">
+            <rect x="1180" y="240" width="560" height="340" rx="22" fill="#14161c" stroke="#83C167" stroke-width="4" />
+            <text x="1460" y="300" font-size="30" fill="#83C167" text-anchor="middle" font-weight="700">备份 · 独立账号</text>
+            <rect x="1300" y="340" width="320" height="150" rx="12" fill="#111a22" stroke="#58C4DD" stroke-width="3" />
+            <text x="1460" y="428" font-size="30" fill="#58C4DD" text-anchor="middle">不可变：只写一次</text>
+            <text x="1460" y="550" font-size="26" fill="#8a8f99" text-anchor="middle">保留期内不能改、不能删</text>
+          </g>
+          <circle id="{P}del" class="h" cx="710" cy="410" r="14" fill="#FC6255" />
+          <text id="{P}delt" class="h" x="940" y="390" font-size="28" fill="#FC6255" text-anchor="middle">删除这份备份</text>
+          <g id="{P}term" class="h">
+            <rect x="180" y="640" width="1000" height="110" rx="12" fill="#0b0d12" stroke="#6b6f7a" stroke-width="2" />
+            <text x="210" y="708" font-size="30" fill="#83C167" class="mono">PASS：删除被拒绝</text>
+            <text x="1150" y="708" font-size="28" fill="#8a8f99" text-anchor="end">预期：必须失败</text>
+          </g>
+          <g id="{P}cyc" class="h">
+            <path d="M1300 700 a50 50 0 1 1 50 50" fill="none" stroke="#FF9F43" stroke-width="4" /><path d="M1350 750 l-6 -18 l20 6 z" fill="#FF9F43" />
+            <text x="1420" y="690" font-size="30" fill="#FF9F43">定期跑</text>
+            <text x="1420" y="734" font-size="28" fill="#8a8f99">权限会漂移</text>
+          </g>
+        </g>
+
+        <!-- L4 恢复演练计时 -->
+        <g id="{P}drl">
+          <text id="{P}nb" class="h" x="960" y="240" font-size="36" fill="#e8e6df" text-anchor="middle">没做过恢复演练的备份，<tspan fill="#FC6255" font-weight="800">不能算备份</tspan></text>
+          <g id="{P}who" class="h">
+            <circle cx="320" cy="380" r="28" fill="none" stroke="#B48EF0" stroke-width="5" /><path d="M276 448 q44 -50 88 0" fill="none" stroke="#B48EF0" stroke-width="5" />
+            <rect x="380" y="380" width="90" height="110" rx="6" fill="#14161c" stroke="#e8e6df" stroke-width="3" /><path d="M396 410 h58 M396 434 h48 M396 458 h58" stroke="#8a8f99" stroke-width="3" />
+            <text x="370" y="540" font-size="28" fill="#B48EF0" text-anchor="middle">没写过手册的人</text>
+            <text x="370" y="580" font-size="28" fill="#8a8f99" text-anchor="middle">只按手册 · 每季度</text>
+          </g>
+          <g id="{P}clk" class="h">
+            <text x="960" y="380" font-size="28" fill="#8a8f99" text-anchor="middle">计时</text>
+            <text id="{P}cv" x="960" y="470" font-size="80" fill="#e8e6df" text-anchor="middle" font-weight="800" class="mono">0:00</text>
+          </g>
+          <g id="{P}cmp" font-size="30">
+            <g class="{P}cb h"><text x="620" y="660" fill="#83C167" text-anchor="end">目标 RTO</text><rect x="660" y="630" width="600" height="44" rx="8" fill="#83C167" fill-opacity=".5" /></g>
+            <g class="{P}cb h"><text x="620" y="740" fill="#FF9F43" text-anchor="end">实际耗时</text><rect id="{P}act" x="660" y="710" width="860" height="44" rx="8" fill="#FF9F43" fill-opacity=".55" /></g>
+            <g id="{P}gap" class="h"><path d="M1262 610 V780" stroke="#FC6255" stroke-width="3" stroke-dasharray="8 6" /><text x="1400" y="810" fill="#FC6255" text-anchor="middle">差距 → 行动项</text></g>
+            <text id="{P}cx" class="h" x="660" y="830" font-size="26" fill="#8a8f99">示意</text>
+          </g>
+        </g>
+
+        <!-- L5 密钥分片 -->
+        <g id="{P}keys">
+          <g font-size="28" text-anchor="middle">
+            <g class="{P}sh h"><circle cx="330" cy="330" r="60" fill="none" stroke="#8a8f99" stroke-width="3" stroke-dasharray="8 6" /><path d="M316 316 l28 0 l-14 28 z" fill="#F0B90B" /><circle cx="330" cy="430" r="18" fill="none" stroke="#B48EF0" stroke-width="4" /><path d="M306 474 q24 -28 48 0" fill="none" stroke="#B48EF0" stroke-width="4" /><text x="330" y="520" fill="#8a8f99">地点 A</text></g>
+            <g class="{P}sh h"><circle cx="680" cy="330" r="60" fill="none" stroke="#8a8f99" stroke-width="3" stroke-dasharray="8 6" /><path d="M666 316 l28 0 l-14 28 z" fill="#F0B90B" /><circle cx="680" cy="430" r="18" fill="none" stroke="#B48EF0" stroke-width="4" /><path d="M656 474 q24 -28 48 0" fill="none" stroke="#B48EF0" stroke-width="4" /><text x="680" y="520" fill="#8a8f99">地点 B</text></g>
+            <g class="{P}sh h"><circle cx="1030" cy="330" r="60" fill="none" stroke="#8a8f99" stroke-width="3" stroke-dasharray="8 6" /><path d="M1016 316 l28 0 l-14 28 z" fill="#F0B90B" /><circle cx="1030" cy="430" r="18" fill="none" stroke="#B48EF0" stroke-width="4" /><path d="M1006 474 q24 -28 48 0" fill="none" stroke="#B48EF0" stroke-width="4" /><text x="1030" y="520" fill="#8a8f99">地点 C</text></g>
+          </g>
+          <text id="{P}sht" class="h" x="680" y="600" font-size="32" fill="#F0B90B" text-anchor="middle">多签 / MPC 分片：不同地点 · 不同保管人</text>
+          <g id="{P}safe" class="h">
+            <rect x="1280" y="250" width="420" height="300" rx="20" fill="#14161c" stroke="#e8e6df" stroke-width="4" />
+            <circle cx="1490" cy="390" r="50" fill="none" stroke="#e8e6df" stroke-width="4" />
+            <text x="1490" y="590" font-size="28" fill="#e8e6df" text-anchor="middle">恢复材料 · 离线保险设备</text>
+          </g>
+          <g id="{P}two" class="h">
+            <g><circle cx="1400" cy="660" r="14" fill="none" stroke="#B48EF0" stroke-width="4" /><path d="M1414 660 h30 m-8 0 v10" stroke="#B48EF0" stroke-width="4" fill="none" /></g>
+            <g><circle cx="1540" cy="660" r="14" fill="none" stroke="#B48EF0" stroke-width="4" /><path d="M1554 660 h30 m-8 0 v10" stroke="#B48EF0" stroke-width="4" fill="none" /></g>
+            <text x="1490" y="730" font-size="30" fill="#B48EF0" text-anchor="middle" font-weight="700">双人取用</text>
+          </g>
+          <g id="{P}tkey" class="h"><rect x="460" y="680" width="440" height="80" rx="40" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="680" y="732" font-size="30" fill="#83C167" text-anchor="middle" font-weight="700">演练只用测试密钥</text></g>
+        </g>
+
+        <!-- L6 恢复后对账 -->
+        <g id="{P}rec">
+          <text id="{P}rt" class="h" x="960" y="230" font-size="36" fill="#e8e6df" text-anchor="middle">恢复完，还要证明<tspan fill="#83C167" font-weight="800">数据可信</tspan></text>
+          <g id="{P}q1" class="h">
+            <rect x="200" y="290" width="720" height="420" rx="20" fill="#14161c" stroke="#58C4DD" stroke-width="3" />
+            <text x="560" y="350" font-size="30" fill="#58C4DD" text-anchor="middle">账务：按币种核对借贷</text>
+            <path d="M560 400 V470 M430 420 H690" stroke="#e8e6df" stroke-width="4" />
+            <path d="M400 420 l-30 50 h60 z M690 420 l-30 50 h60 z" fill="none" stroke="#e8e6df" stroke-width="3" />
+            <text x="400" y="510" font-size="28" fill="#e8e6df" text-anchor="middle">借</text><text x="690" y="510" font-size="28" fill="#e8e6df" text-anchor="middle">贷</text>
+            <text x="560" y="580" font-size="28" fill="#8a8f99" text-anchor="middle">借贷不平的币种</text>
+            <text id="{P}r1a" x="560" y="670" font-size="40" fill="#8a8f99" text-anchor="middle">查询中…</text><text id="{P}r1b" class="h" x="560" y="670" font-size="56" fill="#83C167" text-anchor="middle" font-weight="800">0 条</text>
+          </g>
+          <g id="{P}q2" class="h">
+            <rect x="1000" y="290" width="720" height="420" rx="20" fill="#14161c" stroke="#58C4DD" stroke-width="3" />
+            <text x="1360" y="350" font-size="30" fill="#58C4DD" text-anchor="middle">提币：账务 vs 链上</text>
+            <rect x="1090" y="400" width="220" height="70" rx="10" fill="#111a22" stroke="#58C4DD" stroke-width="3" /><text x="1200" y="446" font-size="28" fill="#58C4DD" text-anchor="middle">已广播</text>
+            <text x="1360" y="448" font-size="34" fill="#FF9F43" text-anchor="middle">≠</text>
+            <rect x="1410" y="400" width="220" height="70" rx="10" fill="#1a1708" stroke="#F0B90B" stroke-width="3" /><text x="1520" y="446" font-size="28" fill="#F0B90B" text-anchor="middle">链上找不到</text>
+            <text x="1360" y="580" font-size="28" fill="#8a8f99" text-anchor="middle">账务里已广播、链上没有</text>
+            <text id="{P}r2a" x="1360" y="670" font-size="40" fill="#8a8f99" text-anchor="middle">查询中…</text><text id="{P}r2b" class="h" x="1360" y="670" font-size="56" fill="#83C167" text-anchor="middle" font-weight="800">0 条</text>
+          </g>
+          <text id="{P}exp" class="h" x="960" y="790" font-size="32" fill="#e8e6df" text-anchor="middle">两条都<tspan fill="#83C167" font-weight="800">预期 0 条</tspan>，查出一条都要先解释</text>
+        </g>
+
+        <!-- L7 先小额再大额 -->
+        <g id="{P}open">
+          <text id="{P}any" class="h" x="960" y="250" font-size="34" fill="#e8e6df" text-anchor="middle">重新开放提币：<tspan fill="#FF9F43">先小额，再大额</tspan></text>
+          <g font-size="32" text-anchor="middle">
+            <g class="{P}vv h"><rect x="260" y="380" width="360" height="140" rx="20" fill="#14161c" stroke="#8a8f99" stroke-width="3" /><text x="440" y="462" fill="#e8e6df">测试网</text></g>
+            <g class="{P}vv h"><rect x="780" y="380" width="360" height="140" rx="20" fill="#14161c" stroke="#8a8f99" stroke-width="3" /><text x="960" y="462" fill="#e8e6df">小额交易</text></g>
+            <g class="{P}vv h"><rect x="1300" y="380" width="360" height="140" rx="20" fill="#14161c" stroke="#8a8f99" stroke-width="3" /><text x="1480" y="462" fill="#F0B90B" font-weight="800">大额</text></g>
+          </g>
+          <g stroke="#e8e6df" stroke-width="4"><path class="{P}va dr" pathLength="1" d="M622 450 H776" /><path class="{P}va dr" pathLength="1" d="M1142 450 H1296" /></g>
+          <text id="{P}both" class="h" x="960" y="700" font-size="36" fill="#e8e6df" text-anchor="middle">能恢复 <tspan fill="#83C167">+</tspan> 恢复后可信</text>
+        </g>
+//--JS--
+      SOLID(3); SHOW("@cnt");
+      // L0 时间轴：RPO 在故障前，RTO 在故障后
+      FOCUS(4, at(0, 0));
+      IN("@ttl", at(0, 0.02), 0.5);
+      DRAW("@ax", at(0, 0.05), 0.7);
+      POP("@pf", at(0, 0.12), 0.4);
+      PULSE("@pf circle", at(0, 0.16), 1.3, 2);
+      POP("@pr", at(0, 0.3), 0.4);
+      IN("@rto", at(0, 0.32), 0.5, { scaleX: 0, svgOrigin: "960 540" }, { scaleX: 1 });
+      POP("@pb", at(0, 0.62), 0.4);
+      IN("@rpo", at(0, 0.66), 0.5, { scaleX: 0, svgOrigin: "960 540" }, { scaleX: 1 });
+
+      // L1 示例目标
+      OUT("@axis", at(1, 0), 0.4);
+      IN("@ex", at(1, 0.03), 0.4);
+      IN("@hd", at(1, 0.04), 0.4);
+      const brs = Q("%br");
+      [0.08, 0.35, 0.72].forEach((f, i) => UP(brs[i], at(1, f), 10, 0.4));
+
+      // L2 签名服务：故意放宽
+      UP(brs[3], at(2, 0.02), 10, 0.4);
+      tl.fromTo(S("@sb"), { attr: { width: 110 } }, { attr: { width: 820 }, duration: 1.6, ease: "power2.inOut" }, at(2, 0.06));
+      tl.fromTo(S("@sbt"), { attr: { x: 690 } }, { attr: { x: 1400 }, duration: 1.6, ease: "power2.inOut" }, at(2, 0.06));
+      DIM([brs[0], brs[1], brs[2]], at(2, 0.3), 0.35);
+      UP("@slow", at(2, 0.5), 14, 0.45);
+      PULSE("@slow", at(2, 0.8), 1.04, 1);
+
+      // L3 不可变备份：用生产管理员删除 → 必须失败
+      OUT("@bars", at(3, 0), 0.4);
+      UP("@adm", at(3, 0.04), 14, 0.45);
+      UP("@vault", at(3, 0.12), 14, 0.45);
+      IN("@del", at(3, 0.28), 0.2);
+      IN("@delt", at(3, 0.3), 0.3);
+      tl.to(S("@del"), { attr: { cx: 1170 }, duration: 0.6, ease: "power2.in" }, at(3, 0.3));
+      FLASH("@vault > rect", at(3, 0.3) + 0.6, "#83C167", 2);
+      tl.to(S("@del"), { attr: { cx: 760 }, opacity: 0, duration: 0.5, ease: "power2.out" }, at(3, 0.3) + 0.65);
+      UP("@term", at(3, 0.55), 10, 0.4);
+      IN("@cyc", at(3, 0.75), 0.4);
+      tl.fromTo(S("@cyc path"), { rotation: 0, svgOrigin: "1350 700" }, { rotation: 360, duration: 2, ease: "none", immediateRender: false }, at(3, 0.78));
+
+      // L4 恢复演练计时
+      OUT("@imm", at(4, 0), 0.4);
+      BLUR("@nb", at(4, 0.03), 0.5);
+      UP("@who", at(4, 0.25), 14, 0.45);
+      IN("@clk", at(4, 0.4), 0.4);
+      NUM("@cv", 100, at(4, 0.4), 2.2, (v) => { const h = Math.floor(v / 60), m = Math.floor(v % 60); return h + ":" + String(m).padStart(2, "0"); }, 0);
+      IN(Q("%cb")[0], at(4, 0.55), 0.4);
+      IN(Q("%cb")[1], at(4, 0.68), 0.4, { scaleX: 0, svgOrigin: "660 732" }, { scaleX: 1 });
+      IN("@gap", at(4, 0.82), 0.4);
+      IN("@cx", at(4, 0.84), 0.4);
+
+      // L5 密钥分片与离线材料
+      OUT("@drl", at(5, 0), 0.4);
+      Q("%sh").forEach((s, i) => POP(s, at(5, 0.05 + i * 0.08), 0.4));
+      IN("@sht", at(5, 0.3), 0.4);
+      UP("@safe", at(5, 0.45), 14, 0.45);
+      UP("@two", at(5, 0.6), 10, 0.4);
+      UP("@tkey", at(5, 0.82), 10, 0.4);
+
+      // L6 两条对账：计数归零
+      OUT("@keys", at(6, 0), 0.4);
+      IN("@rt", at(6, 0.03), 0.4);
+      UP("@q1", at(6, 0.12), 14, 0.45);
+      tl.fromTo(S("@r1a"), { opacity: 1 }, { opacity: 0.3, duration: 0.3, yoyo: true, repeat: 3, immediateRender: false }, at(6, 0.2)); OUT("@r1a", at(6, 0.38), 0.2); POP("@r1b", at(6, 0.4), 0.4);
+      UP("@q2", at(6, 0.45), 14, 0.45);
+      tl.fromTo(S("@r2a"), { opacity: 1 }, { opacity: 0.3, duration: 0.3, yoyo: true, repeat: 3, immediateRender: false }, at(6, 0.52)); OUT("@r2a", at(6, 0.68), 0.2); POP("@r2b", at(6, 0.7), 0.4);
+      IN("@exp", at(6, 0.8), 0.4);
+
+      // L7 测试网 → 小额 → 大额；第四环实线
+      OUT("@rec", at(7, 0), 0.4);
+      IN("@any", at(7, 0.03), 0.4);
+      const vv = Q("%vv");
+      UP(vv, at(7, 0.25), 10, 0.4);
+      [0, 1, 2].forEach((i) => { tl.to(vv[i].querySelector("rect"), { stroke: "#83C167", fill: "#111a11", duration: 0.3 }, at(7, 0.35 + i * 0.12)); if (i < 2) DRAW(Q("%va")[i], at(7, 0.4 + i * 0.12), 0.3); });
+      IN("@both", at(7, 0.65), 0.4);
+      UNFOCUS(at(7, 0.7));
+      GREEN(4, at(7, 0.76));
+      PULSE("@cnt", at(7, 0.82), 1.08, 1);
+      DRIFT("@axis", at(0, 0.2), at(1, 0), 1.04);
+      DRIFT("@bars", at(1, 0.1), at(3, 0), 1.04);
+      END();

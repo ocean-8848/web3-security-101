@@ -1,0 +1,42 @@
+<!-- 共享底图：一条“变更 → 决策点 → 上线”的路（全片常驻，画面底部）+ 右下三盏灯（独立性 · 连续性 · 可信度）。
+     {P} 由 build.py 替换为场景前缀。
+     路：y=960，x 230→1140；决策点在 x=690（gpost）。变更卡 chg 画在 x=0，由 CHG(x, t) 平移。
+     byp：绕过决策点的红色弧线。gbadge：“叫停权 ✓”；guard：站在决策点上的人。
+     灯：lamp-ind / lamp-con / lamp-cred（绿色实心，叠在灰色空心上）。左上角 pin：钉住的问题。 -->
+<g id="{P}map">
+  <g id="{P}pin" class="h">
+    <rect x="70" y="60" width="700" height="84" rx="14" fill="#0f1117" stroke="#FF9F43" stroke-width="3" stroke-dasharray="10 8" />
+    <text x="420" y="115" font-size="34" fill="#e8e6df" text-anchor="middle">怎样在决策点上说<tspan fill="#FC6255" font-weight="800">“不”</tspan>，并<tspan fill="#FF9F43" font-weight="800">被听见</tspan>？</text>
+  </g>
+  <g id="{P}lane" class="h">
+    <text id="{P}ln-a" x="150" y="970" font-size="28" fill="#8a8f99">变更</text>
+    <line id="{P}road" pathLength="1" x1="225" y1="960" x2="1130" y2="960" stroke="#8a8f99" stroke-width="3" />
+    <path id="{P}roadh" d="M1148 960 l-20 -10 v20 z" fill="#8a8f99" />
+    <text id="{P}ln-b" x="1162" y="970" font-size="28" fill="#8a8f99">上线</text>
+    <path id="{P}byp" class="dr" pathLength="1" d="M540 950 Q690 800 840 950" stroke="#FC6255" stroke-width="4" fill="none" />
+    <g id="{P}gate">
+      <rect id="{P}gpost" x="682" y="912" width="16" height="96" rx="4" fill="#6b6f7a" />
+      <text id="{P}glab" x="690" y="1042" font-size="26" fill="#FF9F43" text-anchor="middle">决策点</text>
+    </g>
+    <text id="{P}gbadge" class="h" x="634" y="1042" font-size="26" fill="#83C167" text-anchor="end" font-weight="700">叫停权 ✓</text>
+    <g id="{P}guard" class="h">
+      <circle cx="742" cy="924" r="11" fill="none" stroke="#B48EF0" stroke-width="3" />
+      <path d="M724 962 q18 -28 36 0" fill="none" stroke="#B48EF0" stroke-width="3" />
+    </g>
+    <g id="{P}chg" class="h">
+      <rect x="-58" y="936" width="116" height="48" rx="10" fill="#1a1708" stroke="#F0B90B" stroke-width="3" />
+      <text x="0" y="969" font-size="26" fill="#F0B90B" text-anchor="middle">变更</text>
+    </g>
+  </g>
+  <g id="{P}lamps" class="h" font-size="26">
+    <circle cx="1290" cy="960" r="13" fill="#14161c" stroke="#6b6f7a" stroke-width="3" />
+    <circle cx="1470" cy="960" r="13" fill="#14161c" stroke="#6b6f7a" stroke-width="3" />
+    <circle cx="1650" cy="960" r="13" fill="#14161c" stroke="#6b6f7a" stroke-width="3" />
+    <circle id="{P}lamp-ind" class="h" cx="1290" cy="960" r="13" fill="#83C167" />
+    <circle id="{P}lamp-con" class="h" cx="1470" cy="960" r="13" fill="#83C167" />
+    <circle id="{P}lamp-cred" class="h" cx="1650" cy="960" r="13" fill="#83C167" />
+    <text id="{P}lt-ind" x="1314" y="969" fill="#8a8f99">独立性</text>
+    <text id="{P}lt-con" x="1494" y="969" fill="#8a8f99">连续性</text>
+    <text id="{P}lt-cred" x="1674" y="969" fill="#8a8f99">可信度</text>
+  </g>
+</g>

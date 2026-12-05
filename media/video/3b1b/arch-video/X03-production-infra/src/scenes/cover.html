@@ -1,0 +1,25 @@
+        <!-- 封面：章节名 + 本集要回答的问题 + 主线画面的缩影（地图缩小到右侧） -->
+        <g id="{P}tx">
+          <text class="{P}t h" x="140" y="330" font-size="30" fill="#8a8f99" letter-spacing="2">Web3 架构与运营安全 · 通用底座</text>
+          <text class="{P}t h" x="140" y="450" font-size="92" fill="#e8e6df" font-weight="800">生产基础设施安全</text>
+          <rect class="{P}t h" x="140" y="490" width="120" height="6" rx="3" fill="#F0B90B" />
+          <text class="{P}t h" x="140" y="590" font-size="40" fill="#e8e6df">一个点被攻破，</text>
+          <text class="{P}t h" x="140" y="650" font-size="40" fill="#e8e6df">攻击者<tspan fill="#FF9F43" font-weight="800">最远</tspan>能走到哪？</text>
+          <g class="{P}t h" font-size="28">
+            <rect x="140" y="730" width="168" height="52" rx="26" fill="none" stroke="#58C4DD" stroke-width="2" /><text x="224" y="766" fill="#58C4DD" text-anchor="middle">信任边界</text>
+            <rect x="328" y="730" width="168" height="52" rx="26" fill="none" stroke="#83C167" stroke-width="2" /><text x="412" y="766" fill="#83C167" text-anchor="middle">最小权限</text>
+            <rect x="516" y="730" width="196" height="52" rx="26" fill="none" stroke="#F0B90B" stroke-width="2" /><text x="614" y="766" fill="#F0B90B" text-anchor="middle">签名区隔离</text>
+          </g>
+        </g>
+        <circle id="{P}halo" class="h" cx="1255" cy="491" r="46" fill="#FC6255" fill-opacity=".18" stroke="#FC6255" stroke-width="2" />
+        <circle id="{P}dot" class="h" cx="1255" cy="491" r="10" fill="#FC6255" />
+        <rect id="{P}wall" class="h" x="1528" y="484" width="9" height="56" rx="3" fill="#83C167" />
+//--JS--
+      MAPFULL();
+      tl.set(S("@map"), { scale: 0.5, x: 900, y: 300, svgOrigin: "0 0" }, 0);
+      tl.fromTo(S("@map"), { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 0.05);
+      Q("%t").forEach((t, i) => UP(t, 0.05 + i * 0.06, 14, 0.45));
+      POP("@dot", 0.35, 0.3);
+      IN("@halo", 0.4, 0.3);
+      POP("@wall", 0.5, 0.3);
+      END();

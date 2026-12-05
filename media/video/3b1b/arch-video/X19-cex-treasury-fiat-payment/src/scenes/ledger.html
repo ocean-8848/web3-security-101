@@ -1,0 +1,199 @@
+        <!-- L0 回调：收款成功 → 直接加余额？ -->
+        <g id="{P}wh" class="h"><rect id="{P}whr" x="600" y="500" width="340" height="56" rx="28" fill="#1a1610" stroke="#FF9F43" stroke-width="3" /><text x="770" y="538" font-size="28" fill="#FF9F43" text-anchor="middle">回调：收款成功</text></g>
+        <path id="{P}whl" class="dr" pathLength="1" d="M900 556 L944 684" stroke="#FF9F43" stroke-width="3" fill="none" />
+        <text id="{P}whq" class="h" x="970" y="538" font-size="30" fill="#e8e6df">直接加余额？<tspan id="{P}whx" fill="#FC6255" font-weight="800" opacity="0">不能 ✕</tspan></text>
+
+        <!-- L1 回调只推进进度 -->
+        <g id="{P}cb">
+          <g id="{P}cbh" class="h"><text x="200" y="260" font-size="34" fill="#FF9F43" font-weight="800">支付服务商的回调</text></g>
+          <g font-size="30" fill="#83C167">
+            <text class="{P}cc h" x="200" y="350">时间窗 5 分钟 ✓</text>
+            <text class="{P}cc h" x="200" y="420">签名 ✓</text>
+            <text class="{P}cc h" x="200" y="490">事件编号去重 ✓</text>
+          </g>
+          <g id="{P}prog" class="h">
+            <text x="200" y="600" font-size="30" fill="#e8e6df">只推进进度：</text>
+            <rect x="200" y="630" width="640" height="40" rx="10" fill="#14161c" stroke="#6b6f7a" stroke-width="2" />
+          </g>
+          <rect id="{P}pbar" x="200" y="630" width="0" height="40" rx="10" fill="#FF9F43" fill-opacity=".7" />
+          <text id="{P}ptx" class="h" x="520" y="720" font-size="28" fill="#FF9F43" text-anchor="middle">“支付服务商声称已收款”</text>
+          <g id="{P}bal" class="h">
+            <rect x="1060" y="300" width="660" height="300" rx="20" fill="#1a1708" stroke="#F0B90B" stroke-width="4" />
+            <text x="1390" y="370" font-size="32" fill="#F0B90B" text-anchor="middle" font-weight="700">客户可提余额</text>
+            <text x="1390" y="510" font-size="110" fill="#e8e6df" text-anchor="middle" font-weight="800">0</text>
+          </g>
+          <text id="{P}nost" class="h" x="1390" y="680" font-size="30" fill="#e8e6df" text-anchor="middle">签名合法，但<tspan fill="#FC6255">没有银行流水</tspan></text>
+        </g>
+
+        <!-- L2 只读对账单 + 唯一键 -->
+        <g id="{P}rd">
+          <g id="{P}rdr" class="h"><rect x="160" y="280" width="520" height="160" rx="18" fill="#111a22" stroke="#58C4DD" stroke-width="4" /><text x="420" y="348" font-size="32" fill="#58C4DD" text-anchor="middle" font-weight="700">独立只读银行账号</text><text x="420" y="398" font-size="28" fill="#8a8f99" text-anchor="middle">直接拉流水，不经回调转手</text></g>
+          <path id="{P}rda" class="dr" pathLength="1" d="M686 360 H800" stroke="#e8e6df" stroke-width="4" fill="none" />
+          <g id="{P}stm" class="h">
+            <rect x="810" y="250" width="940" height="220" rx="16" fill="#14161c" stroke="#6b6f7a" stroke-width="3" />
+            <text x="840" y="300" font-size="26" fill="#8a8f99">银行流水（示例）</text>
+            <text x="840" y="360" font-size="30" fill="#e8e6df">银行 H · 账号 …2048 · 流水 7731 · +10,000</text>
+            <text x="840" y="420" font-size="30" fill="#e8e6df">银行 H · 账号 …2048 · 流水 7732 · +3,500</text>
+          </g>
+          <g id="{P}uk" class="h"><rect x="360" y="540" width="1200" height="110" rx="18" fill="#111a11" stroke="#83C167" stroke-width="4" /><text x="960" y="608" font-size="36" fill="#e8e6df" text-anchor="middle">唯一键 =（<tspan fill="#83C167" font-weight="800">银行, 账号, 流水编号</tspan>）</text></g>
+          <g id="{P}dupe"><g id="{P}dupi" class="h"><rect id="{P}duper" x="560" y="720" width="800" height="70" rx="35" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="960" y="766" font-size="30" fill="#FC6255" text-anchor="middle">流水 7731 再来一次 → 已记过 ✕</text></g></g>
+        </g>
+
+        <!-- L3 虚拟账号 + 户名匹配；同金额绝不按金额认领 -->
+        <g id="{P}mt">
+          <g id="{P}in" class="h"><rect x="140" y="420" width="360" height="130" rx="16" fill="#14161c" stroke="#6b6f7a" stroke-width="3" /><text x="320" y="476" font-size="30" fill="#e8e6df" text-anchor="middle" font-weight="700">一条来款流水</text><text x="320" y="520" font-size="26" fill="#8a8f99" text-anchor="middle">虚拟账号 · 汇款人户名</text></g>
+          <g fill="none" stroke-width="4">
+            <path class="{P}ma dr" pathLength="1" d="M506 470 C 600 470, 620 300, 720 300" stroke="#83C167" />
+            <path class="{P}ma dr" pathLength="1" d="M506 500 C 600 500, 620 520, 720 520" stroke="#FF9F43" />
+          </g>
+          <g font-size="30">
+            <g class="{P}mb h"><rect x="730" y="250" width="1000" height="100" rx="16" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="760" y="312" fill="#e8e6df">虚拟账号命中 + 户名 = 实名 → <tspan fill="#83C167" font-weight="800">可用余额 ✓</tspan></text></g>
+            <g class="{P}mb h"><rect x="730" y="470" width="1000" height="100" rx="16" fill="#1a1610" stroke="#FF9F43" stroke-width="3" /><text x="760" y="532" fill="#e8e6df">户名不符 → <tspan fill="#FF9F43" font-weight="800">原路退回</tspan></text></g>
+          </g>
+          <g id="{P}two" class="h">
+            <text x="320" y="740" font-size="30" fill="#B48EF0" text-anchor="middle">两名客户都说：我汇了 5,000</text>
+            <text x="320" y="800" font-size="30" fill="#e8e6df" text-anchor="middle">流水只有一笔</text>
+          </g>
+          <g id="{P}byamt" class="h"><rect x="730" y="700" width="1000" height="110" rx="16" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="760" y="766" font-size="30" fill="#e8e6df"><tspan fill="#FC6255" font-weight="800">按金额认领 ✕</tspan> → 核对流水号与分配记录，查不清挂待认领</text></g>
+        </g>
+
+        <!-- L4–L5 净额结算拆账（示例，单位万） -->
+        <g id="{P}net">
+          <text id="{P}nt" class="h" x="960" y="240" font-size="34" fill="#e8e6df" text-anchor="middle">支付服务商的净额结算（示例，单位：万）</text>
+          <g font-size="30" fill="#e8e6df" text-anchor="end">
+            <text class="{P}nl h" x="400" y="342">本批新收款</text>
+            <text class="{P}nl h" x="400" y="432">前批客户退款</text>
+            <text class="{P}nl h" x="400" y="522">手续费</text>
+            <text class="{P}nl h" x="400" y="622">银行到账</text>
+          </g>
+          <rect id="{P}nb1" x="430" y="306" width="0" height="50" rx="8" fill="#F0B90B" fill-opacity=".8" />
+          <rect id="{P}nb2" x="1430" y="396" width="0" height="50" rx="8" fill="#FC6255" fill-opacity=".8" />
+          <rect id="{P}nb3" x="1410" y="486" width="0" height="50" rx="8" fill="#8a8f99" fill-opacity=".8" />
+          <rect id="{P}nb4" x="430" y="586" width="0" height="50" rx="8" fill="#58C4DD" fill-opacity=".8" />
+          <g font-size="30" font-weight="800">
+            <text class="{P}nv h" x="1450" y="342" fill="#F0B90B">50</text>
+            <text class="{P}nv h" x="1450" y="432" fill="#FC6255">− 1</text>
+            <text class="{P}nv h" x="1450" y="522" fill="#8a8f99">− 0.5</text>
+            <text class="{P}nv h" x="1420" y="622" fill="#58C4DD">48.5</text>
+          </g>
+          <line id="{P}nsep" class="h" x1="430" y1="560" x2="1430" y2="560" stroke="#6b6f7a" stroke-width="2" />
+          <!-- L5 拆账 -->
+          <g font-size="30">
+            <g class="{P}al h"><rect x="200" y="690" width="740" height="70" rx="12" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="230" y="736" fill="#e8e6df">新储户：<tspan fill="#83C167" font-weight="800">全额记 50 ✓</tspan></text></g>
+            <g class="{P}al h"><rect x="980" y="690" width="740" height="70" rx="12" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="1010" y="736" fill="#e8e6df">按比例记成 48.5 <tspan fill="#FC6255" font-weight="800">✕</tspan></text></g>
+            <g class="{P}al h"><rect x="200" y="780" width="740" height="70" rx="12" fill="#14161c" stroke="#6b6f7a" stroke-width="3" /><text x="230" y="826" fill="#e8e6df">退款 1 → 冲减原客户 · 费用 0.5 → 平台</text></g>
+            <g class="{P}al h"><rect x="980" y="780" width="740" height="70" rx="12" fill="#1a1708" stroke="#F0B90B" stroke-width="3" /><text x="1010" y="826" fill="#e8e6df">营运账户 → 专户：补 <tspan fill="#F0B90B" font-weight="800">1.5</tspan></text></g>
+          </g>
+          <text id="{P}nf" class="h" x="960" y="920" font-size="32" fill="#e8e6df" text-anchor="middle">50 − 48.5 = <tspan fill="#F0B90B" font-weight="800">1.5</tspan></text>
+        </g>
+
+        <!-- L6 差异表 -->
+        <g id="{P}df">
+          <text id="{P}dft" class="h" x="960" y="240" font-size="34" fill="#e8e6df" text-anchor="middle">对账差异 · 落表分级（部分）</text>
+          <g font-size="30">
+            <g class="{P}dr h"><rect x="360" y="290" width="1200" height="74" rx="12" fill="#14161c" stroke="#6b6f7a" stroke-width="2" /><text x="400" y="338" fill="#e8e6df">在途付款</text><text x="1520" y="338" fill="#8a8f99" text-anchor="end">按付款单跟踪</text></g>
+            <g class="{P}dr h"><rect x="360" y="380" width="1200" height="74" rx="12" fill="#14161c" stroke="#6b6f7a" stroke-width="2" /><text x="400" y="428" fill="#e8e6df">未识别来款</text><text x="1520" y="428" fill="#8a8f99" text-anchor="end">挂待认领，下一个工作日内查明</text></g>
+            <g class="{P}dr h"><rect x="360" y="470" width="1200" height="74" rx="12" fill="#14161c" stroke="#6b6f7a" stroke-width="2" /><text x="400" y="518" fill="#e8e6df">费用与净额</text><text x="1520" y="518" fill="#8a8f99" text-anchor="end">按明细拆记</text></g>
+            <g class="{P}dr h"><rect x="360" y="560" width="1200" height="74" rx="12" fill="#14161c" stroke="#6b6f7a" stroke-width="2" /><text x="400" y="608" fill="#e8e6df">拒付扣回</text><text x="1520" y="608" fill="#8a8f99" text-anchor="end">冲减对应客户</text></g>
+            <g class="{P}dr h"><rect id="{P}norec" x="360" y="650" width="1200" height="74" rx="12" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="400" y="698" fill="#FC6255" font-weight="800">无记录付款</text><text x="1520" y="698" fill="#FC6255" text-anchor="end">最高级 → 三步撤权</text></g>
+          </g>
+          <text id="{P}nself" class="h" x="960" y="810" font-size="32" fill="#B48EF0" text-anchor="middle">记账的人，不能自己关闭差异</text>
+          <text id="{P}nr2" class="h" x="960" y="880" font-size="28" fill="#8a8f99" text-anchor="middle">银行流水有扣款，平台的付款登记里找不到</text>
+        </g>
+
+        <!-- L7 账实相符也可能藏着错付 -->
+        <g id="{P}eq">
+          <g id="{P}e1" class="h"><rect x="200" y="300" width="560" height="150" rx="18" fill="#1a1708" stroke="#F0B90B" stroke-width="4" /><text x="480" y="362" font-size="32" fill="#F0B90B" text-anchor="middle" font-weight="700">账本</text><text x="480" y="414" font-size="34" fill="#e8e6df" text-anchor="middle">− 10 万</text></g>
+          <g id="{P}e2" class="h"><rect x="1160" y="300" width="560" height="150" rx="18" fill="#1a1610" stroke="#FF9F43" stroke-width="4" /><text x="1440" y="362" font-size="32" fill="#FF9F43" text-anchor="middle" font-weight="700">客户资金专户</text><text x="1440" y="414" font-size="34" fill="#e8e6df" text-anchor="middle">− 10 万</text></g>
+          <text id="{P}eqs" class="h" x="960" y="392" font-size="40" fill="#83C167" text-anchor="middle" font-weight="800">对账：平 ✓</text>
+          <g id="{P}e3" class="h"><rect x="560" y="530" width="800" height="120" rx="18" fill="#1d1214" stroke="#FC6255" stroke-width="4" /><text x="960" y="584" font-size="30" fill="#FC6255" text-anchor="middle" font-weight="700">收款账户已被骗改</text><text x="960" y="626" font-size="30" fill="#e8e6df" text-anchor="middle">真正的客户：没收到 ✕</text></g>
+          <g id="{P}e4" class="h"><rect x="460" y="740" width="1000" height="100" rx="18" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="960" y="802" font-size="34" fill="#e8e6df" text-anchor="middle">对账 <tspan fill="#83C167" font-weight="800">+</tspan> 回拨，一起用</text></g>
+        </g>
+//--JS--
+      PIN(); GATES0(4);
+      // L0 下面那条线：回调说收款成功，能直接加余额吗？
+      FLASH("@b-cp", at(0, 0.02), "#FFFFFF", 1);
+      FLOW("lb-0", at(0, 0.05), "#F0B90B", 2.5);
+      UP("@wh", at(0, 0.25), 12, 0.4);
+      DRAW("@whl", at(0, 0.35), 0.4);
+      IN("@whq", at(0, 0.5), 0.4);
+      tl.to(S("@whx"), { opacity: 1, duration: 0.3 }, at(0, 0.85));
+
+      // L1 回调三项校验，但只推进进度；可提余额 0
+      OUT(["@wh", "@whl", "@whq"], at(1, 0), 0.3);
+      UNFLOW("lb-0", at(1, 0));
+      MAPDIM(at(1, 0.02));
+      IN("@cbh", at(1, 0.05), 0.4);
+      Q("%cc").forEach((c, i) => IN(c, at(1, 0.1 + i * 0.08), 0.3, { x: -12 }, { x: 0 }));
+      IN("@prog", at(1, 0.38), 0.4);
+      tl.to(S("@pbar"), { attr: { width: 320 }, duration: 0.8, ease: "power2.out" }, at(1, 0.42));
+      IN("@ptx", at(1, 0.5), 0.3);
+      UP("@bal", at(1, 0.62), 14, 0.45);
+      IN("@nost", at(1, 0.8), 0.4);
+
+      // L2 第五道闸门：入账只认对账单
+      OUT("@cb", at(2, 0), 0.35);
+      MAPON(at(2, 0.02));
+      GATE(5, at(2, 0.05));
+      FLOW("lb-1", at(2, 0.1), "#58C4DD", 2.0);
+      MAPDIM(at(2, 0.28));
+      UNFLOW("lb-1", at(2, 0.3));
+      UP("@rdr", at(2, 0.32), 14, 0.4);
+      DRAW("@rda", at(2, 0.42), 0.3);
+      UP("@stm", at(2, 0.45), 14, 0.4);
+      UP("@uk", at(2, 0.62), 14, 0.4);
+      UP("@dupi", at(2, 0.8), 14, 0.35);
+      tl.to(S("@dupi"), { y: -30, duration: 0.3, ease: "power2.in" }, at(2, 0.86));
+      tl.to(S("@dupi"), { y: 0, duration: 0.35, ease: "back.out(2)" }, at(2, 0.86) + 0.3);
+      FLASH("@duper", at(2, 0.9), "#FFB0A8", 2);
+
+      // L3 匹配：命中 + 户名一致 → 入账；不符 → 退回；同金额不认领
+      OUT("@rd", at(3, 0), 0.35);
+      UP("@in", at(3, 0.03), 14, 0.4);
+      const ma = Q("%ma"), mb = Q("%mb");
+      DRAW(ma[0], at(3, 0.1), 0.4); UP(mb[0], at(3, 0.15), 12, 0.4);
+      DRAW(ma[1], at(3, 0.35), 0.4); UP(mb[1], at(3, 0.4), 12, 0.4);
+      UP("@two", at(3, 0.55), 12, 0.4);
+      UP("@byamt", at(3, 0.72), 12, 0.4);
+      PULSE("@byamt", at(3, 0.9), 1.03, 1);
+
+      // L4 净额：50 − 1 − 0.5 = 48.5
+      OUT("@mt", at(4, 0), 0.35);
+      IN("@nt", at(4, 0.03), 0.4);
+      const nl = Q("%nl"), nv = Q("%nv");
+      IN(nl[0], at(4, 0.18), 0.3); tl.to(S("@nb1"), { attr: { width: 1000 }, duration: 0.7, ease: "power2.out" }, at(4, 0.18)); IN(nv[0], at(4, 0.3), 0.3);
+      IN(nl[1], at(4, 0.45), 0.3); tl.to(S("@nb2"), { attr: { x: 1410, width: 20 }, duration: 0.4 }, at(4, 0.45)); IN(nv[1], at(4, 0.5), 0.3);
+      IN(nl[2], at(4, 0.58), 0.3); tl.to(S("@nb3"), { attr: { x: 1400, width: 10 }, duration: 0.4 }, at(4, 0.58)); IN(nv[2], at(4, 0.62), 0.3);
+      IN("@nsep", at(4, 0.72), 0.3);
+      IN(nl[3], at(4, 0.75), 0.3); tl.to(S("@nb4"), { attr: { width: 970 }, duration: 0.7, ease: "power2.out" }, at(4, 0.75)); IN(nv[3], at(4, 0.85), 0.3);
+
+      // L5 拆账：新储户全额 50；退款、费用各归各；营运补 1.5
+      const al = Q("%al");
+      UP(al[0], at(5, 0.03), 12, 0.4);
+      UP(al[1], at(5, 0.18), 12, 0.4);
+      UP(al[2], at(5, 0.4), 12, 0.4);
+      UP(al[3], at(5, 0.68), 12, 0.4);
+      UP("@nf", at(5, 0.8), 10, 0.4);
+
+      // L6 差异表；无记录付款 → 最高级
+      OUT("@net", at(6, 0), 0.35);
+      IN("@dft", at(6, 0.03), 0.4);
+      Q("%dr").forEach((d, i) => IN(d, at(6, 0.08 + i * 0.06), 0.3, { x: -12 }, { x: 0 }));
+      IN("@nself", at(6, 0.32), 0.4);
+      FLASH("@norec", at(6, 0.5), "#FFB0A8", 2);
+      IN("@nr2", at(6, 0.55), 0.4);
+      PULSE("@nself", at(6, 0.7), 1.05, 1);
+      tl.to(S("@norec"), { fill: "#3a1a1c", duration: 2.6 }, at(6, 0.62));
+      PULSE("@nr2", at(6, 0.95), 1.05, 1);
+      PULSE(Q("%dr")[4], at(6, 0.82), 1.03, 1);
+
+      // L7 账实相符也可能藏着错付
+      OUT("@df", at(7, 0), 0.35);
+      UP("@e1", at(7, 0.1), 14, 0.4);
+      UP("@e2", at(7, 0.16), 14, 0.4);
+      POP("@eqs", at(7, 0.3), 0.4);
+      UP("@e3", at(7, 0.48), 14, 0.4);
+      PULSE("@e3", at(7, 0.64), 1.04, 1);
+      PULSE("@eqs", at(7, 0.9), 1.08, 1);
+      UP("@e4", at(7, 0.78), 14, 0.4);
+      END();

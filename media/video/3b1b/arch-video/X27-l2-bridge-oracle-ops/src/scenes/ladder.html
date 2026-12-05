@@ -1,0 +1,67 @@
+        <!-- 梯子逐层搭起；场景内的附加元素 -->
+        <path id="{P}ext" class="dr" pathLength="1" d="M440 396 Q530 300 620 396" stroke="#B48EF0" stroke-width="4" stroke-dasharray="1" fill="none" />
+        <text id="{P}extt" class="h" x="530" y="330" font-size="26" fill="#B48EF0" text-anchor="middle">延期：委员会决定</text>
+        <g id="{P}p75" class="h"><rect x="595" y="720" width="320" height="56" rx="28" fill="#17121f" stroke="#B48EF0" stroke-width="3" /><text x="755" y="758" font-size="30" fill="#B48EF0" text-anchor="middle" font-weight="700">Stage 1：≥ 75%</text></g>
+        <text id="{P}ew" class="h" x="1205" y="980" font-size="28" fill="#58C4DD" text-anchor="middle">退出窗口：不同意的用户先离开</text>
+        <path id="{P}by" class="dr" pathLength="1" d="M1205 880 Q980 960 770 884" stroke="#FF9F43" stroke-width="4" fill="none" />
+        <path id="{P}byh" class="h" d="M786 876 L766 882 L780 898 z" fill="#FF9F43" />
+        <text id="{P}byt" class="h" x="980" y="985" font-size="30" fill="#FF9F43" text-anchor="middle" font-weight="700">委员会能绕过延迟</text>
+        <g id="{P}pw" class="h"><rect x="1020" y="940" width="840" height="70" rx="14" fill="#0f1117" stroke="#B48EF0" stroke-width="3" /><text x="1440" y="986" font-size="30" fill="#e8e6df" text-anchor="middle">权力：<tspan fill="#B48EF0">委员会</tspan> &gt; <tspan fill="#58C4DD">常规升级</tspan> → 签名人要更独立</text></g>
+//--JS--
+      PIN();
+      HIDE("@core", "@a-1", "@a-2", "@a-3", "@a-4", "@h-1", "@h-2", "@h-3", "@h-4", "@t-1", "@t-2", "@t-3", "@t-4", "@ax", "@axh", "@ticks", "@x-1", "@x-2", "@x-3", "@x-4", "@axl", "@d-1-3", "@d-2-3", "@d-3-3", "@d-4-3");
+      // L0 横轴：从提出到生效要多久
+      UP("@core", at(0, 0.05), 12, 0.45);
+      DRAW("@ax", at(0, 0.45), 0.8); IN("@axh", at(0, 0.6), 0.2);
+      IN("@ticks", at(0, 0.62), 0.3);
+      IN("@axl", at(0, 0.7), 0.4);
+      // L1 第一层：守护者
+      IN("@x-1", at(1, 0.02), 0.3);
+      UP("@t-1", at(1, 0.06), 14, 0.45);
+      DRAW("@a-1", at(1, 0.3), 0.35); IN("@h-1", at(1, 0.36), 0.2);
+      PULSE("@d-1-1", at(1, 0.45), 1.06, 1);
+      PULSE("@x-1", at(1, 0.6), 1.12, 1);
+      PULSE("@d-1-2", at(1, 0.8), 1.06, 1);
+      BREATHE("@t-1", at(1, 0.5), at(1, 1) + 1.5, 1.03);
+      // L2 自动到期；延期要委员会
+      UP("@d-1-3", at(2, 0.05), 10, 0.35);
+      PULSE("@d-1-3", at(2, 0.25), 1.08, 1);
+      DRAW("@ext", at(2, 0.5), 0.5); IN("@extt", at(2, 0.55), 0.3);
+      // L3 第二层：安全委员会
+      IN("@x-2", at(3, 0.02), 0.3);
+      UP("@t-2", at(3, 0.05), 14, 0.45);
+      DRAW("@a-2", at(3, 0.25), 0.35); IN("@h-2", at(3, 0.31), 0.2);
+      PULSE("@x-2", at(3, 0.4), 1.12, 1);
+      POP("@p75", at(3, 0.7), 0.4);
+      PULSE("@d-2-2", at(3, 0.78), 1.06, 1);
+      // L4 只用于已确认的漏洞，每次公开记录
+      OUT(["@ext", "@extt"], at(4, 0), 0.3);
+      UP("@d-2-3", at(4, 0.2), 10, 0.35);
+      PULSE("@d-2-3", at(4, 0.5), 1.06, 1);
+      // L5 第三层：常规升级
+      OUT("@p75", at(5, 0), 0.3);
+      IN("@x-3", at(5, 0.02), 0.3);
+      UP("@t-3", at(5, 0.05), 14, 0.45);
+      DRAW("@a-3", at(5, 0.22), 0.35); IN("@h-3", at(5, 0.28), 0.2);
+      PULSE("@d-3-2", at(5, 0.4), 1.06, 1);
+      PULSE("@x-3", at(5, 0.55), 1.12, 1);
+      UP("@d-3-3", at(5, 0.65), 10, 0.35);
+      IN("@ew", at(5, 0.75), 0.35);
+      // L6 第四层：结构变更
+      OUT("@ew", at(6, 0), 0.3);
+      IN("@x-4", at(6, 0.02), 0.3);
+      UP("@t-4", at(6, 0.05), 14, 0.45);
+      DRAW("@a-4", at(6, 0.22), 0.35); IN("@h-4", at(6, 0.28), 0.2);
+      PULSE("@d-4-1", at(6, 0.35), 1.06, 1);
+      PULSE("@x-4", at(6, 0.55), 1.12, 1);
+      UP("@d-4-3", at(6, 0.7), 10, 0.35);
+      // L7 委员会的权力比常规升级大
+      DIM(["@t-1", "@t-4"], at(7, 0.05), 0.3);
+      FLASH("@k-2", at(7, 0.1), "#ffffff", 2);
+      DRAW("@by", at(7, 0.2), 0.6); IN("@byh", at(7, 0.42), 0.2);
+      IN("@byt", at(7, 0.3), 0.35);
+      OUT("@byt", at(7, 0.55), 0.3);
+      UP("@pw", at(7, 0.58), 10, 0.4);
+      DIM("@axl", at(7, 0.58), 0);
+      PULSE("@t-2", at(7, 0.8), 1.03, 1);
+      END();

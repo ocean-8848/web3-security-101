@@ -1,0 +1,23 @@
+        <!-- 封面：系列名 + 章名 + 本集要回答的问题 + 研发机底图的缩影 -->
+        <g id="{P}tx">
+          <text class="{P}t h" x="140" y="330" font-size="30" fill="#8a8f99" letter-spacing="2">Web3 架构与运营安全 · 通用底座</text>
+          <text class="{P}t h" x="140" y="448" font-size="80" fill="#e8e6df" font-weight="800">研发环境与 AI 编程安全</text>
+          <rect class="{P}t h" x="140" y="490" width="120" height="6" rx="3" fill="#F0B90B" />
+          <text class="{P}t h" x="140" y="590" font-size="40" fill="#e8e6df">打开一个陌生仓库，</text>
+          <text class="{P}t h" x="140" y="650" font-size="40" fill="#e8e6df">会交出<tspan fill="#FF9F43" font-weight="800">多少把</tspan>钥匙？</text>
+          <g class="{P}t h" font-size="28">
+            <rect x="140" y="730" width="140" height="52" rx="26" fill="none" stroke="#83C167" stroke-width="2" /><text x="210" y="766" fill="#83C167" text-anchor="middle">隔离舱</text>
+            <rect x="300" y="730" width="196" height="52" rx="26" fill="none" stroke="#58C4DD" stroke-width="2" /><text x="398" y="766" fill="#58C4DD" text-anchor="middle">工作区信任</text>
+            <rect x="516" y="730" width="156" height="52" rx="26" fill="none" stroke="#FF9F43" stroke-width="2" /><text x="594" y="766" fill="#FF9F43" text-anchor="middle">AI 网关</text>
+          </g>
+        </g>
+        <circle id="{P}halo" class="h" cx="1145" cy="515" r="40" fill="#FC6255" fill-opacity=".18" stroke="#FC6255" stroke-width="2" />
+        <circle id="{P}dot" class="h" cx="1145" cy="515" r="9" fill="#FC6255" />
+//--JS--
+      WALLS(1); KEYS(1);
+      tl.set(S("@map"), { scale: 0.45, x: 1060, y: 360, svgOrigin: "0 0" }, 0);
+      tl.fromTo(S("@map"), { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 0.05);
+      Q("%t").forEach((t, i) => UP(t, 0.05 + i * 0.06, 14, 0.45));
+      POP("@dot", 0.35, 0.3);
+      IN("@halo", 0.4, 0.3);
+      END();

@@ -1,0 +1,162 @@
+        <text id="{P}title" class="h" x="110" y="160" font-size="34" fill="#8a8f99" letter-spacing="2">第三个入口 · 构建环境　｜　2025 年 8 月 · Nx</text>
+        <text id="{P}nx1" class="h" x="110" y="222" font-size="30" fill="#e8e6df">几个 npm 包被发布了<tspan fill="#FC6255">恶意版本</tspan></text>
+        <g id="{P}hrs" class="h">
+          <rect x="1180" y="190" width="560" height="76" rx="14" fill="#1d1214" stroke="#FC6255" stroke-width="3" />
+          <text x="1460" y="240" font-size="32" fill="#e8e6df" text-anchor="middle">恶意版本在线约 <tspan id="{P}h" fill="#FC6255" font-weight="800">0</tspan> 小时</text>
+        </g>
+
+        <!-- PR 标题被当作命令 -->
+        <g id="{P}inj">
+          <g id="{P}pr" class="h">
+            <rect x="140" y="320" width="520" height="170" rx="18" fill="#1a1610" stroke="#FF9F43" stroke-width="3" />
+            <text x="170" y="370" font-size="30" fill="#FF9F43" font-weight="700">外部 PR</text>
+            <text x="170" y="440" font-size="30" fill="#e8e6df">标题：<tspan fill="#FC6255" class="mono">一段命令</tspan></text>
+          </g>
+          <path id="{P}f1" class="dr" pathLength="1" d="M664 405 L756 405" stroke="#FC6255" stroke-width="4" fill="none" />
+          <g id="{P}wf" class="h">
+            <rect x="760" y="300" width="660" height="210" rx="18" fill="#111a22" stroke="#58C4DD" stroke-width="3" />
+            <text x="790" y="350" font-size="30" fill="#58C4DD" font-weight="700">高权限触发器的工作流</text>
+            <text class="mono" x="790" y="430" font-size="28" fill="#e8e6df">run: echo "<tspan fill="#FC6255">${{ PR 标题 }}</tspan>"</text>
+          </g>
+          <path id="{P}f2" class="dr" pathLength="1" d="M1424 405 L1506 405" stroke="#FC6255" stroke-width="4" fill="none" />
+          <g id="{P}sh" class="h">
+            <rect x="1510" y="330" width="260" height="150" rx="18" fill="#1d1214" stroke="#FC6255" stroke-width="3" />
+            <text class="mono" x="1640" y="390" font-size="30" fill="#e8e6df" text-anchor="middle">shell</text>
+            <text x="1640" y="445" font-size="30" fill="#FC6255" text-anchor="middle" font-weight="800">当命令执行</text>
+          </g>
+          <!-- 令牌 -->
+          <g id="{P}tk1" class="h">
+            <rect x="760" y="570" width="320" height="80" rx="14" fill="#1a1610" stroke="#FF9F43" stroke-width="3" />
+            <text x="920" y="620" font-size="28" fill="#FF9F43" text-anchor="middle">仓库令牌：可读可写</text>
+          </g>
+          <g id="{P}tk2" class="h">
+            <rect x="1100" y="570" width="320" height="80" rx="14" fill="#1a1708" stroke="#F0B90B" stroke-width="3" />
+            <text class="mono" x="1260" y="620" font-size="28" fill="#F0B90B" text-anchor="middle">NPM_TOKEN</text>
+          </g>
+          <path id="{P}f3" class="dr" pathLength="1" d="M1640 484 C 1640 560, 1480 610, 1426 610" stroke="#FC6255" stroke-width="4" fill="none" />
+          <path id="{P}f4" class="dr" pathLength="1" d="M1260 654 C 1260 740, 1400 780, 1506 780" stroke="#FC6255" stroke-width="4" fill="none" />
+          <g id="{P}reg" class="h">
+            <rect x="1510" y="720" width="260" height="120" rx="18" fill="#14161c" stroke="#8a8f99" stroke-width="3" />
+            <text x="1640" y="770" font-size="28" fill="#8a8f99" text-anchor="middle">npm 注册表</text>
+            <rect id="{P}rpk" x="1622" y="790" width="36" height="36" rx="5" fill="#FC6255" opacity="0" />
+          </g>
+          <text id="{P}k1" class="h" x="960" y="1022" font-size="32" fill="#FC6255" text-anchor="middle">外部人写的标题，变成了命令</text>
+          <text id="{P}k2" class="h" x="960" y="1022" font-size="32" fill="#FC6255" text-anchor="middle">拿到发布令牌 → 直接发包</text>
+        </g>
+
+        <!-- 修补：不可信输入先进环境变量 -->
+        <g id="{P}fix">
+          <g font-size="30" text-anchor="middle">
+            <g class="{P}ui h"><rect x="420" y="290" width="300" height="70" rx="35" fill="#1a1610" stroke="#FF9F43" stroke-width="3" /><text x="570" y="336" fill="#FF9F43">PR 标题</text></g>
+            <g class="{P}ui h"><rect x="810" y="290" width="300" height="70" rx="35" fill="#1a1610" stroke="#FF9F43" stroke-width="3" /><text x="960" y="336" fill="#FF9F43">分支名</text></g>
+            <g class="{P}ui h"><rect x="1200" y="290" width="300" height="70" rx="35" fill="#1a1610" stroke="#FF9F43" stroke-width="3" /><text x="1350" y="336" fill="#FF9F43">评论</text></g>
+          </g>
+          <text id="{P}uit" class="h" x="960" y="420" font-size="32" fill="#e8e6df" text-anchor="middle">都是<tspan fill="#FC6255" font-weight="800">攻击者能写</tspan>的输入</text>
+          <g id="{P}bad" class="h">
+            <text class="mono" x="400" y="530" font-size="28" fill="#FC6255">run: echo "${{ …pull_request.title }}"</text>
+            <line id="{P}bx" x1="390" y1="520" x2="1050" y2="520" stroke="#FC6255" stroke-width="4" opacity="0" />
+          </g>
+          <g id="{P}good" class="h">
+            <rect x="380" y="580" width="1160" height="150" rx="16" fill="#111a11" stroke="#83C167" stroke-width="3" />
+            <text class="mono" x="410" y="638" font-size="28" fill="#83C167">env:  TITLE: ${{ …pull_request.title }}</text>
+            <text class="mono" x="410" y="696" font-size="28" fill="#83C167">run:  echo "$TITLE"</text>
+            <text x="1510" y="696" font-size="28" fill="#8a8f99" text-anchor="end">先放进环境变量</text>
+          </g>
+        </g>
+
+        <!-- 构建与发布拆开 -->
+        <g id="{P}perm" class="h">
+          <rect x="420" y="180" width="560" height="80" rx="14" fill="#111a11" stroke="#83C167" stroke-width="3" />
+          <text class="mono" x="700" y="232" font-size="30" fill="#83C167" text-anchor="middle">permissions: {}　默认零权限</text>
+        </g>
+        <g id="{P}keyw"><g id="{P}key" class="h">
+          <circle cx="760" cy="520" r="13" fill="none" stroke="#F0B90B" stroke-width="4" /><path d="M773 520 h26 m-9 0 v10" stroke="#F0B90B" stroke-width="4" fill="none" />
+        </g></g>
+        <g id="{P}ro" class="h">
+          <rect x="520" y="720" width="360" height="90" rx="14" fill="#111a11" stroke="#83C167" stroke-width="3" />
+          <text x="700" y="762" font-size="28" fill="#83C167" text-anchor="middle" font-weight="700">构建 job：只读</text>
+          <text x="700" y="796" font-size="26" fill="#8a8f99" text-anchor="middle">发布凭证 = 0</text>
+        </g>
+        <text id="{P}k3" class="h" x="960" y="1022" font-size="32" fill="#83C167" text-anchor="middle">构建和发布拆成两个 job</text>
+
+        <!-- 投毒的构建撞上审批 -->
+        <circle id="{P}bd" class="h" cx="700" cy="490" r="14" fill="#FC6255" />
+        <g id="{P}bpw"><g id="{P}bp" class="h"><rect x="682" y="612" width="36" height="36" rx="5" fill="#FC6255" /></g></g>
+        <g id="{P}appr" class="h">
+          <rect x="1010" y="170" width="640" height="100" rx="16" fill="#16131f" stroke="#B48EF0" stroke-width="3" />
+          <circle cx="1060" cy="206" r="12" fill="none" stroke="#B48EF0" stroke-width="3" /><path d="M1042 238 q18 -22 36 0" fill="none" stroke="#B48EF0" stroke-width="3" />
+          <circle cx="1140" cy="206" r="12" fill="none" stroke="#B48EF0" stroke-width="3" /><path d="M1122 238 q18 -22 36 0" fill="none" stroke="#B48EF0" stroke-width="3" />
+          <text x="1100" y="216" font-size="28" fill="#F0B90B" text-anchor="middle">≠</text>
+          <text x="1190" y="214" font-size="28" fill="#B48EF0">发布环境要审批</text>
+          <text x="1190" y="252" font-size="26" fill="#8a8f99">审批人 ≠ 提交者</text>
+        </g>
+        <text id="{P}bx2" class="h" x="1090" y="600" font-size="36" fill="#FC6255" font-weight="800">✕</text>
+        <text id="{P}k4" class="h" x="960" y="1022" font-size="32" fill="#83C167" text-anchor="middle">构建被投毒，也拿不到能发布的东西</text>
+//--JS--
+      CNT0(5);
+      GATES("act", "dep");
+      tl.set(S("@cnt"), { opacity: 1 }, 0);
+
+      // L0 Nx：恶意版本在线约 4 小时
+      IN("@title", at(0, 0.0), 0.5);
+      STROKE("@r-build", at(0, 0.1), "#FC6255", 0.3);
+      PULSE("@s-build", at(0, 0.12), 1.05, 2);
+      IN("@nx1", at(0, 0.3), 0.4);
+      UP("@hrs", at(0, 0.5), 14, 0.45);
+      NUM("@h", 4, at(0, 0.55), 1.2);
+      STROKE("@r-build", at(0, 0.9), "#58C4DD", 0.3);
+
+      // L1 高权限触发器把 PR 标题放进 shell
+      MAPDIM(at(1, 0), 0.08);
+      OUT(["@hrs", "@nx1"], at(1, 0), 0.3);
+      UP("@pr", at(1, 0.04), 14, 0.45);
+      DRAW("@f1", at(1, 0.2), 0.4);
+      UP("@wf", at(1, 0.24), 14, 0.45);
+      PULSE("@wf", at(1, 0.5), 1.03, 1);
+      DRAW("@f2", at(1, 0.6), 0.4);
+      POP("@sh", at(1, 0.66), 0.4);
+      CAP("@k1", at(1, 0.75));
+
+      // L2 令牌在环境里：拿到 NPM_TOKEN，直接发包
+      UP("@tk1", at(2, 0.05), 10, 0.4);
+      UP("@tk2", at(2, 0.2), 10, 0.4);
+      DRAW("@f3", at(2, 0.4), 0.5);
+      FLASH("@tk2 rect", at(2, 0.55), "#FC6255", 2);
+      DRAW("@f4", at(2, 0.62), 0.5);
+      UP("@reg", at(2, 0.66), 10, 0.4);
+      POP("@rpk", at(2, 0.8), 0.35);
+      CAP("@k2", at(2, 0.7));
+
+      // L3 不可信输入：先放进环境变量，不拼进脚本
+      OUT("@inj", at(3, 0), 0.35);
+      CAPOFF(at(3, 0));
+      OUT(["@k1", "@k2"], at(3, 0), 0.2);
+      Q("%ui").forEach((u, i) => POP(u, at(3, 0.04 + i * 0.07), 0.35));
+      IN("@uit", at(3, 0.3), 0.4);
+      IN("@bad", at(3, 0.5), 0.3);
+      tl.to(S("@bx"), { opacity: 1, duration: 0.3 }, at(3, 0.62));
+      UP("@good", at(3, 0.66), 14, 0.45);
+
+      // L4 更根本：构建和发布拆开；默认零权限，构建只读、无发布凭证
+      OUT("@fix", at(4, 0), 0.35);
+      MAPON(at(4, 0.02));
+      UP("@perm", at(4, 0.1), 14, 0.45);
+      POP("@key", at(4, 0.25), 0.35);
+      tl.to(S("@key"), { x: 490, y: -10, duration: 1.0, ease: "power2.inOut" }, at(4, 0.4));
+      UP("@ro", at(4, 0.6), 14, 0.45);
+      PULSE("@ro", at(4, 0.8), 1.04, 1);
+      CAP("@k3", at(4, 0.5));
+
+      // L5 构建被投毒：毒包撞上发布审批；计数 5 → 4
+      OUT(["@perm", "@key"], at(5, 0), 0.3);
+      POP("@bd", at(5, 0.03), 0.35);
+      IN("@bp", at(5, 0.1), 0.3);
+      BELT(at(5, 0.12), 1.4);
+      tl.to(S("@bp"), { x: 400, duration: 1.3, ease: "power1.inOut" }, at(5, 0.12));
+      GATE("ci", at(5, 0.3));
+      UP("@appr", at(5, 0.32), 14, 0.45);
+      FLASH("@g-ci", at(5, 0.12) + 1.3, "#FC6255", 2);
+      POP("@bx2", at(5, 0.12) + 1.3, 0.3);
+      CNT(4, at(5, 0.12) + 1.35);
+      CAP("@k4", at(5, 0.6));
+      END();

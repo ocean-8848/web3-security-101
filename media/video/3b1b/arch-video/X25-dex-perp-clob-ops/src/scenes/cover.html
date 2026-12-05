@@ -1,0 +1,20 @@
+        <!-- 封面：章名 + 核心问题 + 两层清算所缩影（底图缩小到右侧，五道闸门已装好） -->
+        <g id="{P}tx">
+          <text class="{P}t h" x="120" y="330" font-size="30" fill="#8a8f99" letter-spacing="2">Web3 架构与运营安全 · 交易所（CEX 与 DEX）</text>
+          <text class="{P}t h" x="120" y="450" font-size="80" fill="#e8e6df" font-weight="800">DEX 永续与订单簿</text>
+          <rect class="{P}t h" x="120" y="490" width="120" height="6" rx="3" fill="#F0B90B" />
+          <text class="{P}t h" x="120" y="590" font-size="40" fill="#e8e6df">合约和撮合都没有漏洞，</text>
+          <text class="{P}t h" x="120" y="650" font-size="40" fill="#e8e6df">金库为什么还会<tspan fill="#FF9F43" font-weight="800">被掏空</tspan>？</text>
+          <g class="{P}t h" font-size="28">
+            <rect x="120" y="730" width="168" height="52" rx="26" fill="none" stroke="#FF9F43" stroke-width="2" /><text x="204" y="766" fill="#FF9F43" text-anchor="middle">推价成本</text>
+            <rect x="308" y="730" width="168" height="52" rx="26" fill="none" stroke="#F0B90B" stroke-width="2" /><text x="392" y="766" fill="#F0B90B" text-anchor="middle">金库隔离</text>
+            <rect x="496" y="730" width="168" height="52" rx="26" fill="none" stroke="#83C167" stroke-width="2" /><text x="580" y="766" fill="#83C167" text-anchor="middle">事前规则</text>
+          </g>
+        </g>
+//--JS--
+      tl.set(S("@map"), { scale: 0.47, x: 973, y: 299, svgOrigin: "0 0" }, 0);
+      GATES("price", "oi", "vault", "bridge", "rule");
+      tl.fromTo(S("@map"), { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 0.05);
+      Q("%t").forEach((t, i) => UP(t, 0.05 + i * 0.06, 14, 0.45));
+      PULSE("@p-lp", 0.2, 1.05, 1);
+      END();

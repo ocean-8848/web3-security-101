@@ -1,0 +1,110 @@
+        <!-- L0–L2 跳档 -->
+        <g id="{P}skip">
+          <text id="{P}t0" class="h" x="960" y="240" font-size="36" fill="#e8e6df" text-anchor="middle">成交有效 <tspan fill="#FC6255">≠</tspan> 撮合公平<tspan fill="#8a8f99" font-size="28">（示例，忽略手续费）</tspan></text>
+          <text id="{P}askl" class="h" x="560" y="310" font-size="28" fill="#8a8f99">卖盘</text>
+          <g id="{P}a49" class="h"><rect id="{P}a49r" x="560" y="330" width="380" height="76" rx="12" fill="#14161c" stroke="#58C4DD" stroke-width="3" /><text x="590" y="380" font-size="30" fill="#e8e6df"><tspan class="mono" font-weight="700">49</tspan> · 其他卖方</text></g>
+          <g id="{P}a50" class="h"><rect x="560" y="426" width="380" height="76" rx="12" fill="#1a1610" stroke="#FF9F43" stroke-width="3" /><text x="590" y="476" font-size="30" fill="#FF9F43"><tspan class="mono" font-weight="700">50</tspan> · 关联方</text></g>
+          <g id="{P}bid" class="h"><rect x="1240" y="370" width="420" height="96" rx="12" fill="#14161c" stroke="#B48EF0" stroke-width="3" /><text x="1450" y="430" font-size="30" fill="#B48EF0" text-anchor="middle">甲：买 1 枚 @ 50</text></g>
+          <path id="{P}should" class="dr" pathLength="1" d="M1236 400 C 1120 370, 1040 366, 944 368" stroke="#83C167" stroke-width="4" fill="none" stroke-dasharray="1" />
+          <text id="{P}shl" class="h" x="1090" y="340" font-size="28" fill="#83C167" text-anchor="middle">应当：价格优先</text>
+          <path id="{P}did" class="dr" pathLength="1" d="M1236 440 C 1120 460, 1040 466, 944 464" stroke="#FC6255" stroke-width="5" fill="none" />
+          <text id="{P}didl" class="h" x="1090" y="520" font-size="28" fill="#FC6255" text-anchor="middle">实际：跳过 49</text>
+          <text id="{P}chk" class="h" x="960" y="600" font-size="30" fill="#83C167" text-anchor="middle">没超限价 ✓ · 没超数量 ✓ · 结算校验 ✓</text>
+          <text id="{P}paid" class="h" x="960" y="650" font-size="34" fill="#FC6255" text-anchor="middle" font-weight="700">甲多付了 1 USDT</text>
+          <!-- L2 受理日志 + 重放 -->
+          <text id="{P}jl" class="h" x="200" y="740" font-size="28" fill="#58C4DD">撮合前受理日志</text>
+          <g id="{P}jr" font-size="28" text-anchor="middle">
+            <g class="{P}je h"><rect x="460" y="700" width="260" height="64" rx="10" fill="#111a22" stroke="#58C4DD" stroke-width="3" /><text x="590" y="742" fill="#e8e6df">#1 卖 49</text></g>
+            <g class="{P}je h"><rect x="740" y="700" width="300" height="64" rx="10" fill="#111a22" stroke="#58C4DD" stroke-width="3" /><text x="890" y="742" fill="#e8e6df">#2 卖 50 关联方</text></g>
+            <g class="{P}je h"><rect x="1060" y="700" width="260" height="64" rx="10" fill="#111a22" stroke="#58C4DD" stroke-width="3" /><text x="1190" y="742" fill="#e8e6df">#3 买 50</text></g>
+          </g>
+          <text id="{P}jv" class="h" x="1340" y="742" font-size="26" fill="#8a8f99">带序号 · 规则版本</text>
+          <g id="{P}rp" class="h"><rect x="460" y="800" width="860" height="80" rx="12" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="890" y="852" font-size="30" fill="#e8e6df" text-anchor="middle">复核重放：应为 #3↔#1，实际 #3↔#2</text></g>
+          <text id="{P}hit" class="h" x="1340" y="852" font-size="34" fill="#FC6255" font-weight="800">检出跳档</text>
+        </g>
+
+        <!-- L3 权限分开；无私有通道 -->
+        <g id="{P}perm">
+          <g id="{P}p1" class="h"><circle cx="560" cy="380" r="36" fill="none" stroke="#B48EF0" stroke-width="5" /><path d="M500 470 q60 -66 120 0" fill="none" stroke="#B48EF0" stroke-width="5" /><text x="560" y="530" font-size="30" fill="#B48EF0" text-anchor="middle">归档 / 删除日志</text></g>
+          <g id="{P}p2" class="h"><circle cx="1360" cy="380" r="36" fill="none" stroke="#B48EF0" stroke-width="5" /><path d="M1300 470 q60 -66 120 0" fill="none" stroke="#B48EF0" stroke-width="5" /><text x="1360" y="530" font-size="30" fill="#B48EF0" text-anchor="middle">替换撮合代码</text></g>
+          <rect id="{P}wall" class="h" x="954" y="300" width="12" height="240" rx="4" fill="#83C167" />
+          <text id="{P}sep" class="h" x="960" y="280" font-size="30" fill="#83C167" text-anchor="middle">必须分开</text>
+          <g id="{P}sup" class="h"><text x="960" y="640" font-size="30" fill="#e8e6df" text-anchor="middle">一个超级管理员两样都能改 → 改了撮合，还能改日志</text><path d="M560 628 H1360" stroke="#FC6255" stroke-width="4" /></g>
+          <text id="{P}mm" class="h" x="960" y="740" font-size="30" fill="#e8e6df" text-anchor="middle">内部做市 / 自营：<tspan fill="#FC6255">提前读客户订单的私有通道 ✕</tspan></text>
+        </g>
+
+        <!-- L4 自成交实时拦截 -->
+        <g id="{P}stp">
+          <text id="{P}st" class="h" x="960" y="250" font-size="34" fill="#e8e6df" text-anchor="middle">自成交实时拦：按<tspan fill="#B48EF0">确认过的控制组</tspan></text>
+          <g id="{P}o1" class="h"><rect x="300" y="340" width="360" height="100" rx="14" fill="#14161c" stroke="#B48EF0" stroke-width="4" /><text x="480" y="402" font-size="30" fill="#e8e6df" text-anchor="middle">买单 · 控制组 K</text></g>
+          <g id="{P}o2" class="h"><rect x="1260" y="340" width="360" height="100" rx="14" fill="#14161c" stroke="#B48EF0" stroke-width="4" /><text x="1440" y="402" font-size="30" fill="#e8e6df" text-anchor="middle">卖单 · 控制组 K</text></g>
+          <path id="{P}oo" class="dr" pathLength="1" d="M664 390 H1256" stroke="#FC6255" stroke-width="4" fill="none" stroke-dasharray="1" />
+          <text id="{P}ox" class="h" x="960" y="372" font-size="30" fill="#FC6255" text-anchor="middle" font-weight="700">同组对手：拒绝 ✕</text>
+          <g id="{P}self" class="h"><text x="960" y="530" font-size="30" fill="#8a8f99" text-anchor="middle">网关或客户端自报的“非关联”</text><path d="M760 518 H1160" stroke="#FC6255" stroke-width="4" /></g>
+          <text id="{P}ip" class="h" x="960" y="640" font-size="30" fill="#e8e6df" text-anchor="middle">反过来：只是共享一个 IP 地址 <tspan fill="#FF9F43">≠</tspan> 受同一人控制</text>
+          <text id="{P}ip2" class="h" x="960" y="700" font-size="26" fill="#8a8f99" text-anchor="middle">认定要结合开户主体、实控人与资金链路</text>
+        </g>
+
+        <!-- L5 数据缺口 -->
+        <g id="{P}gap">
+          <text id="{P}gt" class="h" x="960" y="300" font-size="32" fill="#e8e6df" text-anchor="middle">市场监测的数据</text>
+          <rect id="{P}g1" class="h" x="300" y="380" width="520" height="56" rx="8" fill="#83C167" fill-opacity=".45" />
+          <rect id="{P}g2" class="h" x="820" y="380" width="280" height="56" fill="#8a8f99" fill-opacity=".18" stroke="#8a8f99" stroke-width="2" stroke-dasharray="6 6" />
+          <rect id="{P}g3" class="h" x="1100" y="380" width="520" height="56" rx="8" fill="#83C167" fill-opacity=".45" />
+          <text id="{P}gl" class="h" x="960" y="490" font-size="30" fill="#FF9F43" text-anchor="middle" font-weight="700">“不能判断的时段” → 回补</text>
+          <text id="{P}gn" class="h" x="960" y="620" font-size="34" fill="#e8e6df" text-anchor="middle">没观察到异常 <tspan fill="#FC6255">≠</tspan> 没发生操纵</text>
+        </g>
+//--JS--
+      PIN(); GATES("sig", "band", "liq", "led", "funds"); DIAL0("px", "g"); DIAL0("bal", "g");
+      // L0 订单簿
+      PULSE("@p-match", at(0, 0.02), 1.05, 1);
+      MAPDIM(at(0, 0.1));
+      BLUR("@t0", at(0, 0.12), 0.4);
+      IN("@askl", at(0, 0.5), 0.3);
+      UP("@bid", at(0, 0.45), 12, 0.4);
+      UP("@a49", at(0, 0.7), 12, 0.4);
+      UP("@a50", at(0, 0.86), 12, 0.4);
+      // L1 应当 vs 实际
+      DRAW("@should", at(1, 0.04), 0.5); IN("@shl", at(1, 0.08), 0.3);
+      PULSE("@a49r", at(1, 0.14), 1.04, 1);
+      DRAW("@did", at(1, 0.28), 0.5); IN("@didl", at(1, 0.32), 0.3);
+      DIM("@should", at(1, 0.4), 0.3);
+      IN("@chk", at(1, 0.55), 0.4);
+      UP("@paid", at(1, 0.82), 12, 0.4);
+      // L2 受理日志与重放
+      DIM(["@chk"], at(2, 0), 0.3);
+      IN("@jl", at(2, 0.1), 0.3);
+      Q("%je").forEach((e, i) => UP(e, at(2, 0.18 + i * 0.06), 10, 0.35));
+      IN("@jv", at(2, 0.36), 0.3);
+      OUT("@jv", at(2, 0.6), 0.2);
+      UP("@rp", at(2, 0.62), 12, 0.4);
+      POP("@hit", at(2, 0.8), 0.4);
+      // L3 权限分开
+      tl.to(S("@skip"), { opacity: 0, duration: 0.4 }, at(3, 0));
+      UP("@p1", at(3, 0.04), 12, 0.4); UP("@p2", at(3, 0.12), 12, 0.4);
+      IN("@wall", at(3, 0.18), 0.4, { scaleY: 0, svgOrigin: "960 540" }, { scaleY: 1 }); IN("@sep", at(3, 0.22), 0.3);
+      UP("@sup", at(3, 0.38), 12, 0.4);
+      UP("@mm", at(3, 0.7), 12, 0.4);
+      BREATHE("@mm", at(3, 0.75), at(3, 1), 1.03);
+      // L4 STP
+      tl.to(S("@perm"), { opacity: 0, duration: 0.4 }, at(4, 0));
+      BLUR("@st", at(4, 0.03), 0.4);
+      UP("@o1", at(4, 0.12), 12, 0.35); UP("@o2", at(4, 0.16), 12, 0.35);
+      DRAW("@oo", at(4, 0.22), 0.4);
+      POP("@ox", at(4, 0.3), 0.35);
+      IN("@self", at(4, 0.42), 0.4);
+      UP("@ip", at(4, 0.66), 12, 0.4);
+      IN("@ip2", at(4, 0.82), 0.3);
+      // L5 数据缺口
+      tl.to(S("@stp"), { opacity: 0, duration: 0.4 }, at(5, 0));
+      IN("@gt", at(5, 0.03), 0.3);
+      IN("@g1", at(5, 0.06), 0.4, { scaleX: 0, svgOrigin: "300 408" }, { scaleX: 1 });
+      IN("@g2", at(5, 0.14), 0.3);
+      IN("@g3", at(5, 0.2), 0.4, { scaleX: 0, svgOrigin: "1100 408" }, { scaleX: 1 });
+      UP("@gl", at(5, 0.28), 12, 0.4);
+      tl.to(S("@g2"), { fill: "#83C167", fillOpacity: 0.45, duration: 0.6 }, at(5, 0.5));
+      UP("@gn", at(5, 0.6), 12, 0.4);
+      tl.to(S("@gap"), { opacity: 0, duration: 0.4 }, at(5, 0.86));
+      MAPON(at(5, 0.86));
+      GATE("fair", at(5, 0.92));
+      END();

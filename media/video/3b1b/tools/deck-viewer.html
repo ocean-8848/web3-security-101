@@ -182,7 +182,7 @@ button { font: inherit; color: inherit; }
       });
     } else {
       $('sec').textContent = D.sections[s.scene] || ''; $('stitle').textContent = s.title;
-      list($('points'), s.points); list($('lines'), s.notes);
+      list($('points'), s.points); list($('lines'), s.notes); $('notes').hidden = !s.notes.length;
       var src = $('src'); src.innerHTML = ''; src.hidden = !(s.sources && s.sources.length);
       (s.sources || []).forEach(function (x, i) { if (!i) src.appendChild(document.createTextNode('来源：')); var a = document.createElement('a'); a.href = x.u; a.target = '_blank'; a.rel = 'noopener'; a.textContent = x.t; src.appendChild(a); });
       var im = $('shot'); im.classList.add('fade');

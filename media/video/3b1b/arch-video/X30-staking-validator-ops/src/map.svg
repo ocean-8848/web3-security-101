@@ -1,0 +1,78 @@
+<!-- 常驻底图：验证者运营的四个区。左冷区（提款地址、仪式材料），中签名区（签名密钥、远程签名器、防罚没数据库），
+     右运行区（客户端 A、信标与执行节点、冷备 B），最右以太坊网络与独立观察者，下方运营区（配置库 · CI、监控），运营区到签名区是一道橙墙。
+     红色覆盖 r-*；绿色部件 g-*（默认隐藏，各场景装上）；右上角“同一密钥的签名者”与钉住的问题在底图之外。{P} 由 build.py 替换。 -->
+<g id="{P}map">
+  <g id="{P}zones" fill="none" stroke-width="3" stroke-dasharray="12 9">
+    <rect id="{P}z-cold" x="70" y="230" width="330" height="400" rx="22" stroke="#F0B90B" stroke-opacity=".55" fill="#F0B90B" fill-opacity=".025" />
+    <rect id="{P}z-sign" x="470" y="230" width="590" height="400" rx="22" stroke="#B48EF0" stroke-opacity=".6" fill="#B48EF0" fill-opacity=".03" />
+    <rect id="{P}z-run" x="1130" y="230" width="400" height="400" rx="22" stroke="#58C4DD" stroke-opacity=".5" fill="#58C4DD" fill-opacity=".025" />
+    <rect id="{P}zone-ops" x="470" y="710" width="1060" height="180" rx="22" stroke="#8a8f99" stroke-opacity=".55" />
+  </g>
+  <g font-size="26">
+    <text id="{P}zl-cold" x="94" y="268" fill="#F0B90B" fill-opacity=".9">冷区 · 离线</text>
+    <text id="{P}zl-sign" x="494" y="268" fill="#B48EF0" fill-opacity=".95">签名区 · 最高敏感</text>
+    <text id="{P}zl-run" x="1154" y="268" fill="#58C4DD" fill-opacity=".9">运行区</text>
+    <text id="{P}zl-ops" x="494" y="750" fill="#8a8f99">运营区</text>
+  </g>
+  <g id="{P}links" fill="none" stroke-linecap="round">
+    <path id="{P}l-req" pathLength="1" d="M1160 330 C 1100 330, 1090 350, 1034 350" stroke="#e8e6df" stroke-opacity=".75" stroke-width="4" />
+    <path id="{P}l-reqb" pathLength="1" d="M1160 565 C 1090 565, 1090 385, 1034 385" stroke="#FC6255" stroke-width="4" stroke-dasharray="0.04 0.03" opacity="0" />
+    <path id="{P}l-sk" pathLength="1" d="M752 355 H778" stroke="#B48EF0" stroke-width="4" />
+    <path id="{P}l-db" pathLength="1" d="M905 412 V448" stroke="#83C167" stroke-opacity=".8" stroke-width="4" />
+    <path id="{P}l-bn" pathLength="1" d="M1330 372 V398" stroke="#e8e6df" stroke-opacity=".7" stroke-width="4" />
+    <path id="{P}l-net" pathLength="1" d="M1500 440 C 1560 440, 1555 378, 1606 378" stroke="#e8e6df" stroke-opacity=".7" stroke-width="4" />
+    <path id="{P}l-cer" pathLength="1" d="M372 515 C 440 515, 430 380, 498 380" stroke="#F0B90B" stroke-opacity=".7" stroke-width="3" stroke-dasharray="0.04 0.03" />
+    <path id="{P}l-ci" pathLength="1" d="M902 790 C 1010 790, 1240 730, 1240 634" stroke="#8a8f99" stroke-width="3" stroke-dasharray="0.03 0.025" />
+    <path id="{P}l-mon" pathLength="1" d="M1420 758 V634" stroke="#8a8f99" stroke-width="3" stroke-dasharray="0.06 0.05" />
+    <path id="{P}l-wat" pathLength="1" d="M1730 452 V698" stroke="#83C167" stroke-opacity=".8" stroke-width="4" />
+    <g id="{P}heads" fill="#e8e6df" fill-opacity=".8" stroke="none">
+      <path d="M1038 341 L1024 350 L1038 359 z" />
+      <path d="M1321 394 L1330 408 L1339 394 z" />
+      <path d="M1600 369 L1612 378 L1600 387 z" />
+    </g>
+    <path id="{P}headw" d="M1721 692 L1730 706 L1739 692 z" fill="#83C167" stroke="none" />
+  </g>
+  <g id="{P}boxes" font-weight="700" text-anchor="middle">
+    <g id="{P}p-wd"><rect id="{P}b-wd" x="100" y="300" width="270" height="110" rx="14" fill="#1a1708" stroke="#F0B90B" stroke-width="4" /><rect id="{P}r-wd" x="100" y="300" width="270" height="110" rx="14" fill="#FC6255" opacity="0" /><text x="235" y="347" font-size="30" fill="#F0B90B">提款地址</text><text x="235" y="387" font-size="26" fill="#8a8f99" font-weight="400">多签 · 硬件钱包</text></g>
+    <g id="{P}p-cer"><rect id="{P}b-cer" x="100" y="460" width="270" height="110" rx="14" fill="#14161c" stroke="#8a8f99" stroke-width="3" /><rect id="{P}r-cer" x="100" y="460" width="270" height="110" rx="14" fill="#FC6255" opacity="0" /><text x="235" y="507" font-size="30" fill="#e8e6df">仪式材料</text><text x="235" y="547" font-size="26" fill="#8a8f99" font-weight="400">存款数据</text></g>
+    <g id="{P}p-key"><rect id="{P}b-key" x="500" y="300" width="250" height="110" rx="14" fill="#16131f" stroke="#B48EF0" stroke-width="4" /><rect id="{P}r-key" x="500" y="300" width="250" height="110" rx="14" fill="#FC6255" opacity="0" /><text x="625" y="347" font-size="30" fill="#B48EF0">签名密钥</text><text x="625" y="387" font-size="26" fill="#8a8f99" font-weight="400">加密密钥库</text></g>
+    <g id="{P}p-sig"><rect id="{P}b-sig" x="780" y="300" width="250" height="110" rx="14" fill="#111a22" stroke="#58C4DD" stroke-width="4" /><rect id="{P}r-sig" x="780" y="300" width="250" height="110" rx="14" fill="#FC6255" opacity="0" /><text x="905" y="347" font-size="30" fill="#58C4DD">远程签名器</text><text x="905" y="387" font-size="26" fill="#8a8f99" font-weight="400">代为签名</text></g>
+    <g id="{P}p-db"><rect id="{P}b-db" x="500" y="450" width="530" height="150" rx="14" fill="#111a11" stroke="#83C167" stroke-width="4" /><rect id="{P}r-db" x="500" y="450" width="530" height="150" rx="14" fill="#FC6255" opacity="0" /><text x="530" y="497" font-size="30" fill="#83C167" text-anchor="start">防罚没数据库</text>
+      <rect x="530" y="522" width="470" height="26" rx="8" fill="#0f1117" stroke="#6b6f7a" stroke-width="2" />
+      <rect id="{P}hwm" x="532" y="524" width="330" height="22" rx="7" fill="#83C167" fill-opacity=".55" />
+      <line id="{P}hwml" x1="862" y1="514" x2="862" y2="556" stroke="#e8e6df" stroke-width="3" />
+      <text x="530" y="586" font-size="26" fill="#8a8f99" font-weight="400" text-anchor="start">已签位置 · 高水位线</text></g>
+    <g id="{P}p-a"><rect id="{P}b-a" x="1160" y="280" width="340" height="92" rx="14" fill="#111a22" stroke="#58C4DD" stroke-width="4" /><rect id="{P}r-a" x="1160" y="280" width="340" height="92" rx="14" fill="#FC6255" opacity="0" /><text x="1330" y="319" font-size="30" fill="#58C4DD">验证者客户端 A</text><text x="1330" y="356" font-size="26" fill="#F0B90B" font-weight="400">费用接收地址</text></g>
+    <g id="{P}p-bn"><rect id="{P}b-bn" x="1160" y="410" width="340" height="80" rx="14" fill="#111a22" stroke="#58C4DD" stroke-opacity=".7" stroke-width="3" /><rect id="{P}r-bn" x="1160" y="410" width="340" height="80" rx="14" fill="#FC6255" opacity="0" /><text x="1330" y="460" font-size="28" fill="#e8e6df" font-weight="400">信标 + 执行节点</text></g>
+    <g id="{P}p-b"><rect id="{P}b-b" x="1160" y="520" width="340" height="90" rx="14" fill="#14161c" stroke="#8a8f99" stroke-width="3" stroke-dasharray="10 7" /><rect id="{P}r-b" x="1160" y="520" width="340" height="90" rx="14" fill="#FC6255" opacity="0" /><text id="{P}bt" x="1330" y="575" font-size="28" fill="#8a8f99">备用客户端 B · 冷备</text></g>
+    <g id="{P}p-net"><rect id="{P}b-net" x="1610" y="300" width="250" height="150" rx="75" fill="#111a22" stroke="#58C4DD" stroke-width="4" /><rect id="{P}r-net" x="1610" y="300" width="250" height="150" rx="75" fill="#FC6255" opacity="0" /><text x="1735" y="370" font-size="30" fill="#58C4DD">以太坊网络</text><text x="1735" y="408" font-size="26" fill="#8a8f99" font-weight="400">出块 · 投票</text></g>
+    <g id="{P}p-wat"><rect id="{P}b-wat" x="1610" y="710" width="250" height="110" rx="14" fill="#111a11" stroke="#83C167" stroke-width="4" /><rect id="{P}r-wat" x="1610" y="710" width="250" height="110" rx="14" fill="#FC6255" opacity="0" /><text x="1735" y="757" font-size="30" fill="#83C167">独立观察者</text><text x="1735" y="797" font-size="26" fill="#8a8f99" font-weight="400">链上 watcher</text></g>
+    <g id="{P}p-ci"><rect id="{P}b-ci" x="600" y="760" width="300" height="96" rx="14" fill="#14161c" stroke="#8a8f99" stroke-width="3" /><rect id="{P}r-ci" x="600" y="760" width="300" height="96" rx="14" fill="#FC6255" opacity="0" /><text x="750" y="818" font-size="30" fill="#e8e6df">配置库 · CI</text></g>
+    <g id="{P}p-mon"><rect id="{P}b-mon" x="1270" y="760" width="230" height="96" rx="14" fill="#14161c" stroke="#8a8f99" stroke-width="3" /><rect id="{P}r-mon" x="1270" y="760" width="230" height="96" rx="14" fill="#FC6255" opacity="0" /><text x="1385" y="818" font-size="30" fill="#e8e6df">监控</text></g>
+  </g>
+  <!-- 运营区到签名区：没有路径 -->
+  <g id="{P}wall"><rect x="520" y="660" width="490" height="12" rx="6" fill="#FF9F43" /><text x="1030" y="676" font-size="26" fill="#FF9F43">无路径</text></g>
+  <!-- 绿色部件 -->
+  <g id="{P}gates" font-size="26" fill="#83C167" text-anchor="middle">
+    <g id="{P}g-layer" opacity="0"><text x="235" y="610">仅离线接触 ✓</text></g>
+    <g id="{P}g-db" opacity="0"><rect x="880" y="466" width="128" height="42" rx="21" fill="#83C167" /><text x="944" y="496" fill="#0f1117" font-weight="800">开启 ✓</text></g>
+    <g id="{P}g-fence" opacity="0"><rect x="1088" y="418" width="12" height="130" rx="6" fill="#83C167" /><text x="1094" y="406" font-size="26">围栏</text></g>
+    <g id="{P}g-watch" opacity="0"><text x="1735" y="862">三条规则 ✓</text></g>
+  </g>
+</g>
+<g id="{P}hud" opacity="0">
+  <text x="1776" y="100" font-size="34" fill="#e8e6df" text-anchor="end" font-weight="800">同一密钥的签名者</text>
+  <g font-size="54" font-weight="800" text-anchor="middle">
+    <text id="{P}n0" x="1818" y="104" fill="#FF9F43" opacity="0">0</text><text id="{P}n1" x="1818" y="104" fill="#83C167">1</text><text id="{P}n2" x="1818" y="104" fill="#FC6255" opacity="0">2</text>
+  </g>
+  <g font-size="26" text-anchor="middle">
+    <g id="{P}ck-0"><rect id="{P}ckb-0" x="1244" y="128" width="140" height="44" rx="22" fill="#1a1610" stroke="#FF9F43" stroke-width="2" /><text id="{P}ckt-0" x="1314" y="159" fill="#FF9F43">钥匙分层</text></g>
+    <g id="{P}ck-1"><rect id="{P}ckb-1" x="1396" y="128" width="140" height="44" rx="22" fill="#1a1610" stroke="#FF9F43" stroke-width="2" /><text id="{P}ckt-1" x="1466" y="159" fill="#FF9F43">防罚没库</text></g>
+    <g id="{P}ck-2"><rect id="{P}ckb-2" x="1548" y="128" width="140" height="44" rx="22" fill="#1a1610" stroke="#FF9F43" stroke-width="2" /><text id="{P}ckt-2" x="1618" y="159" fill="#FF9F43">先围栏</text></g>
+    <g id="{P}ck-3"><rect id="{P}ckb-3" x="1700" y="128" width="140" height="44" rx="22" fill="#1a1610" stroke="#FF9F43" stroke-width="2" /><text id="{P}ckt-3" x="1770" y="159" fill="#FF9F43">观察者</text></g>
+  </g>
+</g>
+<g id="{P}pin" opacity="0">
+  <rect x="70" y="56" width="930" height="84" rx="14" fill="#0f1117" stroke="#FF9F43" stroke-width="3" stroke-dasharray="10 8" />
+  <text x="535" y="110" font-size="30" fill="#e8e6df" text-anchor="middle">有备用机房、有签名器、有监控，为什么还会<tspan fill="#FF9F43" font-weight="800">被罚没</tspan>？</text>
+</g>

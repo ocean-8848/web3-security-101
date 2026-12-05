@@ -1,0 +1,180 @@
+        <!-- L0 免费期权 -->
+        <g id="{P}fo">
+          <text id="{P}fot" class="h" x="960" y="250" font-size="34" fill="#e8e6df" text-anchor="middle" font-weight="800">确定性报价发出去之后（示意）</text>
+          <line id="{P}fax" class="h" x1="240" y1="700" x2="1500" y2="700" stroke="#6b6f7a" stroke-width="3" />
+          <path id="{P}qline" class="dr" pathLength="1" d="M240 480 H1500" stroke="#F0B90B" stroke-width="4" stroke-dasharray="1" fill="none" />
+          <text id="{P}ql" class="h" x="1520" y="490" font-size="28" fill="#F0B90B">报价</text>
+          <path id="{P}mkt" class="dr" pathLength="1" d="M240 480 C 420 470, 560 500, 700 520 S 1000 590, 1200 620 S 1400 640, 1500 650" stroke="#e8e6df" stroke-width="4" fill="none" />
+          <text id="{P}mkl" class="h" x="1520" y="660" font-size="28" fill="#e8e6df">行情</text>
+          <g id="{P}bad" class="h">
+            <rect x="760" y="300" width="560" height="110" rx="16" fill="#1d1214" stroke="#FC6255" stroke-width="3" />
+            <text x="1040" y="350" font-size="30" fill="#FC6255" text-anchor="middle" font-weight="700">对他不利 → 不履约</text>
+            <text x="1040" y="392" font-size="26" fill="#8a8f99" text-anchor="middle">有利才成交</text>
+          </g>
+          <g id="{P}opt" class="h">
+            <rect x="460" y="780" width="1000" height="96" rx="18" fill="#1a1610" stroke="#FF9F43" stroke-width="3" />
+            <text x="960" y="840" font-size="34" fill="#e8e6df" text-anchor="middle">等于白拿了一份<tspan fill="#FF9F43" font-weight="800">免费期权</tspan></text>
+          </g>
+        </g>
+
+        <!-- L1 连续 3 次违约 -->
+        <g id="{P}df">
+          <text id="{P}dft" class="h" x="960" y="260" font-size="34" fill="#e8e6df" text-anchor="middle">示例：行情偏移 <tspan fill="#FF9F43" font-weight="800">1%</tspan>，某个 Solver……</text>
+          <g font-size="34" font-weight="800" text-anchor="middle">
+            <g class="{P}x h"><rect x="420" y="340" width="300" height="120" rx="18" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="570" y="416" fill="#FC6255">拒单 ✕</text></g>
+            <g class="{P}x h"><rect x="810" y="340" width="300" height="120" rx="18" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="960" y="416" fill="#FC6255">拒单 ✕</text></g>
+            <g class="{P}x h"><rect x="1200" y="340" width="300" height="120" rx="18" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="1350" y="416" fill="#FC6255">拒单 ✕</text></g>
+          </g>
+          <g font-size="30" text-anchor="middle">
+            <g class="{P}ac h"><rect x="300" y="560" width="400" height="90" rx="45" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="500" y="617" fill="#83C167">自动降权</text></g>
+            <g class="{P}ac h"><rect x="760" y="560" width="400" height="90" rx="45" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="960" y="617" fill="#83C167">摘除</text></g>
+            <g class="{P}ac h"><rect x="1220" y="560" width="400" height="90" rx="45" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="1420" y="617" fill="#83C167">留下可罚没的证据</text></g>
+          </g>
+          <text id="{P}sch" class="h" x="960" y="740" font-size="28" fill="#8a8f99" text-anchor="middle">调度层自动完成</text>
+        </g>
+
+        <!-- L2 保证金与违约率 -->
+        <g id="{P}bd">
+          <g id="{P}vault" class="h">
+            <rect x="160" y="300" width="460" height="300" rx="22" fill="#1a1708" stroke="#F0B90B" stroke-width="4" />
+            <text x="390" y="370" font-size="34" fill="#F0B90B" text-anchor="middle" font-weight="800">链上保证金</text>
+            <rect id="{P}coin" x="250" y="420" width="280" height="120" rx="14" fill="#F0B90B" fill-opacity=".7" />
+          </g>
+          <g font-size="28">
+            <text class="{P}v h" x="700" y="340" fill="#e8e6df">违约</text>
+            <text class="{P}v h" x="700" y="400" fill="#e8e6df">故意拖到过期</text>
+            <text class="{P}v h" x="700" y="460" fill="#e8e6df">提交会回滚的交易</text>
+          </g>
+          <text id="{P}rt" class="h" x="1060" y="540" font-size="28" fill="#8a8f99">违约率</text>
+          <rect id="{P}rbar" x="1060" y="560" width="0" height="40" rx="8" fill="#FC6255" />
+          <line id="{P}thr" class="h" x1="1500" y1="545" x2="1500" y2="615" stroke="#FF9F43" stroke-width="5" />
+          <text id="{P}thrt" class="h" x="1500" y="650" font-size="26" fill="#FF9F43" text-anchor="middle">阈值</text>
+          <g id="{P}pun" class="h">
+            <rect x="160" y="720" width="1600" height="100" rx="18" fill="#1d1214" stroke="#FC6255" stroke-width="4" />
+            <text x="960" y="782" font-size="34" fill="#e8e6df" text-anchor="middle">到阈值：<tspan fill="#FC6255" font-weight="800">罚没 · 降权 · 封禁</tspan></text>
+          </g>
+        </g>
+
+        <!-- L3 报价有效期 -->
+        <g id="{P}tv">
+          <text id="{P}tvt" class="h" x="960" y="260" font-size="34" fill="#e8e6df" text-anchor="middle" font-weight="800">报价有效期压到秒级</text>
+          <rect id="{P}tvbg" class="h" x="360" y="330" width="1200" height="50" rx="12" fill="#1f2229" />
+          <rect id="{P}tvb" x="360" y="330" width="1200" height="50" rx="12" fill="#83C167" fill-opacity=".8" opacity="0" />
+          <text id="{P}tvn" class="h" x="960" y="440" font-size="34" fill="#83C167" text-anchor="middle" font-weight="800">10–30 秒（示例）</text>
+          <g font-size="30" text-anchor="middle">
+            <g class="{P}lt h"><rect x="360" y="500" width="560" height="90" rx="45" fill="none" stroke="#83C167" stroke-width="3" /><text x="640" y="557" fill="#83C167">单笔限额</text></g>
+            <g class="{P}lt h"><rect x="1000" y="500" width="560" height="90" rx="45" fill="none" stroke="#83C167" stroke-width="3" /><text x="1280" y="557" fill="#83C167">频率限制</text></g>
+          </g>
+          <g id="{P}multi" class="h">
+            <rect x="360" y="660" width="1200" height="100" rx="18" fill="#1d1214" stroke="#FC6255" stroke-width="3" />
+            <text x="960" y="722" font-size="32" fill="#e8e6df" text-anchor="middle">同时向多家索价、只挑有利的成交</text>
+            <line id="{P}mx" x1="420" y1="710" x2="1500" y2="710" stroke="#FC6255" stroke-width="5" opacity="0" />
+          </g>
+        </g>
+
+        <!-- L4 密封竞价 -->
+        <g id="{P}sl">
+          <text id="{P}slt" class="h" x="960" y="260" font-size="34" fill="#e8e6df" text-anchor="middle" font-weight="800">竞价本身要公平</text>
+          <g font-size="30" text-anchor="middle">
+            <g class="{P}en h"><rect x="360" y="340" width="300" height="190" rx="14" fill="#14161c" stroke="#B48EF0" stroke-width="3" /><path d="M360 352 L510 450 L660 352" fill="none" stroke="#B48EF0" stroke-width="3" /><text x="510" y="500" fill="#B48EF0">出价 ？</text></g>
+            <g class="{P}en h"><rect x="810" y="340" width="300" height="190" rx="14" fill="#14161c" stroke="#B48EF0" stroke-width="3" /><path d="M810 352 L960 450 L1110 352" fill="none" stroke="#B48EF0" stroke-width="3" /><text x="960" y="500" fill="#B48EF0">出价 ？</text></g>
+            <g class="{P}en h"><rect x="1260" y="340" width="300" height="190" rx="14" fill="#14161c" stroke="#B48EF0" stroke-width="3" /><path d="M1260 352 L1410 450 L1560 352" fill="none" stroke="#B48EF0" stroke-width="3" /><text x="1410" y="500" fill="#B48EF0">出价 ？</text></g>
+          </g>
+          <text id="{P}sln" class="h" x="960" y="640" font-size="34" fill="#e8e6df" text-anchor="middle">密封报价，或提交之后才公开 · <tspan fill="#83C167" font-weight="800">谁也看不到别人的出价</tspan></text>
+        </g>
+
+        <!-- L5 私有中继 + 每周抽查 -->
+        <g id="{P}pr">
+          <g id="{P}win" class="h"><rect x="160" y="300" width="300" height="110" rx="16" fill="#111a22" stroke="#58C4DD" stroke-width="3" /><text x="310" y="366" font-size="30" fill="#58C4DD" text-anchor="middle" font-weight="700">获胜交易</text></g>
+          <path id="{P}pv" class="dr" pathLength="1" d="M464 330 C 600 280, 700 280, 836 300" stroke="#83C167" stroke-width="5" fill="none" />
+          <g id="{P}rel" class="h"><rect x="840" y="250" width="380" height="100" rx="16" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="1030" y="312" font-size="30" fill="#83C167" text-anchor="middle">私有中继上链 ✓</text></g>
+          <g id="{P}pub" class="h"><rect x="840" y="400" width="380" height="100" rx="16" fill="#14161c" stroke="#6b6f7a" stroke-width="3" stroke-dasharray="10 7" /><text x="1030" y="462" font-size="30" fill="#8a8f99" text-anchor="middle">公共内存池</text></g>
+          <text id="{P}sand" class="h" x="1250" y="462" font-size="28" fill="#FC6255">← 三明治，避开</text>
+          <g id="{P}hist" class="h">
+            <text x="160" y="600" font-size="30" fill="#e8e6df">每周抽查：成交盈余的分布（示意）</text>
+            <line x1="160" y1="860" x2="1200" y2="860" stroke="#6b6f7a" stroke-width="3" />
+            <line x1="560" y1="640" x2="560" y2="870" stroke="#8a8f99" stroke-width="2" stroke-dasharray="6 6" />
+            <text x="560" y="900" font-size="26" fill="#8a8f99" text-anchor="middle">0</text>
+          </g>
+          <g>
+            <rect class="{P}hb" x="600" y="760" width="70" height="100" fill="#83C167" fill-opacity=".7" opacity="0" />
+            <rect class="{P}hb" x="690" y="700" width="70" height="160" fill="#83C167" fill-opacity=".7" opacity="0" />
+            <rect class="{P}hb" x="780" y="730" width="70" height="130" fill="#83C167" fill-opacity=".7" opacity="0" />
+            <rect class="{P}hb" x="870" y="790" width="70" height="70" fill="#83C167" fill-opacity=".7" opacity="0" />
+            <rect id="{P}neg" x="440" y="740" width="70" height="120" fill="#FC6255" fill-opacity=".8" opacity="0" />
+          </g>
+          <g id="{P}look" class="h">
+            <rect x="1280" y="700" width="480" height="130" rx="16" fill="#1a1610" stroke="#FF9F43" stroke-width="3" />
+            <text x="1520" y="756" font-size="30" fill="#FF9F43" text-anchor="middle">长期负滑点？</text>
+            <text x="1520" y="802" font-size="30" fill="#FF9F43" text-anchor="middle">定向偏袒？</text>
+          </g>
+        </g>
+//--JS--
+      PIN(); GATES0(7);
+      // L0 Solver 是外部的人；免费期权
+      FLASH("@b-sol", at(0, 0.04), "#FFFFFF", 2);
+      MAPDIM(at(0, 0.18));
+      IN("@fot", at(0, 0.22), 0.4);
+      IN("@fax", at(0, 0.24), 0.3);
+      DRAW("@qline", at(0, 0.28), 0.5);
+      IN("@ql", at(0, 0.32), 0.3);
+      DRAW("@mkt", at(0, 0.36), 1.2);
+      IN("@mkl", at(0, 0.46), 0.3);
+      UP("@bad", at(0, 0.52), 12, 0.4);
+      UP("@opt", at(0, 0.66), 12, 0.4);
+      PULSE("@opt", at(0, 0.85), 1.04, 1);
+
+      // L1 示例：连续 3 次拒单 → 降权、摘除、证据
+      OUT("@fo", at(1, 0), 0.35);
+      IN("@dft", at(1, 0.03), 0.4);
+      Q("%x").forEach((x, i) => POP(x, at(1, 0.2 + i * 0.08), 0.35));
+      Q("%ac").forEach((a, i) => UP(a, at(1, 0.55 + i * 0.1), 12, 0.4));
+      IN("@sch", at(1, 0.88), 0.4);
+
+      // L2 第八道闸门：保证金、违约率、罚没
+      OUT("@df", at(2, 0), 0.35);
+      MAPON(at(2, 0.02));
+      GATE(8, at(2, 0.05));
+      MAPDIM(at(2, 0.18));
+      UP("@vault", at(2, 0.22), 14, 0.45);
+      Q("%v").forEach((v, i) => IN(v, at(2, 0.38 + i * 0.06), 0.3, { x: -12 }, { x: 0 }));
+      IN("@rt", at(2, 0.55), 0.3);
+      IN(["@thr", "@thrt"], at(2, 0.56), 0.3);
+      tl.to(S("@rbar"), { attr: { width: 460 }, duration: 1.4, ease: "power1.in" }, at(2, 0.58));
+      FLASH("@thr", at(2, 0.68), "#FFFFFF", 2);
+      UP("@pun", at(2, 0.74), 12, 0.4);
+      tl.to(S("@coin"), { attr: { width: 120 }, duration: 0.6 }, at(2, 0.82));
+
+      // L3 报价有效期秒级；限额与频率
+      OUT("@bd", at(3, 0), 0.35);
+      IN("@tvt", at(3, 0.03), 0.4);
+      IN("@tvbg", at(3, 0.06), 0.3);
+      tl.set(S("@tvb"), { opacity: 1 }, at(3, 0.08));
+      tl.fromTo(S("@tvb"), { attr: { width: 1200 } }, { attr: { width: 0 }, duration: 2.5, ease: "none", immediateRender: false }, at(3, 0.08));
+      UP("@tvn", at(3, 0.18), 10, 0.4);
+      Q("%lt").forEach((l, i) => POP(l, at(3, 0.42 + i * 0.1), 0.35));
+      UP("@multi", at(3, 0.66), 12, 0.4);
+      tl.to(S("@mx"), { opacity: 1, duration: 0.25 }, at(3, 0.84));
+
+      // L4 密封竞价
+      OUT("@tv", at(4, 0), 0.35);
+      IN("@slt", at(4, 0.04), 0.4);
+      Q("%en").forEach((e, i) => UP(e, at(4, 0.12 + i * 0.08), 12, 0.4));
+      UP("@sln", at(4, 0.56), 12, 0.4);
+
+      // L5 私有中继；每周抽查盈余分布
+      OUT("@sl", at(5, 0), 0.35);
+      UP("@win", at(5, 0.03), 12, 0.4);
+      DRAW("@pv", at(5, 0.1), 0.4);
+      UP("@rel", at(5, 0.14), 12, 0.4);
+      IN("@pub", at(5, 0.22), 0.4);
+      IN("@sand", at(5, 0.26), 0.4);
+      IN("@hist", at(5, 0.42), 0.4);
+      Q("%hb").forEach((b, i) => tl.to(b, { opacity: 1, duration: 0.3 }, at(5, 0.46 + i * 0.03)));
+      tl.to(S("@neg"), { opacity: 1, duration: 0.3 }, at(5, 0.62));
+      UP("@look", at(5, 0.68), 12, 0.4);
+      FLASH(S("@neg"), at(5, 0.75), "#FFFFFF", 2);
+      OUT("@pr", at(5, 0.86), 0.35);
+      MAPON(at(5, 0.88));
+      PULSE("@gb8", at(5, 0.92), 1.3, 1);
+      END();

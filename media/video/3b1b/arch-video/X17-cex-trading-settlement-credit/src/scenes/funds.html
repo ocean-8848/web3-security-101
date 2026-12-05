@@ -1,0 +1,149 @@
+        <!-- L0–L1 同一笔钱被两个业务看见 -->
+        <g id="{P}race">
+          <text id="{P}rt" class="h" x="960" y="240" font-size="36" fill="#e8e6df" text-anchor="middle">同一笔钱，<tspan fill="#FF9F43">同时被两个业务看见</tspan></text>
+          <g id="{P}acct" class="h"><rect x="760" y="300" width="400" height="120" rx="16" fill="#1a1708" stroke="#F0B90B" stroke-width="4" /><text x="960" y="350" font-size="30" fill="#F0B90B" text-anchor="middle" font-weight="700">账户甲</text><text x="960" y="395" font-size="30" fill="#e8e6df" text-anchor="middle">1,000 USDT</text></g>
+          <g id="{P}sv1" class="h"><rect x="160" y="520" width="340" height="110" rx="16" fill="#111a22" stroke="#58C4DD" stroke-width="4" /><text x="330" y="586" font-size="32" fill="#58C4DD" text-anchor="middle" font-weight="700">下单服务</text></g>
+          <g id="{P}sv2" class="h"><rect x="1420" y="520" width="340" height="110" rx="16" fill="#111a22" stroke="#58C4DD" stroke-width="4" /><text x="1590" y="586" font-size="32" fill="#58C4DD" text-anchor="middle" font-weight="700">提币服务</text></g>
+          <path id="{P}r1" class="dr" pathLength="1" d="M420 516 C 520 420, 640 380, 756 370" stroke="#8a8f99" stroke-width="3" fill="none" stroke-dasharray="1" />
+          <path id="{P}r2" class="dr" pathLength="1" d="M1500 516 C 1400 420, 1280 380, 1164 370" stroke="#8a8f99" stroke-width="3" fill="none" />
+          <text id="{P}rd1" class="h" x="520" y="440" font-size="28" fill="#8a8f99" text-anchor="middle">读到 1,000</text>
+          <text id="{P}rd2" class="h" x="1400" y="440" font-size="28" fill="#8a8f99" text-anchor="middle">读到 1,000</text>
+          <g id="{P}stk">
+            <rect id="{P}cap" class="h" x="460" y="740" width="1000" height="64" rx="8" fill="none" stroke="#e8e6df" stroke-width="3" />
+            <text id="{P}capl" class="h" x="1460" y="720" font-size="28" fill="#e8e6df" text-anchor="middle">1,000</text>
+            <rect id="{P}b501" class="h" x="460" y="740" width="501" height="64" fill="#58C4DD" fill-opacity=".5" />
+            <text id="{P}l501" class="h" x="710" y="782" font-size="30" fill="#e8e6df" text-anchor="middle">占用 501</text>
+            <rect id="{P}b600" class="h" x="961" y="740" width="600" height="64" fill="#FF9F43" fill-opacity=".5" />
+            <text id="{P}l600" class="h" x="1200" y="782" font-size="30" fill="#e8e6df" text-anchor="middle">预留 600</text>
+            <rect id="{P}over" class="h" x="1460" y="740" width="101" height="64" fill="#FC6255" fill-opacity=".8" />
+            <text id="{P}sum" class="h" x="960" y="880" font-size="36" fill="#FC6255" text-anchor="middle" font-weight="700">501 + 600 = 1,101 &gt; 1,000</text>
+          </g>
+        </g>
+
+        <!-- L2 统一资金服务 -->
+        <g id="{P}fs">
+          <g id="{P}win" class="h"><text x="560" y="260" font-size="30" fill="#e8e6df" text-anchor="middle">读余额</text><rect x="660" y="232" width="600" height="40" rx="8" fill="#FC6255" fill-opacity=".3" stroke="#FC6255" stroke-width="2" /><text x="960" y="262" font-size="28" fill="#FC6255" text-anchor="middle">读完之后、提交之前</text><text x="1360" y="260" font-size="30" fill="#e8e6df" text-anchor="middle">提交</text></g>
+          <g id="{P}svc" class="h"><rect x="710" y="400" width="500" height="160" rx="18" fill="#111a11" stroke="#83C167" stroke-width="4" /><text x="960" y="465" font-size="34" fill="#83C167" text-anchor="middle" font-weight="700">统一资金服务</text><text x="960" y="520" font-size="28" fill="#e8e6df" text-anchor="middle">事务内锁住账户 · 串行判断</text></g>
+          <g id="{P}q1w"><g id="{P}q1" class="h"><rect x="200" y="440" width="260" height="80" rx="12" fill="#14161c" stroke="#58C4DD" stroke-width="3" /><text x="330" y="492" font-size="30" fill="#58C4DD" text-anchor="middle">下单 501</text></g></g>
+          <g id="{P}q2w"><g id="{P}q2" class="h"><rect x="200" y="580" width="260" height="80" rx="12" fill="#14161c" stroke="#FF9F43" stroke-width="3" /><text x="330" y="632" font-size="30" fill="#FF9F43" text-anchor="middle">提币 600</text></g></g>
+          <text id="{P}ok1" class="h" x="1300" y="492" font-size="32" fill="#83C167">✓ 下单 501</text>
+          <text id="{P}no2" class="h" x="1300" y="632" font-size="32" fill="#FC6255">✕ 提币 600：可用只剩 499</text>
+          <text id="{P}sub" class="h" x="960" y="790" font-size="30" fill="#e8e6df" text-anchor="middle">做不到：把钱划进<tspan fill="#83C167">各自独占的子账户</tspan>（复制余额到多个缓存不算隔离）</text>
+        </g>
+
+        <!-- L3–L4 超时与终止墓碑 -->
+        <g id="{P}to">
+          <g id="{P}frz" class="h"><rect id="{P}frzr" x="160" y="420" width="280" height="110" rx="14" fill="#1a1708" stroke="#F0B90B" stroke-width="4" /><text id="{P}frzt" x="300" y="487" font-size="32" fill="#F0B90B" text-anchor="middle" font-weight="700">资金已冻结</text><text id="{P}unf" x="300" y="487" font-size="32" fill="#83C167" text-anchor="middle" font-weight="700" opacity="0">解冻</text></g>
+          <path id="{P}ta" class="dr" pathLength="1" d="M444 475 H596" stroke="#e8e6df" stroke-width="4" fill="none" />
+          <g id="{P}queue" class="h"><text x="810" y="400" font-size="28" fill="#8a8f99" text-anchor="middle">提交撮合的队列</text><rect x="600" y="440" width="120" height="70" rx="8" fill="none" stroke="#8a8f99" stroke-width="3" /><rect x="750" y="440" width="120" height="70" rx="8" fill="none" stroke="#8a8f99" stroke-width="3" /><rect x="900" y="440" width="120" height="70" rx="8" fill="none" stroke="#8a8f99" stroke-width="3" /></g>
+          <g id="{P}book" class="h"><rect x="1240" y="400" width="420" height="150" rx="16" fill="#111a22" stroke="#58C4DD" stroke-width="4" /><text x="1450" y="485" font-size="32" fill="#58C4DD" text-anchor="middle" font-weight="700">订单簿</text></g>
+          <circle id="{P}ord" class="h" cx="660" cy="475" r="16" fill="#e8e6df" />
+          <text id="{P}tout" class="h" x="1130" y="380" font-size="30" fill="#FF9F43" text-anchor="middle" font-weight="700">提交超时</text>
+          <g id="{P}qry" class="h"><rect x="1220" y="600" width="460" height="90" rx="14" fill="#14161c" stroke="#8a8f99" stroke-width="3" /><text x="1450" y="655" font-size="30" fill="#e8e6df" text-anchor="middle">“查不到这笔单”</text></g>
+          <text id="{P}qry2" class="h" x="1450" y="740" font-size="28" fill="#FF9F43" text-anchor="middle">只说明此刻查不到</text>
+          <g id="{P}tomb" class="h"><path d="M740 820 V700 a70 70 0 0 1 140 0 V820 Z" fill="#14161c" stroke="#e8e6df" stroke-width="4" /><text x="810" y="770" font-size="32" fill="#e8e6df" text-anchor="middle" font-weight="700">终止</text></g>
+          <text id="{P}tombl" class="h" x="810" y="870" font-size="28" fill="#e8e6df" text-anchor="middle">持久的终止墓碑</text>
+          <g id="{P}paths" font-size="28" fill="#FC6255">
+            <text class="{P}pt h" x="420" y="700">队列 ✕</text>
+            <text class="{P}pt h" x="420" y="790">重试 ✕</text>
+            <text class="{P}pt h" x="1040" y="700">人工 ✕</text>
+            <text class="{P}pt h" x="1040" y="790">恢复 ✕</text>
+          </g>
+          <text id="{P}order1" class="h" x="960" y="960" font-size="30" fill="#83C167" text-anchor="middle">先写墓碑，所有路径都认它，再解冻</text>
+        </g>
+
+        <!-- L5 撤单的日志位序 -->
+        <g id="{P}cx">
+          <text id="{P}cxt" class="h" x="960" y="250" font-size="34" fill="#e8e6df" text-anchor="middle">撤单回报带上它在<tspan fill="#58C4DD">撮合日志里的位序</tspan></text>
+          <g id="{P}log" class="h" font-size="30" text-anchor="middle">
+            <text x="200" y="400" fill="#8a8f99" text-anchor="start">撮合日志</text>
+            <rect x="420" y="350" width="260" height="80" rx="10" fill="#14161c" stroke="#58C4DD" stroke-width="3" /><text x="550" y="402" fill="#e8e6df">N−2 · 成交</text>
+            <rect x="720" y="350" width="260" height="80" rx="10" fill="#14161c" stroke="#58C4DD" stroke-width="3" /><text x="850" y="402" fill="#e8e6df">N−1 · 成交</text>
+            <rect x="1020" y="350" width="260" height="80" rx="10" fill="#14161c" stroke="#FF9F43" stroke-width="3" /><text x="1150" y="402" fill="#FF9F43">N · 撤单</text>
+          </g>
+          <text id="{P}arr" class="h" x="200" y="560" font-size="30" fill="#8a8f99">到达结算</text>
+          <g id="{P}a1" class="h"><rect x="420" y="510" width="260" height="80" rx="10" fill="#14161c" stroke="#FF9F43" stroke-width="3" /><text x="550" y="562" font-size="30" fill="#FF9F43" text-anchor="middle">撤单 N 先到</text></g>
+          <g id="{P}a2" class="h"><rect x="720" y="510" width="300" height="80" rx="10" fill="#14161c" stroke="#58C4DD" stroke-width="3" /><text x="870" y="562" font-size="30" fill="#e8e6df" text-anchor="middle">N−1 成交迟到</text></g>
+          <g id="{P}hb" class="h"><text x="200" y="720" font-size="30" fill="#F0B90B">剩余占用</text><rect id="{P}hbr" x="420" y="690" width="600" height="50" rx="8" fill="#F0B90B" fill-opacity=".5" /></g>
+          <text id="{P}wait" class="h" x="1060" y="725" font-size="28" fill="#FF9F43">等：N 之前的成交和费用都核齐</text>
+          <text id="{P}rel" class="h" x="1060" y="725" font-size="28" fill="#83C167">✓ 核齐，释放</text>
+          <!-- L6 超量冲突 -->
+          <text id="{P}ov" class="h" x="960" y="860" font-size="34" fill="#e8e6df" text-anchor="middle">只剩 5 枚，收到 <tspan fill="#FC6255">4 + 4 = 8</tspan> 枚的成交回报</text>
+          <text id="{P}hang" class="h" x="960" y="930" font-size="32" fill="#FF9F43" text-anchor="middle" font-weight="700">不按先到结算：挂起，核查真实撮合顺序</text>
+        </g>
+//--JS--
+      PIN(); GATES("sig", "band", "liq", "led"); DIAL0("px", "g"); DIAL0("bal", "g");
+      // L0 同一笔钱
+      MAPDIM(at(0, 0));
+      DIAL("bal", "n", at(0, 0.05));
+      BLUR("@rt", at(0, 0.05), 0.4);
+      UP("@acct", at(0, 0.25), 14, 0.45);
+      UP("@sv1", at(0, 0.45), 14, 0.4); UP("@sv2", at(0, 0.55), 14, 0.4);
+      DRAW("@r1", at(0, 0.7), 0.5); DRAW("@r2", at(0, 0.74), 0.5);
+      // L1 501 + 600 > 1000
+      IN("@rd1", at(1, 0.06), 0.3); IN("@rd2", at(1, 0.3), 0.3);
+      IN("@cap", at(1, 0.08), 0.3); IN("@capl", at(1, 0.08), 0.3);
+      IN("@b501", at(1, 0.12), 0.5, { scaleX: 0, svgOrigin: "460 772" }, { scaleX: 1 }); IN("@l501", at(1, 0.2), 0.3);
+      IN("@b600", at(1, 0.36), 0.5, { scaleX: 0, svgOrigin: "961 772" }, { scaleX: 1 }); IN("@l600", at(1, 0.44), 0.3);
+      IN("@over", at(1, 0.62), 0.3);
+      PULSE("@over", at(1, 0.66), 1.1, 2);
+      UP("@sum", at(1, 0.7), 12, 0.4);
+      DIAL("bal", "r", at(1, 0.72));
+      // L2 统一资金服务
+      tl.to(S("@race"), { opacity: 0, duration: 0.4 }, at(2, 0));
+      IN("@win", at(2, 0.04), 0.4);
+      PULSE("@win rect", at(2, 0.14), 1.04, 1);
+      UP("@svc", at(2, 0.3), 14, 0.45);
+      UP("@q1", at(2, 0.4), 12, 0.35); UP("@q2", at(2, 0.42), 12, 0.35);
+      tl.to(S("@q1w"), { x: 640, y: 0, opacity: 0, duration: 0.5, ease: "power2.in" }, at(2, 0.5));
+      IN("@ok1", at(2, 0.56), 0.3);
+      tl.to(S("@q2w"), { x: 640, y: -140, opacity: 0, duration: 0.5, ease: "power2.in" }, at(2, 0.62));
+      IN("@no2", at(2, 0.68), 0.3);
+      FLASH("@svc rect", at(2, 0.68), "#FC6255", 1);
+      UP("@sub", at(2, 0.82), 12, 0.4);
+      // L3 超时
+      tl.to(S("@fs"), { opacity: 0, duration: 0.4 }, at(3, 0));
+      UP("@frz", at(3, 0.03), 12, 0.4);
+      DRAW("@ta", at(3, 0.1), 0.3);
+      IN("@queue", at(3, 0.12), 0.3);
+      UP("@book", at(3, 0.16), 12, 0.4);
+      POP("@ord", at(3, 0.2), 0.3);
+      tl.to(S("@ord"), { attr: { cx: 810 }, duration: 0.5 }, at(3, 0.24));
+      IN("@tout", at(3, 0.3), 0.3);
+      PULSE("@tout", at(3, 0.34), 1.1, 2);
+      UP("@qry", at(3, 0.46), 12, 0.4);
+      IN("@qry2", at(3, 0.58), 0.3);
+      tl.to(S("@ord"), { attr: { cx: 1300 }, fill: "#FC6255", duration: 0.8, ease: "power2.in" }, at(3, 0.74));
+      FLASH("@book rect", at(3, 0.84), "#FC6255", 1);
+      // L4 终止墓碑
+      tl.to(S("@ord"), { attr: { cx: 810 }, fill: "#e8e6df", duration: 0.01 }, at(4, 0));
+      OUT(["@qry", "@qry2"], at(4, 0), 0.3);
+      POP("@tomb", at(4, 0.06), 0.45); IN("@tombl", at(4, 0.1), 0.3);
+      Q("%pt").forEach((p, i) => UP(p, at(4, 0.3 + i * 0.06), 10, 0.3));
+      PULSE("@tomb", at(4, 0.55), 1.05, 1);
+      tl.to(S("@frzt"), { opacity: 0, duration: 0.3 }, at(4, 0.78));
+      tl.to(S("@unf"), { opacity: 1, duration: 0.3 }, at(4, 0.8));
+      STROKE("@frzr", at(4, 0.8), "#83C167");
+      IN("@order1", at(4, 0.84), 0.3);
+      // L5 撤单位序与迟到成交
+      tl.to(S("@to"), { opacity: 0, duration: 0.4 }, at(5, 0));
+      BLUR("@cxt", at(5, 0.03), 0.4);
+      IN("@log", at(5, 0.12), 0.4);
+      PULSE("@log rect:nth-of-type(3)", at(5, 0.22), 1.06, 1);
+      IN("@arr", at(5, 0.3), 0.3);
+      UP("@a1", at(5, 0.34), 12, 0.35);
+      IN("@hb", at(5, 0.42), 0.3);
+      IN("@wait", at(5, 0.48), 0.3);
+      UP("@a2", at(5, 0.66), 12, 0.35);
+      OUT("@wait", at(5, 0.8), 0.2); IN("@rel", at(5, 0.82), 0.3);
+      tl.to(S("@hbr"), { fill: "#83C167", attr: { width: 0 }, duration: 0.6 }, at(5, 0.84));
+      // L6 超量冲突
+      DIM(["@log", "@a1", "@a2", "@hb", "@rel", "@arr"], at(6, 0), 0.3);
+      UP("@ov", at(6, 0.05), 12, 0.4);
+      UP("@hang", at(6, 0.5), 12, 0.4);
+      BREATHE("@hang", at(6, 0.55), at(6, 1), 1.03);
+      tl.to(S("@cx"), { opacity: 0, duration: 0.4 }, at(6, 1) - 0.1);
+      MAPON(at(6, 1) - 0.1);
+      GATE("funds", at(6, 1));
+      DIAL("bal", "g", at(6, 1));
+      END();

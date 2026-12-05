@@ -1,0 +1,243 @@
+<template>
+  <style>
+    @font-face { font-family: "NotoSC"; src: url("assets/fonts/noto-sc.woff2") format("woff2"); font-weight: 100 900; }
+    #root { position: absolute; inset: 0; background: #0f1117; overflow: hidden; }
+    #root svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #root text { font-family: "NotoSC", sans-serif; }
+    #root .mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+    #root .h { opacity: 0; }
+    #root .dr { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  </style>
+  <div id="root" data-composition-id="triage" data-duration="78.22" data-width="1920" data-height="1080">
+    <svg viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+      <g id="triage-all">
+
+<g id="triage-map">
+  <g id="triage-pin" class="h">
+    <rect x="70" y="60" width="700" height="84" rx="14" fill="#0f1117" stroke="#FF9F43" stroke-width="3" stroke-dasharray="10 8" />
+    <text x="420" y="115" font-size="34" fill="#e8e6df" text-anchor="middle">出事后：多久<tspan fill="#FF9F43" font-weight="800">发现</tspan>？多久<tspan fill="#83C167" font-weight="800">止住</tspan>？</text>
+  </g>
+  <g id="triage-tline">
+    <line id="triage-axis" pathLength="1" x1="150" y1="950" x2="1780" y2="950" stroke="#8a8f99" stroke-width="3" />
+    <path id="triage-axh" d="M1796 950 l-20 -10 v20 z" fill="#8a8f99" />
+    <text id="triage-axt" x="1800" y="996" font-size="26" fill="#8a8f99" text-anchor="end">时间</text>
+    <rect id="triage-b-det" class="h" x="300" y="942" width="0" height="16" rx="4" fill="#FC6255" fill-opacity=".55" />
+    <rect id="triage-b-con" class="h" x="300" y="942" width="0" height="16" rx="4" fill="#FF9F43" fill-opacity=".55" />
+    <text id="triage-t-det" class="h" x="0" y="996" font-size="26" fill="#FC6255" text-anchor="middle">发现时间</text>
+    <text id="triage-t-con" class="h" x="0" y="996" font-size="26" fill="#FF9F43" text-anchor="middle">响应时间</text>
+    <g id="triage-m-atk" class="h">
+      <line x1="0" y1="950" x2="0" y2="878" stroke="#FC6255" stroke-width="4" />
+      <path d="M0 878 h44 l-11 13 l11 13 h-44 z" fill="#FC6255" />
+      <circle cx="0" cy="950" r="7" fill="#FC6255" />
+      <text x="0" y="862" font-size="26" fill="#FC6255" text-anchor="middle">攻击开始</text>
+    </g>
+    <g id="triage-m-det" class="h">
+      <line x1="0" y1="950" x2="0" y2="878" stroke="#FF9F43" stroke-width="4" />
+      <path d="M0 878 h44 l-11 13 l11 13 h-44 z" fill="#FF9F43" />
+      <circle cx="0" cy="950" r="7" fill="#FF9F43" />
+      <text x="0" y="862" font-size="26" fill="#FF9F43" text-anchor="middle">发现</text>
+    </g>
+    <g id="triage-m-con" class="h">
+      <line x1="0" y1="950" x2="0" y2="878" stroke="#83C167" stroke-width="4" />
+      <path d="M0 878 h44 l-11 13 l11 13 h-44 z" fill="#83C167" />
+      <circle cx="0" cy="950" r="7" fill="#83C167" />
+      <text x="0" y="862" font-size="26" fill="#83C167" text-anchor="middle">止血</text>
+    </g>
+  </g>
+</g>
+        <!-- 状态机 -->
+        <g id="triage-sm" font-size="28" text-anchor="middle" font-weight="700">
+          <g class="triage-n h" id="triage-n1"><rect x="110" y="225" width="190" height="70" rx="35" fill="#111a22" stroke="#58C4DD" stroke-width="3" /><text x="205" y="270" fill="#58C4DD">新告警</text></g>
+          <g class="triage-n h" id="triage-n2"><rect x="360" y="225" width="190" height="70" rx="35" fill="#1a1610" stroke="#FF9F43" stroke-width="3" /><text x="455" y="270" fill="#FF9F43">分诊中</text></g>
+          <g class="triage-n h" id="triage-n3"><rect x="620" y="165" width="170" height="64" rx="32" fill="#14161c" stroke="#8a8f99" stroke-width="3" /><text x="705" y="207" fill="#8a8f99">误报</text></g>
+          <g class="triage-n h" id="triage-n4"><rect x="620" y="295" width="170" height="64" rx="32" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="705" y="337" fill="#FC6255">事件</text></g>
+          <g class="triage-n2 h"><rect x="850" y="295" width="190" height="64" rx="32" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="945" y="337" fill="#FC6255">P1 · P2</text></g>
+          <g class="triage-n2 h"><rect x="1100" y="295" width="150" height="64" rx="32" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="1175" y="337" fill="#83C167">遏制</text></g>
+          <g class="triage-n2 h"><rect x="1310" y="295" width="150" height="64" rx="32" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="1385" y="337" fill="#83C167">恢复</text></g>
+          <g class="triage-n2 h"><rect x="1520" y="295" width="150" height="64" rx="32" fill="#14161c" stroke="#e8e6df" stroke-width="3" /><text x="1595" y="337" fill="#e8e6df">复盘</text></g>
+          <g id="triage-tn" class="h"><rect id="triage-tnr" x="1290" y="160" width="190" height="64" rx="32" fill="#111a22" stroke="#58C4DD" stroke-width="3" /><text x="1385" y="202" fill="#58C4DD">调优</text></g>
+          <g stroke="#8a8f99" stroke-width="3" fill="none">
+            <path class="triage-e dr" pathLength="1" d="M300 260 L356 260" />
+            <path class="triage-e dr" pathLength="1" d="M550 250 L616 200" />
+            <path class="triage-e dr" pathLength="1" d="M550 270 L616 325" />
+            <path class="triage-e2 dr" pathLength="1" d="M790 327 L846 327" />
+            <path class="triage-e2 dr" pathLength="1" d="M1040 327 L1096 327" />
+            <path class="triage-e2 dr" pathLength="1" d="M1250 327 L1306 327" />
+            <path class="triage-e2 dr" pathLength="1" d="M1460 327 L1516 327" />
+          </g>
+          <g stroke="#58C4DD" stroke-width="4" fill="none">
+            <path class="triage-fb dr" pathLength="1" d="M790 197 L1286 192" />
+            <path class="triage-fb dr" pathLength="1" d="M1595 295 C 1595 220, 1560 192, 1484 192" />
+          </g>
+          <text id="triage-own" class="h" x="1385" y="135" font-size="28" fill="#58C4DD">→ 规则负责人</text>
+        </g>
+        <!-- P1 卡 -->
+        <g id="triage-p1">
+          <g id="triage-p1c" class="h">
+            <rect x="160" y="450" width="1600" height="300" rx="22" fill="#1d1214" stroke="#FC6255" stroke-width="4" />
+            <text x="220" y="540" font-size="56" fill="#FC6255" font-weight="800">P1</text>
+            <text x="360" y="540" font-size="34" fill="#e8e6df">资金或密钥正在或可能被盗</text>
+          </g>
+          <g id="triage-t5" class="h"><text x="360" y="640" font-size="28" fill="#8a8f99">确认</text><text x="360" y="710" font-size="56" fill="#e8e6df" font-weight="800" class="mono"><tspan id="triage-c5">00:00</tspan></text><text x="620" y="710" font-size="30" fill="#FF9F43">≤ 5 分钟</text></g>
+          <g id="triage-t15" class="h"><text x="1000" y="640" font-size="28" fill="#8a8f99">指挥官就位</text><text x="1000" y="710" font-size="56" fill="#e8e6df" font-weight="800" class="mono"><tspan id="triage-c15">00:00</tspan></text><text x="1260" y="710" font-size="30" fill="#FF9F43">≤ 15 分钟</text></g>
+          <text id="triage-p1ex" class="h" x="1720" y="720" font-size="26" fill="#8a8f99" text-anchor="end">示例时限</text>
+        </g>
+        <!-- P2–P4 -->
+        <g id="triage-tbl" font-size="32">
+          <g class="triage-pr h"><text x="200" y="520" fill="#FF9F43" font-weight="800">P2</text><text x="330" y="520" fill="#e8e6df">单个关键系统被入侵</text><text class="triage-pt h" x="1720" y="520" fill="#e8e6df" text-anchor="end">15 分钟确认 · 1 小时方案</text></g>
+          <g class="triage-pr h"><text x="200" y="620" fill="#F0B90B" font-weight="800">P3</text><text x="330" y="620" fill="#e8e6df">可疑，待人工判断</text><text class="triage-pt h" x="1720" y="620" fill="#e8e6df" text-anchor="end">4 小时内分诊</text></g>
+          <g class="triage-pr h"><text x="200" y="720" fill="#8a8f99" font-weight="800">P4</text><text x="330" y="720" fill="#e8e6df">信息类提醒</text><text class="triage-pt h" x="1720" y="720" fill="#e8e6df" text-anchor="end">下个工作日</text></g>
+        </g>
+        <!-- 升级 -->
+        <g id="triage-up">
+          <g id="triage-u3" class="h"><rect x="300" y="620" width="220" height="90" rx="16" fill="#1a1708" stroke="#F0B90B" stroke-width="3" /><text x="410" y="678" font-size="36" fill="#F0B90B" text-anchor="middle" font-weight="800">P3</text></g>
+          <path id="triage-ua" class="dr" pathLength="1" d="M530 665 C 700 665, 720 560, 880 560" stroke="#FC6255" stroke-width="5" fill="none" />
+          <text id="triage-uat" class="h" x="700" y="720" font-size="28" fill="#FC6255" text-anchor="middle">新证据</text>
+          <g id="triage-u1" class="h"><rect x="890" y="515" width="220" height="90" rx="16" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="1000" y="573" font-size="36" fill="#FC6255" text-anchor="middle" font-weight="800">P1</text></g>
+          <g id="triage-cap" class="h"><rect x="1250" y="540" width="460" height="130" rx="18" fill="#1a1610" stroke="#FF9F43" stroke-width="3" /><text x="1480" y="598" font-size="32" fill="#FF9F43" text-anchor="middle" font-weight="800">分诊时间有上限</text><text x="1480" y="645" font-size="26" fill="#8a8f99" text-anchor="middle">否则告警堆积</text></g>
+        </g>
+        <!-- 值班 -->
+        <g id="triage-oc">
+          <g id="triage-duo" class="h">
+            <circle cx="330" cy="290" r="34" fill="none" stroke="#B48EF0" stroke-width="5" /><path d="M276 380 q54 -60 108 0" fill="none" stroke="#B48EF0" stroke-width="5" />
+            <circle cx="520" cy="290" r="34" fill="none" stroke="#B48EF0" stroke-width="5" stroke-dasharray="8 6" /><path d="M466 380 q54 -60 108 0" fill="none" stroke="#B48EF0" stroke-width="5" stroke-dasharray="8 6" />
+            <text x="330" y="440" font-size="30" fill="#B48EF0" text-anchor="middle">主</text><text x="520" y="440" font-size="30" fill="#B48EF0" text-anchor="middle">备</text>
+            <text x="425" y="220" font-size="30" fill="#e8e6df" text-anchor="middle" font-weight="800">全天候 · 一周一轮</text>
+          </g>
+          <g font-size="30">
+            <g class="triage-oi h"><text x="760" y="270" fill="#58C4DD">备用通道</text><text x="1000" y="270" fill="#e8e6df">电话 · 短信 · 第二个通讯 App</text></g>
+            <g class="triage-oi h"><text x="760" y="350" fill="#58C4DD">交接会</text><text x="1000" y="350" fill="#e8e6df">未关闭告警 · 最近调优 · 已知误报</text></g>
+            <g class="triage-oi h"><text x="760" y="430" fill="#58C4DD">补休</text><text x="1000" y="430" fill="#e8e6df">夜里被叫醒，事后补休</text></g>
+          </g>
+        </g>
+        <!-- 升级路径 + 夜间测试 -->
+        <g id="triage-esc">
+          <g font-size="30" text-anchor="middle" font-weight="700">
+            <g class="triage-es h"><rect x="160" y="540" width="240" height="80" rx="16" fill="#16131f" stroke="#B48EF0" stroke-width="3" /><text x="280" y="592" fill="#B48EF0">值班</text></g>
+            <g class="triage-es h"><rect x="480" y="540" width="280" height="80" rx="16" fill="#16131f" stroke="#B48EF0" stroke-width="3" /><text x="620" y="592" fill="#B48EF0">安全负责人</text></g>
+            <g class="triage-es h"><rect x="840" y="540" width="240" height="80" rx="16" fill="#16131f" stroke="#B48EF0" stroke-width="3" /><text x="960" y="592" fill="#B48EF0">CISO</text></g>
+            <g class="triage-es h"><rect x="1160" y="540" width="320" height="80" rx="16" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="1320" y="592" fill="#FC6255">CEO · 董事会</text></g>
+            <path class="triage-es h" d="M405 580 h70 m-12 -8 l12 8 l-12 8 M765 580 h70 m-12 -8 l12 8 l-12 8 M1085 580 h70 m-12 -8 l12 8 l-12 8" stroke="#8a8f99" stroke-width="4" fill="none" />
+          </g>
+          <text id="triage-money" class="h" x="1320" y="665" font-size="26" fill="#FC6255" text-anchor="middle">涉及资金的 P1</text>
+          <g id="triage-night" class="h">
+            <path d="M1600 470 a 46 46 0 1 0 50 60 a 36 36 0 1 1 -50 -60 z" fill="#F0B90B" fill-opacity=".8" />
+            <text x="1620" y="740" font-size="28" fill="#8a8f99" text-anchor="middle">测试 P1 · 确认用时</text>
+            <text x="1620" y="800" font-size="40" fill="#e8e6df" text-anchor="middle" font-weight="800" class="mono"><tspan id="triage-ack">00:00</tspan></text>
+          </g>
+        </g>
+
+      </g>
+    </svg>
+  </div>
+  <script>
+    (function () {
+      // ---- 共享工具（build.py 注入；triage- = 场景前缀） ----
+      const P = "triage-";
+      const C = /*CUES*/{"d": 78.22, "L": [[0.6, 7.94], [8.39, 18.71], [19.16, 32.96], [33.41, 41.57], [42.02, 49.92], [50.37, 61.89], [62.34, 77.12]]}/*END*/;
+      const L = C.L, at = (i, f = 0) => L[i][0] + f * (L[i][1] - L[i][0]);
+      const tl = gsap.timeline({ paused: true });
+      // "@web" → "#triage-web"，"%pod" → ".triage-pod"
+      const S = (s) => (Array.isArray(s) ? s.map(S) : typeof s === "string" ? s.replace(/@([\w-]+)/g, "#" + P + "$1").replace(/%([\w-]+)/g, "." + P + "$1") : s);
+      const Q = (s) => gsap.utils.toArray(S(s));
+      const IN = (s, t, d = 0.6, from = {}, to = {}) => tl.fromTo(S(s), { opacity: 0, ...from }, { opacity: 1, duration: d, ease: "power3.out", ...to }, t);
+      const OUT = (s, t, d = 0.35) => tl.to(S(s), { opacity: 0, duration: d, ease: "power2.in" }, t);
+      const DIM = (s, t, o = 0.25, d = 0.4) => tl.to(S(s), { opacity: o, duration: d, ease: "power2.out" }, t);
+      // UP(s, t, y, d): y = rise in px, d = seconds. Calls written as (…, 0.4, 14) swap them back.
+      const UP = (s, t, y = 18, d = 0.6) => { if (d > 2 && y <= 2) [y, d] = [d, y]; return IN(s, t, d, { y }, { y: 0 }); };
+      const BLUR = (s, t, d = 0.6) => IN(s, t, d, { filter: "blur(8px)" }, { filter: "blur(0px)" });
+      const POP = (s, t, d = 0.45) => tl.fromTo(S(s), { opacity: 0, scale: 0.5, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: d, ease: "back.out(2)" }, t);
+      const DRAW = (s, t, d = 0.7) => tl.fromTo(S(s), { strokeDasharray: 1, strokeDashoffset: 1, opacity: 1 }, { strokeDashoffset: 0, duration: d, ease: "power2.inOut" }, t);
+      const SHOW = (...ss) => ss.forEach((s) => tl.set(S(s), { opacity: 1 }, 0));
+      // 时间轴：三面旗的横坐标。TL({atk, det, con}, t, d)：t = 0 时直接摆好，否则平移过去
+      const TLX = { atk: 300, det: 300, con: 300 };
+      const TL = (st, t = 0, d = 0.9) => {
+        const o = Object.assign({}, TLX, st), mv = (s, v) => (t === 0 ? tl.set(S(s), v, 0) : tl.to(S(s), { ...v, duration: d, ease: "power2.inOut" }, t));
+        mv("@m-atk", { x: o.atk }); mv("@m-det", { x: o.det }); mv("@m-con", { x: o.con });
+        mv("@b-det", { attr: { x: o.atk, width: Math.max(0, o.det - o.atk) } });
+        mv("@b-con", { attr: { x: o.det, width: Math.max(0, o.con - o.det) } });
+        mv("@t-det", { x: (o.atk + o.det) / 2 }); mv("@t-con", { x: (o.det + o.con) / 2 });
+        Object.assign(TLX, o);
+      };
+      // 基础：钉住的问题 + 时间轴；all = 三面旗和两段都显示
+      const BASE = (all = false) => { SHOW("@pin"); if (all) SHOW("@m-atk", "@m-det", "@m-con", "@b-det", "@b-con", "@t-det", "@t-con"); };
+      const PULSE = (s, t, k = 1.15, n = 2) => tl.fromTo(S(s), { scale: 1, transformOrigin: "50% 50%" }, { scale: k, duration: 0.22, yoyo: true, repeat: n * 2 - 1, ease: "sine.inOut" }, t);
+      const STROKE = (s, t, c, d = 0.4) => tl.to(S(s), { stroke: c, duration: d }, t);
+      const FLASH = (s, t, c, n = 2) => tl.to(S(s), { stroke: c, duration: 0.18, yoyo: true, repeat: n * 2 - 1 }, t);
+      const NUM = (s, to, t, d = 1.4, fmt = (v) => Math.round(v).toLocaleString("en-US"), from = 0) => {
+        const o = { v: from }, el = document.querySelector(S(s));
+        tl.fromTo(o, { v: from }, { v: to, duration: d, ease: "power2.out", onUpdate: () => { el.textContent = fmt(o.v); } }, t);
+      };
+      // 红点沿一条 path 移动（path 需有 id），从 a 到 b（0–1）
+      const MOVE = (dot, path, t, d = 1.0, a = 0, b = 1) => {
+        const el = document.querySelector(S(path)), len = el.getTotalLength(), o = { p: a }, D = document.querySelector(S(dot));
+        const put = () => { const pt = el.getPointAtLength(len * o.p); D.setAttribute("cx", pt.x); D.setAttribute("cy", pt.y); };
+        tl.fromTo(o, { p: a }, { p: b, duration: d, ease: "power1.inOut", onUpdate: put }, t);
+      };
+      const FFLASH = (s, t, c, n = 2) => tl.to(S(s), { fill: c, duration: 0.18, yoyo: true, repeat: n * 2 - 1 }, t);
+      const DRIFT = (s, t0, t1, k = 1.04) => tl.fromTo(S(s), { scale: 1, transformOrigin: "50% 50%" }, { scale: k, duration: t1 - t0, ease: "none", immediateRender: false }, t0);
+      // 底部提示条（每场景用 %cap 文字，cap(新, t, 旧)）
+      const cap = (k, t, prev) => { if (prev) OUT(prev, t, 0.25); IN(k, t + 0.1, 0.4); };
+      // 场景首尾：整体淡入 / 淡出
+      tl.fromTo(S("@all"), { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0);
+      const END = (blur = false) => tl.to(S("@all"), { opacity: 0, ...(blur ? { filter: "blur(6px)" } : {}), duration: 0.4, ease: "power2.in" }, C.d - 0.45);
+      // ---- 场景代码 ----
+
+
+      BASE(true);
+      TL({ atk: 300, det: 760, con: 1160 }, 0);
+      const mmss = (v) => String(Math.floor(v / 60)).padStart(2, "0") + ":" + String(Math.floor(v % 60)).padStart(2, "0");
+      // L0 新告警 → 分诊 → 误报 / 事件
+      const n = Q("%n"), e = Q("%e");
+      POP(n[0], at(0, 0.05), 0.4);
+      DRAW(e[0], at(0, 0.25), 0.3); POP(n[1], at(0, 0.3), 0.4);
+      DRAW(e[1], at(0, 0.6), 0.3); POP(n[2], at(0, 0.65), 0.4);
+      DRAW(e[2], at(0, 0.75), 0.3); POP(n[3], at(0, 0.8), 0.4);
+
+      // L1 分级：P1 卡 + 时限计时
+      Q("%n2").slice(0, 1).forEach((g) => POP(g, at(1, 0.03), 0.4));
+      DRAW(Q("%e2")[0], at(1, 0.0), 0.3);
+      UP("@p1c", at(1, 0.12), 16, 0.45);
+      IN("@t5", at(1, 0.45), 0.3);
+      NUM("@c5", 300, at(1, 0.48), 1.2, mmss);
+      IN("@t15", at(1, 0.68), 0.3);
+      NUM("@c15", 900, at(1, 0.7), 1.4, mmss);
+      IN("@p1ex", at(1, 0.8), 0.3);
+
+      // L2 P2–P4
+      OUT("@p1", at(2, 0), 0.35);
+      Q("%pr").forEach((r, i) => UP(r, at(2, [0.03, 0.45, 0.75][i]), 12, 0.4));
+      Q("%pt").forEach((p, i) => IN(p, at(2, [0.2, 0.6, 0.85][i]), 0.4, { x: 20 }, { x: 0 }));
+
+      // L3 误报与复盘都流向调优 → 规则负责人
+      OUT("@tbl", at(3, 0), 0.35);
+      Q("%n2").slice(1).forEach((g, i) => POP(g, at(3, 0.03 + i * 0.06), 0.35));
+      Q("%e2").slice(1).forEach((p, i) => DRAW(p, at(3, 0.03 + i * 0.06), 0.25));
+      POP("@tn", at(3, 0.25), 0.4);
+      Q("%fb").forEach((p, i) => DRAW(p, at(3, 0.3 + i * 0.2), 0.5));
+      IN("@own", at(3, 0.75), 0.4);
+      FLASH("@tnr", at(3, 0.8), "#e8e6df", 2);
+
+      // L4 P3 → P1；分诊有上限
+      UP("@u3", at(4, 0.03), 14, 0.4);
+      DRAW("@ua", at(4, 0.2), 0.5);
+      IN("@uat", at(4, 0.25), 0.3);
+      POP("@u1", at(4, 0.45), 0.4);
+      UP("@cap", at(4, 0.65), 14, 0.4);
+
+      // L5 值班：主备、备用通道、交接、补休
+      OUT(["@sm", "@up"], at(5, 0), 0.4);
+      UP("@duo", at(5, 0.05), 16, 0.5);
+      Q("%oi").forEach((o, i) => UP(o, at(5, 0.3 + i * 0.18), 12, 0.4));
+
+      // L6 升级路径；夜间测试 P1
+      Q("%es").forEach((g, i) => IN(g, at(6, 0.03 + i * 0.07), 0.4, { x: -16 }, { x: 0 }));
+      IN("@money", at(6, 0.35), 0.3);
+      UP("@night", at(6, 0.6), 14, 0.45);
+      NUM("@ack", 252, at(6, 0.66), 1.4, mmss);
+      END();
+
+      window.__timelines["triage"] = tl;
+    })();
+  </script>
+</template>

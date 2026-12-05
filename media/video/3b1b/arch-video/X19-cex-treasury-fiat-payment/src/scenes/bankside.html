@@ -1,0 +1,173 @@
+        <!-- L0 被盗的接口密钥：绕过平台直发 -->
+        <g id="{P}key" class="h">
+          <rect x="760" y="166" width="380" height="58" rx="29" fill="#1d1214" stroke="#FC6255" stroke-width="3" />
+          <text x="950" y="205" font-size="28" fill="#FC6255" text-anchor="middle">被盗的接口密钥</text>
+        </g>
+        <path id="{P}kl" class="dr" pathLength="1" d="M1140 195 C 1300 195, 1420 210, 1440 284" stroke="#FC6255" stroke-width="5" fill="none" />
+        <text id="{P}k0" class="h" x="960" y="1022" font-size="32" fill="#e8e6df" text-anchor="middle">平台里的三道闸门，<tspan fill="#FC6255">全被绕过</tspan></text>
+
+        <!-- L1 银行侧限额（示例） -->
+        <g id="{P}lim">
+          <text id="{P}lt" class="h" x="960" y="250" font-size="36" fill="#FF9F43" text-anchor="middle" font-weight="800">银行那一侧的设置（示例）</text>
+          <g font-size="30" fill="#e8e6df">
+            <text class="{P}ll h" x="200" y="372">单笔上限</text>
+            <text class="{P}ll h" x="200" y="472">单日上限</text>
+          </g>
+          <rect id="{P}b1" x="420" y="338" width="0" height="48" rx="8" fill="#83C167" fill-opacity=".75" />
+          <rect id="{P}b2" x="420" y="438" width="0" height="48" rx="8" fill="#83C167" fill-opacity=".75" />
+          <text id="{P}b1t" class="h" x="600" y="373" font-size="30" fill="#e8e6df" font-weight="700">20 万港元</text>
+          <text id="{P}b2t" class="h" x="1360" y="473" font-size="30" fill="#e8e6df" font-weight="700">150 万港元</text>
+          <g id="{P}over" class="h">
+            <rect x="200" y="560" width="1520" height="100" rx="16" fill="#16131f" stroke="#B48EF0" stroke-width="3" />
+            <text x="960" y="622" font-size="32" fill="#e8e6df" text-anchor="middle">超限 → 转网银，由<tspan fill="#B48EF0" font-weight="800">银行侧两人授权</tspan>（一人录入、一人授权）</text>
+          </g>
+          <g id="{P}ip" class="h">
+            <rect x="200" y="700" width="1520" height="100" rx="16" fill="#111a22" stroke="#58C4DD" stroke-width="3" />
+            <text x="960" y="762" font-size="32" fill="#e8e6df" text-anchor="middle">银行只接受平台的<tspan fill="#58C4DD" font-weight="800">固定出口 IP</tspan></text>
+          </g>
+        </g>
+
+        <!-- L2 HSM、网银只读、银行侧管理员分离 -->
+        <g id="{P}three">
+          <g class="{P}c3 h"><rect x="140" y="300" width="520" height="380" rx="20" fill="#16131f" stroke="#B48EF0" stroke-width="4" /><text x="400" y="380" font-size="36" fill="#B48EF0" text-anchor="middle" font-weight="800">接口私钥</text><text x="400" y="460" font-size="30" fill="#e8e6df" text-anchor="middle">在 HSM 里生成</text><text x="400" y="510" font-size="30" fill="#e8e6df" text-anchor="middle">不可导出</text></g>
+          <g class="{P}c3 h"><rect x="700" y="300" width="520" height="380" rx="20" fill="#111a22" stroke="#58C4DD" stroke-width="4" /><text x="960" y="380" font-size="36" fill="#58C4DD" text-anchor="middle" font-weight="800">网银账号</text><text x="960" y="460" font-size="30" fill="#e8e6df" text-anchor="middle">默认只读</text><text x="960" y="510" font-size="30" fill="#e8e6df" text-anchor="middle">付款权限按应急工单</text><text x="960" y="556" font-size="30" fill="#e8e6df" text-anchor="middle">临时开通</text></g>
+          <g class="{P}c3 h"><rect x="1260" y="300" width="520" height="380" rx="20" fill="#16131f" stroke="#B48EF0" stroke-width="4" /><text x="1520" y="380" font-size="36" fill="#B48EF0" text-anchor="middle" font-weight="800">银行侧管理员</text><text x="1520" y="460" font-size="30" fill="#e8e6df" text-anchor="middle">开用户 · 改限额</text><text x="1520" y="510" font-size="30" fill="#e8e6df" text-anchor="middle">和制单、复核、授权的人</text><text x="1520" y="556" font-size="30" fill="#FF9F43" text-anchor="middle" font-weight="700">完全分开</text></g>
+        </g>
+
+        <!-- L3–L4 最大敞口公式与自动补款 -->
+        <g id="{P}fx">
+          <text id="{P}fq" class="h" x="960" y="250" font-size="34" fill="#e8e6df" text-anchor="middle">一条接口身份失陷，最大敞口是多少？</text>
+          <g id="{P}f1" class="h">
+            <text x="960" y="370" font-size="42" fill="#e8e6df" text-anchor="middle"><tspan fill="#FC6255" font-weight="800">最大敞口</tspan> = min(<tspan fill="#83C167">银行日剩余额度</tspan>, <tspan fill="#F0B90B">可用现金</tspan>) + <tspan fill="#FF9F43">自动补款上限</tspan></text>
+          </g>
+          <g id="{P}nb" class="h"><text x="960" y="450" font-size="32" fill="#8a8f99" text-anchor="middle">不是“专户余额”</text><line x1="860" y1="440" x2="1060" y2="440" stroke="#FC6255" stroke-width="4" /></g>
+          <text id="{P}f2" class="h" x="960" y="520" font-size="30" fill="#e8e6df" text-anchor="middle">额度和现金，<tspan fill="#83C167">先用完的那个</tspan>决定损失停在哪</text>
+          <!-- 补款示意 -->
+          <g id="{P}tp" class="h">
+            <text x="200" y="600" font-size="30" fill="#e8e6df">专户现金</text>
+            <text x="200" y="740" font-size="30" fill="#e8e6df">累计流出</text>
+            <text x="1760" y="540" font-size="26" fill="#8a8f99" text-anchor="end">示意</text>
+          </g>
+          <rect id="{P}cash" class="h" x="420" y="566" width="600" height="50" rx="8" fill="#F0B90B" fill-opacity=".75" />
+          <rect id="{P}loss" x="420" y="706" width="0" height="50" rx="8" fill="#FC6255" fill-opacity=".8" />
+          <text id="{P}ref" class="h" x="1060" y="602" font-size="28" fill="#FF9F43">见低就补</text>
+          <g id="{P}capl" class="h"><line x1="1380" y1="680" x2="1380" y2="780" stroke="#83C167" stroke-width="5" /><text x="1400" y="740" font-size="28" fill="#83C167">补款单日上限</text></g>
+          <text id="{P}stop" class="h" x="960" y="860" font-size="34" fill="#83C167" text-anchor="middle" font-weight="700">自动补款单独设单日上限，损失才停得住</text>
+        </g>
+
+        <!-- L5–L6 三步撤权 -->
+        <g id="{P}rv">
+          <g id="{P}plat" class="h"><rect x="200" y="300" width="420" height="140" rx="18" fill="#14161c" stroke="#6b6f7a" stroke-width="4" /><text x="410" y="362" font-size="32" fill="#8a8f99" text-anchor="middle" font-weight="700">平台服务</text><text x="410" y="408" font-size="28" fill="#8a8f99" text-anchor="middle">已停</text></g>
+          <g id="{P}bank" class="h"><rect x="1300" y="300" width="420" height="140" rx="18" fill="#1a1610" stroke="#FF9F43" stroke-width="4" stroke-dasharray="12 8" /><text x="1510" y="380" font-size="32" fill="#FF9F43" text-anchor="middle" font-weight="700">银行</text></g>
+          <g id="{P}copy" class="h"><rect x="760" y="210" width="400" height="60" rx="30" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="960" y="250" font-size="28" fill="#FC6255" text-anchor="middle">攻击者手里的密钥副本</text></g>
+          <path id="{P}cpl" class="dr" pathLength="1" d="M1160 240 C 1240 240, 1280 300, 1296 330" stroke="#FC6255" stroke-width="5" fill="none" />
+          <text id="{P}still" class="h" x="960" y="380" font-size="30" fill="#FC6255" text-anchor="middle">只停平台：仍能直连银行 ✕</text>
+          <g font-size="30">
+            <g class="{P}s3 h"><rect x="200" y="500" width="480" height="300" rx="18" fill="#111a22" stroke="#58C4DD" stroke-width="4" /><text x="440" y="560" font-size="40" fill="#58C4DD" text-anchor="middle" font-weight="800">一 · 平台停发</text><text x="440" y="626" fill="#e8e6df" text-anchor="middle">停发送任务</text><text x="440" y="676" fill="#e8e6df" text-anchor="middle">撤掉读取密钥的权限</text></g>
+            <g class="{P}s3 h"><rect x="720" y="500" width="480" height="300" rx="18" fill="#1a1610" stroke="#FF9F43" stroke-width="4" /><text x="960" y="560" font-size="40" fill="#FF9F43" text-anchor="middle" font-weight="800">二 · 银行吊销</text><text x="960" y="626" fill="#e8e6df" text-anchor="middle">吊销证书和密钥</text><text x="960" y="676" fill="#e8e6df" text-anchor="middle">记下<tspan fill="#FF9F43" font-weight="700">银行确认的生效时间</tspan></text></g>
+            <g class="{P}s3 h"><rect x="1240" y="500" width="480" height="300" rx="18" fill="#111a11" stroke="#83C167" stroke-width="4" /><text x="1480" y="560" font-size="40" fill="#83C167" text-anchor="middle" font-weight="800">三 · 在途清单</text><text x="1480" y="626" fill="#e8e6df" text-anchor="middle">生效前已受理的指令</text><text x="1480" y="676" fill="#e8e6df" text-anchor="middle">逐笔核对</text><text x="1480" y="726" fill="#e8e6df" text-anchor="middle">可疑的：截停 · 召回</text></g>
+          </g>
+        </g>
+
+        <!-- L7 全局停付开关 -->
+        <g id="{P}gs">
+          <g id="{P}sw" class="h">
+            <rect x="760" y="300" width="400" height="140" rx="70" fill="#14161c" stroke="#8a8f99" stroke-width="4" />
+            <rect id="{P}swb" x="790" y="330" width="160" height="80" rx="40" fill="#8a8f99" />
+            <text x="960" y="500" font-size="34" fill="#e8e6df" text-anchor="middle" font-weight="700">全局停付开关</text>
+          </g>
+          <g id="{P}one" class="h"><circle cx="400" cy="340" r="28" fill="none" stroke="#B48EF0" stroke-width="5" /><path d="M350 420 q50 -58 100 0" fill="none" stroke="#B48EF0" stroke-width="5" /><text x="400" y="470" font-size="28" fill="#B48EF0" text-anchor="middle">安全值班 · 一人可开</text></g>
+          <g id="{P}two" class="h">
+            <circle cx="1460" cy="340" r="28" fill="none" stroke="#B48EF0" stroke-width="5" /><path d="M1410 420 q50 -58 100 0" fill="none" stroke="#B48EF0" stroke-width="5" />
+            <circle cx="1600" cy="340" r="28" fill="none" stroke="#B48EF0" stroke-width="5" /><path d="M1550 420 q50 -58 100 0" fill="none" stroke="#B48EF0" stroke-width="5" />
+            <text x="1530" y="470" font-size="28" fill="#B48EF0" text-anchor="middle">支付 + 安全负责人 · 两人才能解除</text>
+          </g>
+          <g id="{P}tst" class="h"><rect x="560" y="600" width="800" height="100" rx="16" fill="#14161c" stroke="#8a8f99" stroke-width="3" /><text x="960" y="662" font-size="32" fill="#e8e6df" text-anchor="middle">发一笔测试付款 → <tspan id="{P}rjt" fill="#83C167" font-weight="800">被拒 ✓</tspan></text></g>
+          <text id="{P}ok" class="h" x="960" y="800" font-size="34" fill="#83C167" text-anchor="middle" font-weight="700">才算真的生效</text>
+        </g>
+//--JS--
+      PIN(); GATES0(3);
+      // L0 被盗的接口密钥绕过平台，直接向银行发单
+      UP("@key", at(0, 0.05), 14, 0.4);
+      DRAW("@kl", at(0, 0.2), 0.6);
+      RED("bka", at(0, 0.4));
+      FLOW("lt-5", at(0, 0.45), "#FC6255", 2.5);
+      RED("rcv", at(0, 0.55));
+      [1, 2, 3].forEach((i, k) => tl.to(S("@g" + i), { opacity: 0.3, duration: 0.3 }, at(0, 0.6 + k * 0.05)));
+      CAP("@k0", at(0, 0.62));
+
+      // L1 第四道闸门：银行侧限额
+      CAPOFF(at(1, 0));
+      OUT(["@key", "@kl"], at(1, 0), 0.3);
+      [1, 2, 3].forEach((i) => tl.to(S("@g" + i), { opacity: 1, duration: 0.3 }, at(1, 0)));
+      CLEAR("bka", at(1, 0)); CLEAR("rcv", at(1, 0)); UNFLOW("lt-5", at(1, 0));
+      GATE(4, at(1, 0.04));
+      MAPDIM(at(1, 0.16));
+      IN("@lt", at(1, 0.2), 0.4);
+      Q("%ll").forEach((l, i) => IN(l, at(1, 0.24 + i * 0.1), 0.3));
+      tl.to(S("@b1"), { attr: { width: 160 }, duration: 0.6, ease: "power2.out" }, at(1, 0.26));
+      IN("@b1t", at(1, 0.3), 0.3);
+      tl.to(S("@b2"), { attr: { width: 920 }, duration: 0.8, ease: "power2.out" }, at(1, 0.36));
+      IN("@b2t", at(1, 0.42), 0.3);
+      UP("@over", at(1, 0.55), 12, 0.4);
+      UP("@ip", at(1, 0.82), 12, 0.4);
+
+      // L2 HSM、网银只读、银行侧管理员分开
+      OUT("@lim", at(2, 0), 0.35);
+      Q("%c3").forEach((c, i) => UP(c, at(2, [0.04, 0.32, 0.6][i]), 16, 0.45));
+      PULSE(Q("%c3")[2], at(2, 0.86), 1.03, 1);
+      tl.to(Q("%c3")[2].querySelector("rect"), { stroke: "#FF9F43", duration: 1.6 }, at(2, 0.7));
+
+      // L3 最大敞口公式
+      OUT("@three", at(3, 0), 0.35);
+      IN("@fq", at(3, 0.03), 0.4);
+      BLUR("@f1", at(3, 0.3), 0.6);
+      IN("@nb", at(3, 0.35), 0.4);
+      UP("@f2", at(3, 0.6), 12, 0.4);
+      PULSE("@f1", at(3, 0.85), 1.03, 1);
+
+      OUT(["@nb", "@f2"], at(4, 0), 0.3);
+      // L4 自动补款见低就补：现金反复被补满，流出不断变长；设上限后停住
+      IN(["@tp", "@cash"], at(4, 0.02), 0.3);
+      IN("@ref", at(4, 0.1), 0.3);
+      for (let k = 0; k < 3; k++) {
+        const t0 = at(4, 0.06 + k * 0.17);
+        tl.to(S("@cash"), { attr: { width: 80 }, duration: 0.5, ease: "power1.in" }, t0);
+        tl.to(S("@loss"), { attr: { width: 300 * (k + 1) }, duration: 0.5, ease: "power1.in" }, t0);
+        tl.to(S("@cash"), { attr: { width: 600 }, duration: 0.35, ease: "power2.out" }, t0 + 0.55);
+      }
+      tl.to(S("@loss"), { attr: { width: 960 }, duration: 0.01 }, at(4, 0.6));
+      IN("@capl", at(4, 0.6), 0.35);
+      tl.to(S("@cash"), { attr: { width: 80 }, duration: 0.5 }, at(4, 0.66));
+      FLASH("@capl line", at(4, 0.7), "#FFFFFF", 1);
+      UP("@stop", at(4, 0.76), 12, 0.4);
+
+      // L5 只停平台没用：密钥副本仍能直连银行
+      OUT("@fx", at(5, 0), 0.35);
+      UP("@plat", at(5, 0.04), 14, 0.4);
+      UP("@bank", at(5, 0.12), 14, 0.4);
+      UP("@copy", at(5, 0.3), 14, 0.4);
+      DRAW("@cpl", at(5, 0.4), 0.5);
+      IN("@still", at(5, 0.55), 0.35);
+      PULSE("@copy", at(5, 0.75), 1.05, 1);
+      PULSE("@still", at(5, 0.9), 1.05, 1);
+
+      // L6 撤权三步
+      const s3 = Q("%s3");
+      UP(s3[0], at(6, 0.02), 16, 0.45);
+      UP(s3[1], at(6, 0.27), 16, 0.45);
+      tl.to(S("@cpl"), { opacity: 0.15, duration: 0.4 }, at(6, 0.42));
+      UP(s3[2], at(6, 0.55), 16, 0.45);
+      PULSE(s3[1], at(6, 0.7), 1.03, 1);
+      PULSE(s3[2], at(6, 0.85), 1.03, 1);
+
+      // L7 全局停付：一人可开，两人才能解除；测试付款被拒才算生效
+      OUT("@rv", at(7, 0), 0.35);
+      UP("@sw", at(7, 0.03), 14, 0.4);
+      UP("@one", at(7, 0.12), 14, 0.4);
+      tl.to(S("@swb"), { attr: { x: 970 }, fill: "#FC6255", duration: 0.35, ease: "power2.out" }, at(7, 0.2));
+      UP("@two", at(7, 0.35), 14, 0.4);
+      UP("@tst", at(7, 0.62), 14, 0.4);
+      PULSE("@rjt", at(7, 0.75), 1.15, 1);
+      IN("@ok", at(7, 0.8), 0.4);
+      END();

@@ -1,0 +1,77 @@
+<!-- 常驻底图：提案轨道。左边链下（讨论、审查），右边链上（提交、投票、排队 · 时间锁、执行），终点是协议 · 金库（金）。
+     轨道上方是“关口”胶囊（绿），随场景依次装上：审查单、快照、法定人数、时间锁、监控、哈希核对、金库分级；
+     下方是投票代币 · 委托（紫）、提案守护者（紫，虚线“只能取消”指向排队）、运营多签（紫，“限额支出”指向金库）。
+     右上计数器“能拦住它的关口”：0–8，叠放文字切换。 -->
+<g id="{P}map">
+  <!-- 链下 / 链上 -->
+  <line id="{P}div" x1="480" y1="280" x2="480" y2="780" stroke="#6b6f7a" stroke-width="3" stroke-dasharray="8 10" />
+  <text id="{P}offt" x="300" y="300" font-size="26" fill="#8a8f99" text-anchor="middle">链下</text>
+  <text id="{P}ont" x="560" y="300" font-size="26" fill="#8a8f99" text-anchor="middle">链上</text>
+  <!-- 轨道 -->
+  <path id="{P}rof" d="M160 500 H480" stroke="#6b6f7a" stroke-width="5" stroke-dasharray="12 10" fill="none" />
+  <path id="{P}ron" d="M480 500 H1500" stroke="#58C4DD" stroke-width="5" fill="none" />
+  <path id="{P}rp" d="M160 500 H1500" stroke="none" fill="none" />
+  <!-- 站 -->
+  <g id="{P}sts" font-size="28" text-anchor="middle">
+    <g id="{P}st0"><circle cx="160" cy="500" r="26" fill="#0f1117" stroke="#8a8f99" stroke-width="4" /><text x="160" y="574" fill="#8a8f99">讨论</text></g>
+    <g id="{P}st1"><circle id="{P}sc1" cx="360" cy="500" r="26" fill="#0f1117" stroke="#8a8f99" stroke-width="4" /><text x="360" y="574" fill="#8a8f99">审查</text></g>
+    <g id="{P}st2"><circle cx="620" cy="500" r="26" fill="#0f1117" stroke="#58C4DD" stroke-width="4" /><text x="620" y="574" fill="#58C4DD">提交</text></g>
+    <g id="{P}st3"><circle id="{P}sc3" cx="860" cy="500" r="26" fill="#0f1117" stroke="#58C4DD" stroke-width="4" /><text x="860" y="574" fill="#58C4DD">投票</text></g>
+    <g id="{P}st4"><circle id="{P}sc4" cx="1120" cy="500" r="26" fill="#0f1117" stroke="#58C4DD" stroke-width="4" /><text x="1120" y="574" fill="#58C4DD">排队</text></g>
+    <g id="{P}st5"><circle id="{P}sc5" cx="1340" cy="500" r="26" fill="#0f1117" stroke="#58C4DD" stroke-width="4" /><text x="1340" y="574" fill="#58C4DD">执行</text></g>
+  </g>
+  <g id="{P}vault">
+    <rect id="{P}vb" x="1500" y="440" width="300" height="120" rx="16" fill="#1a1608" stroke="#F0B90B" stroke-width="4" />
+    <text x="1650" y="491" font-size="30" fill="#F0B90B" text-anchor="middle" font-weight="800">协议 · 金库</text>
+    <text x="1650" y="532" font-size="26" fill="#e8e6df" text-anchor="middle">参数 · 资金 · 升级</text>
+  </g>
+  <!-- 下方：代币、守护者、多签 -->
+  <g id="{P}tok" opacity="0">
+    <line x1="860" y1="596" x2="860" y2="676" stroke="#B48EF0" stroke-width="3" />
+    <rect x="730" y="676" width="260" height="70" rx="14" fill="#17121f" stroke="#B48EF0" stroke-width="3" />
+    <text x="860" y="721" font-size="28" fill="#B48EF0" text-anchor="middle">投票代币 · 委托</text>
+  </g>
+  <g id="{P}grd" opacity="0">
+    <path id="{P}grl" d="M1120 676 V596" stroke="#B48EF0" stroke-width="3" stroke-dasharray="8 7" fill="none" />
+    <text x="1136" y="646" font-size="26" fill="#B48EF0">只能取消</text>
+    <rect id="{P}grb" x="1010" y="676" width="220" height="70" rx="14" fill="#17121f" stroke="#B48EF0" stroke-width="3" />
+    <text x="1120" y="721" font-size="28" fill="#B48EF0" text-anchor="middle" font-weight="700">提案守护者</text>
+  </g>
+  <g id="{P}ops" opacity="0">
+    <line x1="1650" y1="676" x2="1650" y2="562" stroke="#B48EF0" stroke-width="3" />
+    <text x="1666" y="630" font-size="26" fill="#B48EF0">限额支出</text>
+    <rect x="1530" y="676" width="240" height="70" rx="14" fill="#17121f" stroke="#B48EF0" stroke-width="3" />
+    <text x="1650" y="721" font-size="28" fill="#B48EF0" text-anchor="middle">运营多签</text>
+  </g>
+  <!-- 关口（绿胶囊） -->
+  <g id="{P}gates" font-size="26" text-anchor="middle" font-weight="700">
+    <g id="{P}gRev" opacity="0"><line x1="360" y1="446" x2="360" y2="474" stroke="#83C167" stroke-width="4" /><rect x="290" y="402" width="140" height="44" rx="22" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="360" y="433" fill="#83C167">审查单</text></g>
+    <g id="{P}gSnap" opacity="0"><line x1="860" y1="446" x2="860" y2="474" stroke="#83C167" stroke-width="4" /><rect x="805" y="402" width="110" height="44" rx="22" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="860" y="433" fill="#83C167">快照</text></g>
+    <g id="{P}gQuo" opacity="0"><rect x="780" y="348" width="160" height="44" rx="22" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="860" y="379" fill="#83C167">法定人数</text></g>
+    <g id="{P}gTl" opacity="0"><line x1="1120" y1="446" x2="1120" y2="474" stroke="#83C167" stroke-width="4" /><rect id="{P}gTlb" x="1050" y="402" width="140" height="44" rx="22" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="1120" y="433" fill="#83C167">时间锁</text></g>
+    <g id="{P}gMon" opacity="0"><rect x="1065" y="348" width="110" height="44" rx="22" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="1120" y="379" fill="#83C167">监控</text></g>
+    <g id="{P}gHash" opacity="0"><line x1="1340" y1="446" x2="1340" y2="474" stroke="#83C167" stroke-width="4" /><rect x="1260" y="402" width="160" height="44" rx="22" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="1340" y="433" fill="#83C167">哈希核对</text></g>
+    <g id="{P}gTr" opacity="0"><rect x="1570" y="384" width="160" height="44" rx="22" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="1650" y="415" fill="#83C167">金库分级</text></g>
+  </g>
+  <!-- 计数器 -->
+  <g id="{P}cnt" opacity="0">
+    <rect x="1420" y="60" width="440" height="96" rx="16" fill="#0f1117" stroke="#6b6f7a" stroke-width="3" />
+    <text x="1450" y="120" font-size="30" fill="#e8e6df">能拦住它的关口</text>
+    <g font-size="58" font-weight="800" text-anchor="middle">
+      <text id="{P}k0" x="1790" y="128" fill="#FC6255">0</text>
+      <text id="{P}k1" x="1790" y="128" fill="#83C167" opacity="0">1</text>
+      <text id="{P}k2" x="1790" y="128" fill="#83C167" opacity="0">2</text>
+      <text id="{P}k3" x="1790" y="128" fill="#83C167" opacity="0">3</text>
+      <text id="{P}k4" x="1790" y="128" fill="#83C167" opacity="0">4</text>
+      <text id="{P}k5" x="1790" y="128" fill="#83C167" opacity="0">5</text>
+      <text id="{P}k6" x="1790" y="128" fill="#83C167" opacity="0">6</text>
+      <text id="{P}k7" x="1790" y="128" fill="#83C167" opacity="0">7</text>
+      <text id="{P}k8" x="1790" y="128" fill="#83C167" opacity="0">8</text>
+    </g>
+  </g>
+</g>
+<!-- 钉住的问题（在底图之外，MAPDIM 不影响它） -->
+<g id="{P}pin" opacity="0">
+  <rect x="70" y="60" width="700" height="84" rx="14" fill="#0f1117" stroke="#FF9F43" stroke-width="3" stroke-dasharray="10 8" />
+  <text x="420" y="114" font-size="32" fill="#e8e6df" text-anchor="middle">恶意提案上链，谁会<tspan fill="#FF9F43" font-weight="800">发现</tspan>？谁能<tspan fill="#83C167" font-weight="800">拦住</tspan>？</text>
+</g>

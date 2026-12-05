@@ -1,0 +1,90 @@
+<!-- 常驻底图：事实层 / 资金层 + 四个可信条件。
+     上：事实层（紫）——一条市场生命周期：规则卡 → 开放交易 → 提议 → 挑战期 → 终裁投票 → 已结算；终裁下方的作废出口（mvoid，void 场景起出现）。
+     中：一根金线“裁决结果”，从已结算落到抵押池（mpay）。
+     下：资金层（金）——撮合台（mclob，蓝）→ 抵押池（mvault，金）；守护者（mguard，brake 场景起出现）。
+     右：可信的四个条件，每条一盏灯，底部计数“已满足：n / 4”。
+     ndN 节点 · ndrN 节点框 · rv / gv 抵押池红 / 绿覆盖 · lc-n 灯 · lk-n 勾 · lr-n 一行 · n-k 计数 · pin 钉住的问题。 -->
+<g id="{P}map">
+  <g id="{P}fact">
+    <rect x="110" y="180" width="1300" height="290" rx="22" fill="#12111a" stroke="#B48EF0" stroke-width="3" />
+    <text x="140" y="236" font-size="32" fill="#B48EF0" font-weight="700">事实层 · 谁说了算</text>
+    <g font-size="30" text-anchor="middle" fill="#e8e6df">
+      <g id="{P}nd1"><rect id="{P}ndr1" x="140" y="290" width="180" height="90" rx="14" fill="#151620" stroke="#FF9F43" stroke-width="3" /><text x="230" y="346">规则卡</text></g>
+      <g id="{P}nd2"><rect id="{P}ndr2" x="352" y="290" width="180" height="90" rx="14" fill="#151620" stroke="#58C4DD" stroke-width="3" /><text x="442" y="346">开放交易</text></g>
+      <g id="{P}nd3"><rect id="{P}ndr3" x="564" y="290" width="180" height="90" rx="14" fill="#151620" stroke="#B48EF0" stroke-width="3" /><text x="654" y="346">提议</text></g>
+      <g id="{P}nd4"><rect id="{P}ndr4" x="776" y="290" width="180" height="90" rx="14" fill="#151620" stroke="#B48EF0" stroke-width="3" /><text x="866" y="346">挑战期</text></g>
+      <g id="{P}nd5"><rect id="{P}ndr5" x="988" y="290" width="180" height="90" rx="14" fill="#151620" stroke="#B48EF0" stroke-width="3" /><text x="1078" y="346">终裁投票</text></g>
+      <g id="{P}nd6"><rect id="{P}ndr6" x="1200" y="290" width="180" height="90" rx="14" fill="#151620" stroke="#F0B90B" stroke-width="3" /><text x="1290" y="346">已结算</text></g>
+    </g>
+    <g stroke="#8a8f99" stroke-width="3" fill="none">
+      <path d="M324 335 H346 M338 327 L346 335 L338 343" /><path d="M536 335 H558 M550 327 L558 335 L550 343" />
+      <path d="M748 335 H770 M762 327 L770 335 L762 343" /><path d="M960 335 H982 M974 327 L982 335 L974 343" />
+      <path d="M1172 335 H1194 M1186 327 L1194 335 L1186 343" />
+    </g>
+    <g id="{P}mvoid" opacity="0">
+      <path d="M1078 382 V398" stroke="#FF9F43" stroke-width="3" />
+      <rect x="988" y="400" width="180" height="52" rx="12" fill="#1a1610" stroke="#FF9F43" stroke-width="3" stroke-dasharray="8 6" />
+      <text x="1078" y="435" font-size="26" fill="#FF9F43" text-anchor="middle">作废 · 各 0.5</text>
+    </g>
+  </g>
+  <g id="{P}mpay">
+    <path d="M1290 382 V640 M1280 628 L1290 642 L1300 628" stroke="#F0B90B" stroke-width="4" fill="none" />
+    <text x="1306" y="530" font-size="28" fill="#F0B90B">裁决结果</text>
+  </g>
+  <g id="{P}fund">
+    <rect x="110" y="560" width="1300" height="290" rx="22" fill="#14130d" stroke="#F0B90B" stroke-width="3" />
+    <text x="140" y="616" font-size="32" fill="#F0B90B" font-weight="700">资金层 · 只照裁决付钱</text>
+    <g id="{P}mclob"><rect x="150" y="650" width="300" height="160" rx="16" fill="#111a22" stroke="#58C4DD" stroke-width="4" /><text x="300" y="718" font-size="34" fill="#58C4DD" text-anchor="middle" font-weight="700">撮合台</text><text x="300" y="768" font-size="26" fill="#8a8f99" text-anchor="middle">链下订单簿</text></g>
+    <path d="M454 730 H514 M504 720 L516 730 L504 740" stroke="#8a8f99" stroke-width="3" fill="none" />
+    <g id="{P}mvault">
+      <rect x="520" y="650" width="860" height="160" rx="16" fill="#1a1708" stroke="#F0B90B" stroke-width="4" />
+      <text x="900" y="716" font-size="32" fill="#F0B90B" text-anchor="middle" font-weight="700">抵押池 · 条件代币合约</text>
+      <text x="900" y="770" font-size="28" fill="#e8e6df" text-anchor="middle">1 USDC = 1 份“是” + 1 份“否”</text>
+      <rect id="{P}rv" x="520" y="650" width="860" height="160" rx="16" fill="#FC6255" opacity="0" />
+      <rect id="{P}gv" x="520" y="650" width="860" height="160" rx="16" fill="#83C167" opacity="0" />
+    </g>
+  </g>
+  <g id="{P}mguard" opacity="0">
+    <rect x="150" y="882" width="560" height="64" rx="32" fill="#101a12" stroke="#83C167" stroke-width="3" stroke-dasharray="10 7" />
+    <text x="430" y="924" font-size="28" fill="#83C167" text-anchor="middle">守护者：只刹车 · 不改判</text>
+  </g>
+  <g id="{P}prom">
+    <rect x="1460" y="180" width="400" height="670" rx="22" fill="#12131a" stroke="#8a8f99" stroke-width="3" />
+    <text x="1660" y="240" font-size="32" fill="#e8e6df" text-anchor="middle" font-weight="700">可信的四个条件</text>
+    <g id="{P}lr-1">
+      <circle id="{P}lc-1" cx="1502" cy="310" r="22" fill="#0f1117" stroke="#8a8f99" stroke-width="4" />
+      <text id="{P}lk-1" x="1502" y="321" font-size="28" fill="#0f1117" text-anchor="middle" font-weight="800" opacity="0">✓</text>
+      <text x="1540" y="321" font-size="32" fill="#FF9F43" font-weight="700">规则无歧义</text>
+      <text x="1540" y="362" font-size="26" fill="#8a8f99">规则卡 · 作废出口</text>
+    </g>
+    <g id="{P}lr-2">
+      <circle id="{P}lc-2" cx="1502" cy="435" r="22" fill="#0f1117" stroke="#8a8f99" stroke-width="4" />
+      <text id="{P}lk-2" x="1502" y="446" font-size="28" fill="#0f1117" text-anchor="middle" font-weight="800" opacity="0">✓</text>
+      <text x="1540" y="446" font-size="32" fill="#B48EF0" font-weight="700">裁决难收买</text>
+      <text x="1540" y="487" font-size="26" fill="#8a8f99">保证金分级 · 盯票权</text>
+    </g>
+    <g id="{P}lr-3">
+      <circle id="{P}lc-3" cx="1502" cy="560" r="22" fill="#0f1117" stroke="#8a8f99" stroke-width="4" />
+      <text id="{P}lk-3" x="1502" y="571" font-size="28" fill="#0f1117" text-anchor="middle" font-weight="800" opacity="0">✓</text>
+      <text x="1540" y="571" font-size="32" fill="#F0B90B" font-weight="700">账实守恒</text>
+      <text x="1540" y="612" font-size="26" fill="#8a8f99">每小时对账 · 链上撤单</text>
+    </g>
+    <g id="{P}lr-4">
+      <circle id="{P}lc-4" cx="1502" cy="685" r="22" fill="#0f1117" stroke="#8a8f99" stroke-width="4" />
+      <text id="{P}lk-4" x="1502" y="696" font-size="28" fill="#0f1117" text-anchor="middle" font-weight="800" opacity="0">✓</text>
+      <text x="1540" y="696" font-size="32" fill="#83C167" font-weight="700">只刹车不改判</text>
+      <text x="1540" y="737" font-size="26" fill="#8a8f99">冻结 ≠ 改判</text>
+    </g>
+    <g font-size="30" text-anchor="middle" fill="#e8e6df">
+      <text id="{P}n-0" x="1660" y="808">已满足：<tspan fill="#8a8f99">0</tspan> / 4</text>
+      <text id="{P}n-1" x="1660" y="808" opacity="0">已满足：<tspan fill="#83C167" font-weight="800">1</tspan> / 4</text>
+      <text id="{P}n-2" x="1660" y="808" opacity="0">已满足：<tspan fill="#83C167" font-weight="800">2</tspan> / 4</text>
+      <text id="{P}n-3" x="1660" y="808" opacity="0">已满足：<tspan fill="#83C167" font-weight="800">3</tspan> / 4</text>
+      <text id="{P}n-4" x="1660" y="808" opacity="0">已满足：<tspan fill="#83C167" font-weight="800">4</tspan> / 4</text>
+    </g>
+  </g>
+</g>
+<g id="{P}pin" opacity="0">
+  <rect x="60" y="56" width="720" height="84" rx="14" fill="#0f1117" stroke="#FF9F43" stroke-width="3" stroke-dasharray="10 8" />
+  <text x="420" y="111" font-size="34" fill="#e8e6df" text-anchor="middle">预测市场的结果：谁说了算，<tspan fill="#83C167">凭什么可信</tspan>？</text>
+</g>

@@ -1,0 +1,37 @@
+<!-- 共享底图：一条时间轴（全片常驻）。{P} 由 build.py 替换为场景前缀。
+     轴：y=950，x 150→1790。三面旗：m-atk 攻击开始（红）· m-det 发现（橙）· m-con 止血（绿）。
+     旗和标签都画在 x=0，由 lib.js 的 TL({atk, det, con}) 平移到位；两段条 b-det（发现时间）/ b-con（响应时间）改 x 与 width。
+     左上角 pin：钉住的问题。 -->
+<g id="{P}map">
+  <g id="{P}pin" class="h">
+    <rect x="70" y="60" width="700" height="84" rx="14" fill="#0f1117" stroke="#FF9F43" stroke-width="3" stroke-dasharray="10 8" />
+    <text x="420" y="115" font-size="34" fill="#e8e6df" text-anchor="middle">出事后：多久<tspan fill="#FF9F43" font-weight="800">发现</tspan>？多久<tspan fill="#83C167" font-weight="800">止住</tspan>？</text>
+  </g>
+  <g id="{P}tline">
+    <line id="{P}axis" pathLength="1" x1="150" y1="950" x2="1780" y2="950" stroke="#8a8f99" stroke-width="3" />
+    <path id="{P}axh" d="M1796 950 l-20 -10 v20 z" fill="#8a8f99" />
+    <text id="{P}axt" x="1800" y="996" font-size="26" fill="#8a8f99" text-anchor="end">时间</text>
+    <rect id="{P}b-det" class="h" x="300" y="942" width="0" height="16" rx="4" fill="#FC6255" fill-opacity=".55" />
+    <rect id="{P}b-con" class="h" x="300" y="942" width="0" height="16" rx="4" fill="#FF9F43" fill-opacity=".55" />
+    <text id="{P}t-det" class="h" x="0" y="996" font-size="26" fill="#FC6255" text-anchor="middle">发现时间</text>
+    <text id="{P}t-con" class="h" x="0" y="996" font-size="26" fill="#FF9F43" text-anchor="middle">响应时间</text>
+    <g id="{P}m-atk" class="h">
+      <line x1="0" y1="950" x2="0" y2="878" stroke="#FC6255" stroke-width="4" />
+      <path d="M0 878 h44 l-11 13 l11 13 h-44 z" fill="#FC6255" />
+      <circle cx="0" cy="950" r="7" fill="#FC6255" />
+      <text x="0" y="862" font-size="26" fill="#FC6255" text-anchor="middle">攻击开始</text>
+    </g>
+    <g id="{P}m-det" class="h">
+      <line x1="0" y1="950" x2="0" y2="878" stroke="#FF9F43" stroke-width="4" />
+      <path d="M0 878 h44 l-11 13 l11 13 h-44 z" fill="#FF9F43" />
+      <circle cx="0" cy="950" r="7" fill="#FF9F43" />
+      <text x="0" y="862" font-size="26" fill="#FF9F43" text-anchor="middle">发现</text>
+    </g>
+    <g id="{P}m-con" class="h">
+      <line x1="0" y1="950" x2="0" y2="878" stroke="#83C167" stroke-width="4" />
+      <path d="M0 878 h44 l-11 13 l11 13 h-44 z" fill="#83C167" />
+      <circle cx="0" cy="950" r="7" fill="#83C167" />
+      <text x="0" y="862" font-size="26" fill="#83C167" text-anchor="middle">止血</text>
+    </g>
+  </g>
+</g>

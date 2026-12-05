@@ -1,0 +1,89 @@
+        <text id="{P}ex" class="h" x="960" y="150" font-size="32" fill="#8a8f99" text-anchor="middle">示例 · 面试邀请：“请在本地修好一个单测”</text>
+        <circle id="{P}ring" class="h" cx="190" cy="345" r="16" fill="none" stroke="#FC6255" stroke-width="3" />
+        <circle id="{P}dot" class="h" cx="190" cy="345" r="15" fill="#FC6255" />
+        <path id="{P}sum" class="dr" pathLength="1" d="M862 420 L888 420" stroke="#e8e6df" stroke-width="4" fill="none" />
+        <g id="{P}ask" class="h">
+          <rect x="930" y="364" width="330" height="56" rx="28" fill="#14161c" stroke="#e8e6df" stroke-width="2" />
+          <text x="1095" y="402" font-size="26" fill="#e8e6df" text-anchor="middle">“总结一下项目结构”</text>
+        </g>
+        <text id="{P}t3" class="h" x="960" y="196" font-size="30" fill="#FF9F43" text-anchor="middle" font-weight="800"><tspan id="{P}sec">0.0</tspan> 秒后</text>
+        <!-- 第一件事：tasks.json -->
+        <g id="{P}task" class="h">
+          <rect x="500" y="352" width="340" height="56" rx="10" fill="#1d1214" stroke="#FC6255" stroke-width="3" />
+          <text x="670" y="390" font-size="26" fill="#FC6255" text-anchor="middle" class="mono">tasks.json · 打开即执行</text>
+        </g>
+        <rect id="{P}bar0" class="h" x="506" y="440" width="330" height="22" rx="6" fill="none" stroke="#FC6255" stroke-width="2" />
+        <rect id="{P}bar" x="508" y="442" width="0" height="18" rx="5" fill="#FC6255" />
+        <text id="{P}bart" class="h" x="670" y="500" font-size="26" fill="#FC6255" text-anchor="middle">“测试初始化”脚本 · 后台</text>
+        <!-- 第二件事：规则文件 -->
+        <g id="{P}rule" class="h">
+          <rect x="912" y="436" width="366" height="56" rx="10" fill="#1d1214" stroke="#FC6255" stroke-width="3" />
+          <text x="1095" y="474" font-size="26" fill="#FC6255" text-anchor="middle">规则文件 · 看不见的指令</text>
+        </g>
+        <g stroke="#FC6255" stroke-width="4" fill="none">
+          <path class="{P}rd dr" pathLength="1" d="M1000 540 C 960 660, 760 650, 700 690" />
+          <path class="{P}rd dr" pathLength="1" d="M1010 540 C 960 670, 660 650, 575 690" />
+          <path class="{P}rd dr" pathLength="1" d="M1060 540 C 1070 600, 1080 620, 1091 660" />
+        </g>
+        <text id="{P}mcpx" class="h" x="1640" y="738" font-size="26" fill="#FC6255" text-anchor="middle">外部 MCP</text>
+        <!-- 条件标注 -->
+        <text id="{P}ca" class="h" x="840" y="334" font-size="26" fill="#FC6255" text-anchor="end" font-weight="700">自动任务：开</text>
+        <text id="{P}cb" class="h" x="1280" y="334" font-size="26" fill="#FC6255" text-anchor="end" font-weight="700">能读宿主机</text>
+        <text id="{P}nohand" class="h" x="960" y="196" font-size="30" fill="#8a8f99" text-anchor="middle">没有手动安装任何东西</text>
+        <text id="{P}ins" class="h" x="960" y="1000" font-size="38" fill="#e8e6df" text-anchor="middle" font-weight="800">阅读不可信代码 <tspan fill="#FC6255">＝</tspan> 执行任意本地动作</text>
+//--JS--
+      IN("@cnt", 0, 0.3);
+      // L0 红点落在一个面试仓库上
+      IN("@ex", at(0, 0.05), 0.5);
+      FLASH("@r-repo", at(0, 0.3), "#FC6255", 2);
+      POP("@dot", at(0, 0.45), 0.4);
+      tl.fromTo(S("@ring"), { opacity: 0.9, attr: { r: 16 } }, { opacity: 0, attr: { r: 52 }, duration: 1, repeat: 2, ease: "power1.out", immediateRender: false }, at(0, 0.48));
+      PULSE("@cnt", at(0, 0.8), 1.08, 1);
+
+      // L1 克隆 → IDE 打开 → 让 AI 总结
+      MOVE("@dot", "@l-repo", at(1, 0.05), 0.6);
+      tl.to(S("@dot"), { attr: { cx: 520, cy: 376 }, duration: 0.4, ease: "power1.inOut" }, at(1, 0.05) + 0.6);
+      tl.fromTo(Q("%cl"), { opacity: 0.2 }, { opacity: 1, duration: 0.25, stagger: 0.08, immediateRender: false }, at(1, 0.35));
+      DRAW("@sum", at(1, 0.6), 0.3);
+      UP("@ask", at(1, 0.65), 0.4);
+
+      // L2 三秒后：tasks.json 打开即执行
+      OUT("@ex", at(2, 0), 0.3);
+      IN("@t3", at(2, 0.02), 0.3);
+      NUM("@sec", 3, at(2, 0.02), 0.9, (v) => v.toFixed(1));
+      OUT("@ask", at(2, 0.1), 0.3);
+      POP("@task", at(2, 0.25), 0.4);
+      tl.to(Q("%cl"), { opacity: 0, duration: 0.3 }, at(2, 0.25));
+      STROKE("@r-ide", at(2, 0.3), "#FC6255", 0.3);
+      IN("@bar0", at(2, 0.45), 0.3);
+      tl.to(S("@bar"), { attr: { width: 326 }, duration: at(2, 0.97) - at(2, 0.5), ease: "none" }, at(2, 0.5));
+      PULSE("@bart", at(2, 0.8), 1.05, 1);
+      IN("@bart", at(2, 0.6), 0.4);
+
+      // L3 规则文件里的隐藏指令：AI 去读钥匙，再经外部 MCP 发出
+      POP("@rule", at(3, 0.05), 0.4);
+      STROKE("@r-ai", at(3, 0.1), "#FC6255", 0.3);
+      tl.to(S("@spark"), { stroke: "#FC6255", fill: "#FC6255", duration: 0.4 }, at(3, 0.12));
+      Q("%rd").forEach((p, i) => DRAW(p, at(3, 0.3 + i * 0.08), 0.5));
+      IN("@z-sink", at(3, 0.65), 0.4);
+      tl.set(S("@l-sink"), { opacity: 1 }, at(3, 0.7));
+      DRAW("@l-sink", at(3, 0.7), 0.6);
+      IN("@mcpx", at(3, 0.78), 0.3);
+
+      // L4 六把钥匙全部被带走
+      OUT("@t3", at(4, 0), 0.3);
+      [1, 2, 3, 4, 5, 6].forEach((k, i) => { TAKE(k, at(4, 0.15 + i * 0.1)); CNT(i + 1, at(4, 0.15 + i * 0.1)); });
+      PULSE("@z-sink", at(4, 0.3), 1.04, 2);
+      PULSE("@cnt", at(4, 0.8), 1.12, 1);
+
+      // L5 只需一句话：两个条件
+      IN("@nohand", at(5, 0.02), 0.4);
+      POP("@ca", at(5, 0.18), 0.4);
+      PULSE("@r-ide", at(5, 0.2), 1.02, 1);
+      POP("@cb", at(5, 0.3), 0.4);
+      PULSE("@r-ai", at(5, 0.32), 1.02, 1);
+      FLASH("@r-drawer", at(5, 0.45), "#FC6255", 2);
+      PULSE("@cnt", at(5, 0.55), 1.1, 1);
+      BLUR("@ins", at(5, 0.68), 0.6);
+      tl.to(S("@ins tspan"), { fill: "#FF9F43", duration: 0.3, yoyo: true, repeat: 1 }, at(5, 0.88));
+      END();

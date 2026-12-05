@@ -1,0 +1,226 @@
+        <text id="{P}ttl" class="h" x="960" y="215" font-size="34" fill="#58C4DD" text-anchor="middle" font-weight="800">第一条路 · 登录</text>
+
+        <!-- L0 凭证填充 -->
+        <g id="{P}stuff">
+          <g id="{P}leak" class="h">
+            <rect x="200" y="280" width="520" height="400" rx="18" fill="#14161c" stroke="#FC6255" stroke-width="3" stroke-dasharray="12 8" />
+            <text x="460" y="330" font-size="28" fill="#FC6255" text-anchor="middle" font-weight="700">其他网站泄露的账号密码</text>
+            <g font-size="28" fill="#8a8f99" class="mono">
+              <text x="240" y="400">a•••@mail · ••••••</text><text x="240" y="460">k•••@mail · ••••••</text><text x="240" y="520">z•••@mail · ••••••</text><text x="240" y="580">m•••@mail · ••••••</text><text x="240" y="640">…… 数百万行</text>
+            </g>
+          </g>
+          <g id="{P}lgbox" class="h">
+            <rect x="1280" y="400" width="400" height="160" rx="18" fill="#111a22" stroke="#58C4DD" stroke-width="4" />
+            <text x="1480" y="470" font-size="34" fill="#58C4DD" text-anchor="middle" font-weight="800">交易所登录</text>
+            <text x="1480" y="515" font-size="26" fill="#8a8f99" text-anchor="middle">批量来试</text>
+          </g>
+          <g id="{P}arrows" fill="none" stroke="#FC6255" stroke-width="3">
+            <path class="{P}ar dr" pathLength="1" d="M730 380 C1000 380 1050 450 1275 450" />
+            <path class="{P}ar dr" pathLength="1" d="M730 460 C1000 460 1050 470 1275 470" />
+            <path class="{P}ar dr" pathLength="1" d="M730 540 C1000 540 1050 500 1275 500" />
+            <path class="{P}ar dr" pathLength="1" d="M730 620 C1000 620 1050 520 1275 520" />
+          </g>
+          <text id="{P}stname" class="h" x="960" y="770" font-size="36" fill="#FC6255" text-anchor="middle" font-weight="800">凭证填充</text>
+        </g>
+
+        <!-- L1 示例规则一 -->
+        <g id="{P}rule">
+          <text class="{P}r h" x="960" y="300" font-size="30" fill="#8a8f99" text-anchor="middle">示例规则 · 同一个 IP，10 分钟内</text>
+          <g class="{P}r h"><rect x="330" y="360" width="460" height="180" rx="20" fill="#14161c" stroke="#FF9F43" stroke-width="3" /><text x="560" y="420" font-size="30" fill="#FF9F43" text-anchor="middle">登录失败</text><text x="560" y="500" font-size="56" fill="#e8e6df" text-anchor="middle" font-weight="800">≥ <tspan id="{P}f50">0</tspan> 次</text></g>
+          <text class="{P}r h" x="960" y="470" font-size="40" fill="#e8e6df" text-anchor="middle" font-weight="800">且</text>
+          <g class="{P}r h"><rect x="1130" y="360" width="460" height="180" rx="20" fill="#14161c" stroke="#FF9F43" stroke-width="3" /><text x="1360" y="420" font-size="30" fill="#FF9F43" text-anchor="middle">涉及不同账户</text><text x="1360" y="500" font-size="56" fill="#e8e6df" text-anchor="middle" font-weight="800">≥ <tspan id="{P}u20">0</tspan> 个</text></g>
+          <g class="{P}r h"><rect x="660" y="600" width="600" height="90" rx="45" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="960" y="657" font-size="34" fill="#83C167" text-anchor="middle" font-weight="800">→ 告警 + 限速</text></g>
+          <text class="{P}r h" x="960" y="760" font-size="26" fill="#8a8f99" text-anchor="middle">阈值为示例 · 企业出口、校园网等共享 IP 会误报，要按自己的基线校准</text>
+        </g>
+
+        <!-- L2 多 IP 低速喷洒 + 统一限速 -->
+        <g id="{P}spray">
+          <g id="{P}ips"></g>
+          <g id="{P}acct" class="h">
+            <rect x="1060" y="420" width="260" height="110" rx="16" fill="#111a22" stroke="#58C4DD" stroke-width="4" />
+            <text x="1190" y="487" font-size="30" fill="#58C4DD" text-anchor="middle" font-weight="700">同一个账户</text>
+          </g>
+          <text id="{P}oneip" class="h" x="560" y="770" font-size="30" fill="#8a8f99" text-anchor="middle">每个 IP 只试几次 · 单 IP 规则 <tspan fill="#FC6255" font-weight="800">✕ 不触发</tspan></text>
+          <text id="{P}byacc" class="h" x="1190" y="600" font-size="30" fill="#83C167" text-anchor="middle" font-weight="700">按账户看跨 IP 的低速失败 ✓</text>
+          <g id="{P}uni" class="h" font-size="28" text-anchor="middle">
+            <rect x="1420" y="300" width="160" height="60" rx="30" fill="none" stroke="#58C4DD" stroke-width="2" /><text x="1500" y="340" fill="#58C4DD">登录</text>
+            <rect x="1420" y="380" width="160" height="60" rx="30" fill="none" stroke="#58C4DD" stroke-width="2" /><text x="1500" y="420" fill="#58C4DD">验证码</text>
+            <rect x="1420" y="460" width="160" height="60" rx="30" fill="none" stroke="#58C4DD" stroke-width="2" /><text x="1500" y="500" fill="#58C4DD">找回重置</text>
+            <path d="M1600 310 h30 v200 h-30" fill="none" stroke="#83C167" stroke-width="4" />
+            <text x="1700" y="420" fill="#83C167" font-weight="700">共用</text>
+            <text x="1700" y="456" fill="#83C167" font-weight="700">一套限速</text>
+          </g>
+        </g>
+
+        <!-- L3 密码存储与防枚举 -->
+        <g id="{P}store">
+          <g class="{P}st h"><rect x="200" y="300" width="300" height="90" rx="16" fill="#14161c" stroke="#8a8f99" stroke-width="3" /><text x="350" y="358" font-size="30" fill="#e8e6df" text-anchor="middle">用户的密码</text></g>
+          <path class="{P}sta dr" pathLength="1" d="M505 345 H600" stroke="#e8e6df" stroke-width="4" />
+          <g class="{P}st h"><rect x="605" y="290" width="520" height="110" rx="16" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="865" y="340" font-size="32" fill="#83C167" text-anchor="middle" font-weight="800">Argon2id</text><text x="865" y="378" font-size="26" fill="#8a8f99" text-anchor="middle">独立随机盐 · 耗内存 · 耗时间</text></g>
+          <path class="{P}sta dr" pathLength="1" d="M1130 345 H1225" stroke="#e8e6df" stroke-width="4" />
+          <g class="{P}st h"><rect x="1230" y="300" width="460" height="90" rx="16" fill="#14161c" stroke="#8a8f99" stroke-width="3" /><text x="1460" y="358" font-size="30" fill="#8a8f99" text-anchor="middle" class="mono">$argon2id$…</text></g>
+          <g class="{P}en h" font-size="30">
+            <text x="200" y="520" fill="#8a8f99">账号不存在</text><text x="200" y="640" fill="#8a8f99">密码错误</text>
+            <rect x="480" y="475" width="520" height="70" rx="12" fill="#1a1d24" /><text x="740" y="520" fill="#e8e6df" text-anchor="middle">账号或密码错误</text>
+            <rect x="480" y="595" width="520" height="70" rx="12" fill="#1a1d24" /><text x="740" y="640" fill="#e8e6df" text-anchor="middle">账号或密码错误</text>
+          </g>
+          <text id="{P}same" class="h" x="1060" y="590" font-size="64" fill="#83C167" font-weight="800">=</text>
+          <text id="{P}samet" class="h" x="1140" y="585" font-size="30" fill="#83C167">提示一样 · 耗时也一样</text>
+        </g>
+
+        <!-- L4 第二因素：挡得住 / 挡不住 -->
+        <g id="{P}fac" font-size="30">
+          <g class="{P}fh h"><text x="660" y="300" fill="#83C167" font-weight="700">挡得住</text><text x="1180" y="300" fill="#FC6255" font-weight="700">挡不住</text><path d="M200 325 H1720" stroke="#8a8f99" stroke-width="2" /></g>
+          <g class="{P}fr h"><text x="220" y="400" fill="#e8e6df" font-weight="700">短信验证码</text><text x="660" y="400" fill="#83C167">撞库</text><text x="1180" y="400" fill="#FC6255">换卡 · 钓鱼</text></g>
+          <g class="{P}fr h"><text x="220" y="500" fill="#e8e6df" font-weight="700">验证器 App</text><text x="660" y="500" fill="#83C167">撞库 · 换卡</text><text x="1180" y="500" fill="#FC6255">实时钓鱼</text></g>
+          <g class="{P}fr h"><text x="220" y="600" fill="#e8e6df" font-weight="700">推送确认</text><text x="660" y="600" fill="#83C167">要带数字匹配</text><text x="1180" y="600" fill="#FC6255">疲劳轰炸</text></g>
+          <g class="{P}fr h"><rect x="200" y="650" width="1520" height="90" rx="14" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="220" y="708" fill="#83C167" font-weight="800">Passkey · 硬件密钥</text><text x="660" y="708" fill="#83C167">撞库 · 换卡 · 钓鱼</text><text x="1180" y="708" fill="#8a8f99">丢了以后的找回</text></g>
+        </g>
+
+        <!-- L5 凭证绑定域名 -->
+        <g id="{P}dom">
+          <g id="{P}auth" class="h">
+            <rect x="840" y="420" width="240" height="150" rx="20" fill="#16131f" stroke="#B48EF0" stroke-width="4" />
+            <text x="960" y="490" font-size="30" fill="#B48EF0" text-anchor="middle" font-weight="700">认证器</text>
+            <text x="960" y="530" font-size="26" fill="#8a8f99" text-anchor="middle">凭证绑定域名</text>
+          </g>
+          <g id="{P}real" class="h">
+            <rect x="200" y="300" width="460" height="100" rx="16" fill="#111a22" stroke="#58C4DD" stroke-width="3" />
+            <text x="430" y="362" font-size="30" fill="#58C4DD" text-anchor="middle" class="mono">exchange.example</text>
+          </g>
+          <g id="{P}fake" class="h">
+            <rect x="200" y="600" width="460" height="100" rx="16" fill="#1d1214" stroke="#FC6255" stroke-width="3" stroke-dasharray="10 6" />
+            <text x="430" y="662" font-size="30" fill="#FC6255" text-anchor="middle" class="mono">exchange-login.example</text>
+          </g>
+          <path id="{P}dr1" class="dr" pathLength="1" d="M665 350 C760 350 760 450 835 460" fill="none" stroke="#83C167" stroke-width="4" />
+          <path id="{P}dr2" class="dr" pathLength="1" d="M665 650 C760 650 760 560 835 540" fill="none" stroke="#FC6255" stroke-width="4" />
+          <text id="{P}ok1" class="h" x="1140" y="380" font-size="32" fill="#83C167" font-weight="700">域名对上 → 签名 ✓</text>
+          <text id="{P}no1" class="h" x="1140" y="660" font-size="32" fill="#FC6255" font-weight="700">域名不对 → 不签名 ✕</text>
+          <text id="{P}demo" class="h" x="200" y="780" font-size="26" fill="#8a8f99">域名为示例</text>
+        </g>
+
+        <!-- L6 服务端四项核验 -->
+        <g id="{P}four">
+          <text class="{P}fo h" x="960" y="300" font-size="34" fill="#e8e6df" text-anchor="middle" font-weight="800">服务端逐项核验，缺一不可</text>
+          <g font-size="30">
+            <g class="{P}fo h"><rect x="360" y="350" width="1200" height="80" rx="14" fill="#14161c" stroke="#58C4DD" stroke-width="2" /><text x="400" y="402" fill="#e8e6df">来源（协议 · 域名 · 端口）完全一致</text></g>
+            <g class="{P}fo h"><rect x="360" y="450" width="1200" height="80" rx="14" fill="#14161c" stroke="#58C4DD" stroke-width="2" /><text x="400" y="502" fill="#e8e6df">依赖方标识的哈希与本交易所匹配</text></g>
+            <g class="{P}fo h"><rect x="360" y="550" width="1200" height="80" rx="14" fill="#14161c" stroke="#58C4DD" stroke-width="2" /><text x="400" y="602" fill="#e8e6df">这条凭据确实属于这个账户</text></g>
+            <g class="{P}fo h"><rect x="360" y="650" width="1200" height="80" rx="14" fill="#14161c" stroke="#58C4DD" stroke-width="2" /><text x="400" y="702" fill="#e8e6df">用户验证标志为真，不接受降级</text></g>
+          </g>
+          <g font-size="40" fill="#83C167" font-weight="800"><text class="{P}fk h" x="1510" y="405">✓</text><text class="{P}fk h" x="1510" y="505">✓</text><text class="{P}fk h" x="1510" y="605">✓</text><text class="{P}fk h" x="1510" y="705">✓</text></g>
+          <text class="{P}fo h" x="960" y="800" font-size="26" fill="#8a8f99" text-anchor="middle">公开标准：W3C WebAuthn Level 2</text>
+        </g>
+
+        <!-- L7 同步型 Passkey + 回到地图 -->
+        <g id="{P}sync">
+          <g id="{P}cloud" class="h">
+            <rect x="760" y="290" width="400" height="110" rx="55" fill="#14161c" stroke="#B48EF0" stroke-width="4" />
+            <rect id="{P}cloudr" x="760" y="290" width="400" height="110" rx="55" fill="#FC6255" opacity="0" />
+            <text x="960" y="357" font-size="32" fill="#B48EF0" text-anchor="middle" font-weight="700">同一个云账号</text>
+          </g>
+          <g class="{P}dev h" font-size="28" text-anchor="middle">
+            <path d="M960 400 L560 520 M960 400 V520 M960 400 L1360 520" stroke="#B48EF0" stroke-width="3" fill="none" />
+            <rect x="460" y="525" width="200" height="90" rx="14" fill="#16131f" stroke="#B48EF0" stroke-width="3" /><text x="560" y="580" fill="#e8e6df">手机</text>
+            <rect x="860" y="525" width="200" height="90" rx="14" fill="#16131f" stroke="#B48EF0" stroke-width="3" /><text x="960" y="580" fill="#e8e6df">电脑</text>
+            <rect x="1260" y="525" width="200" height="90" rx="14" fill="#16131f" stroke="#B48EF0" stroke-width="3" /><text x="1360" y="580" fill="#e8e6df">平板</text>
+          </g>
+          <g id="{P}devr" class="h" fill="#FC6255" fill-opacity=".35"><rect x="460" y="525" width="200" height="90" rx="14" /><rect x="860" y="525" width="200" height="90" rx="14" /><rect x="1260" y="525" width="200" height="90" rx="14" /></g>
+          <text id="{P}alll" class="h" x="960" y="700" font-size="34" fill="#FC6255" text-anchor="middle" font-weight="800">云账号一丢，凭据全丢</text>
+        </g>
+        <text id="{P}notit" class="h" x="960" y="930" font-size="34" fill="#e8e6df" text-anchor="middle">登录加固到 4 格 · 账户强度仍是 <tspan fill="#FC6255" font-weight="800">1 格</tspan>：最弱的路不在这里</text>
+//--JS--
+      STATE({ lg: 2, rc: 1, ak: 1, cs: 1 }, 1, 0);
+
+      // L0 标题；登录门亮；凭证填充
+      IN("@ttl", at(0, 0), 0.4);
+      tl.to(S("@b-lg"), { strokeWidth: 8, duration: 0.25, yoyo: true, repeat: 3 }, at(0, 0.05));
+      MAPDIM(at(0, 0.3));
+      UP("@leak", at(0, 0.35), 14, 0.45);
+      UP("@lgbox", at(0, 0.45), 14, 0.45);
+      Q("%ar").forEach((a, i) => DRAW(a, at(0, 0.55 + i * 0.06), 0.5));
+      BLUR("@stname", at(0, 0.78), 0.5);
+
+      // L1 示例规则一
+      OUT("@stuff", at(1, 0), 0.35);
+      const R = Q("%r");
+      UP(R[0], at(1, 0.03), 14, 0.4);
+      UP(R[1], at(1, 0.2), 14, 0.45);
+      NUM("@f50", 50, at(1, 0.25), 1.0);
+      IN(R[2], at(1, 0.45), 0.3);
+      UP(R[3], at(1, 0.5), 14, 0.45);
+      NUM("@u20", 20, at(1, 0.55), 1.0);
+      POP(R[4], at(1, 0.8), 0.4);
+      IN(R[5], at(1, 0.9), 0.4);
+
+      // L2 分散到大量代理 IP；按账户看；统一限速
+      OUT("@rule", at(2, 0), 0.35);
+      const NS = "http://www.w3.org/2000/svg", ig = document.querySelector(S("@ips")), ips = [], ls = [];
+      for (let i = 0; i < 24; i++) {
+        const x = 220 + (i % 6) * 110, y = 300 + Math.floor(i / 6) * 100;
+        const l = document.createElementNS(NS, "path");
+        l.setAttribute("d", `M${x + 20} ${y} L1055 475`); l.setAttribute("stroke", "#FC6255"); l.setAttribute("stroke-opacity", ".45"); l.setAttribute("stroke-width", "2");
+        l.setAttribute("fill", "none"); l.setAttribute("pathLength", "1"); l.setAttribute("stroke-dasharray", "1"); l.setAttribute("stroke-dashoffset", "1");
+        ig.appendChild(l); ls.push(l);
+        const c = document.createElementNS(NS, "circle");
+        c.setAttribute("cx", x); c.setAttribute("cy", y); c.setAttribute("r", "14"); c.setAttribute("fill", "#1d1214"); c.setAttribute("stroke", "#FC6255"); c.setAttribute("stroke-width", "3"); c.setAttribute("opacity", "0");
+        ig.appendChild(c); ips.push(c);
+      }
+      UP("@acct", at(2, 0.02), 14, 0.4);
+      ips.forEach((c, i) => tl.to(c, { opacity: 1, duration: 0.15 }, at(2, 0.05) + i * 0.03));
+      ls.forEach((l, i) => tl.to(l, { strokeDashoffset: 0, duration: 0.5 }, at(2, 0.15) + i * 0.04));
+      IN("@oneip", at(2, 0.3), 0.4);
+      IN("@byacc", at(2, 0.55), 0.4);
+      FLASH("@acct rect", at(2, 0.55), "#83C167", 2);
+      IN("@uni", at(2, 0.78), 0.45);
+
+      // L3 Argon2id；防枚举
+      OUT("@spray", at(3, 0), 0.35);
+      const st = Q("%st"), sa = Q("%sta");
+      UP(st[0], at(3, 0.03), 14, 0.4);
+      DRAW(sa[0], at(3, 0.1), 0.3);
+      POP(st[1], at(3, 0.15), 0.4);
+      DRAW(sa[1], at(3, 0.3), 0.3);
+      UP(st[2], at(3, 0.34), 14, 0.4);
+      IN("%en", at(3, 0.55), 0.45);
+      POP("@same", at(3, 0.8), 0.35);
+      IN("@samet", at(3, 0.85), 0.35);
+
+      // L4 第二因素表
+      OUT("@store", at(4, 0), 0.35);
+      IN("%fh", at(4, 0.02), 0.4);
+      Q("%fr").forEach((r, i) => UP(r, at(4, [0.06, 0.3, 0.55, 0.8][i]), 12, 0.4));
+
+      // L5 凭证绑定域名
+      OUT("@fac", at(5, 0), 0.35);
+      POP("@auth", at(5, 0.03), 0.45);
+      UP("@real", at(5, 0.15), 14, 0.4);
+      DRAW("@dr1", at(5, 0.25), 0.5);
+      IN("@ok1", at(5, 0.35), 0.4);
+      UP("@fake", at(5, 0.5), 14, 0.4);
+      DRAW("@dr2", at(5, 0.6), 0.5);
+      tl.to(S("@dr2"), { opacity: 0.25, duration: 0.3 }, at(5, 0.6) + 0.6);
+      IN("@no1", at(5, 0.75), 0.4);
+      IN("@demo", at(5, 0.8), 0.4);
+
+      // L6 服务端四项核验
+      OUT("@dom", at(6, 0), 0.35);
+      const fo = Q("%fo"), fk = Q("%fk");
+      IN(fo[0], at(6, 0.02), 0.4);
+      [0.3, 0.45, 0.62, 0.8].forEach((f, i) => { UP(fo[i + 1], at(6, f), 12, 0.4); POP(fk[i], at(6, f + 0.07), 0.3); });
+      IN(fo[5], at(6, 0.9), 0.3);
+
+      // L7 同步型 Passkey；回到地图：登录 2 → 4，账户强度仍是 1
+      OUT("@four", at(7, 0), 0.35);
+      UP("@cloud", at(7, 0.02), 14, 0.4);
+      IN("%dev", at(7, 0.08), 0.4);
+      tl.to(S("@cloudr"), { opacity: 0.35, duration: 0.3 }, at(7, 0.2));
+      IN("@devr", at(7, 0.25), 0.3);
+      IN("@alll", at(7, 0.27), 0.3);
+      OUT(["@sync", "@ttl"], at(7, 0.5), 0.35);
+      MAPON(at(7, 0.52));
+      LEVEL("lg", 4, at(7, 0.56));
+      ["rc", "ak", "cs"].forEach((d, i) => RED(d, at(7, 0.72 + i * 0.03), 0.3, 0.3));
+      IN("@notit", at(7, 0.72), 0.4);
+      PULSE("@n1", at(7, 0.8), 1.3, 1);
+      END();

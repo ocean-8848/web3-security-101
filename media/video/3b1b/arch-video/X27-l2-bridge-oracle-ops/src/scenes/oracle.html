@@ -1,0 +1,136 @@
+        <!-- L0 三个问题 -->
+        <g id="{P}qs" font-size="32" text-anchor="middle">
+          <g class="{P}qq h"><rect x="250" y="200" width="420" height="64" rx="32" fill="none" stroke="#F0B90B" stroke-width="3" /><text x="460" y="243" fill="#F0B90B">价格从哪来？</text></g>
+          <g class="{P}qq h"><rect x="750" y="200" width="420" height="64" rx="32" fill="none" stroke="#58C4DD" stroke-width="3" /><text x="960" y="243" fill="#58C4DD">多久更新一次？</text></g>
+          <g class="{P}qq h"><rect x="1250" y="200" width="420" height="64" rx="32" fill="none" stroke="#FC6255" stroke-width="3" /><text x="1460" y="243" fill="#FC6255">错了怎么办？</text></g>
+        </g>
+        <!-- L1–L2 来源 → 节点 → 聚合 -->
+        <g id="{P}net">
+          <g font-size="28" text-anchor="middle">
+            <g class="{P}so h"><rect x="110" y="340" width="300" height="80" rx="12" fill="#14161c" stroke="#F0B90B" stroke-width="3" /><text x="260" y="390" fill="#e8e6df">独立来源</text></g>
+            <g class="{P}so h"><rect x="110" y="470" width="300" height="80" rx="12" fill="#14161c" stroke="#F0B90B" stroke-width="3" /><text x="260" y="520" fill="#e8e6df">独立来源</text></g>
+            <g class="{P}so h"><rect x="110" y="600" width="300" height="80" rx="12" fill="#14161c" stroke="#F0B90B" stroke-width="3" /><text x="260" y="650" fill="#e8e6df">独立来源</text></g>
+            <g class="{P}nd h"><rect x="600" y="330" width="380" height="100" rx="14" fill="#111a22" stroke="#58C4DD" stroke-width="3" /><text x="790" y="373" fill="#58C4DD" font-weight="700">节点</text><text x="790" y="412" fill="#8a8f99" font-size="26">云 甲 · 密钥 甲</text></g>
+            <g class="{P}nd h"><rect x="600" y="460" width="380" height="100" rx="14" fill="#111a22" stroke="#58C4DD" stroke-width="3" /><text x="790" y="503" fill="#58C4DD" font-weight="700">节点</text><text x="790" y="542" fill="#8a8f99" font-size="26">云 乙 · 密钥 乙</text></g>
+            <g class="{P}nd h"><rect id="{P}nd3" x="600" y="590" width="380" height="100" rx="14" fill="#111a22" stroke="#58C4DD" stroke-width="3" /><text x="790" y="633" fill="#58C4DD" font-weight="700">节点</text><text x="790" y="672" fill="#8a8f99" font-size="26">云 丙 · 密钥 丙</text></g>
+          </g>
+          <g fill="none" stroke="#F0B90B" stroke-opacity=".7" stroke-width="3">
+            <path class="{P}sl dr" pathLength="1" d="M414 380 H596" /><path class="{P}sl dr" pathLength="1" d="M414 510 H596" /><path class="{P}sl dr" pathLength="1" d="M414 640 H596" />
+          </g>
+          <text id="{P}sha" class="h" x="790" y="760" font-size="28" fill="#83C167" text-anchor="middle">不共用云账号、RPC、签名密钥</text>
+          <g id="{P}agg" class="h"><rect x="1230" y="420" width="320" height="180" rx="16" fill="#111a11" stroke="#83C167" stroke-width="4" /><text x="1390" y="490" font-size="32" fill="#83C167" text-anchor="middle" font-weight="700">聚合</text><text x="1390" y="540" font-size="28" fill="#e8e6df" text-anchor="middle">中位数 / 截尾均值</text></g>
+          <g fill="none" stroke="#58C4DD" stroke-width="3">
+            <path class="{P}nl dr" pathLength="1" d="M984 380 L1226 470" /><path class="{P}nl dr" pathLength="1" d="M984 510 H1226" /><path class="{P}nl dr" pathLength="1" d="M984 640 L1226 550" />
+          </g>
+          <g font-size="30" font-weight="700" text-anchor="middle">
+            <text class="{P}nv h" x="1100" y="400" fill="#e8e6df">100</text>
+            <text class="{P}nv h" x="1100" y="500" fill="#e8e6df">101</text>
+            <text class="{P}nv h" x="1100" y="640" fill="#FC6255">250</text>
+          </g>
+          <g id="{P}med" class="h"><text x="1390" y="700" font-size="34" fill="#e8e6df" text-anchor="middle">中位数(100, 101, 250) = <tspan fill="#83C167" font-weight="800">101</tspan></text></g>
+          <text id="{P}medn" class="h" x="1390" y="760" font-size="28" fill="#8a8f99" text-anchor="middle">单个节点出错，改变不了结果（示例）</text>
+        </g>
+        <!-- L3 偏离告警 -->
+        <g id="{P}dev">
+          <text id="{P}devt" class="h" x="960" y="340" font-size="34" fill="#e8e6df" text-anchor="middle">偏离告警<tspan fill="#8a8f99">（示例规则）</tspan></text>
+          <g id="{P}dv1" class="h"><text x="960" y="460" font-size="40" fill="#e8e6df" text-anchor="middle">| 链上 <tspan fill="#58C4DD">97</tspan> − 参考中位数 <tspan fill="#F0B90B">100</tspan> | ÷ <tspan fill="#F0B90B">100</tspan></text></g>
+          <g id="{P}dv2" class="h"><text x="960" y="570" font-size="56" fill="#e8e6df" text-anchor="middle" font-weight="800">= <tspan fill="#FC6255">3%</tspan> &gt; 2%</text></g>
+          <text id="{P}dvr" class="h" x="960" y="650" font-size="28" fill="#8a8f99" text-anchor="middle">参考价至少 3 个</text>
+          <g id="{P}dva" class="h"><rect x="760" y="700" width="400" height="80" rx="40" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="960" y="752" font-size="32" fill="#FC6255" text-anchor="middle" font-weight="700">告警</text></g>
+        </g>
+        <!-- L4 心跳与停更 -->
+        <g id="{P}hb">
+          <text id="{P}hbt" class="h" x="960" y="340" font-size="34" fill="#e8e6df" text-anchor="middle">心跳 60 分钟的喂价<tspan fill="#8a8f99">（示例）</tspan></text>
+          <path id="{P}hax" class="dr" pathLength="1" d="M260 560 H1660" stroke="#8a8f99" stroke-width="4" fill="none" />
+          <g font-size="28" text-anchor="middle" fill="#8a8f99">
+            <g class="{P}hk h"><path d="M260 540 V580" stroke="#8a8f99" stroke-width="4" /><text x="260" y="620">上次更新</text></g>
+            <g class="{P}hk h"><path d="M1020 540 V580" stroke="#58C4DD" stroke-width="4" /><text x="1020" y="620" fill="#58C4DD">60 分钟</text></g>
+            <g class="{P}hk h"><path d="M1400 520 V600" stroke="#FC6255" stroke-width="4" /><text x="1400" y="640" fill="#FC6255">90 分钟 = 1.5 × 心跳</text></g>
+          </g>
+          <circle id="{P}hdot" class="h" cx="260" cy="560" r="14" fill="#e8e6df" />
+          <g id="{P}hclk" class="h"><text x="960" y="470" font-size="40" fill="#e8e6df" text-anchor="middle">没有更新：<tspan id="{P}hm">0</tspan> 分钟</text></g>
+          <g id="{P}stale" class="h"><rect x="1300" y="680" width="300" height="80" rx="40" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="1450" y="732" font-size="32" fill="#FC6255" text-anchor="middle" font-weight="700">算作停更</text></g>
+        </g>
+        <!-- L5 接入方的检查 -->
+        <g id="{P}cs">
+          <text id="{P}cst" class="h" x="960" y="340" font-size="34" fill="#e8e6df" text-anchor="middle">接入方<tspan fill="#B48EF0">自己</tspan>也要检查</text>
+          <g font-size="32" fill="#e8e6df">
+            <text class="{P}ck h" x="420" y="450">L2 排序器在线吗？</text>
+            <text class="{P}ck h" x="420" y="540">恢复后，宽限期过了吗？</text>
+            <text class="{P}ck h" x="420" y="630">价格过期了吗？</text>
+            <text class="{P}ck h" x="420" y="720">落在合理区间里吗？</text>
+          </g>
+          <g font-size="32" fill="#83C167" font-weight="800">
+            <text class="{P}cm h" x="1400" y="450">✓</text><text class="{P}cm h" x="1400" y="540">✓</text><text class="{P}cm h" x="1400" y="630">✓</text><text class="{P}cm h" x="1400" y="720">✓</text>
+          </g>
+          <text id="{P}csn" class="h" x="960" y="820" font-size="28" fill="#8a8f99" text-anchor="middle">任何一项不通过：拒绝使用这个价格</text>
+        </g>
+        <!-- L6 换源是高风险变更 -->
+        <g id="{P}chg">
+          <g id="{P}chh" class="h"><text x="960" y="330" font-size="38" fill="#e8e6df" text-anchor="middle">回到 Moonwell：<tspan fill="#FF9F43">换价格源 = 高风险变更</tspan></text></g>
+          <g id="{P}pre" class="h"><rect x="260" y="420" width="640" height="220" rx="18" fill="#14161c" stroke="#58C4DD" stroke-width="3" /><text x="580" y="480" font-size="30" fill="#58C4DD" text-anchor="middle" font-weight="700">预发布环境：价格合理性核对</text><text x="580" y="560" font-size="34" fill="#e8e6df" text-anchor="middle">cbETH ≈ 1.12 美元？</text></g>
+          <g id="{P}bad" class="h"><text x="580" y="615" font-size="30" fill="#FC6255" text-anchor="middle" font-weight="700">✕ 不合理，拦在上线前</text></g>
+          <g id="{P}rb" class="h"><rect x="1020" y="420" width="640" height="220" rx="18" fill="#14161c" stroke="#83C167" stroke-width="3" /><text x="1340" y="510" font-size="30" fill="#83C167" text-anchor="middle" font-weight="700">回滚方案</text><text x="1340" y="570" font-size="30" fill="#e8e6df" text-anchor="middle">上线前就准备好</text></g>
+        </g>
+        <!-- L7 回到梯子：快路径止血，慢路径修好 -->
+        <g id="{P}who">
+          <g id="{P}ep" class="h"><rect x="110" y="720" width="840" height="56" rx="28" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="530" y="758" font-size="28" fill="#83C167" text-anchor="middle" font-weight="700">紧急路径：只能降上限、停用市场 · 公开记录</text></g>
+          <g id="{P}sp" class="h"><rect x="1010" y="720" width="390" height="56" rx="28" fill="#111a22" stroke="#58C4DD" stroke-width="3" /><text x="1205" y="758" font-size="28" fill="#58C4DD" text-anchor="middle" font-weight="700">换价格源：时间锁</text></g>
+          <text id="{P}fx" class="h" x="960" y="985" font-size="34" fill="#e8e6df" text-anchor="middle"><tspan fill="#83C167">快路径负责止血</tspan>，<tspan fill="#FF9F43">慢路径负责修好</tspan></text>
+        </g>
+//--JS--
+      PIN();
+      tl.set(MW(), { opacity: 0 }, 0);
+      // L0 三个问题
+      Q("%qq").forEach((e, i) => POP(e, at(0, 0.3 + i * 0.18), 0.4));
+      // L1 多个独立来源；节点不共用
+      Q("%so").forEach((e, i) => UP(e, at(1, 0.05 + i * 0.06), 8, 0.35));
+      Q("%sl").forEach((e, i) => DRAW(e, at(1, 0.2 + i * 0.04), 0.3));
+      Q("%nd").forEach((e, i) => UP(e, at(1, 0.35 + i * 0.07), 8, 0.35));
+      IN("@sha", at(1, 0.7), 0.35);
+      // L2 聚合：中位数
+      UP("@agg", at(2, 0.03), 10, 0.4);
+      Q("%nl").forEach((e, i) => DRAW(e, at(2, 0.1 + i * 0.04), 0.3));
+      Q("%nv").forEach((e, i) => POP(e, at(2, 0.2 + i * 0.05), 0.3));
+      FLASH("@nd3", at(2, 0.3), "#FC6255", 2);
+      UP("@med", at(2, 0.5), 8, 0.4);
+      IN("@medn", at(2, 0.6), 0.35);
+      // L3 偏离
+      tl.to(S(["@net", "@qs"]), { opacity: 0, duration: 0.35 }, at(3, 0));
+      IN("@devt", at(3, 0.04), 0.4);
+      UP("@dv1", at(3, 0.25), 10, 0.4);
+      UP("@dv2", at(3, 0.5), 10, 0.4);
+      IN("@dvr", at(3, 0.6), 0.3);
+      POP("@dva", at(3, 0.8), 0.4);
+      // L4 心跳与停更
+      tl.to(S("@dev"), { opacity: 0, duration: 0.35 }, at(4, 0));
+      IN("@hbt", at(4, 0.03), 0.4);
+      DRAW("@hax", at(4, 0.06), 0.5);
+      Q("%hk").forEach((e, i) => IN(e, at(4, [0.08, 0.15, 0.4][i]), 0.3));
+      IN("@hdot", at(4, 0.1), 0.2); IN("@hclk", at(4, 0.1), 0.3);
+      tl.to(S("@hdot"), { attr: { cx: 1440 }, duration: 0.75 * (L[4][1] - L[4][0]), ease: "none" }, at(4, 0.12));
+      NUM("@hm", 95, at(4, 0.12), 0.75 * (L[4][1] - L[4][0]), (v) => String(Math.round(v)));
+      tl.to(S("@hdot"), { fill: "#FC6255", duration: 0.2 }, at(4, 0.12) + 0.75 * (L[4][1] - L[4][0]) * 90 / 95);
+      POP("@stale", at(4, 0.85), 0.4);
+      // L5 接入方的检查
+      tl.to(S("@hb"), { opacity: 0, duration: 0.35 }, at(5, 0));
+      IN("@cst", at(5, 0.03), 0.4);
+      const CK = Q("%ck"), CM = Q("%cm");
+      [0.1, 0.3, 0.55, 0.75].forEach((f, i) => { UP(CK[i], at(5, f), 8, 0.35); POP(CM[i], at(5, f + 0.08), 0.3); });
+      IN("@csn", at(5, 0.84), 0.3);
+      // L6 换源 = 高风险变更
+      tl.to(S("@cs"), { opacity: 0, duration: 0.35 }, at(6, 0));
+      BLUR("@chh", at(6, 0.04), 0.5);
+      UP("@pre", at(6, 0.4), 10, 0.4);
+      POP("@bad", at(6, 0.6), 0.4);
+      UP("@rb", at(6, 0.8), 10, 0.4);
+      // L7 回到梯子
+      tl.to(S("@chg"), { opacity: 0, duration: 0.35 }, at(7, 0));
+      HIDE("@axl");
+      tl.set(S(["@t-2", "@t-4", "@a-2", "@a-4", "@h-2", "@h-4"]), { opacity: 0.3 }, 0);
+      MAPON(at(7, 0.03));
+      UP("@ep", at(7, 0.12), 8, 0.4);
+      FLASH("@k-1", at(7, 0.2), "#ffffff", 1);
+      UP("@sp", at(7, 0.5), 8, 0.4);
+      UP("@fx", at(7, 0.7), 8, 0.4);
+      END();

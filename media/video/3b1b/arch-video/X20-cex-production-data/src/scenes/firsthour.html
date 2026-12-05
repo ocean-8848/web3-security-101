@@ -1,0 +1,164 @@
+        <!-- L0 顺序：先限制 → 再保全 → 最后才销毁性处置 -->
+        <g id="{P}ord">
+          <text id="{P}ot" class="h" x="960" y="250" font-size="36" fill="#e8e6df" text-anchor="middle" font-weight="800">第一小时的顺序</text>
+          <g font-size="34" text-anchor="middle" font-weight="800">
+            <g class="{P}oc h"><rect x="160" y="300" width="460" height="150" rx="18" fill="#1a1610" stroke="#FF9F43" stroke-width="4" /><text x="390" y="368" fill="#FF9F43">先限制</text><text x="390" y="418" font-size="28" font-weight="400" fill="#8a8f99">隔离 · 收权 · 停高危出口</text></g>
+            <g class="{P}oc h"><rect x="730" y="300" width="460" height="150" rx="18" fill="#111a11" stroke="#83C167" stroke-width="4" /><text x="960" y="368" fill="#83C167">再保全证据</text><text x="960" y="418" font-size="28" font-weight="400" fill="#8a8f99">只读采集 · 只写入库</text></g>
+            <g class="{P}oc h"><rect id="{P}o3" x="1300" y="300" width="460" height="150" rx="18" fill="#14161c" stroke="#8a8f99" stroke-width="4" /><text x="1530" y="368" fill="#e8e6df">最后才销毁性处置</text><text x="1530" y="418" font-size="28" font-weight="400" fill="#8a8f99">重启 · 重装 · 重建</text></g>
+          </g>
+          <g fill="none" stroke="#8a8f99" stroke-width="4"><path class="{P}oa h" d="M626 375 h96 m-14 -12 l14 12 l-14 12" /><path class="{P}oa h" d="M1196 375 h96 m-14 -12 l14 12 l-14 12" /></g>
+          <g id="{P}rb" class="h">
+            <rect x="660" y="560" width="600" height="110" rx="18" fill="#1d1214" stroke="#FC6255" stroke-width="4" />
+            <text x="960" y="628" font-size="32" fill="#FC6255" text-anchor="middle" font-weight="800">先重启？ → 内存证据没了 ✕</text>
+          </g>
+        </g>
+
+        <!-- L1 易失顺序 -->
+        <g id="{P}vol">
+          <text id="{P}vt" class="h" x="960" y="250" font-size="34" fill="#e8e6df" text-anchor="middle" font-weight="800">按易失顺序采集</text>
+          <g id="{P}vax" class="h">
+            <path d="M200 860 H 1720" stroke="#6b6f7a" stroke-width="3" /><path d="M1706 848 l14 12 l-14 12" stroke="#6b6f7a" stroke-width="3" fill="none" />
+            <text x="200" y="910" font-size="28" fill="#FC6255">最易失</text><text x="1720" y="910" font-size="28" fill="#8a8f99" text-anchor="end">最稳定</text>
+          </g>
+          <g font-size="28" text-anchor="middle">
+            <g class="{P}vb h"><rect x="200" y="320" width="230" height="520" rx="14" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="315" y="800" fill="#e8e6df">内存与进程</text></g>
+            <g class="{P}vb h"><rect x="455" y="400" width="230" height="440" rx="14" fill="#1d1214" stroke="#FC6255" stroke-width="3" stroke-opacity=".8" /><text x="570" y="800" fill="#e8e6df">网络连接</text></g>
+            <g class="{P}vb h"><rect x="710" y="480" width="230" height="360" rx="14" fill="#1a1610" stroke="#FF9F43" stroke-width="3" /><text x="825" y="800" fill="#e8e6df">云审计</text></g>
+            <g class="{P}vb h"><rect x="965" y="560" width="230" height="280" rx="14" fill="#1a1610" stroke="#FF9F43" stroke-width="3" /><text x="1080" y="760" fill="#e8e6df">应用与</text><text x="1080" y="800" fill="#e8e6df">数据库日志</text></g>
+            <g class="{P}vb h"><rect x="1220" y="640" width="230" height="200" rx="14" fill="#111a22" stroke="#58C4DD" stroke-width="3" /><text x="1335" y="800" fill="#e8e6df">磁盘快照</text></g>
+            <g class="{P}vb h"><rect x="1475" y="700" width="230" height="140" rx="14" fill="#111a22" stroke="#58C4DD" stroke-width="3" /><text x="1590" y="800" fill="#e8e6df">配置快照</text></g>
+          </g>
+          <text id="{P}snap" class="h" x="1400" y="380" font-size="30" fill="#83C167" text-anchor="middle">云上先打快照，只读挂载分析</text>
+        </g>
+
+        <!-- L2 证据桶 + 清单 + 时间戳 -->
+        <g id="{P}bk">
+          <g id="{P}col" class="h"><rect x="160" y="300" width="380" height="140" rx="18" fill="#16131f" stroke="#B48EF0" stroke-width="4" /><text x="350" y="360" font-size="32" fill="#B48EF0" text-anchor="middle" font-weight="800">采集账号</text><text x="350" y="410" font-size="28" fill="#8a8f99" text-anchor="middle">只能写</text></g>
+          <path id="{P}cl" class="dr" pathLength="1" d="M544 370 H 676" stroke="#83C167" stroke-width="5" fill="none" />
+          <g id="{P}bucket" class="h"><rect x="680" y="280" width="560" height="440" rx="20" fill="#111a11" stroke="#83C167" stroke-width="4" /><text x="960" y="335" font-size="32" fill="#83C167" text-anchor="middle" font-weight="800">独立证据桶</text><text x="960" y="378" font-size="26" fill="#8a8f99" text-anchor="middle">合规模式对象锁</text></g>
+          <g class="mono" font-size="28" fill="#e8e6df">
+            <text class="{P}hr h" x="720" y="450">内存镜像　<tspan fill="#83C167">SHA-256 3e9a…</tspan></text>
+            <text class="{P}hr h" x="720" y="500">云审计　　<tspan fill="#83C167">SHA-256 c41f…</tspan></text>
+            <text class="{P}hr h" x="720" y="550">磁盘快照　<tspan fill="#83C167">SHA-256 07bd…</tspan></text>
+          </g>
+          <g id="{P}man" class="h"><rect x="720" y="590" width="480" height="90" rx="12" fill="#14161c" stroke="#83C167" stroke-width="3" /><text x="960" y="646" font-size="28" fill="#83C167" text-anchor="middle">清单（全部哈希）</text></g>
+          <path id="{P}tsl" class="dr" pathLength="1" d="M1204 635 H 1376" stroke="#83C167" stroke-width="4" fill="none" />
+          <g id="{P}ts" class="h"><rect x="1380" y="560" width="380" height="150" rx="18" fill="#111a11" stroke="#83C167" stroke-width="4" stroke-dasharray="12 8" /><text x="1570" y="625" font-size="30" fill="#83C167" text-anchor="middle" font-weight="800">第三方时间戳</text><text x="1570" y="672" font-size="26" fill="#8a8f99" text-anchor="middle">清单本身的哈希</text></g>
+          <text class="{P}ex h" x="960" y="790" font-size="26" fill="#8a8f99" text-anchor="middle">哈希值为示意</text>
+        </g>
+
+        <!-- L3 保管链 -->
+        <g id="{P}coc">
+          <g id="{P}rec" class="h">
+            <rect x="160" y="270" width="760" height="420" rx="20" fill="#14161c" stroke="#83C167" stroke-width="4" />
+            <text x="540" y="330" font-size="34" fill="#83C167" text-anchor="middle" font-weight="800">保管链登记</text>
+          </g>
+          <g font-size="30" fill="#e8e6df">
+            <text class="{P}rf h" x="220" y="400">证据编号 · 来源</text>
+            <text class="{P}rf h" x="220" y="460">采集人 · UTC 时间</text>
+            <text class="{P}rf h" x="220" y="520">SHA-256</text>
+            <text class="{P}rf h" x="220" y="580">每次转手都签名</text>
+          </g>
+          <g id="{P}hand" class="h" font-size="28" text-anchor="middle">
+            <g fill="none" stroke="#B48EF0" stroke-width="4"><circle cx="1100" cy="400" r="22" /><circle cx="1360" cy="400" r="22" /><circle cx="1620" cy="400" r="22" /></g>
+            <text x="1100" y="470" fill="#B48EF0">采集人</text><text x="1360" y="470" fill="#B48EF0">分析</text><text x="1620" y="470" fill="#B48EF0">法务</text>
+          </g>
+          <g fill="none" stroke="#83C167" stroke-width="4"><path class="{P}hs dr" pathLength="1" d="M1130 400 H1330" /><path class="{P}hs dr" pathLength="1" d="M1390 400 H1590" /></g>
+          <g font-size="26" fill="#83C167" text-anchor="middle"><text class="{P}sg h" x="1230" y="380">签名 ✓</text><text class="{P}sg h" x="1490" y="380">签名 ✓</text></g>
+          <g id="{P}t60" class="h">
+            <text x="960" y="790" font-size="30" fill="#e8e6df" text-anchor="middle">定级为 P1 → 第一份证据哈希入库（示例目标）</text>
+            <rect x="360" y="820" width="1200" height="40" rx="20" fill="#14161c" stroke="#6b6f7a" stroke-width="2" />
+          </g>
+          <rect id="{P}t60b" x="364" y="824" width="0" height="32" rx="16" fill="#83C167" />
+          <text id="{P}t60n" class="h" x="1600" y="852" font-size="30" fill="#83C167" font-weight="800">≤ 60 分钟</text>
+        </g>
+
+        <!-- L4 怀疑内部人 -->
+        <g id="{P}ins">
+          <g id="{P}sus" class="h">
+            <circle cx="960" cy="380" r="34" fill="none" stroke="#B48EF0" stroke-width="5" /><path d="M900 476 q60 -68 120 0" fill="none" stroke="#B48EF0" stroke-width="5" />
+            <text x="960" y="530" font-size="30" fill="#B48EF0" text-anchor="middle">当事人</text>
+          </g>
+          <g id="{P}ro" class="h"><rect x="1080" y="350" width="200" height="60" rx="30" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="1180" y="390" font-size="28" fill="#83C167" text-anchor="middle">→ 只读</text></g>
+          <text id="{P}quiet" class="h" x="1180" y="450" font-size="26" fill="#8a8f99" text-anchor="middle">无声收窄，不惊动</text>
+          <g id="{P}lh" class="h" font-size="30" text-anchor="middle">
+            <rect x="200" y="320" width="300" height="80" rx="16" fill="#16131f" stroke="#B48EF0" stroke-width="3" /><text x="350" y="372" fill="#B48EF0">先通知法务</text>
+            <rect x="200" y="420" width="300" height="80" rx="16" fill="#16131f" stroke="#B48EF0" stroke-width="3" /><text x="350" y="472" fill="#B48EF0">先通知 HR</text>
+          </g>
+          <g id="{P}keep" class="h"><rect x="560" y="620" width="800" height="90" rx="16" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="960" y="678" font-size="30" fill="#83C167" text-anchor="middle">保全他的账号日志与终端日志</text></g>
+          <text id="{P}excl" class="h" x="960" y="790" font-size="28" fill="#8a8f99" text-anchor="middle">取证人员排除当事人的直属同事</text>
+        </g>
+
+        <!-- L5 安全团队：单向止损 -->
+        <g id="{P}sec">
+          <g id="{P}sv" class="h"><rect x="160" y="400" width="420" height="160" rx="18" fill="#16131f" stroke="#B48EF0" stroke-width="4" /><text x="370" y="470" font-size="32" fill="#B48EF0" text-anchor="middle" font-weight="800">安全值班</text><text x="370" y="520" font-size="28" fill="#8a8f99" text-anchor="middle">日常只读</text></g>
+          <path id="{P}st" class="dr" pathLength="1" d="M584 440 H1330" stroke="#83C167" stroke-width="5" fill="none" />
+          <path id="{P}sth" class="h" d="M1316 428 l14 12 l-14 12" stroke="#83C167" stroke-width="5" fill="none" />
+          <text id="{P}stt" class="h" x="957" y="420" font-size="30" fill="#83C167" text-anchor="middle">隔离 · 禁用账号 · 封禁出口：单独可做 ✓</text>
+          <g id="{P}sys" class="h"><rect x="1340" y="400" width="420" height="160" rx="18" fill="#111a22" stroke="#58C4DD" stroke-width="4" /><text x="1550" y="490" font-size="32" fill="#58C4DD" text-anchor="middle" font-weight="800">生产系统</text></g>
+          <path id="{P}bk2" class="dr" pathLength="1" d="M1336 530 H584" stroke="#FF9F43" stroke-width="5" fill="none" stroke-dasharray="12 8" />
+          <text id="{P}bkt" class="h" x="957" y="590" font-size="30" fill="#FF9F43" text-anchor="middle">解封 · 恢复：须业务或平台负责人批准</text>
+          <g id="{P}own" class="h"><circle cx="957" cy="690" r="24" fill="none" stroke="#B48EF0" stroke-width="5" /><path d="M911 770 q46 -54 92 0" fill="none" stroke="#B48EF0" stroke-width="5" /><text x="957" y="820" font-size="28" fill="#B48EF0" text-anchor="middle">另一方</text></g>
+          <text id="{P}nop" class="h" x="960" y="900" font-size="28" fill="#8a8f99" text-anchor="middle">安全团队：无生产发布权 · 无明文导出权</text>
+        </g>
+//--JS--
+      PIN(); HUD0(1); GW(0);
+      MAPDIM(at(0, 0), 0);
+      // L0 顺序
+      UP("@ot", at(0, 0.03), 12, 0.4);
+      const oc = Q("%oc"), oa = Q("%oa");
+      UP(oc[0], at(0, 0.3), 14, 0.4); IN(oa[0], at(0, 0.38), 0.3);
+      UP(oc[1], at(0, 0.42), 14, 0.4); IN(oa[1], at(0, 0.5), 0.3);
+      UP(oc[2], at(0, 0.6), 14, 0.4);
+      UP("@rb", at(0, 0.82), 12, 0.4);
+      FLASH("@o3", at(0, 0.85), "#FC6255", 2);
+
+      // L1 易失顺序
+      OUT("@ord", at(1, 0), 0.35);
+      UP("@vt", at(1, 0.03), 12, 0.4);
+      IN("@vax", at(1, 0.06), 0.4);
+      Q("%vb").forEach((b, i) => tl.fromTo(b, { opacity: 0, scaleY: 0, transformOrigin: "50% 100%" }, { opacity: 1, scaleY: 1, duration: 0.4, ease: "power2.out" }, at(1, 0.22 + i * 0.07)));
+      UP("@snap", at(1, 0.8), 12, 0.4);
+
+      // L2 证据桶 + 清单 + 时间戳
+      OUT("@vol", at(2, 0), 0.35);
+      UP("@col", at(2, 0.03), 12, 0.4);
+      DRAW("@cl", at(2, 0.1), 0.35);
+      UP("@bucket", at(2, 0.12), 12, 0.4);
+      Q("%hr").forEach((h, i) => IN(h, at(2, 0.3 + i * 0.08), 0.3, { x: -10 }, { x: 0 }));
+      UP("@man", at(2, 0.58), 10, 0.35);
+      DRAW("@tsl", at(2, 0.72), 0.35);
+      UP("@ts", at(2, 0.76), 12, 0.4);
+      IN(Q("%ex"), at(2, 0.4), 0.3);
+
+      // L3 保管链 + 60 分钟
+      OUT("@bk", at(3, 0), 0.35);
+      UP("@rec", at(3, 0.03), 12, 0.4);
+      Q("%rf").forEach((r, i) => IN(r, at(3, 0.1 + i * 0.08), 0.3, { x: -10 }, { x: 0 }));
+      IN("@hand", at(3, 0.35), 0.35);
+      Q("%hs").forEach((h, i) => DRAW(h, at(3, 0.42 + i * 0.1), 0.4));
+      Q("%sg").forEach((g, i) => POP(g, at(3, 0.48 + i * 0.1), 0.3));
+      IN("@t60", at(3, 0.66), 0.35);
+      tl.to(S("@t60b"), { attr: { width: 1192 }, duration: 1.3, ease: "power1.out" }, at(3, 0.7));
+      IN("@t60n", at(3, 0.84), 0.3);
+
+      // L4 怀疑内部人
+      OUT("@coc", at(4, 0), 0.35);
+      UP("@lh", at(4, 0.04), 12, 0.4);
+      UP("@sus", at(4, 0.3), 12, 0.4);
+      POP("@ro", at(4, 0.5), 0.35);
+      IN("@quiet", at(4, 0.55), 0.3);
+      UP("@keep", at(4, 0.72), 12, 0.4);
+      IN("@excl", at(4, 0.66), 0.3);
+
+      // L5 安全团队：单向止损，恢复要另一方批准
+      OUT("@ins", at(5, 0), 0.35);
+      UP("@sv", at(5, 0.03), 12, 0.4);
+      UP("@sys", at(5, 0.06), 12, 0.4);
+      DRAW("@st", at(5, 0.15), 0.5); IN("@sth", at(5, 0.25), 0.2);
+      IN("@stt", at(5, 0.22), 0.35);
+      DRAW("@bk2", at(5, 0.5), 0.5);
+      IN("@bkt", at(5, 0.55), 0.35);
+      UP("@own", at(5, 0.68), 12, 0.4);
+      IN("@nop", at(5, 0.72), 0.35);
+      END();

@@ -1,0 +1,201 @@
+        <!-- L0 最新成交价 vs 标记价 -->
+        <g id="{P}c0">
+          <g id="{P}ax" class="h"><path d="M300 300 V800 H1620" fill="none" stroke="#3a3f4a" stroke-width="3" /></g>
+          <path id="{P}last" class="dr" pathLength="1" d="M300 560 L420 548 L520 570 L640 552 L760 566 L880 556 L960 556 L990 330 L1020 560 L1140 548 L1260 566 L1380 552 L1500 562 L1620 554" fill="none" stroke="#FF9F43" stroke-width="5" />
+          <path id="{P}mark" class="dr" pathLength="1" d="M300 600 C 600 596, 900 604, 1200 598 S 1500 600, 1620 598" fill="none" stroke="#58C4DD" stroke-width="5" />
+          <text id="{P}lastl" class="h" x="1640" y="545" font-size="30" fill="#FF9F43">最新成交价</text>
+          <text id="{P}markl" class="h" x="1640" y="610" font-size="30" fill="#58C4DD">标记价</text>
+          <g id="{P}small" class="h"><rect x="900" y="220" width="180" height="56" rx="10" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="990" y="258" font-size="28" fill="#FC6255" text-anchor="middle">一笔小单</text></g>
+          <text id="{P}liqby" class="h" x="960" y="900" font-size="34" fill="#e8e6df" text-anchor="middle">强平看<tspan fill="#58C4DD" font-weight="700">标记价</tspan>，不看最新成交价</text>
+        </g>
+
+        <!-- L1–L3 四层保护 -->
+        <g id="{P}lay">
+          <g font-size="32" font-weight="700" text-anchor="middle">
+            <text id="{P}h1" class="h" x="330" y="260" fill="#58C4DD">来源</text>
+            <text id="{P}h2" class="h" x="750" y="260" fill="#58C4DD">过滤</text>
+            <text id="{P}h3" class="h" x="1170" y="260" fill="#58C4DD">价格带</text>
+            <text id="{P}h4" class="h" x="1590" y="260" fill="#58C4DD">兜底</text>
+          </g>
+          <g id="{P}l1" font-size="28" fill="#e8e6df">
+            <g class="{P}src h"><text x="160" y="360">A</text><rect x="200" y="338" width="240" height="30" rx="6" fill="#58C4DD" fill-opacity=".55" /></g>
+            <g class="{P}src h"><text x="160" y="430">B</text><rect id="{P}bB" x="200" y="408" width="120" height="30" rx="6" fill="#58C4DD" fill-opacity=".55" /></g>
+            <g class="{P}src h"><text x="160" y="500">C</text><rect x="200" y="478" width="200" height="30" rx="6" fill="#58C4DD" fill-opacity=".55" /></g>
+            <g class="{P}src h"><text x="160" y="570">D</text><rect id="{P}bD" x="200" y="548" width="160" height="30" rx="6" fill="#58C4DD" fill-opacity=".55" /></g>
+            <g class="{P}src h"><text x="160" y="640">E</text><rect x="200" y="618" width="220" height="30" rx="6" fill="#58C4DD" fill-opacity=".55" /></g>
+            <text id="{P}w" class="h" x="330" y="710" font-size="28" fill="#8a8f99" text-anchor="middle">条长 = 流动性权重</text>
+            <text id="{P}min3" class="h" x="330" y="770" font-size="30" fill="#83C167" text-anchor="middle">≥ 3 个独立来源</text>
+            <text id="{P}lt3" class="h" x="330" y="830" font-size="28" fill="#FF9F43" text-anchor="middle">不足 3 个 → 暂停开新仓</text>
+          </g>
+          <g id="{P}l2">
+            <rect id="{P}band3" class="h" x="715" y="320" width="70" height="350" fill="#83C167" fill-opacity=".14" stroke="#83C167" stroke-width="2" stroke-dasharray="6 6" />
+            <path id="{P}med" class="dr" pathLength="1" d="M750 310 V680" stroke="#83C167" stroke-width="3" fill="none" />
+            <text id="{P}medl" class="h" x="750" y="710" font-size="28" fill="#83C167" text-anchor="middle">中位数 ±3%</text>
+            <circle class="{P}dt h" cx="742" cy="353" r="12" fill="#58C4DD" />
+            <circle id="{P}dB" class="{P}dt h" cx="740" cy="423" r="12" fill="#58C4DD" />
+            <circle class="{P}dt h" cx="758" cy="493" r="12" fill="#58C4DD" />
+            <circle id="{P}dD" class="{P}dt h" cx="752" cy="563" r="12" fill="#58C4DD" />
+            <circle class="{P}dt h" cx="746" cy="633" r="12" fill="#58C4DD" />
+            <text id="{P}xB" class="h" x="900" y="433" font-size="28" fill="#FC6255" text-anchor="middle">+20% ✕</text>
+            <text id="{P}xD" class="h" x="870" y="573" font-size="28" fill="#8a8f99" text-anchor="middle">6 秒 ✕</text>
+            <text id="{P}stale" class="h" x="750" y="770" font-size="28" fill="#8a8f99" text-anchor="middle">过期 &gt; 5 秒：剔除</text>
+            <text id="{P}outl" class="h" x="750" y="830" font-size="28" fill="#FC6255" text-anchor="middle">离群：剔除</text>
+          </g>
+          <g id="{P}l3">
+            <path id="{P}gauge" class="dr" pathLength="1" d="M1170 320 V660" stroke="#8a8f99" stroke-width="4" fill="none" />
+            <g id="{P}bnd" class="h"><path d="M1110 390 H1230 M1110 590 H1230" stroke="#FF9F43" stroke-width="5" /><text x="1240" y="400" font-size="28" fill="#FF9F43">+5%</text><text x="1240" y="600" font-size="28" fill="#FF9F43">−5%</text></g>
+            <g id="{P}prev" class="h"><circle cx="1170" cy="490" r="12" fill="#58C4DD" /><text x="1090" y="500" font-size="28" fill="#58C4DD" text-anchor="end">前值</text></g>
+            <circle id="{P}cand" class="h" cx="1170" cy="490" r="12" fill="#FC6255" />
+            <text id="{P}clamp" class="h" x="1090" y="400" font-size="28" fill="#FF9F43" text-anchor="end">限幅</text>
+            <text id="{P}ordb" class="h" x="1170" y="770" font-size="28" fill="#e8e6df" text-anchor="middle">下单价偏离 ≤ ±10%</text>
+          </g>
+          <g id="{P}l4" class="h">
+            <rect x="1420" y="380" width="340" height="220" rx="16" fill="#1a1610" stroke="#FF9F43" stroke-width="4" />
+            <text x="1590" y="450" font-size="30" fill="#FF9F43" text-anchor="middle" font-weight="700">价格带触发</text>
+            <text x="1590" y="510" font-size="28" fill="#e8e6df" text-anchor="middle">强平延迟 + 告警</text>
+            <text x="1590" y="560" font-size="28" fill="#e8e6df" text-anchor="middle">或转人工</text>
+          </g>
+          <text id="{P}ex" class="h" x="1590" y="830" font-size="28" fill="#8a8f99" text-anchor="middle">以上数值均为示例</text>
+        </g>
+
+        <!-- L4 市价单保护价，逐档检查 -->
+        <g id="{P}mk">
+          <text id="{P}mkt" class="h" x="960" y="250" font-size="34" fill="#e8e6df" text-anchor="middle">市价买单：在<tspan fill="#58C4DD">撮合引擎里</tspan>逐档检查保护价</text>
+          <g font-size="30">
+            <g class="{P}lv h"><rect class="{P}lvr" x="700" y="320" width="520" height="70" rx="10" fill="#14161c" stroke="#8a8f99" stroke-width="3" /><text x="730" y="366" fill="#e8e6df" class="mono">100.0</text><rect x="900" y="340" width="200" height="30" rx="5" fill="#FC6255" fill-opacity=".45" /></g>
+            <g class="{P}lv h"><rect class="{P}lvr" x="700" y="410" width="520" height="70" rx="10" fill="#14161c" stroke="#8a8f99" stroke-width="3" /><text x="730" y="456" fill="#e8e6df" class="mono">100.2</text><rect x="900" y="430" width="120" height="30" rx="5" fill="#FC6255" fill-opacity=".45" /></g>
+            <g class="{P}lv h"><rect class="{P}lvr" x="700" y="500" width="520" height="70" rx="10" fill="#14161c" stroke="#8a8f99" stroke-width="3" /><text x="730" y="546" fill="#e8e6df" class="mono">100.5</text><rect x="900" y="520" width="160" height="30" rx="5" fill="#FC6255" fill-opacity=".45" /></g>
+            <g class="{P}lv h"><rect class="{P}lvr" x="700" y="670" width="520" height="70" rx="10" fill="#14161c" stroke="#8a8f99" stroke-width="3" /><text x="730" y="716" fill="#e8e6df" class="mono">101.6</text><rect x="900" y="690" width="260" height="30" rx="5" fill="#FC6255" fill-opacity=".45" /></g>
+          </g>
+          <g id="{P}prot" class="h"><path d="M640 620 H1280" stroke="#FF9F43" stroke-width="4" stroke-dasharray="12 8" /><text x="1300" y="630" font-size="30" fill="#FF9F43">保护价 101.0（示例）</text></g>
+          <text id="{P}stop" class="h" x="1300" y="716" font-size="30" fill="#FC6255" font-weight="700">✕ 停下，撤掉余量</text>
+          <circle id="{P}eat" class="h" cx="660" cy="355" r="14" fill="#83C167" />
+          <text id="{P}once" class="h" x="960" y="830" font-size="30" fill="#8a8f99" text-anchor="middle">只在下单那一刻查一次：排队期间，盘口可能已经撤空</text>
+        </g>
+
+        <!-- L5 两个坑 -->
+        <g id="{P}pit">
+          <text id="{P}pa" class="h" x="480" y="280" font-size="32" fill="#FF9F43" text-anchor="middle" font-weight="700">坑一：三个来源，同一个上游</text>
+          <g id="{P}p3" class="h" font-size="28" text-anchor="middle">
+            <rect x="240" y="360" width="140" height="64" rx="10" fill="#111a22" stroke="#58C4DD" stroke-width="3" /><text x="310" y="402" fill="#58C4DD">来源 A</text>
+            <rect x="410" y="360" width="140" height="64" rx="10" fill="#111a22" stroke="#58C4DD" stroke-width="3" /><text x="480" y="402" fill="#58C4DD">来源 B</text>
+            <rect x="580" y="360" width="140" height="64" rx="10" fill="#111a22" stroke="#58C4DD" stroke-width="3" /><text x="650" y="402" fill="#58C4DD">来源 C</text>
+          </g>
+          <path id="{P}up" class="dr" pathLength="1" d="M310 428 L480 560 M480 428 L480 560 M650 428 L480 560" stroke="#FC6255" stroke-width="4" fill="none" />
+          <g id="{P}up1" class="h"><rect x="370" y="564" width="220" height="70" rx="12" fill="#1d1214" stroke="#FC6255" stroke-width="4" /><text x="480" y="610" font-size="30" fill="#FC6255" text-anchor="middle">同一个上游</text></g>
+          <text id="{P}pb" class="h" x="1380" y="280" font-size="32" fill="#FF9F43" text-anchor="middle" font-weight="700">坑二：价格带太窄</text>
+          <path id="{P}real" class="dr" pathLength="1" d="M1060 640 C 1200 630, 1300 560, 1420 420 S 1600 340, 1700 330" stroke="#e8e6df" stroke-width="4" fill="none" />
+          <path id="{P}lag" class="dr" pathLength="1" d="M1060 640 H1220 V600 H1340 V560 H1460 V520 H1580 V480 H1700" stroke="#58C4DD" stroke-width="4" fill="none" />
+          <text id="{P}reall" class="h" x="1700" y="316" font-size="28" fill="#e8e6df" text-anchor="end">真实行情</text>
+          <text id="{P}lagl" class="h" x="1700" y="530" font-size="28" fill="#58C4DD" text-anchor="end">标记价滞后</text>
+          <text id="{P}widen" class="h" x="1380" y="740" font-size="30" fill="#83C167" text-anchor="middle">放宽：受控的人工流程</text>
+        </g>
+
+        <!-- L6 说法分歧 -->
+        <g id="{P}dis">
+          <text id="{P}dt" class="h" x="960" y="260" font-size="34" fill="#e8e6df" text-anchor="middle">回到那个周五：<tspan fill="#FF9F43">说法有分歧</tspan></text>
+          <g id="{P}d1" class="h"><rect x="200" y="360" width="700" height="160" rx="16" fill="#14161c" stroke="#8a8f99" stroke-width="3" /><text x="240" y="420" font-size="30" fill="#e8e6df" font-weight="700">Binance</text><text x="240" y="476" font-size="30" fill="#8a8f99">部分价格归零是显示问题</text></g>
+          <g id="{P}d2" class="h"><rect x="1020" y="360" width="700" height="160" rx="16" fill="#14161c" stroke="#8a8f99" stroke-width="3" /><text x="1060" y="420" font-size="30" fill="#e8e6df" font-weight="700">Ethena 方面</text><text x="1060" y="476" font-size="30" fill="#8a8f99">只有单一场所偏离</text></g>
+          <text id="{P}d3" class="h" x="960" y="640" font-size="32" fill="#8a8f99" text-anchor="middle">完整的根因报告：未公开</text>
+        </g>
+
+        <!-- L7 重放：价格带挡住偏离的来源 -->
+        <g id="{P}who">
+          <circle id="{P}rd" class="h" cx="1040" cy="740" r="14" fill="#FC6255" />
+          <text id="{P}single" class="h" x="760" y="724" font-size="28" fill="#FC6255" text-anchor="middle">单一场所</text>
+        </g>
+        <text id="{P}les" class="h" x="960" y="950" font-size="30" fill="#e8e6df" text-anchor="middle">教训：抵押品估值依赖了<tspan fill="#FC6255">单一场所</tspan></text>
+        <text id="{P}after" class="h" x="960" y="1005" font-size="28" fill="#8a8f99" text-anchor="middle">报道称：之后把赎回价加入指数权重，给 USDe 设软价格下限</text>
+//--JS--
+      PIN(); HIDE("@p-wal"); GATES("sig");
+      // L0 最新成交价 vs 标记价
+      PULSE("@p-price", at(0, 0.02), 1.06, 1);
+      PULSE("@dl-px", at(0, 0.05), 1.08, 1);
+      MAPDIM(at(0, 0.12));
+      IN("@ax", at(0, 0.15), 0.4);
+      DRAW("@last", at(0, 0.2), 1.2); IN("@lastl", at(0, 0.3), 0.3);
+      DRAW("@mark", at(0, 0.3), 1.2); IN("@markl", at(0, 0.4), 0.3);
+      POP("@small", at(0, 0.62), 0.4);
+      PULSE("@last", at(0, 0.7), 1.01, 1);
+      UP("@liqby", at(0, 0.8), 12, 0.4);
+      // L1 来源
+      tl.to(S("@c0"), { opacity: 0, duration: 0.4 }, at(1, 0));
+      Q(["@h1", "@h2", "@h3", "@h4"]).forEach((h, i) => UP(h, at(1, 0.03 + i * 0.04), 12, 0.4));
+      Q("%src").forEach((g, i) => IN(g, at(1, 0.3 + i * 0.05), 0.4, { scaleX: 0.2, svgOrigin: "200 0" }, { scaleX: 1 }));
+      IN("@w", at(1, 0.55), 0.3);
+      UP("@min3", at(1, 0.6), 12, 0.4);
+      UP("@lt3", at(1, 0.82), 12, 0.4);
+      // L2 过滤
+      DIM(["@h1", "@l1"], at(2, 0), 0.35);
+      IN("@band3", at(2, 0.02), 0.4); DRAW("@med", at(2, 0.04), 0.5); IN("@medl", at(2, 0.1), 0.3);
+      Q("%dt").forEach((d, i) => POP(d, at(2, 0.12 + i * 0.04), 0.3));
+      tl.to(S("@dD"), { fill: "#8a8f99", duration: 0.3 }, at(2, 0.3));
+      IN("@xD", at(2, 0.32), 0.3); IN("@stale", at(2, 0.34), 0.3);
+      DIM("@bD", at(2, 0.36), 0.2);
+      tl.to(S("@dB"), { attr: { cx: 830 }, fill: "#FC6255", duration: 0.6, ease: "power2.out" }, at(2, 0.66));
+      IN("@xB", at(2, 0.8), 0.3); IN("@outl", at(2, 0.82), 0.3);
+      DIM("@bB", at(2, 0.84), 0.2);
+      // L3 价格带 + 兜底
+      DIM(["@h2", "@l2"], at(3, 0), 0.35);
+      DRAW("@gauge", at(3, 0.02), 0.4);
+      IN("@prev", at(3, 0.05), 0.3); IN("@bnd", at(3, 0.08), 0.3);
+      IN("@cand", at(3, 0.12), 0.2);
+      tl.to(S("@cand"), { attr: { cy: 340 }, duration: 0.6, ease: "power2.out" }, at(3, 0.14));
+      tl.to(S("@cand"), { attr: { cy: 390 }, fill: "#FF9F43", duration: 0.4, ease: "back.out(2)" }, at(3, 0.26));
+      IN("@clamp", at(3, 0.3), 0.3);
+      UP("@ordb", at(3, 0.38), 12, 0.4);
+      UP("@l4", at(3, 0.55), 14, 0.5);
+      PULSE("@l4", at(3, 0.75), 1.04, 1);
+      IN("@ex", at(3, 0.88), 0.3);
+      BREATHE("@l4", at(3, 0.8), at(3, 1), 1.03);
+      // L4 市价单保护价
+      tl.to(S("@lay"), { opacity: 0, duration: 0.4 }, at(4, 0));
+      BLUR("@mkt", at(4, 0.03), 0.4);
+      Q("%lv").forEach((g, i) => UP(g, at(4, 0.08 + i * 0.04), 12, 0.35));
+      IN("@prot", at(4, 0.22), 0.4);
+      POP("@eat", at(4, 0.3), 0.3);
+      const LV = Q("%lvr");
+      [0, 1, 2].forEach((i) => {
+        const t = at(4, 0.34 + i * 0.07);
+        tl.to(S("@eat"), { attr: { cy: 355 + i * 90 }, duration: 0.25 }, t);
+        tl.to(LV[i], { stroke: "#83C167", duration: 0.2 }, t + 0.1);
+        tl.to(Q("%lv")[i], { opacity: 0.3, duration: 0.3 }, t + 0.35);
+      });
+      tl.to(S("@eat"), { attr: { cy: 610 }, duration: 0.3 }, at(4, 0.56));
+      tl.to(S("@eat"), { fill: "#FC6255", duration: 0.2 }, at(4, 0.6));
+      FLASH("@prot path", at(4, 0.6), "#FC6255", 2);
+      IN("@stop", at(4, 0.62), 0.3);
+      IN("@once", at(4, 0.8), 0.4);
+      // L5 两个坑
+      tl.to(S("@mk"), { opacity: 0, duration: 0.4 }, at(5, 0));
+      UP("@pa", at(5, 0.02), 12, 0.4);
+      UP("@p3", at(5, 0.08), 12, 0.4);
+      DRAW("@up", at(5, 0.2), 0.6);
+      POP("@up1", at(5, 0.3), 0.4);
+      UP("@pb", at(5, 0.42), 12, 0.4);
+      DRAW("@real", at(5, 0.5), 0.8); IN("@reall", at(5, 0.55), 0.3);
+      DRAW("@lag", at(5, 0.55), 0.9); IN("@lagl", at(5, 0.65), 0.3);
+      UP("@widen", at(5, 0.82), 12, 0.4);
+      // L6 说法分歧
+      tl.to(S("@pit"), { opacity: 0, duration: 0.4 }, at(6, 0));
+      BLUR("@dt", at(6, 0.03), 0.4);
+      UP("@d1", at(6, 0.2), 14, 0.45);
+      UP("@d2", at(6, 0.5), 14, 0.45);
+      IN("@d3", at(6, 0.8), 0.4);
+      // L7 重放：先打穿，再装价格带
+      tl.to(S("@dis"), { opacity: 0, duration: 0.4 }, at(7, 0));
+      MAPON(at(7, 0.02));
+      RED("ext", at(7, 0.05));
+      IN("@single", at(7, 0.08), 0.3);
+      DIAL("px", "r", at(7, 0.1));
+      POP("@rd", at(7, 0.1), 0.3);
+      MOVE("@rd", "@l-px", at(7, 0.12), 0.9, 0, 1);
+      RED("liq", at(7, 0.24));
+      IN("@les", at(7, 0.25), 0.4);
+      CLEAR("liq", at(7, 0.42));
+      GATE("band", at(7, 0.44));
+      MOVE("@rd", "@l-px", at(7, 0.5), 0.8, 0, 0.88);
+      FLASH("@g-band rect", at(7, 0.62), "#e8e6df", 1);
+      DIAL("px", "g", at(7, 0.66));
+      IN("@after", at(7, 0.72), 0.4);
+      END();

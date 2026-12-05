@@ -1,0 +1,235 @@
+        <!-- L0–L1 三条资金流，三套账 -->
+        <g id="{P}three">
+          <g class="{P}fr h">
+            <rect x="140" y="230" width="1640" height="150" rx="18" fill="#14161c" stroke="#6b6f7a" stroke-width="3" />
+            <text x="180" y="296" font-size="32" fill="#F0B90B" font-weight="800">链上流</text><text x="180" y="344" font-size="26" fill="#8a8f99">用户地址 ↔ 交易所钱包</text>
+            <rect id="{P}b0a" x="760" y="260" width="300" height="90" rx="12" fill="#1a1708" stroke="#F0B90B" stroke-width="3" /><text x="910" y="316" font-size="28" fill="#F0B90B" text-anchor="middle">链上余额</text>
+            <text x="1120" y="318" font-size="40" fill="#8a8f99" text-anchor="middle">⇄</text>
+            <rect id="{P}b0b" x="1180" y="260" width="300" height="90" rx="12" fill="#111a22" stroke="#58C4DD" stroke-width="3" /><text x="1330" y="316" font-size="28" fill="#58C4DD" text-anchor="middle">账务余额</text>
+          </g>
+          <g class="{P}fr h">
+            <rect x="140" y="410" width="1640" height="150" rx="18" fill="#14161c" stroke="#6b6f7a" stroke-width="3" />
+            <text x="180" y="476" font-size="32" fill="#F0B90B" font-weight="800">内部流</text><text x="180" y="524" font-size="26" fill="#8a8f99">冷 ↔ 温 ↔ 热</text>
+            <rect x="760" y="440" width="300" height="90" rx="12" fill="#1a1708" stroke="#F0B90B" stroke-width="3" /><text x="910" y="496" font-size="28" fill="#F0B90B" text-anchor="middle">链上转账</text>
+            <text x="1120" y="498" font-size="40" fill="#8a8f99" text-anchor="middle">⇄</text>
+            <rect x="1180" y="440" width="300" height="90" rx="12" fill="#111a22" stroke="#58C4DD" stroke-width="3" /><text x="1330" y="496" font-size="28" fill="#58C4DD" text-anchor="middle">调拨单</text>
+          </g>
+          <g class="{P}fr h">
+            <rect x="140" y="590" width="1640" height="150" rx="18" fill="#14161c" stroke="#6b6f7a" stroke-width="3" />
+            <text x="180" y="656" font-size="32" fill="#e8e6df" font-weight="800">法币流</text><text x="180" y="704" font-size="26" fill="#8a8f99">银行 ↔ 交易所银行账户</text>
+            <rect x="760" y="620" width="300" height="90" rx="12" fill="#14161c" stroke="#8a8f99" stroke-width="3" /><text x="910" y="676" font-size="28" fill="#e8e6df" text-anchor="middle">银行流水</text>
+            <text x="1120" y="678" font-size="40" fill="#8a8f99" text-anchor="middle">⇄</text>
+            <rect x="1180" y="620" width="300" height="90" rx="12" fill="#111a22" stroke="#58C4DD" stroke-width="3" /><text x="1330" y="676" font-size="28" fill="#58C4DD" text-anchor="middle">账务法币余额</text>
+          </g>
+          <g id="{P}tam" class="h">
+            <rect x="760" y="260" width="300" height="90" rx="12" fill="#FC6255" fill-opacity=".25" />
+            <text x="740" y="316" font-size="26" fill="#FC6255" text-anchor="end">单独被篡改 →</text>
+            <text x="1640" y="318" font-size="30" fill="#FF9F43" text-anchor="middle" font-weight="800">差异 ≠ 0 !</text>
+          </g>
+          <g id="{P}fiat" class="h">
+            <path d="M1330 744 V800" stroke="#58C4DD" stroke-width="3" />
+            <text x="1330" y="840" font-size="28" fill="#58C4DD" text-anchor="middle">只通过对账和账务相连</text>
+            <text x="760" y="840" font-size="28" fill="#FC6255" text-anchor="middle">直通签名区：无路径 ✕</text>
+          </g>
+        </g>
+
+        <!-- L2 固定 finalized 高度 H 的小时对账 -->
+        <g id="{P}fin">
+          <g id="{P}blks" class="h">
+            <g fill="#14161c" stroke="#58C4DD" stroke-width="3"><rect x="200" y="280" width="140" height="90" rx="10" /><rect x="380" y="280" width="140" height="90" rx="10" /><rect x="560" y="280" width="140" height="90" rx="10" /><rect x="740" y="280" width="140" height="90" rx="10" /><rect x="920" y="280" width="140" height="90" rx="10" /></g>
+            <g fill="#14161c" stroke="#6b6f7a" stroke-width="3" stroke-dasharray="8 6"><rect x="1100" y="280" width="140" height="90" rx="10" /><rect x="1280" y="280" width="140" height="90" rx="10" /></g>
+            <path d="M340 325 H380 M520 325 H560 M700 325 H740 M880 325 H920 M1060 325 H1100 M1240 325 H1280" stroke="#6b6f7a" stroke-width="3" />
+            <text x="1350" y="400" font-size="26" fill="#8a8f99" text-anchor="middle">最新块</text>
+          </g>
+          <g id="{P}hm" class="h">
+            <rect x="912" y="268" width="156" height="114" rx="14" fill="none" stroke="#83C167" stroke-width="5" />
+            <text x="990" y="250" font-size="30" fill="#83C167" text-anchor="middle" font-weight="800">finalized 高度 H</text>
+          </g>
+          <g id="{P}sum" class="h">
+            <rect x="300" y="500" width="560" height="150" rx="16" fill="#1a1708" stroke="#F0B90B" stroke-width="3" />
+            <text x="580" y="560" font-size="30" fill="#F0B90B" text-anchor="middle" font-weight="800">Σ 自有地址余额 @ H</text>
+            <text x="580" y="610" font-size="26" fill="#8a8f99" text-anchor="middle">热 · 温 · 冷 · 充值 · 归集 · 打 Gas</text>
+          </g>
+          <path id="{P}hd" class="dr" pathLength="1" d="M990 386 C 990 440, 700 450, 600 496" stroke="#83C167" stroke-width="3" fill="none" />
+          <text id="{P}vs" class="h" x="960" y="590" font-size="44" fill="#8a8f99" text-anchor="middle">⇄</text>
+          <g id="{P}led" class="h">
+            <rect x="1060" y="500" width="560" height="150" rx="16" fill="#111a22" stroke="#58C4DD" stroke-width="3" />
+            <text x="1340" y="560" font-size="30" fill="#58C4DD" text-anchor="middle" font-weight="800">账务 · 同一时点</text>
+            <text x="1340" y="610" font-size="26" fill="#8a8f99" text-anchor="middle">客户余额 · 自有资产 · 在途</text>
+          </g>
+          <text id="{P}hr" class="h" x="960" y="740" font-size="32" fill="#e8e6df" text-anchor="middle">每小时一次（示例）→ 差异分成 <tspan fill="#FF9F43" font-weight="800">七类</tspan></text>
+        </g>
+
+        <!-- L3 七类差异 -->
+        <g id="{P}seven">
+          <g font-size="30">
+            <g class="{P}c h"><rect x="200" y="220" width="700" height="76" rx="14" fill="#14161c" stroke="#83C167" stroke-width="2" /><text x="236" y="270" fill="#e8e6df">在途提币</text></g>
+            <g class="{P}c h"><rect x="200" y="310" width="700" height="76" rx="14" fill="#14161c" stroke="#83C167" stroke-width="2" /><text x="236" y="360" fill="#e8e6df">在途充值</text></g>
+            <g class="{P}c h"><rect x="200" y="400" width="700" height="76" rx="14" fill="#14161c" stroke="#83C167" stroke-width="2" /><text x="236" y="450" fill="#e8e6df">没入账的矿工费</text></g>
+            <g class="{P}c h"><rect x="200" y="490" width="700" height="76" rx="14" fill="#14161c" stroke="#83C167" stroke-width="2" /><text x="236" y="540" fill="#e8e6df">没识别的入账</text></g>
+            <g class="{P}c h"><rect x="200" y="580" width="700" height="76" rx="14" fill="#14161c" stroke="#83C167" stroke-width="2" /><text x="236" y="630" fill="#e8e6df">漏入账</text></g>
+            <g class="{P}c h"><rect x="200" y="690" width="700" height="76" rx="14" fill="#1a1610" stroke="#FF9F43" stroke-width="3" /><text x="236" y="740" fill="#e8e6df">重复入账</text></g>
+            <g class="{P}c h"><rect x="200" y="800" width="700" height="76" rx="14" fill="#1d1214" stroke="#FC6255" stroke-width="4" /><text x="236" y="850" fill="#FC6255" font-weight="800">未记录的出金</text></g>
+          </g>
+          <path id="{P}br5" class="h" d="M920 224 h20 v428 h-20" fill="none" stroke="#83C167" stroke-width="4" />
+          <text id="{P}t5" class="h" x="970" y="448" font-size="32" fill="#83C167" font-weight="800">自动对平或归类</text>
+          <text id="{P}t6" class="h" x="940" y="740" font-size="30" fill="#FF9F43" font-weight="800">出现一笔 → 追根因</text>
+          <text id="{P}t7" class="h" x="940" y="850" font-size="30" fill="#FC6255" font-weight="800">最高级事故 → 自动暂停这个钱包的签名</text>
+        </g>
+
+        <!-- L4 待确认交易池实时监控 -->
+        <g id="{P}mp">
+          <g font-size="28" text-anchor="middle">
+            <g class="{P}nd h"><rect x="160" y="260" width="240" height="90" rx="14" fill="#111a22" stroke="#58C4DD" stroke-width="3" /><text x="280" y="315" fill="#58C4DD">独立节点 A</text></g>
+            <g class="{P}nd h"><rect x="160" y="400" width="240" height="90" rx="14" fill="#111a22" stroke="#58C4DD" stroke-width="3" /><text x="280" y="455" fill="#58C4DD">独立节点 B</text></g>
+            <g class="{P}nd h"><rect x="160" y="540" width="240" height="90" rx="14" fill="#111a22" stroke="#58C4DD" stroke-width="3" /><text x="280" y="595" fill="#58C4DD">独立节点 C</text></g>
+          </g>
+          <g id="{P}pool" class="h">
+            <rect x="560" y="260" width="560" height="370" rx="18" fill="#14161c" stroke="#6b6f7a" stroke-width="3" stroke-dasharray="10 7" />
+            <text x="840" y="306" font-size="28" fill="#8a8f99" text-anchor="middle">待确认交易池</text>
+            <g font-size="26" fill="#8a8f99"><text x="600" y="370">转出 · 在登记里 ✓</text><text x="600" y="430">转出 · 在登记里 ✓</text></g>
+          </g>
+          <g id="{P}odd" class="h"><rect x="590" y="470" width="500" height="64" rx="10" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="610" y="512" font-size="28" fill="#FC6255" font-weight="800">自有地址转出 · 不在登记里</text></g>
+          <path id="{P}sub" class="h" d="M404 305 H556 M404 445 H556 M404 585 H556" stroke="#58C4DD" stroke-width="3" stroke-dasharray="8 6" fill="none" />
+          <path id="{P}al" class="dr" pathLength="1" d="M1094 502 H1280" stroke="#FC6255" stroke-width="5" fill="none" />
+          <g id="{P}stop" class="h">
+            <rect x="1280" y="420" width="480" height="170" rx="18" fill="#1d1214" stroke="#FC6255" stroke-width="4" />
+            <text x="1520" y="490" font-size="32" fill="#FC6255" text-anchor="middle" font-weight="800">告警 + 停签</text>
+            <text x="1520" y="545" font-size="28" fill="#e8e6df" text-anchor="middle">不等链上确认</text>
+          </g>
+          <text id="{P}t10" class="h" x="1520" y="660" font-size="34" fill="#83C167" text-anchor="middle" font-weight="800">示例目标 ≤ <tspan id="{P}n10">0</tspan> 秒</text>
+        </g>
+
+        <!-- L5–L6 Bitget -->
+        <g id="{P}bg">
+          <text id="{P}bd" class="h" x="960" y="210" font-size="34" fill="#8a8f99" text-anchor="middle" letter-spacing="2">2026 年 9 月 · Bitget</text>
+          <g id="{P}b1" class="h"><rect x="120" y="270" width="380" height="120" rx="16" fill="#1a1610" stroke="#FF9F43" stroke-width="3" stroke-dasharray="10 7" /><text x="310" y="320" font-size="28" fill="#FF9F43" text-anchor="middle">第三方安全产品</text><text x="310" y="364" font-size="28" fill="#FC6255" text-anchor="middle" font-weight="800">零日漏洞</text></g>
+          <path id="{P}bl1" class="dr" pathLength="1" d="M504 330 H636" stroke="#FC6255" stroke-width="5" fill="none" />
+          <g id="{P}b2" class="h"><rect x="640" y="270" width="380" height="120" rx="16" fill="#111a22" stroke="#58C4DD" stroke-width="3" /><text x="830" y="320" font-size="28" fill="#58C4DD" text-anchor="middle">钱包后台</text><text x="830" y="364" font-size="28" fill="#FC6255" text-anchor="middle">伪造的提币指令</text></g>
+          <g id="{P}probe" class="h">
+            <circle cx="1120" cy="300" r="6" fill="#FC6255" /><circle cx="1160" cy="300" r="6" fill="#FC6255" /><circle cx="1200" cy="300" r="6" fill="#FC6255" />
+            <text x="1160" y="270" font-size="26" fill="#FC6255" text-anchor="middle">极小额试探</text>
+          </g>
+          <g id="{P}multi" fill="none" stroke="#FC6255" stroke-width="6">
+            <path class="{P}ml dr" pathLength="1" d="M1024 340 C 1200 360, 1400 380, 1620 330" /><path class="{P}ml dr" pathLength="1" d="M1024 350 C 1200 400, 1400 440, 1620 420" /><path class="{P}ml dr" pathLength="1" d="M1024 360 C 1200 440, 1400 500, 1620 510" />
+          </g>
+          <g id="{P}chs" class="h" font-size="26" fill="#8a8f99"><text x="1640" y="340">链 1</text><text x="1640" y="430">链 2</text><text x="1640" y="520">链 3 …</text></g>
+          <g id="{P}bam" class="h">
+            <text x="960" y="640" font-size="50" fill="#FC6255" text-anchor="middle" font-weight="800">约 3.61 亿 – 3.88 亿美元</text>
+            <text x="960" y="684" font-size="26" fill="#8a8f99" text-anchor="middle">报道口径</text>
+          </g>
+          <g id="{P}b7" class="h">
+            <line x1="300" y1="760" x2="1620" y2="760" stroke="#6b6f7a" stroke-width="4" />
+            <circle cx="300" cy="760" r="9" fill="#FC6255" /><text x="300" y="806" font-size="26" fill="#8a8f99" text-anchor="middle">批量转出</text>
+            <circle cx="1620" cy="760" r="9" fill="#83C167" /><text x="1620" y="806" font-size="26" fill="#83C167" text-anchor="middle">对账检出 → 全平台停提</text>
+          </g>
+          <rect id="{P}b7b" x="300" y="754" width="0" height="12" rx="6" fill="#FF9F43" />
+          <text id="{P}b7t" class="h" x="960" y="740" font-size="32" fill="#FF9F43" text-anchor="middle" font-weight="800">约 7 分钟</text>
+          <g id="{P}ls" class="h" font-size="30">
+            <text x="300" y="900" fill="#FC6255">失守：账本绑定 ✕ · 小额试探告警 ✕</text>
+            <text x="1100" y="900" fill="#83C167">止损：对账 ✓ · 熔断 ✓</text>
+          </g>
+        </g>
+
+        <!-- L7 账实相符 ≠ 没丢钱 -->
+        <g id="{P}bal">
+          <text id="{P}bt" class="h" x="960" y="240" font-size="40" fill="#e8e6df" text-anchor="middle" font-weight="800">账实相符 <tspan fill="#FF9F43">≠</tspan> 没丢钱</text>
+          <g id="{P}bars" class="h">
+            <text x="500" y="320" font-size="30" fill="#58C4DD" text-anchor="middle">账本</text>
+            <text x="1420" y="320" font-size="30" fill="#F0B90B" text-anchor="middle">链上</text>
+            <rect x="350" y="340" width="300" height="360" rx="10" fill="none" stroke="#58C4DD" stroke-width="3" />
+            <rect x="1270" y="340" width="300" height="360" rx="10" fill="none" stroke="#F0B90B" stroke-width="3" />
+          </g>
+          <rect id="{P}lb" x="356" y="400" width="288" height="294" rx="6" fill="#58C4DD" fill-opacity=".4" />
+          <rect id="{P}cb" x="1276" y="400" width="288" height="294" rx="6" fill="#F0B90B" fill-opacity=".4" />
+          <text id="{P}fake" class="h" x="960" y="400" font-size="28" fill="#FC6255" text-anchor="middle">伪造的“合法”提币请求</text>
+          <path id="{P}fk1" class="dr" pathLength="1" d="M820 420 C 740 430, 700 450, 656 470" stroke="#FC6255" stroke-width="4" fill="none" />
+          <path id="{P}fk2" class="dr" pathLength="1" d="M1100 420 C 1180 430, 1220 450, 1264 470" stroke="#FC6255" stroke-width="4" fill="none" />
+          <text id="{P}d0" class="h" x="960" y="560" font-size="36" fill="#83C167" text-anchor="middle" font-weight="800">差异 = 0 ✓</text>
+          <text id="{P}lost" class="h" x="960" y="630" font-size="32" fill="#FC6255" text-anchor="middle" font-weight="800">客户真的丢了钱</text>
+          <g font-size="28" text-anchor="middle">
+            <g class="{P}lk h"><rect x="250" y="780" width="420" height="70" rx="35" fill="none" stroke="#83C167" stroke-width="3" /><text x="460" y="825" fill="#83C167">登录风控</text></g>
+            <g class="{P}lk h"><rect x="750" y="780" width="420" height="70" rx="35" fill="none" stroke="#83C167" stroke-width="3" /><text x="960" y="825" fill="#83C167">异常收款地址</text></g>
+            <g class="{P}lk h"><rect x="1250" y="780" width="420" height="70" rx="35" fill="none" stroke="#83C167" stroke-width="3" /><text x="1460" y="825" fill="#83C167">审批日志</text></g>
+          </g>
+        </g>
+        <text id="{P}k8" class="h" x="960" y="1022" font-size="32" fill="#e8e6df" text-anchor="middle"><tspan fill="#FF9F43" font-weight="800">有人核对</tspan>：三方对账 + 七类差异 + 交易池实时监控</text>
+//--JS--
+      PIN(); CHIPS0(0, 1, 2);
+      // L0 三条资金流
+      MAPDIM(at(0, 0.02));
+      Q("%fr").forEach((f, i) => UP(f, at(0, 0.25 + i * 0.2), 14, 0.45));
+
+      // L1 一边被篡改 → 另一边暴露；法币只经对账相连
+      IN("@tam", at(1, 0.05), 0.4);
+      FLASH("@b0b", at(1, 0.2), "#FF9F43", 2);
+      PULSE("@tam text", at(1, 0.28), 1.08, 1);
+      IN("@fiat", at(1, 0.55), 0.4);
+      FLASH(Q("%fr rect")[0], at(1, 0.6), "#8a8f99", 1);
+
+      // L2 固定 finalized 高度 H
+      OUT("@three", at(2, 0), 0.35);
+      IN("@blks", at(2, 0.04), 0.4);
+      POP("@hm", at(2, 0.18), 0.4);
+      DRAW("@hd", at(2, 0.3), 0.5);
+      UP("@sum", at(2, 0.36), 12, 0.4);
+      IN("@vs", at(2, 0.55), 0.3);
+      UP("@led", at(2, 0.6), 12, 0.4);
+      UP("@hr", at(2, 0.85), 10, 0.35);
+
+      // L3 七类差异
+      OUT("@fin", at(3, 0), 0.35);
+      const c7 = Q("%c");
+      c7.slice(0, 5).forEach((c, i) => UP(c, at(3, 0.02 + i * 0.07), 10, 0.3));
+      IN("@br5", at(3, 0.38), 0.3); IN("@t5", at(3, 0.4), 0.3);
+      UP(c7[5], at(3, 0.5), 10, 0.3); IN("@t6", at(3, 0.56), 0.3);
+      UP(c7[6], at(3, 0.7), 10, 0.3); IN("@t7", at(3, 0.78), 0.3);
+      FLASH(Q("%c rect")[6], at(3, 0.85), "#FFB3AA", 2);
+
+      // L4 交易池：不等确认就停签
+      OUT("@seven", at(4, 0), 0.35);
+      Q("%nd").forEach((n, i) => UP(n, at(4, 0.03 + i * 0.05), 10, 0.35));
+      IN("@sub", at(4, 0.14), 0.3);
+      tl.fromTo(S("@sub"), { strokeDashoffset: 0 }, { strokeDashoffset: -60, duration: 4, ease: "none", immediateRender: false }, at(4, 0.14));
+      IN("@pool", at(4, 0.16), 0.4);
+      POP("@odd", at(4, 0.4), 0.4);
+      DRAW("@al", at(4, 0.52), 0.3);
+      UP("@stop", at(4, 0.56), 12, 0.4);
+      IN("@t10", at(4, 0.8), 0.3);
+      NUM("@n10", 10, at(4, 0.8), 0.8);
+
+      // L5 Bitget：零日 → 后台 → 伪造指令 → 小额试探 → 多链批量
+      OUT("@mp", at(5, 0), 0.35);
+      IN("@bd", at(5, 0.02), 0.4);
+      UP("@b1", at(5, 0.12), 12, 0.4);
+      DRAW("@bl1", at(5, 0.22), 0.3);
+      UP("@b2", at(5, 0.26), 12, 0.4);
+      POP("@probe", at(5, 0.5), 0.4);
+      Q("%ml").forEach((m, i) => DRAW(m, at(5, 0.68 + i * 0.04), 0.5));
+      IN("@chs", at(5, 0.74), 0.3);
+      UP("@bam", at(5, 0.85), 10, 0.4);
+
+      // L6 约 7 分钟后检出 → 停提；失守与止损
+      IN("@b7", at(6, 0.02), 0.35);
+      tl.to(S("@b7b"), { attr: { width: 1320 }, duration: 1.6, ease: "none" }, at(6, 0.05));
+      IN("@b7t", at(6, 0.12), 0.3);
+      PULSE(Q("@b7 circle")[1], at(6, 0.4), 1.6, 1);
+      IN("@ls", at(6, 0.6), 0.4);
+
+      // L7 账实相符 ≠ 没丢钱；联动核查；第四个胶囊
+      OUT("@bg", at(7, 0), 0.35);
+      UP("@bt", at(7, 0.03), 12, 0.4);
+      IN("@bars", at(7, 0.1), 0.3);
+      tl.fromTo(S(["@lb", "@cb"]), { opacity: 0 }, { opacity: 1, duration: 0.3 }, at(7, 0.1));
+      IN("@fake", at(7, 0.18), 0.3);
+      DRAW("@fk1", at(7, 0.22), 0.4); DRAW("@fk2", at(7, 0.22), 0.4);
+      tl.to(S("@lb"), { attr: { y: 520, height: 174 }, duration: 0.7 }, at(7, 0.3));
+      tl.to(S("@cb"), { attr: { y: 520, height: 174 }, duration: 0.7 }, at(7, 0.3));
+      POP("@d0", at(7, 0.42), 0.35);
+      UP("@lost", at(7, 0.52), 10, 0.35);
+      Q("%lk").forEach((l, i) => POP(l, at(7, 0.66 + i * 0.06), 0.35));
+      OUT("@bal", at(7, 0.9), 0.3);
+      MAPON(at(7, 0.92));
+      CAP("@k8", at(7, 0.92));
+      CHIP(3, at(7, 0.95));
+      END();

@@ -1,0 +1,180 @@
+        <text id="{P}k3" class="h" x="960" y="1022" font-size="32" fill="#e8e6df" text-anchor="middle">Singleton：<tspan fill="#8a8f99">第三方代码</tspan>直接嵌进兑换的生命周期</text>
+
+        <!-- L4–L5 机场比方与局限 -->
+        <g id="{P}air">
+          <g id="{P}rw" class="h">
+            <rect x="260" y="560" width="1400" height="90" rx="12" fill="#1a1708" stroke="#F0B90B" stroke-width="4" />
+            <path d="M320 605 H1600" stroke="#F0B90B" stroke-width="4" stroke-dasharray="40 30" />
+            <text x="960" y="700" font-size="30" fill="#F0B90B" text-anchor="middle" font-weight="700">跑道 = 核心池 · 坚固、不常改</text>
+          </g>
+          <g font-size="30" text-anchor="middle" font-weight="700">
+            <g class="{P}ap h"><rect id="{P}tw" x="260" y="260" width="380" height="110" rx="16" fill="#111a22" stroke="#58C4DD" stroke-width="3" /><text x="450" y="306" fill="#58C4DD">塔台</text><text x="450" y="346" fill="#8a8f99" font-size="26" font-weight="400">报价 · 前端</text></g>
+            <g class="{P}ap h"><rect x="770" y="260" width="380" height="110" rx="16" fill="#111a22" stroke="#58C4DD" stroke-width="3" /><text x="960" y="306" fill="#58C4DD">摆渡车</text><text x="960" y="346" fill="#8a8f99" font-size="26" font-weight="400">外围路由</text></g>
+            <g class="{P}ap h"><rect x="1280" y="260" width="380" height="110" rx="16" fill="#14161c" stroke="#8a8f99" stroke-width="3" stroke-dasharray="10 7" /><text x="1470" y="306" fill="#e8e6df">外包地勤</text><text x="1470" y="346" fill="#8a8f99" font-size="26" font-weight="400">Hook</text></g>
+          </g>
+          <path id="{P}twa" class="dr" pathLength="1" d="M450 374 C 450 470, 300 500, 330 556" stroke="#FC6255" stroke-width="4" fill="none" />
+          <g id="{P}wrong" class="h">
+            <rect x="460" y="410" width="1000" height="90" rx="16" fill="#1d1214" stroke="#FC6255" stroke-width="3" />
+            <text x="960" y="467" font-size="32" fill="#e8e6df" text-anchor="middle">跑道没动，塔台发错指令 → <tspan fill="#FC6255" font-weight="800">乘客登错飞机</tspan></text>
+          </g>
+        </g>
+        <g id="{P}lim">
+          <g id="{P}lim1" class="h">
+            <rect x="200" y="300" width="700" height="220" rx="18" fill="#111a11" stroke="#83C167" stroke-width="4" />
+            <text x="550" y="380" font-size="34" fill="#83C167" text-anchor="middle" font-weight="800">机场</text>
+            <text x="550" y="450" font-size="32" fill="#e8e6df" text-anchor="middle">能封跑道 · 扣下摆渡车 ✓</text>
+          </g>
+          <g id="{P}lim2" class="h">
+            <rect x="1020" y="300" width="700" height="220" rx="18" fill="#1d1214" stroke="#FC6255" stroke-width="4" />
+            <text x="1370" y="380" font-size="34" fill="#FC6255" text-anchor="middle" font-weight="800">不可升级的核心池</text>
+            <text x="1370" y="450" font-size="32" fill="#e8e6df" text-anchor="middle">没有总闸 ✕</text>
+          </g>
+          <g id="{P}byp" class="h">
+            <rect x="360" y="620" width="300" height="90" rx="16" fill="#14161c" stroke="#8a8f99" stroke-width="3" /><text x="510" y="677" font-size="30" fill="#e8e6df" text-anchor="middle">任何人</text>
+            <rect x="1260" y="620" width="300" height="90" rx="16" fill="#1a1708" stroke="#F0B90B" stroke-width="3" /><text x="1410" y="677" font-size="30" fill="#F0B90B" text-anchor="middle">核心合约</text>
+            <rect id="{P}offfe" x="810" y="740" width="300" height="80" rx="16" fill="#14161c" stroke="#6b6f7a" stroke-width="3" /><text x="960" y="792" font-size="28" fill="#8a8f99" text-anchor="middle">官方前端</text>
+          </g>
+          <path id="{P}l-byp" class="dr" pathLength="1" d="M664 665 H1254" stroke="#FC6255" stroke-width="5" fill="none" />
+          <text id="{P}bypt" class="h" x="960" y="645" font-size="28" fill="#FC6255" text-anchor="middle">绕过前端，直接调用</text>
+        </g>
+
+        <!-- L6 出事的范围 -->
+        <g id="{P}br">
+          <text id="{P}brt" class="h" x="960" y="250" font-size="34" fill="#e8e6df" text-anchor="middle" font-weight="800">一个漏洞，波及多大？</text>
+          <g font-size="30">
+            <g class="{P}bl h"><text x="200" y="372" fill="#F0B90B">单个池子的漏洞</text><rect id="{P}bb1" x="620" y="340" width="0" height="44" rx="8" fill="#FC6255" fill-opacity=".75" /><text x="680" y="372" fill="#e8e6df" opacity="0" id="{P}bx1">只伤这个池</text></g>
+            <g class="{P}bl h"><text x="200" y="502" fill="#58C4DD">外围路由的漏洞</text><rect id="{P}bb2" x="620" y="470" width="0" height="44" rx="8" fill="#FC6255" fill-opacity=".75" /><text x="1200" y="502" fill="#e8e6df" opacity="0" id="{P}bx2">所有授过权的用户</text></g>
+            <g class="{P}bl h"><text x="200" y="632" fill="#F0B90B">Singleton 账务缺陷</text><rect id="{P}bb3" x="620" y="600" width="0" height="44" rx="8" fill="#FC6255" fill-opacity=".75" /><text x="1560" y="632" fill="#e8e6df" opacity="0" id="{P}bx3">全协议</text></g>
+          </g>
+          <text id="{P}brn" class="h" x="960" y="760" font-size="28" fill="#8a8f99" text-anchor="middle">条长为示意</text>
+        </g>
+
+        <!-- L7 控制面 -->
+        <g id="{P}cp">
+          <g id="{P}adm" class="h">
+            <rect x="760" y="230" width="400" height="120" rx="18" fill="#16131f" stroke="#B48EF0" stroke-width="4" />
+            <text x="960" y="282" font-size="32" fill="#B48EF0" text-anchor="middle" font-weight="800">管理多签 · 时间锁</text>
+            <text x="960" y="326" font-size="26" fill="#8a8f99" text-anchor="middle">控制面</text>
+          </g>
+          <g fill="none" stroke-width="4">
+            <path id="{P}c1" class="dr" pathLength="1" d="M860 354 C 860 420, 420 400, 420 450" stroke="#83C167" />
+            <path id="{P}c2" class="dr" pathLength="1" d="M920 354 C 920 420, 780 410, 780 450" stroke="#83C167" />
+            <path id="{P}c3" class="dr" pathLength="1" d="M1000 354 C 1000 420, 1140 410, 1140 450" stroke="#83C167" />
+            <path id="{P}c4" class="dr" pathLength="1" d="M1060 354 C 1060 420, 1540 400, 1540 450" stroke="#FC6255" stroke-dasharray="1" />
+          </g>
+          <g font-size="30" text-anchor="middle">
+            <g class="{P}cc h"><rect x="290" y="454" width="260" height="80" rx="40" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="420" y="505" fill="#83C167">协议费 ✓</text></g>
+            <g class="{P}cc h"><rect x="650" y="454" width="260" height="80" rx="40" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="780" y="505" fill="#83C167">白名单 ✓</text></g>
+            <g class="{P}cc h"><rect x="1010" y="454" width="260" height="80" rx="40" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="1140" y="505" fill="#83C167">外围暂停 ✓</text></g>
+            <g class="{P}cc h"><rect x="1400" y="454" width="280" height="80" rx="40" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="1540" y="505" fill="#FC6255">用户本金 ✕</text></g>
+          </g>
+          <g id="{P}cap" class="h">
+            <rect x="460" y="640" width="1000" height="100" rx="16" fill="#14161c" stroke="#83C167" stroke-width="3" />
+            <text x="960" y="704" font-size="32" fill="#e8e6df" text-anchor="middle">协议费率 ≤ <tspan fill="#83C167" font-weight="800">写死在合约里的上限</tspan></text>
+          </g>
+        </g>
+
+        <!-- L8 五类不可信输入 -->
+        <g font-size="26" text-anchor="middle">
+          <g class="{P}ui h"><rect x="1150" y="176" width="240" height="50" rx="25" fill="#1d1214" stroke="#FC6255" stroke-width="2" /><text x="1270" y="210" fill="#FC6255">参数里的池地址</text></g>
+          <g class="{P}ui h"><rect x="380" y="176" width="260" height="50" rx="25" fill="#1d1214" stroke="#FC6255" stroke-width="2" /><text x="510" y="210" fill="#FC6255">原始 calldata</text></g>
+          <g class="{P}ui h"><rect x="1180" y="600" width="220" height="50" rx="25" fill="#1d1214" stroke="#FC6255" stroke-width="2" /><text x="1290" y="634" fill="#FC6255">任意注册的 Hook</text></g>
+          <g class="{P}ui h"><rect x="915" y="820" width="220" height="50" rx="25" fill="#1d1214" stroke="#FC6255" stroke-width="2" /><text x="1025" y="854" fill="#FC6255">报价承诺</text></g>
+          <g class="{P}ui h"><rect x="770" y="176" width="240" height="50" rx="25" fill="#1d1214" stroke="#FC6255" stroke-width="2" /><text x="890" y="210" fill="#FC6255">旧路由的授权</text></g>
+        </g>
+        <text id="{P}k8" class="h" x="960" y="1022" font-size="32" fill="#e8e6df" text-anchor="middle">五类输入一律不可信 · 在这些边界上装 <tspan fill="#83C167" font-weight="800">八道闸门</tspan></text>
+//--JS--
+      PIN();
+      const TOPB = ["@p-fe", "@p-ap", "@p-rt"], BOTB = ["@p-in", "@p-ofa", "@p-sol", "@p-st"];
+      tl.set(S([...TOPB, ...BOTB, "@p-hk", "@links", "@heads", "@lanes", "@p-wal", "@p-core"]), { opacity: 0 }, 0);
+      // L0 用户钱包与核心池
+      UP("@p-wal", at(0, 0.18), 16, 0.5);
+      UP("@p-core", at(0, 0.5), 16, 0.5);
+      PULSE("@lock", at(0, 0.7), 1.2, 1);
+      FLASH("@b-core", at(0, 0.85), "#FF9F43", 2);
+      // L1 直接兑换
+      tl.set(S(["@links", "@heads"]), { opacity: 1 }, at(1, 0));
+      ["l-wi", "l-io", "l-os", "l-ss", "l-sc", "l-hc"].forEach((l) => tl.set(S("@" + l), { opacity: 0 }, at(1, 0)));
+      tl.set(S("@heads"), { opacity: 0 }, at(1, 0));
+      DRAW("@l-wf", at(1, 0.05), 0.5);
+      UP("@p-fe", at(1, 0.12), 14, 0.4);
+      DRAW("@l-fa", at(1, 0.3), 0.4);
+      UP("@p-ap", at(1, 0.36), 14, 0.4);
+      DRAW("@l-ar", at(1, 0.52), 0.4);
+      UP("@p-rt", at(1, 0.58), 14, 0.4);
+      DRAW("@l-rc", at(1, 0.72), 0.4);
+      IN("@lane-t", at(1, 0.74), 0.4);
+      tl.set(S("@dot-t"), { opacity: 1 }, at(1, 0.76));
+      MOVE("@dot-t", "@path-t", at(1, 0.76), 1.8, 0, 1);
+      tl.to(S("@dot-t"), { opacity: 0, duration: 0.3 }, at(1, 0.76) + 1.8);
+      // L2 意图
+      tl.set(S("@lanes"), { opacity: 1 }, at(1, 0.74));
+      tl.set(S("@lane-b"), { opacity: 0 }, at(1, 0.74));
+      tl.set(S(["@l-wi", "@l-io", "@l-os", "@l-ss", "@l-sc"]), { opacity: 1 }, at(2, 0));
+      DRAW("@l-wi", at(2, 0.03), 0.4);
+      UP("@p-in", at(2, 0.1), 14, 0.4);
+      DRAW("@l-io", at(2, 0.3), 0.3);
+      UP("@p-ofa", at(2, 0.34), 14, 0.4);
+      DRAW("@l-os", at(2, 0.5), 0.3);
+      UP("@p-sol", at(2, 0.54), 14, 0.4);
+      DRAW("@l-ss", at(2, 0.66), 0.3);
+      UP("@p-st", at(2, 0.7), 14, 0.4);
+      DRAW("@l-sc", at(2, 0.8), 0.3);
+      IN("@lane-b", at(2, 0.8), 0.4);
+      IN("@heads", at(2, 0.84), 0.4);
+      tl.set(S("@dot-b"), { opacity: 1 }, at(2, 0.84));
+      MOVE("@dot-b", "@path-b", at(2, 0.84), 1.4, 0, 1);
+      tl.to(S("@dot-b"), { opacity: 0, duration: 0.3 }, at(2, 0.84) + 1.4);
+      // L3 Hook
+      UP("@p-hk", at(3, 0.08), 14, 0.45);
+      
+      IN("@l-hc", at(3, 0.2), 0.4);
+      FLASH("@b-hk", at(3, 0.4), "#e8e6df", 2);
+      CAP("@k3", at(3, 0.45));
+      PULSE("@p-core", at(3, 0.75), 1.03, 1);
+      // L4 机场比方
+      CAPOFF(at(4, 0));
+      MAPDIM(at(4, 0));
+      UP("@rw", at(4, 0.05), 14, 0.5);
+      Q("%ap").forEach((a, i) => UP(a, at(4, 0.2 + i * 0.1), 14, 0.4));
+      UP("@wrong", at(4, 0.62), 12, 0.45);
+      tl.to(S("@tw"), { stroke: "#FC6255", duration: 0.3 }, at(4, 0.7));
+      DRAW("@twa", at(4, 0.78), 0.5);
+      PULSE("@wrong", at(4, 0.9), 1.04, 1);
+      // L5 局限
+      OUT("@air", at(5, 0), 0.35);
+      UP("@lim1", at(5, 0.05), 14, 0.45);
+      UP("@lim2", at(5, 0.22), 14, 0.45);
+      IN("@byp", at(5, 0.45), 0.4);
+      DRAW("@l-byp", at(5, 0.6), 0.6);
+      IN("@bypt", at(5, 0.66), 0.4);
+      tl.to(S("@offfe"), { stroke: "#FF9F43", duration: 0.3 }, at(5, 0.8));
+      // L6 范围
+      OUT("@lim", at(6, 0), 0.35);
+      IN("@brt", at(6, 0.03), 0.4);
+      Q("%bl").forEach((b, i) => IN(b, at(6, [0.06, 0.3, 0.62][i]), 0.3));
+      tl.to(S("@bb1"), { attr: { width: 40 }, duration: 0.5 }, at(6, 0.1));
+      tl.to(S("@bx1"), { opacity: 1, duration: 0.3 }, at(6, 0.16));
+      tl.to(S("@bb2"), { attr: { width: 560 }, duration: 0.8 }, at(6, 0.34));
+      tl.to(S("@bx2"), { opacity: 1, duration: 0.3 }, at(6, 0.44));
+      tl.to(S("@bb3"), { attr: { width: 920 }, duration: 0.9 }, at(6, 0.66));
+      tl.to(S("@bx3"), { opacity: 1, duration: 0.3 }, at(6, 0.78));
+      IN("@brn", at(6, 0.85), 0.4);
+      // L7 控制面
+      OUT("@br", at(7, 0), 0.35);
+      UP("@adm", at(7, 0.04), 14, 0.45);
+      ["@c1", "@c2", "@c3"].forEach((c, i) => DRAW(c, at(7, 0.14 + i * 0.06), 0.4));
+      Q("%cc").forEach((c, i) => POP(c, at(7, [0.2, 0.26, 0.32, 0.46][i]), 0.35));
+      DRAW("@c4", at(7, 0.42), 0.4);
+      PULSE(Q("%cc")[3], at(7, 0.56), 1.08, 1);
+      UP("@cap", at(7, 0.7), 12, 0.45);
+      // L8 五类不可信输入，回到底图
+      OUT("@cp", at(8, 0), 0.35);
+      MAPON(at(8, 0.02));
+      Q("%ui").forEach((u, i) => POP(u, at(8, [0.08, 0.17, 0.27, 0.36, 0.46][i]), 0.35));
+      [["@r-rt", 0.1], ["@r-fe", 0.19], ["@r-hk", 0.29], ["@r-sol", 0.38], ["@r-ap", 0.48]].forEach(([r, f]) => tl.to(S(r), { opacity: 0.3, duration: 0.3 }, at(8, f)));
+      [["@r-rt", 0.1], ["@r-fe", 0.19], ["@r-hk", 0.29], ["@r-sol", 0.38], ["@r-ap", 0.48]].forEach(([r, f]) => tl.to(S(r), { opacity: 0, duration: 0.4 }, at(8, f) + 0.9));
+      CAP("@k8", at(8, 0.62));
+      IN("@cnt", at(8, 0.72), 0.4);
+      PULSE("@cnt", at(8, 0.82), 1.08, 1);
+      END();

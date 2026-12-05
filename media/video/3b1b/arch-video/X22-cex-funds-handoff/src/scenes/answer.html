@@ -1,0 +1,83 @@
+        <g id="{P}who">
+          <!-- L1 回放：未决，钱继续冻结，只替换不新付 -->
+          <g id="{P}pend" class="h"><rect x="1150" y="790" width="210" height="56" rx="28" fill="#1a1610" stroke="#FF9F43" stroke-width="3" /><text x="1255" y="828" font-size="30" fill="#FF9F43" text-anchor="middle" font-weight="700">未决</text></g>
+          <g id="{P}lk" class="h"><rect x="300" y="545" width="40" height="32" rx="5" fill="#0f1117" stroke="#F0B90B" stroke-width="4" /><path d="M308 545 V535 a12 12 0 0 1 24 0 V545" fill="none" stroke="#F0B90B" stroke-width="4" /></g>
+          <g id="{P}bad" class="h"><rect x="470" y="478" width="400" height="60" rx="30" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="670" y="519" font-size="30" fill="#FC6255" text-anchor="middle">新 nonce 再付一次</text><path id="{P}badx" d="M500 508 H840" stroke="#FC6255" stroke-width="4" opacity="0" /></g>
+          <g id="{P}good" class="h"><rect x="470" y="556" width="400" height="60" rx="30" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="670" y="597" font-size="30" fill="#83C167" text-anchor="middle">同 nonce 加价替换 ✓</text></g>
+          <path id="{P}gl" class="dr" pathLength="1" d="M874 586 C 1000 586, 1180 570, 1240 466" stroke="#83C167" stroke-width="4" fill="none" />
+          <!-- L2 证据 + 多源 → 释放 -->
+          <g id="{P}ev" class="h"><rect x="470" y="500" width="580" height="110" rx="16" fill="#0f1117" stroke="#83C167" stroke-width="3" /><text x="760" y="545" font-size="28" fill="#e8e6df" text-anchor="middle">“不可能上链”的证据 + 多源确认</text><text x="760" y="590" font-size="30" fill="#83C167" text-anchor="middle" font-weight="700">→ 才释放预留</text></g>
+          <text id="{P}eqt" class="h" x="1560" y="200" font-size="30" fill="#83C167" text-anchor="middle">链上付出 = 账上扣减</text>
+        </g>
+        <!-- L3 成立条件 -->
+        <g id="{P}cond">
+          <text id="{P}ct" class="h" x="200" y="270" font-size="36" fill="#FF9F43" font-weight="700">成立条件</text>
+          <g font-size="32" fill="#e8e6df">
+            <text class="{P}cl h" x="200" y="360">· 原单和预留，同一个事务</text>
+            <text class="{P}cl h" x="200" y="440">· 单号贯穿各系统，哈希不当唯一键</text>
+            <text class="{P}cl h" x="200" y="520">· 消息的消费者幂等</text>
+            <text class="{P}cl h" x="200" y="600">· 观察层独立于签名层</text>
+          </g>
+        </g>
+        <!-- L4 故障注入 -->
+        <g id="{P}fi">
+          <text id="{P}ft" class="h" x="960" y="290" font-size="36" fill="#e8e6df" text-anchor="middle">定期故障注入：<tspan fill="#83C167">对账能不能抓出来？</tspan></text>
+          <g font-size="32" text-anchor="middle" font-weight="700">
+            <g class="{P}fc h"><rect x="200" y="380" width="320" height="100" rx="50" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="360" y="442" fill="#FC6255">超时</text></g>
+            <g class="{P}fc h"><rect x="590" y="380" width="320" height="100" rx="50" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="750" y="442" fill="#FC6255">重复消息</text></g>
+            <g class="{P}fc h"><rect x="980" y="380" width="320" height="100" rx="50" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="1140" y="442" fill="#FC6255">重组</text></g>
+            <g class="{P}fc h"><rect x="1370" y="380" width="320" height="100" rx="50" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="1530" y="442" fill="#FC6255">切主</text></g>
+          </g>
+          <g id="{P}net" class="h"><rect x="560" y="580" width="800" height="110" rx="16" fill="#111a11" stroke="#83C167" stroke-width="4" /><text x="960" y="648" font-size="34" fill="#83C167" text-anchor="middle" font-weight="700">对账：逐条抓出</text></g>
+          <g fill="none" stroke="#83C167" stroke-width="3"><path class="{P}fl dr" pathLength="1" d="M360 484 L700 576" /><path class="{P}fl dr" pathLength="1" d="M750 484 L860 576" /><path class="{P}fl dr" pathLength="1" d="M1140 484 L1060 576" /><path class="{P}fl dr" pathLength="1" d="M1530 484 L1220 576" /></g>
+          <text id="{P}fn" class="h" x="960" y="820" font-size="30" fill="#8a8f99" text-anchor="middle">片中的金额和阈值都是示例值</text>
+        </g>
+        <!-- L5 预告 -->
+        <g id="{P}next" class="h">
+          <text x="960" y="500" font-size="34" fill="#8a8f99" text-anchor="middle">下一集</text>
+          <text x="960" y="590" font-size="60" fill="#e8e6df" text-anchor="middle" font-weight="800">CEX 储备与偿付能力</text>
+          <text x="960" y="660" font-size="32" fill="#F0B90B" text-anchor="middle">账上欠用户的钱，真的都在吗？</text>
+        </g>
+//--JS--
+      PIN(); CNT0(1, 1, "eq");
+      tl.set(MW(), { opacity: 0 }, 0);
+      // L0 问题回到中央
+      tl.to(S("@pin"), { x: 590, y: 400, scale: 1.4, transformOrigin: "50% 50%", duration: 0.7, ease: "power2.inOut" }, at(0, 0.05));
+      BREATHE("@pin", at(0, 0.3), at(0, 0.85), 1.04);
+      tl.to(S("@pin"), { x: 0, y: 0, scale: 1, duration: 0.6, ease: "power2.inOut" }, at(0, 1) - 0.1);
+      // L1 不能新付：未决，冻结，同 nonce 替换
+      MAPON(at(1, 0));
+      DRAW("@l-d4", at(1, 0.05), 0.4);
+      POP("@pend", at(1, 0.12), 0.4);
+      PULSE("@pend", at(1, 0.2), 1.08, 2);
+      POP("@lk", at(1, 0.3), 0.35);
+      PULSE("@c-hold", at(1, 0.34), 1.08, 1);
+      UP("@bad", at(1, 0.4), 10, 0.35);
+      tl.to(S("@badx"), { opacity: 1, duration: 0.3 }, at(1, 0.55));
+      UP("@good", at(1, 0.66), 10, 0.35);
+      DRAW("@gl", at(1, 0.74), 0.5);
+      FLASH("@b-sig", at(1, 0.85), "#83C167", 1);
+      // L2 证据 + 多源 → 才释放；付出 = 扣减
+      tl.to(S(["@bad", "@good", "@gl"]), { opacity: 0, duration: 0.3 }, at(2, 0));
+      DRAW("@l-u1", at(2, 0.05), 0.4); DRAW("@l-u2", at(2, 0.12), 0.5);
+      tl.to(S("@pend"), { opacity: 0, duration: 0.3 }, at(2, 0.2));
+      UP("@ev", at(2, 0.25), 10, 0.4);
+      tl.to(S("@lk"), { opacity: 0, y: -14, duration: 0.4 }, at(2, 0.45));
+      PULSE("@cnt", at(2, 0.66), 1.05, 2);
+      IN("@eqt", at(2, 0.66), 0.4);
+      // L3 成立条件
+      MAPDIM(at(3, 0));
+      IN("@ct", at(3, 0.02), 0.3);
+      Q("%cl").forEach((c, i) => UP(c, at(3, [0.08, 0.3, 0.6, 0.78][i]), 10, 0.4));
+      // L4 故障注入
+      tl.to(S("@cond"), { opacity: 0, duration: 0.4 }, at(4, 0));
+      IN("@ft", at(4, 0.03), 0.4);
+      Q("%fc").forEach((e, i) => POP(e, at(4, 0.1 + i * 0.07), 0.35));
+      UP("@net", at(4, 0.42), 10, 0.4);
+      Q("%fl").forEach((e, i) => DRAW(e, at(4, 0.48 + i * 0.04), 0.3));
+      FLASH("@net rect", at(4, 0.66), "#ffffff", 1);
+      IN("@fn", at(4, 0.75), 0.4);
+      // L5 预告
+      tl.to(S("@fi"), { opacity: 0, duration: 0.4 }, at(5, 0));
+      BLUR("@next", at(5, 0.05), 0.6);
+      END();

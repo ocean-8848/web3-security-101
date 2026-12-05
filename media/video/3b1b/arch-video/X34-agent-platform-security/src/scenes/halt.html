@@ -1,0 +1,147 @@
+        <text id="{P}c0" class="h" x="960" y="1010" font-size="34" fill="#e8e6df" text-anchor="middle">出了事：<tspan fill="#83C167" font-weight="800">停得下来</tspan>，也<tspan fill="#58C4DD" font-weight="800">查得清楚</tspan></text>
+        <!-- L1-L3 一条审计记录 -->
+        <g id="{P}rec">
+          <g id="{P}rb" class="h"><rect x="160" y="190" width="1000" height="770" rx="18" fill="#14161c" stroke="#58C4DD" stroke-width="3" />
+            <text x="200" y="240" font-size="30" fill="#58C4DD" font-weight="800">一次工具调用的记录（示例）</text></g>
+          <rect id="{P}hl0" x="176" y="0" width="968" height="46" rx="8" fill="#F0B90B" fill-opacity=".14" opacity="0" />
+          <rect id="{P}hl1" x="176" y="0" width="968" height="46" rx="8" fill="#F0B90B" fill-opacity=".14" opacity="0" />
+          <rect id="{P}hl2" x="176" y="0" width="968" height="46" rx="8" fill="#FC6255" fill-opacity=".14" opacity="0" />
+          <g font-size="28" class="mono">
+            <text class="{P}f h" x="200" y="300" fill="#e8e6df">agent: <tspan fill="#8a8f99">treasury-helper</tspan></text>
+            <text class="{P}f h" x="200" y="356" fill="#e8e6df">session_id: <tspan fill="#8a8f99">s_示例</tspan></text>
+            <text class="{P}f h" x="200" y="412" fill="#e8e6df">model: <tspan fill="#8a8f99">供应商 / 模型 / 版本</tspan></text>
+            <text class="{P}f h" x="200" y="468" fill="#e8e6df">ingested_sources: <tspan fill="#FC6255">web, mcp</tspan></text>
+            <text class="{P}f h" x="200" y="524" fill="#e8e6df">tool: <tspan fill="#8a8f99">transfer_token</tspan></text>
+            <text class="{P}f h" x="200" y="580" fill="#e8e6df">tool_version_hash: <tspan fill="#F0B90B">sha256:示例</tspan></text>
+            <text class="{P}f h" x="200" y="636" fill="#e8e6df">args: <tspan fill="#8a8f99">to 0x示例 · 150 美元</tspan></text>
+            <text class="{P}f h" x="200" y="692" fill="#e8e6df">policy_version: <tspan fill="#F0B90B">示例版本</tspan></text>
+            <text class="{P}f h" x="200" y="748" fill="#e8e6df">decision: <tspan fill="#B48EF0">escalate_human</tspan></text>
+            <text class="{P}f h" x="200" y="804" fill="#e8e6df">rule_id: <tspan fill="#8a8f99">confirm.recipient_new</tspan></text>
+            <text class="{P}f h" x="200" y="860" fill="#e8e6df">approver · result: <tspan fill="#8a8f99">示例</tspan></text>
+          </g>
+          <g id="{P}q0" class="h"><rect x="1220" y="520" width="540" height="130" rx="18" fill="#1a1708" stroke="#F0B90B" stroke-width="3" />
+            <text x="1490" y="572" font-size="30" fill="#e8e6df" text-anchor="middle">策略版本 + 工具哈希</text>
+            <text x="1490" y="620" font-size="30" fill="#F0B90B" text-anchor="middle" font-weight="800">→ 回放当时的规则</text></g>
+          <g id="{P}q1" class="h"><rect x="1220" y="350" width="540" height="130" rx="18" fill="#1d1214" stroke="#FC6255" stroke-width="3" />
+            <text x="1490" y="402" font-size="30" fill="#e8e6df" text-anchor="middle">读过的来源</text>
+            <text x="1490" y="450" font-size="30" fill="#FC6255" text-anchor="middle" font-weight="800">→ 转账之前读过什么</text></g>
+          <g id="{P}q2" class="h"><rect x="1220" y="700" width="540" height="200" rx="18" fill="#111a11" stroke="#83C167" stroke-width="3" />
+            <text x="1490" y="752" font-size="30" fill="#83C167" text-anchor="middle" font-weight="800">追加写入 · 独立账号</text>
+            <text x="1490" y="800" font-size="30" fill="#e8e6df" text-anchor="middle">Agent 删除 <tspan fill="#FC6255">×</tspan> · 业务管理员删除 <tspan fill="#FC6255">×</tspan></text>
+            <text x="1490" y="856" font-size="28" fill="#8a8f99" text-anchor="middle">提示词：脱敏 · 限权 · 定保留期</text></g>
+        </g>
+        <!-- L4 四级暂停 -->
+        <g id="{P}k4">
+          <text id="{P}k4h" class="h" x="960" y="260" font-size="40" fill="#e8e6df" text-anchor="middle" font-weight="800">暂停开关分四级</text>
+          <g class="{P}sw h"><text x="330" y="380" font-size="32" fill="#e8e6df" text-anchor="middle">按 Agent</text><rect class="{P}swb" x="270" y="420" width="120" height="56" rx="28" fill="#0f1117" stroke="#83C167" stroke-width="3" /><circle class="{P}swk" cx="298" cy="448" r="20" fill="#83C167" /></g>
+          <g class="{P}sw h"><text x="750" y="380" font-size="32" fill="#e8e6df" text-anchor="middle">按用户</text><rect class="{P}swb" x="690" y="420" width="120" height="56" rx="28" fill="#0f1117" stroke="#83C167" stroke-width="3" /><circle class="{P}swk" cx="718" cy="448" r="20" fill="#83C167" /></g>
+          <g class="{P}sw h"><text x="1170" y="380" font-size="32" fill="#e8e6df" text-anchor="middle">按工具</text><rect class="{P}swb" x="1110" y="420" width="120" height="56" rx="28" fill="#0f1117" stroke="#83C167" stroke-width="3" /><circle class="{P}swk" cx="1138" cy="448" r="20" fill="#83C167" /></g>
+          <g class="{P}sw h"><text x="1590" y="380" font-size="32" fill="#e8e6df" text-anchor="middle">全平台</text><rect class="{P}swb" x="1530" y="420" width="120" height="56" rx="28" fill="#0f1117" stroke="#83C167" stroke-width="3" /><circle class="{P}swk" cx="1558" cy="448" r="20" fill="#83C167" /></g>
+        </g>
+        <!-- L5-L6 状态机 -->
+        <g id="{P}sm">
+          <g font-size="32" text-anchor="middle" font-weight="800">
+            <g id="{P}n0" class="h"><rect x="135" y="600" width="250" height="100" rx="50" fill="#111a11" stroke="#83C167" stroke-width="4" /><text x="260" y="662" fill="#83C167">运行中</text></g>
+            <g id="{P}n1" class="h"><rect x="495" y="600" width="250" height="100" rx="50" fill="#1a1610" stroke="#FF9F43" stroke-width="4" /><text x="620" y="662" fill="#FF9F43">受限</text></g>
+            <g id="{P}n2" class="h"><rect x="855" y="600" width="250" height="100" rx="50" fill="#1d1214" stroke="#FC6255" stroke-width="4" /><text x="980" y="662" fill="#FC6255">暂停</text></g>
+            <g id="{P}n3" class="h"><rect x="1215" y="600" width="250" height="100" rx="50" fill="#16131f" stroke="#B48EF0" stroke-width="4" /><text x="1340" y="662" fill="#B48EF0">已撤销</text></g>
+            <g id="{P}n4" class="h"><rect x="1575" y="600" width="250" height="100" rx="50" fill="#14161c" stroke="#8a8f99" stroke-width="4" /><text x="1700" y="662" fill="#e8e6df">恢复审批</text></g>
+          </g>
+          <g fill="none" stroke="#8a8f99" stroke-width="4">
+            <path id="{P}s0" class="dr" pathLength="1" d="M390 650 H488" /><path id="{P}s1" class="dr" pathLength="1" d="M750 650 H848" />
+            <path id="{P}s2" class="dr" pathLength="1" d="M1110 650 H1208" /><path id="{P}s3" class="dr" pathLength="1" d="M1470 650 H1568" />
+            <path id="{P}s4" class="dr" pathLength="1" d="M1700 706 V800 H260 V708" stroke="#83C167" />
+          </g>
+          <text id="{P}s0t" class="h" x="440" y="580" font-size="28" fill="#FF9F43" text-anchor="middle">告警</text>
+          <text id="{P}n1d" class="h" x="620" y="770" font-size="28" fill="#e8e6df" text-anchor="middle">只留只读工具</text>
+          <text id="{P}s2t" class="h" x="1160" y="580" font-size="28" fill="#B48EF0" text-anchor="middle">撤销 Key</text>
+          <text id="{P}old" class="h" x="1340" y="770" font-size="28" fill="#e8e6df" text-anchor="middle">旧 Key 不再复活</text>
+          <text id="{P}s4t" class="h" x="980" y="850" font-size="30" fill="#83C167" text-anchor="middle" font-weight="800">换新 Key · 低预算重启 · 设观察期</text>
+        </g>
+        <!-- L7 两条路都走 -->
+        <g id="{P}tw">
+          <g id="{P}w0" class="h"><rect x="1560" y="410" width="290" height="160" rx="16" fill="#16131f" stroke="#B48EF0" stroke-width="3" />
+            <text x="1705" y="456" font-size="28" fill="#B48EF0" text-anchor="middle" font-weight="800">链上撤销</text>
+            <text x="1705" y="504" font-size="28" fill="#e8e6df" text-anchor="middle">要 gas</text>
+            <text x="1705" y="548" font-size="28" fill="#e8e6df" text-anchor="middle">要确认时间</text></g>
+          <g id="{P}w1" class="h"><rect x="1560" y="590" width="290" height="160" rx="16" fill="#111a11" stroke="#83C167" stroke-width="3" />
+            <text x="1705" y="636" font-size="28" fill="#83C167" text-anchor="middle" font-weight="800">同时关闭</text>
+            <text x="1705" y="684" font-size="28" fill="#e8e6df" text-anchor="middle">策略引擎</text>
+            <text x="1705" y="728" font-size="28" fill="#e8e6df" text-anchor="middle">签名层</text></g>
+          <text id="{P}c7" class="h" x="960" y="1010" font-size="34" fill="#e8e6df" text-anchor="middle">撤销要时间：<tspan fill="#83C167" font-weight="800">两条路都走</tspan></text>
+        </g>
+        <!-- L8 事故手册 -->
+        <g id="{P}pb">
+          <text id="{P}pbh" class="h" x="960" y="240" font-size="40" fill="#e8e6df" text-anchor="middle" font-weight="800">事故手册的要点（示例）</text>
+          <g font-size="30">
+            <g class="{P}st h"><rect x="240" y="300" width="1440" height="96" rx="16" fill="#14161c" stroke="#FF9F43" stroke-width="3" /><text x="280" y="360" fill="#e8e6df">值班 <tspan fill="#FF9F43" font-weight="800">5 分钟内</tspan>确认：是否涉及资金</text></g>
+            <g class="{P}st h"><rect x="240" y="412" width="1440" height="96" rx="16" fill="#14161c" stroke="#FC6255" stroke-width="3" /><text x="280" y="472" fill="#e8e6df"><tspan fill="#FC6255" font-weight="800">先关，后查</tspan>：关闭花钱与外发工具</text></g>
+            <g class="{P}st h"><rect x="240" y="524" width="1440" height="96" rx="16" fill="#14161c" stroke="#B48EF0" stroke-width="3" /><text x="280" y="584" fill="#e8e6df">检查<tspan fill="#B48EF0" font-weight="800">共用同一工具、同一数据源</tspan>的其他 Agent</text></g>
+            <g class="{P}st h"><rect x="240" y="636" width="1440" height="96" rx="16" fill="#14161c" stroke="#58C4DD" stroke-width="3" /><text x="280" y="696" fill="#e8e6df">保全：<tspan fill="#58C4DD" font-weight="800">日志 · 记忆快照</tspan> · 工具与模型版本</text></g>
+            <g class="{P}st h"><rect x="240" y="748" width="1440" height="96" rx="16" fill="#14161c" stroke="#83C167" stroke-width="3" /><text x="280" y="808" fill="#e8e6df">复盘：写成<tspan fill="#83C167" font-weight="800">新的回放用例</tspan></text></g>
+          </g>
+        </g>
+//--JS--
+      PIN(); MV0(3); RULE0(0, 1, 2, 3, 4, 5); LOG0(14);
+      const ff = Q("%f");
+      // L0 审计日志
+      IN("@c0", at(0, 0.05), 0.4);
+      PULSE("@logb", at(0, 0.3), 1.03, 1); LOG(at(0, 0.45)); LOG(at(0, 0.55)); LOG(at(0, 0.65));
+      PULSE("@ksbox", at(0, 0.2), 1.04, 1);
+
+      // L1 字段逐行（底图降到 0）
+      OUT("@c0", at(1, 0), 0.3); MAPDIM(at(1, 0));
+      UP("@rb", at(1, 0.02), 10, 0.4);
+      ff.forEach((f, i) => IN(f, at(1, 0.06 + i * 0.075), 0.3, { x: 12 }, { x: 0 }));
+
+      // L2 回放规则；读过什么
+      tl.set(S("@hl0"), { attr: { y: 548 } }, 0); tl.set(S("@hl1"), { attr: { y: 660 } }, 0); tl.set(S("@hl2"), { attr: { y: 436 } }, 0);
+      tl.to(S(["@hl1", "@hl0"]), { opacity: 1, duration: 0.3 }, at(2, 0.05));
+      UP("@q0", at(2, 0.12), 10, 0.4);
+      tl.to(S("@hl2"), { opacity: 1, duration: 0.3 }, at(2, 0.55));
+      UP("@q1", at(2, 0.6), 10, 0.4);
+
+      BREATHE("@q1", at(2, 0.72), 3);
+
+      // L3 追加写入、独立账号、脱敏
+      UP("@q2", at(3, 0.05), 10, 0.4);
+      PULSE("@q2", at(3, 0.5), 1.03, 1);
+
+      BREATHE("@q2", at(3, 0.2), 3); tl.to(S(["@hl0", "@hl1", "@hl2"]), { opacity: 0, duration: 0.4 }, at(3, 0.55)); BREATHE("@q0", at(3, 0.6), 3);
+
+      // L4 四级暂停
+      SWAPOUT("@rec", at(4, 0));
+      IN("@k4h", at(4, 0.03), 0.35);
+      Q("%sw").forEach((s, i) => POP(s, at(4, 0.12 + i * 0.16), 0.4));
+      Q("%swk").forEach((k, i) => tl.to(k, { attr: { cx: k.getAttribute("cx") * 1 + 64 }, fill: "#FC6255", duration: 0.3 }, at(4, 0.2 + i * 0.16)));
+      Q("%swb").forEach((b, i) => tl.to(b, { stroke: "#FC6255", duration: 0.3 }, at(4, 0.2 + i * 0.16)));
+
+      // L5 运行中 → 受限
+      tl.to(S("@k4"), { y: -60, duration: 0.5 }, at(5, 0.02));
+      POP("@n0", at(5, 0.06), 0.4);
+      DRAW("@s0", at(5, 0.25), 0.3); IN("@s0t", at(5, 0.28), 0.3);
+      POP("@n1", at(5, 0.35), 0.4);
+      IN("@n1d", at(5, 0.55), 0.35);
+      FLASH("@n1 rect", at(5, 0.8), "#FFD9A8", 2);
+
+      BREATHE("@n1", at(5, 0.75), 2.8);
+
+      // L6 暂停 → 撤销 → 新 Key 低预算
+      DRAW("@s1", at(6, 0.02), 0.3); POP("@n2", at(6, 0.06), 0.4);
+      DRAW("@s2", at(6, 0.18), 0.3); IN("@s2t", at(6, 0.2), 0.3); POP("@n3", at(6, 0.22), 0.4);
+      IN("@old", at(6, 0.38), 0.35);
+      DRAW("@s3", at(6, 0.5), 0.3); POP("@n4", at(6, 0.54), 0.4);
+      DRAW("@s4", at(6, 0.66), 0.6); IN("@s4t", at(6, 0.72), 0.35);
+
+      // L7 回到外壳：两条路都走
+      SWAPOUT(["@k4", "@sm"], at(7, 0)); MAPON(at(7, 0.05));
+      UP("@w0", at(7, 0.12), 10, 0.4);
+      KILL(at(7, 0.5)); FLASH("@engb", at(7, 0.52), "#FC6255", 2); FLASH("@sigb", at(7, 0.58), "#FC6255", 2);
+      UP("@w1", at(7, 0.55), 10, 0.4);
+      IN("@c7", at(7, 0.6), 0.4);
+
+      // L8 事故手册（底图降到 0）
+      SWAPOUT("@tw", at(8, 0)); MAPDIM(at(8, 0));
+      IN("@pbh", at(8, 0.03), 0.35);
+      Q("%st").forEach((s, i) => IN(s, at(8, 0.06 + i * 0.17), 0.35, { x: -20 }, { x: 0 }));
+      END();

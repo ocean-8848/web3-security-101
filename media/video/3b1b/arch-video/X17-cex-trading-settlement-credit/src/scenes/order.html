@@ -1,0 +1,159 @@
+        <text id="{P}q0" class="h" x="960" y="250" font-size="40" fill="#e8e6df" text-anchor="middle">订单从哪里来？<tspan fill="#FF9F43">凭什么可信？</tspan></text>
+
+        <!-- L1 签名 + 时间戳 + nonce；重放被拒 -->
+        <g id="{P}s1">
+          <g id="{P}gw1" class="h">
+            <rect x="1260" y="360" width="440" height="300" rx="18" fill="#111a22" stroke="#58C4DD" stroke-width="4" />
+            <text x="1480" y="414" font-size="34" fill="#58C4DD" text-anchor="middle" font-weight="700">网关</text>
+            <text x="1300" y="490" font-size="30" fill="#e8e6df">在时间窗内？</text>
+            <text x="1300" y="550" font-size="30" fill="#e8e6df">nonce 用过吗？</text>
+            <text id="{P}ok1" x="1640" y="490" font-size="32" fill="#83C167" opacity="0">✓</text>
+            <text id="{P}ok2" x="1640" y="550" font-size="32" fill="#83C167" opacity="0">✓</text>
+            <text id="{P}no2" x="1640" y="550" font-size="32" fill="#FC6255" opacity="0">✕</text>
+          </g>
+          <g id="{P}c1w"><g id="{P}c1" class="h">
+            <rect x="200" y="380" width="420" height="260" rx="16" fill="#14161c" stroke="#e8e6df" stroke-width="3" />
+            <text x="230" y="432" font-size="30" fill="#8a8f99">请求</text>
+            <text x="230" y="490" font-size="30" fill="#F0B90B">签名</text>
+            <text x="230" y="545" font-size="30" fill="#e8e6df">时间戳 <tspan class="mono">10:00:03</tspan></text>
+            <text x="230" y="600" font-size="30" fill="#e8e6df">nonce <tspan class="mono" fill="#58C4DD">7f3a</tspan></text>
+          </g></g>
+          <text id="{P}acc1" class="h" x="1480" y="720" font-size="32" fill="#83C167" text-anchor="middle">受理</text>
+          <g id="{P}c2w"><g id="{P}c2" class="h">
+            <rect x="200" y="380" width="420" height="260" rx="16" fill="#1d1214" stroke="#FC6255" stroke-width="3" stroke-dasharray="10 6" />
+            <text x="230" y="432" font-size="30" fill="#FC6255">原样重放</text>
+            <text x="230" y="490" font-size="30" fill="#F0B90B">签名</text>
+            <text x="230" y="545" font-size="30" fill="#e8e6df">时间戳 <tspan class="mono">10:00:03</tspan></text>
+            <text x="230" y="600" font-size="30" fill="#e8e6df">nonce <tspan class="mono" fill="#FC6255">7f3a</tspan></text>
+          </g></g>
+          <text id="{P}rej1" class="h" x="960" y="820" font-size="36" fill="#FC6255" text-anchor="middle" font-weight="700">nonce 已用过 → 拒绝</text>
+        </g>
+
+        <!-- L2–L3 HMAC：网关也拿着密钥 -->
+        <g id="{P}s2">
+          <text id="{P}sig" class="h" x="960" y="250" font-size="36" fill="#e8e6df" text-anchor="middle">签名证明“<tspan fill="#F0B90B">这个密钥</tspan>发的”<tspan fill="#FC6255"> ≠ </tspan>“这个人想发”</text>
+          <g id="{P}cl" class="h"><rect x="160" y="400" width="320" height="160" rx="16" fill="#14161c" stroke="#8a8f99" stroke-width="4" /><text x="320" y="460" font-size="32" fill="#e8e6df" text-anchor="middle" font-weight="700">客户端</text></g>
+          <g id="{P}pf" class="h"><rect x="1440" y="400" width="320" height="160" rx="16" fill="#111a22" stroke="#58C4DD" stroke-width="4" /><text x="1600" y="460" font-size="32" fill="#58C4DD" text-anchor="middle" font-weight="700">平台验签</text></g>
+          <g id="{P}gw2" class="h"><rect id="{P}gw2r" x="800" y="400" width="320" height="160" rx="16" fill="#111a22" stroke="#58C4DD" stroke-width="4" /><text x="960" y="460" font-size="32" fill="#58C4DD" text-anchor="middle" font-weight="700">普通网关</text></g>
+          <g id="{P}k1" class="h"><circle cx="300" cy="512" r="16" fill="none" stroke="#F0B90B" stroke-width="5" /><path d="M316 512 h40 m-12 0 v14" stroke="#F0B90B" stroke-width="5" fill="none" /></g>
+          <g id="{P}k2" class="h"><circle cx="1580" cy="512" r="16" fill="none" stroke="#F0B90B" stroke-width="5" /><path d="M1596 512 h40 m-12 0 v14" stroke="#F0B90B" stroke-width="5" fill="none" /></g>
+          <g id="{P}k3w"><g id="{P}k3" class="h"><circle cx="940" cy="512" r="16" fill="none" stroke="#F0B90B" stroke-width="5" /><path d="M956 512 h40 m-12 0 v14" stroke="#F0B90B" stroke-width="5" fill="none" /></g></g>
+          <text id="{P}same" class="h" x="960" y="360" font-size="30" fill="#F0B90B" text-anchor="middle">HMAC：两端持有同一把密钥</text>
+          <g id="{P}forge">
+            <g class="{P}fg h"><rect x="1150" y="600" width="230" height="60" rx="10" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="1265" y="641" font-size="28" fill="#FC6255" text-anchor="middle">伪造的合法请求</text></g>
+            <g class="{P}fg h"><rect x="1150" y="680" width="230" height="60" rx="10" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="1265" y="721" font-size="28" fill="#FC6255" text-anchor="middle">伪造的合法请求</text></g>
+          </g>
+          <path id="{P}fa" class="dr" pathLength="1" d="M1060 564 C 1090 620, 1110 650, 1146 660" stroke="#FC6255" stroke-width="4" fill="none" />
+          <!-- L3 修法 -->
+          <g id="{P}ver" class="h"><rect x="760" y="640" width="400" height="120" rx="16" fill="#111a11" stroke="#83C167" stroke-width="4" /><text x="1000" y="692" font-size="30" fill="#83C167" text-anchor="middle" font-weight="700">受限验签服务</text><circle cx="800" cy="700" r="14" fill="none" stroke="#F0B90B" stroke-width="4" /><path d="M814 700 h30 m-10 0 v12" stroke="#F0B90B" stroke-width="4" fill="none" /><text x="1000" y="736" font-size="26" fill="#8a8f99" text-anchor="middle">与网关隔离</text></g>
+          <text id="{P}asym" class="h" x="960" y="830" font-size="30" fill="#e8e6df" text-anchor="middle">或改用<tspan fill="#B48EF0">非对称签名</tspan>：客户端留私钥，平台只存公钥</text>
+          <g id="{P}flag" class="h"><text x="560" y="920" font-size="30" fill="#8a8f99" text-anchor="middle" class="mono">auth_ok = true</text><path d="M430 910 H690" stroke="#FC6255" stroke-width="4" /></g>
+          <text id="{P}bind" class="h" x="1180" y="920" font-size="30" fill="#83C167" text-anchor="middle">核对：账户 + 市场 · 方向 · 价格 · 数量</text>
+        </g>
+
+        <!-- L4 幂等键 -->
+        <g id="{P}s4">
+          <text id="{P}it" class="h" x="960" y="250" font-size="36" fill="#e8e6df" text-anchor="middle">幂等键绑定<tspan fill="#58C4DD">（账户，完整内容）</tspan></text>
+          <g font-size="30">
+            <g id="{P}ih" class="h" fill="#8a8f99"><text x="300" y="350">请求号</text><text x="640" y="350">内容</text><text x="1180" y="350">结果</text><path d="M290 372 H1640" stroke="#3a3f4a" stroke-width="2" /></g>
+            <g class="{P}ir h"><text x="300" y="430" class="mono" fill="#58C4DD">#8812</text><text x="640" y="430" fill="#e8e6df">买 10 枚 @ 50</text><text x="1180" y="430" fill="#e8e6df">首次执行</text></g>
+            <g class="{P}ir h"><text x="300" y="510" class="mono" fill="#58C4DD">#8812</text><text x="640" y="510" fill="#e8e6df">买 10 枚 @ 50</text><text x="1180" y="510" fill="#83C167">返回首次结果 ✓</text></g>
+            <g class="{P}ir h"><text x="300" y="590" class="mono" fill="#58C4DD">#8812</text><text x="640" y="590" fill="#e8e6df">买 <tspan fill="#FC6255" font-weight="800">100</tspan> 枚 @ 50</text><text x="1180" y="590" fill="#FC6255" font-weight="700">直接拒绝 ✕</text></g>
+          </g>
+          <g id="{P}ttl" class="h">
+            <rect x="300" y="700" width="760" height="40" rx="8" fill="#FF9F43" fill-opacity=".25" stroke="#FF9F43" stroke-width="2" /><text x="1080" y="731" font-size="28" fill="#FF9F43">重试与恢复的窗口</text>
+          </g>
+          <g id="{P}ttl2" class="h">
+            <rect id="{P}ttlb" x="300" y="780" width="1080" height="40" rx="8" fill="#83C167" fill-opacity=".25" stroke="#83C167" stroke-width="2" /><text x="1400" y="811" font-size="28" fill="#83C167">去重记录保存期</text>
+          </g>
+        </g>
+
+        <!-- L5–L6 仅交易 Key -->
+        <g id="{P}s5">
+          <g id="{P}key" class="h"><rect x="760" y="200" width="400" height="80" rx="14" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="960" y="252" font-size="32" fill="#FC6255" text-anchor="middle">被偷的“仅交易” Key</text></g>
+          <g id="{P}vic" class="h"><rect x="200" y="420" width="380" height="180" rx="16" fill="#1a1708" stroke="#F0B90B" stroke-width="4" /><text x="390" y="490" font-size="32" fill="#F0B90B" text-anchor="middle" font-weight="700">被盗账户</text><text x="390" y="545" font-size="28" fill="#8a8f99" text-anchor="middle">高价买入</text></g>
+          <g id="{P}book" class="h">
+            <text x="960" y="380" font-size="28" fill="#8a8f99" text-anchor="middle">盘口很薄</text>
+            <rect x="880" y="410" width="160" height="22" fill="#FC6255" fill-opacity=".6" /><rect x="880" y="446" width="60" height="22" fill="#8a8f99" fill-opacity=".5" /><rect x="880" y="482" width="40" height="22" fill="#8a8f99" fill-opacity=".5" />
+            <rect x="880" y="540" width="30" height="22" fill="#83C167" fill-opacity=".5" /><rect x="880" y="576" width="50" height="22" fill="#83C167" fill-opacity=".5" />
+          </g>
+          <g id="{P}rel" class="h"><rect x="1340" y="420" width="380" height="180" rx="16" fill="#1d1214" stroke="#FC6255" stroke-width="4" /><text x="1530" y="490" font-size="32" fill="#FC6255" text-anchor="middle" font-weight="700">关联账户</text><text x="1530" y="545" font-size="28" fill="#8a8f99" text-anchor="middle">挂出低价值资产</text></g>
+          <path id="{P}flow" class="dr" pathLength="1" d="M584 470 C 760 420, 1160 420, 1336 470" stroke="#FC6255" stroke-width="6" fill="none" />
+          <text id="{P}nowd" class="h" x="960" y="680" font-size="32" fill="#e8e6df" text-anchor="middle">没有提币权限，<tspan fill="#FC6255">钱还是走了</tspan></text>
+          <g id="{P}fix" font-size="30">
+            <text class="{P}fx h" x="300" y="790" fill="#83C167">✓ 子账户隔离资金</text>
+            <text class="{P}fx h" x="760" y="790" fill="#83C167">✓ 限定可交易市场</text>
+            <text class="{P}fx h" x="1220" y="790" fill="#83C167">✓ 单笔与累计成交上限</text>
+            <text class="{P}fx h" x="300" y="870" fill="#FC6255">✕ 交易 Key 新建 Key</text>
+            <text class="{P}fx h" x="760" y="870" fill="#FC6255">✕ 交易 Key 改提币白名单</text>
+          </g>
+        </g>
+//--JS--
+      PIN(); HIDE("@p-wal");
+      const others = ["@p-pre", "@p-match", "@p-led", "@p-liq", "@p-param", "@p-ext", "@p-price", "@links", "@heads", "@t-frz"];
+      // L0 入口
+      DIM(others, at(0, 0), 0.2);
+      PULSE("@p-client", at(0, 0.15), 1.06, 1);
+      PULSE("@p-gw", at(0, 0.3), 1.06, 1);
+      BLUR("@q0", at(0, 0.45), 0.5);
+      // L1 签名 + nonce；重放被拒
+      OUT("@q0", at(1, 0), 0.3);
+      MAPDIM(at(1, 0));
+      UP("@c1", at(1, 0.04), 14, 0.5);
+      UP("@gw1", at(1, 0.1), 14, 0.5);
+      PULSE("@c1 text:nth-of-type(2)", at(1, 0.16), 1.1, 1);
+      tl.to(S("@c1w"), { x: 1040, scale: 0.0001, opacity: 0, transformOrigin: "50% 50%", duration: 0.7, ease: "power2.in" }, at(1, 0.4));
+      IN("@ok1", at(1, 0.5), 0.3); IN("@ok2", at(1, 0.54), 0.3);
+      IN("@acc1", at(1, 0.58), 0.3);
+      UP("@c2", at(1, 0.66), 14, 0.4);
+      tl.to(S("@c2w"), { x: 560, duration: 0.45, ease: "power2.in" }, at(1, 0.74));
+      tl.to(S("@c2w"), { x: 120, duration: 0.5, ease: "back.out(2)" }, at(1, 0.74) + 0.45);
+      OUT("@ok2", at(1, 0.8), 0.15); IN("@no2", at(1, 0.82), 0.2);
+      FLASH("@gw1 rect", at(1, 0.82), "#FC6255", 1);
+      IN("@rej1", at(1, 0.86), 0.3);
+      // L2 HMAC
+      tl.to(S("@s1"), { opacity: 0, duration: 0.4 }, at(2, 0));
+      BLUR("@sig", at(2, 0.02), 0.5);
+      UP("@cl", at(2, 0.3), 14, 0.4); UP("@pf", at(2, 0.34), 14, 0.4);
+      POP("@k1", at(2, 0.4), 0.35); POP("@k2", at(2, 0.44), 0.35);
+      IN("@same", at(2, 0.46), 0.4);
+      UP("@gw2", at(2, 0.6), 14, 0.4);
+      POP("@k3", at(2, 0.66), 0.35);
+      STROKE("@gw2r", at(2, 0.76), "#FC6255", 0.3);
+      tl.to(S("@gw2r"), { fill: "#1d1214", duration: 0.3 }, at(2, 0.76));
+      DRAW("@fa", at(2, 0.8), 0.3);
+      Q("%fg").forEach((g, i) => UP(g, at(2, 0.84 + i * 0.05), 12, 0.35));
+      // L3 修法：验签隔离 / 非对称；业务侧绑定完整内容
+      OUT(["@forge", "@fa"], at(3, 0), 0.4);
+      UP("@ver", at(3, 0.04), 14, 0.5);
+      OUT("@k3w", at(3, 0.08), 0.4);
+      STROKE("@gw2r", at(3, 0.14), "#58C4DD", 0.4);
+      tl.to(S("@gw2r"), { fill: "#111a22", duration: 0.4 }, at(3, 0.14));
+      IN("@asym", at(3, 0.3), 0.4);
+      IN("@flag", at(3, 0.6), 0.4);
+      UP("@bind", at(3, 0.72), 12, 0.4);
+      // L4 幂等键
+      tl.to(S("@s2"), { opacity: 0, duration: 0.4 }, at(4, 0));
+      BLUR("@it", at(4, 0.02), 0.4);
+      IN("@ih", at(4, 0.06), 0.3);
+      Q("%ir").forEach((r, i) => UP(r, at(4, [0.1, 0.22, 0.42][i]), 12, 0.4));
+      FLASH("@s4 .mono", at(4, 0.5), "#FC6255", 1);
+      IN("@ttl", at(4, 0.72), 0.4);
+      IN("@ttl2", at(4, 0.8), 0.4, { scaleX: 0.3, svgOrigin: "300 800" }, { scaleX: 1 });
+      // L5 仅交易 Key 失窃
+      tl.to(S("@s4"), { opacity: 0, duration: 0.4 }, at(5, 0));
+      POP("@key", at(5, 0.04), 0.45);
+      UP("@vic", at(5, 0.3), 14, 0.4);
+      IN("@book", at(5, 0.4), 0.4);
+      UP("@rel", at(5, 0.5), 14, 0.4);
+      DRAW("@flow", at(5, 0.65), 0.7);
+      IN("@nowd", at(5, 0.85), 0.4);
+      // L6 对策；入口装上检查点
+      DIM(["@key", "@book", "@nowd"], at(6, 0), 0.3);
+      Q("%fx").forEach((t, i) => UP(t, at(6, [0.04, 0.14, 0.26, 0.5, 0.66][i]), 12, 0.4));
+      tl.to(S("@flow"), { opacity: 0.2, duration: 0.4 }, at(6, 0.4));
+      tl.to(S("@s5"), { opacity: 0, duration: 0.45 }, at(6, 0.86));
+      MAPON(at(6, 0.86));
+      tl.to(S(others), { opacity: 1, duration: 0.4 }, at(6, 0.86));
+      GATE("sig", at(6, 0.9));
+      END();

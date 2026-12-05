@@ -1,0 +1,152 @@
+<!-- 常驻底图：两条资金线 + 八道闸门。{P} 由 build.py 替换为场景前缀。由 .tmp/mkmap.py 生成。
+     上：钱出去（b-pay…b-rcv，连线 lt-0..5）；下：钱进来（b-cp…b-chn，连线 lb-0..5）；中：财资 b-tre 与备用行 b-bkb。
+     闸门 g1..g8（初始隐藏）；红色覆盖 r-<id>；错配标签 mm1 / mm2；右上计数器 n0..n8；金色资金点 dot-t / dot-b 沿 path-t / path-b。 -->
+<g id="{P}map">
+  <g id="{P}lanes" font-size="28" fill="#8a8f99" font-weight="700">
+    <text id="{P}lt-t" x="110" y="262">钱出去 · 付款</text>
+    <text id="{P}lb-t" x="110" y="668">钱进来 · 入金</text>
+  </g>
+  <g id="{P}links" fill="none" stroke-width="4">
+    <path id="{P}lt-0" pathLength="1" d="M310 345 H356" stroke="#58C4DD" stroke-opacity=".7" />
+    <path id="{P}lb-0" pathLength="1" d="M310 745 H356" stroke="#F0B90B" stroke-opacity=".7" />
+    <path id="{P}lt-1" pathLength="1" d="M560 345 H606" stroke="#58C4DD" stroke-opacity=".7" />
+    <path id="{P}lb-1" pathLength="1" d="M560 745 H606" stroke="#F0B90B" stroke-opacity=".7" />
+    <path id="{P}lt-2" pathLength="1" d="M810 345 H856" stroke="#58C4DD" stroke-opacity=".7" />
+    <path id="{P}lb-2" pathLength="1" d="M810 745 H856" stroke="#F0B90B" stroke-opacity=".7" />
+    <path id="{P}lt-3" pathLength="1" d="M1060 345 H1106" stroke="#58C4DD" stroke-opacity=".7" />
+    <path id="{P}lb-3" pathLength="1" d="M1060 745 H1106" stroke="#F0B90B" stroke-opacity=".7" />
+    <path id="{P}lt-4" pathLength="1" d="M1310 345 H1356" stroke="#58C4DD" stroke-opacity=".7" />
+    <path id="{P}lb-4" pathLength="1" d="M1310 745 H1356" stroke="#F0B90B" stroke-opacity=".7" />
+    <path id="{P}lt-5" pathLength="1" d="M1560 345 H1606" stroke="#58C4DD" stroke-opacity=".7" />
+    <path id="{P}lb-5" pathLength="1" d="M1560 745 H1606" stroke="#F0B90B" stroke-opacity=".7" />
+    <path id="{P}l-tre" pathLength="1" d="M1460 400 V520" stroke="#F0B90B" stroke-opacity=".7" />
+    <path id="{P}l-bkb" pathLength="1" d="M1560 565 H1610" stroke="#F0B90B" stroke-opacity=".7" opacity="0" />
+  </g>
+  <g id="{P}heads" fill="#e8e6df" fill-opacity=".8">
+    <g id="{P}heads-t"><path d="M346 336 L360 345 L346 354 z" /><path d="M596 336 L610 345 L596 354 z" /><path d="M846 336 L860 345 L846 354 z" /><path d="M1096 336 L1110 345 L1096 354 z" /><path d="M1346 336 L1360 345 L1346 354 z" /><path d="M1596 336 L1610 345 L1596 354 z" /></g>
+    <g id="{P}heads-b"><path d="M346 736 L360 745 L346 754 z" /><path d="M596 736 L610 745 L596 754 z" /><path d="M846 736 L860 745 L846 754 z" /><path d="M1096 736 L1110 745 L1096 754 z" /><path d="M1346 736 L1360 745 L1346 754 z" /><path d="M1596 736 L1610 745 L1596 754 z" /></g>
+  </g>
+  <path id="{P}path-t" d="M210 345 H1710" fill="none" stroke="none" />
+  <path id="{P}path-b" d="M210 745 H1710" fill="none" stroke="none" />
+  <g id="{P}parts">
+    <g id="{P}p-pay">
+      <rect id="{P}b-pay" x="110" y="290" width="200" height="110" rx="16" fill="#111a22" stroke="#58C4DD" stroke-width="4" />
+      <rect id="{P}r-pay" x="110" y="290" width="200" height="110" rx="16" fill="#FC6255" opacity="0" />
+      <text x="210" y="338" font-size="30" fill="#58C4DD" text-anchor="middle" font-weight="700">付款单</text>
+      <text x="210" y="378" font-size="26" fill="#8a8f99" text-anchor="middle">提款 · 供应商</text>
+    </g>
+    <g id="{P}p-md">
+      <rect id="{P}b-md" x="360" y="290" width="200" height="110" rx="16" fill="#111a22" stroke="#58C4DD" stroke-width="4" />
+      <rect id="{P}r-md" x="360" y="290" width="200" height="110" rx="16" fill="#FC6255" opacity="0" />
+      <text x="460" y="338" font-size="30" fill="#58C4DD" text-anchor="middle" font-weight="700">收款方主数据</text>
+      <text x="460" y="378" font-size="26" fill="#8a8f99" text-anchor="middle">账户 · 实体</text>
+    </g>
+    <g id="{P}p-apv">
+      <rect id="{P}b-apv" x="610" y="290" width="200" height="110" rx="16" fill="#16131f" stroke="#B48EF0" stroke-width="4" />
+      <rect id="{P}r-apv" x="610" y="290" width="200" height="110" rx="16" fill="#FC6255" opacity="0" />
+      <text x="710" y="338" font-size="30" fill="#B48EF0" text-anchor="middle" font-weight="700">审批</text>
+      <text x="710" y="378" font-size="26" fill="#8a8f99" text-anchor="middle">制单 ≠ 复核</text>
+    </g>
+    <g id="{P}p-msg">
+      <rect id="{P}b-msg" x="860" y="290" width="200" height="110" rx="16" fill="#111a22" stroke="#58C4DD" stroke-width="4" />
+      <rect id="{P}r-msg" x="860" y="290" width="200" height="110" rx="16" fill="#FC6255" opacity="0" />
+      <text x="960" y="338" font-size="30" fill="#58C4DD" text-anchor="middle" font-weight="700">报文</text>
+      <text x="960" y="378" font-size="26" fill="#8a8f99" text-anchor="middle">批量文件</text>
+    </g>
+    <g id="{P}p-snd">
+      <rect id="{P}b-snd" x="1110" y="290" width="200" height="110" rx="16" fill="#111a22" stroke="#58C4DD" stroke-width="4" />
+      <rect id="{P}r-snd" x="1110" y="290" width="200" height="110" rx="16" fill="#FC6255" opacity="0" />
+      <text x="1210" y="338" font-size="30" fill="#58C4DD" text-anchor="middle" font-weight="700">发送服务</text>
+      <text x="1210" y="378" font-size="26" fill="#8a8f99" text-anchor="middle">接口私钥</text>
+    </g>
+    <g id="{P}p-bka">
+      <rect id="{P}b-bka" x="1360" y="290" width="200" height="110" rx="16" fill="#1a1610" stroke="#FF9F43" stroke-width="4" stroke-dasharray="12 8" />
+      <rect id="{P}r-bka" x="1360" y="290" width="200" height="110" rx="16" fill="#FC6255" opacity="0" />
+      <text x="1460" y="338" font-size="30" fill="#FF9F43" text-anchor="middle" font-weight="700">银行 A</text>
+      <text x="1460" y="378" font-size="26" fill="#8a8f99" text-anchor="middle">开户行</text>
+    </g>
+    <g id="{P}p-rcv">
+      <rect id="{P}b-rcv" x="1610" y="290" width="200" height="110" rx="16" fill="#14161c" stroke="#8a8f99" stroke-width="4" />
+      <rect id="{P}r-rcv" x="1610" y="290" width="200" height="110" rx="16" fill="#FC6255" opacity="0" />
+      <text x="1710" y="338" font-size="30" fill="#e8e6df" text-anchor="middle" font-weight="700">收款人</text>
+      <text x="1710" y="378" font-size="26" fill="#8a8f99" text-anchor="middle">真的是他？</text>
+    </g>
+    <g id="{P}p-cp">
+      <rect id="{P}b-cp" x="110" y="690" width="200" height="110" rx="16" fill="#14161c" stroke="#8a8f99" stroke-width="4" />
+      <rect id="{P}r-cp" x="110" y="690" width="200" height="110" rx="16" fill="#FC6255" opacity="0" />
+      <text x="210" y="738" font-size="30" fill="#e8e6df" text-anchor="middle" font-weight="700">对手方</text>
+      <text x="210" y="778" font-size="26" fill="#8a8f99" text-anchor="middle">用户 · OTC</text>
+    </g>
+    <g id="{P}p-bki">
+      <rect id="{P}b-bki" x="360" y="690" width="200" height="110" rx="16" fill="#1a1610" stroke="#FF9F43" stroke-width="4" stroke-dasharray="12 8" />
+      <rect id="{P}r-bki" x="360" y="690" width="200" height="110" rx="16" fill="#FC6255" opacity="0" />
+      <text x="460" y="738" font-size="30" fill="#FF9F43" text-anchor="middle" font-weight="700">银行</text>
+      <text x="460" y="778" font-size="26" fill="#8a8f99" text-anchor="middle">入账通知</text>
+    </g>
+    <g id="{P}p-stm">
+      <rect id="{P}b-stm" x="610" y="690" width="200" height="110" rx="16" fill="#111a22" stroke="#58C4DD" stroke-width="4" />
+      <rect id="{P}r-stm" x="610" y="690" width="200" height="110" rx="16" fill="#FC6255" opacity="0" />
+      <text x="710" y="738" font-size="30" fill="#58C4DD" text-anchor="middle" font-weight="700">对账单</text>
+      <text x="710" y="778" font-size="26" fill="#8a8f99" text-anchor="middle">只读流水</text>
+    </g>
+    <g id="{P}p-led">
+      <rect id="{P}b-led" x="860" y="690" width="200" height="110" rx="16" fill="#1a1708" stroke="#F0B90B" stroke-width="4" />
+      <rect id="{P}r-led" x="860" y="690" width="200" height="110" rx="16" fill="#FC6255" opacity="0" />
+      <text x="960" y="738" font-size="30" fill="#F0B90B" text-anchor="middle" font-weight="700">账务</text>
+      <text x="960" y="778" font-size="26" fill="#8a8f99" text-anchor="middle">可提余额</text>
+    </g>
+    <g id="{P}p-rel">
+      <rect id="{P}b-rel" x="1110" y="690" width="200" height="110" rx="16" fill="#1a1708" stroke="#F0B90B" stroke-width="4" />
+      <rect id="{P}r-rel" x="1110" y="690" width="200" height="110" rx="16" fill="#FC6255" opacity="0" />
+      <text x="1210" y="738" font-size="30" fill="#F0B90B" text-anchor="middle" font-weight="700">放币</text>
+      <text x="1210" y="778" font-size="26" fill="#8a8f99" text-anchor="middle">放行条件</text>
+    </g>
+    <g id="{P}p-wal">
+      <rect id="{P}b-wal" x="1360" y="690" width="200" height="110" rx="16" fill="#1a1708" stroke="#F0B90B" stroke-width="4" />
+      <rect id="{P}r-wal" x="1360" y="690" width="200" height="110" rx="16" fill="#FC6255" opacity="0" />
+      <text x="1460" y="738" font-size="30" fill="#F0B90B" text-anchor="middle" font-weight="700">钱包</text>
+      <text x="1460" y="778" font-size="26" fill="#8a8f99" text-anchor="middle">签名</text>
+    </g>
+    <g id="{P}p-chn">
+      <rect id="{P}b-chn" x="1610" y="690" width="200" height="110" rx="16" fill="#14161c" stroke="#8a8f99" stroke-width="4" />
+      <rect id="{P}r-chn" x="1610" y="690" width="200" height="110" rx="16" fill="#FC6255" opacity="0" />
+      <text x="1710" y="738" font-size="30" fill="#e8e6df" text-anchor="middle" font-weight="700">链上</text>
+      <text x="1710" y="778" font-size="26" fill="#8a8f99" text-anchor="middle">不可撤回</text>
+    </g>
+    <g id="{P}p-tre">
+      <rect id="{P}b-tre" x="1360" y="520" width="200" height="90" rx="16" fill="#1a1708" stroke="#F0B90B" stroke-width="4" />
+      <rect id="{P}r-tre" x="1360" y="520" width="200" height="90" rx="16" fill="#FC6255" opacity="0" />
+      <text x="1460" y="576" font-size="30" fill="#F0B90B" text-anchor="middle" font-weight="700">财资</text>
+          </g>
+    <g id="{P}p-bkb" opacity="0">
+      <rect id="{P}b-bkb" x="1610" y="520" width="200" height="90" rx="16" fill="#1a1610" stroke="#FF9F43" stroke-width="4" stroke-dasharray="12 8" />
+      <rect id="{P}r-bkb" x="1610" y="520" width="200" height="90" rx="16" fill="#FC6255" opacity="0" />
+      <text x="1710" y="576" font-size="30" fill="#FF9F43" text-anchor="middle" font-weight="700">备用行 B</text>
+    </g>
+  </g>
+  <g id="{P}gates" font-size="26" font-weight="700" text-anchor="middle" fill="#83C167">
+    <g id="{P}g1" opacity="0"><rect id="{P}gb1" x="329" y="298" width="12" height="94" rx="5" fill="#83C167" /><text x="335" y="440">主数据 · 回拨</text></g>
+    <g id="{P}g2" opacity="0"><rect id="{P}gb2" x="579" y="298" width="12" height="94" rx="5" fill="#83C167" /><text x="585" y="440">批准摘要</text></g>
+    <g id="{P}g3" opacity="0"><rect id="{P}gb3" x="1079" y="298" width="12" height="94" rx="5" fill="#83C167" /><text x="1085" y="440">字节校验</text></g>
+    <g id="{P}g4" opacity="0"><rect id="{P}gb4" x="1579" y="298" width="12" height="94" rx="5" fill="#83C167" /><text x="1585" y="440">银行侧限额</text></g>
+    <g id="{P}g5" opacity="0"><rect id="{P}gb5" x="579" y="698" width="12" height="94" rx="5" fill="#83C167" /><text x="585" y="840">对账单入账</text></g>
+    <g id="{P}g6" opacity="0"><rect id="{P}gb6" x="1079" y="698" width="12" height="94" rx="5" fill="#83C167" /><text x="1085" y="840">不可撤回点</text></g>
+    <g id="{P}g7" opacity="0"><rect id="{P}gb7" x="1579" y="698" width="12" height="94" rx="5" fill="#83C167" /><text x="1585" y="840">地址白名单</text></g>
+    <g id="{P}g8" opacity="0"><rect id="{P}gb8" x="1424" y="454" width="72" height="12" rx="5" fill="#83C167" /><text x="1340" y="576" text-anchor="end">头寸 · 截单</text></g>
+  </g>
+  <g id="{P}mm1" opacity="0"><rect x="1300" y="196" width="510" height="56" rx="12" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="1555" y="234" font-size="30" fill="#FC6255" text-anchor="middle" font-weight="700">错配一：收款方 ≠ 真实收款方</text></g>
+  <g id="{P}mm2" opacity="0"><rect x="240" y="880" width="560" height="56" rx="12" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="520" y="918" font-size="30" fill="#FC6255" text-anchor="middle" font-weight="700">错配二：已入账 ≠ 不可撤回</text></g>
+  <circle id="{P}dot-t" cx="210" cy="345" r="13" fill="#F0B90B" opacity="0" />
+  <circle id="{P}dot-b" cx="210" cy="745" r="13" fill="#F0B90B" opacity="0" />
+  <g id="{P}cnt" opacity="0">
+    <text x="1736" y="110" font-size="34" fill="#83C167" text-anchor="end" font-weight="800">已装闸门：</text>
+    <text x="1850" y="110" font-size="34" fill="#83C167" text-anchor="end" font-weight="800">/ 8</text>
+    <g font-size="40" fill="#83C167" font-weight="800" text-anchor="middle">
+      <text id="{P}n0" x="1762" y="112">0</text><text id="{P}n1" x="1762" y="112" opacity="0">1</text><text id="{P}n2" x="1762" y="112" opacity="0">2</text><text id="{P}n3" x="1762" y="112" opacity="0">3</text><text id="{P}n4" x="1762" y="112" opacity="0">4</text><text id="{P}n5" x="1762" y="112" opacity="0">5</text><text id="{P}n6" x="1762" y="112" opacity="0">6</text><text id="{P}n7" x="1762" y="112" opacity="0">7</text><text id="{P}n8" x="1762" y="112" opacity="0">8</text>
+    </g>
+  </g>
+</g>
+<g id="{P}pin" opacity="0">
+  <rect x="70" y="60" width="800" height="84" rx="14" fill="#0f1117" stroke="#FF9F43" stroke-width="3" stroke-dasharray="10 8" />
+  <text x="470" y="114" font-size="32" fill="#e8e6df" text-anchor="middle">法币怎样只付给<tspan fill="#FF9F43" font-weight="800">对的人</tspan>？什么时候才算<tspan fill="#FF9F43" font-weight="800">真收到</tspan>？</text>
+</g>

@@ -1,0 +1,125 @@
+        <!-- 地图上的墙（前面几场装上的） -->
+        <g id="{P}walls">
+          <rect class="{P}w" x="282" y="360" width="10" height="120" rx="4" fill="#83C167" />
+          <rect id="{P}wd" class="{P}w" x="820" y="605" width="100" height="10" rx="4" fill="#83C167" />
+          <rect class="{P}w" x="1260" y="400" width="10" height="40" rx="4" fill="#83C167" />
+          <rect class="{P}w" x="645" y="560" width="10" height="40" rx="4" fill="#83C167" />
+        </g>
+        <g id="{P}cfgl" class="h">
+          <rect x="690" y="852" width="300" height="52" rx="10" fill="#0f1117" stroke="#58C4DD" stroke-width="2" />
+          <text class="mono" x="710" y="887" font-size="28" fill="#58C4DD">node: <tspan id="{P}v1">deny</tspan><tspan id="{P}v2" fill="#FF9F43" opacity="0">allow</tspan> data</text>
+        </g>
+        <text id="{P}hand" class="h" x="1006" y="887" font-size="26" fill="#FF9F43">← 一次手工改动</text>
+        <text id="{P}dt" class="h" x="960" y="1022" font-size="32" fill="#FF9F43" text-anchor="middle">配置漂移：墙悄悄变薄</text>
+
+        <!-- 变更流水线 -->
+        <g id="{P}pl">
+          <g font-size="30" text-anchor="middle" font-weight="700">
+            <g class="{P}ps h"><rect x="140" y="400" width="240" height="110" rx="16" fill="#14161c" stroke="#8a8f99" stroke-width="3" /><text x="260" y="466" fill="#e8e6df">变更</text></g>
+            <g class="{P}ps h"><rect x="560" y="400" width="260" height="110" rx="16" fill="#16131f" stroke="#B48EF0" stroke-width="3" /><text x="690" y="466" fill="#B48EF0">代码评审</text></g>
+            <g class="{P}ps h"><rect x="960" y="400" width="240" height="110" rx="16" fill="#111a22" stroke="#58C4DD" stroke-width="3" /><text x="1080" y="466" fill="#58C4DD">流水线</text></g>
+            <g class="{P}ps h"><rect x="1340" y="400" width="240" height="110" rx="16" fill="#111a22" stroke="#58C4DD" stroke-width="4" /><text x="1460" y="466" fill="#e8e6df">生产</text></g>
+          </g>
+          <g stroke="#e8e6df" stroke-width="3" fill="none">
+            <path class="{P}pa dr" pathLength="1" d="M382 455 L558 455" /><path class="{P}pa dr" pathLength="1" d="M822 455 L958 455" /><path class="{P}pa dr" pathLength="1" d="M1202 455 L1338 455" />
+          </g>
+          <path id="{P}man" class="dr" pathLength="1" d="M260 398 C 500 230, 1200 230, 1460 398" stroke="#FC6255" stroke-width="3" fill="none" />
+          <text id="{P}manx" class="h" x="860" y="290" font-size="30" fill="#FC6255" text-anchor="middle" font-weight="700">✕ 人手工改生产</text>
+          <g id="{P}gate" class="h">
+            <rect x="460" y="380" width="14" height="150" rx="5" fill="#83C167" />
+            <text x="467" y="590" font-size="28" fill="#83C167" text-anchor="middle">合并前扫描</text>
+            <text x="467" y="630" font-size="30" fill="#83C167" text-anchor="middle" font-weight="800">事前阻止</text>
+          </g>
+          <g id="{P}radar" class="h">
+            <circle cx="1460" cy="700" r="110" fill="none" stroke="#83C167" stroke-width="3" />
+            <circle cx="1460" cy="700" r="60" fill="none" stroke="#83C167" stroke-width="2" opacity=".5" />
+            <path id="{P}sweep" d="M1460 700 L1460 590 A110 110 0 0 1 1555 645 Z" fill="#83C167" fill-opacity=".25" />
+            <circle id="{P}blip" cx="1500" cy="660" r="9" fill="#FF9F43" opacity="0" />
+            <text x="1460" y="860" font-size="30" fill="#83C167" text-anchor="middle" font-weight="800">运行时巡检 · 事后发现</text>
+          </g>
+          <text id="{P}both" class="h" x="860" y="760" font-size="36" fill="#e8e6df" text-anchor="middle" font-weight="800">两者都要</text>
+        </g>
+
+        <!-- 三块仪表 -->
+        <g id="{P}gs">
+          <g transform="translate(420 520)"><g class="{P}g h">
+            <path d="M-150 0 A150 150 0 0 1 150 0" fill="none" stroke="#2a2d35" stroke-width="18" />
+            <line class="{P}nd" x1="0" y1="0" x2="0" y2="-130" stroke="#83C167" stroke-width="6" stroke-linecap="round" />
+            <circle r="10" fill="#83C167" />
+            <text y="80" font-size="56" fill="#83C167" text-anchor="middle" font-weight="800">0</text>
+            <text y="140" font-size="30" fill="#e8e6df" text-anchor="middle">长期访问密钥</text>
+          </g></g>
+          <g transform="translate(960 520)"><g class="{P}g h">
+            <path d="M-150 0 A150 150 0 0 1 150 0" fill="none" stroke="#2a2d35" stroke-width="18" />
+            <line class="{P}nd" x1="0" y1="0" x2="0" y2="-130" stroke="#83C167" stroke-width="6" stroke-linecap="round" />
+            <circle r="10" fill="#83C167" />
+            <text y="80" font-size="56" fill="#83C167" text-anchor="middle" font-weight="800">0</text>
+            <text y="140" font-size="30" fill="#e8e6df" text-anchor="middle">管理员常驻成员</text>
+          </g></g>
+          <g transform="translate(1500 520)"><g class="{P}g h">
+            <path d="M-150 0 A150 150 0 0 1 150 0" fill="none" stroke="#2a2d35" stroke-width="18" />
+            <line class="{P}nd" x1="0" y1="0" x2="0" y2="-130" stroke="#83C167" stroke-width="6" stroke-linecap="round" />
+            <circle r="10" fill="#83C167" />
+            <text y="80" font-size="56" fill="#83C167" text-anchor="middle" font-weight="800">100%</text>
+            <text y="140" font-size="30" fill="#e8e6df" text-anchor="middle">硬件密钥覆盖</text>
+          </g></g>
+        </g>
+
+        <!-- 最小可行档 -->
+        <g id="{P}mv">
+          <text class="{P}m h" x="960" y="260" font-size="40" fill="#e8e6df" text-anchor="middle" font-weight="800">最小可行的一档（示例）</text>
+          <g class="{P}m h">
+            <circle cx="520" cy="380" r="24" fill="none" stroke="#B48EF0" stroke-width="4" /><path d="M484 436 q36 -40 72 0" fill="none" stroke="#B48EF0" stroke-width="4" />
+            <circle cx="660" cy="380" r="24" fill="none" stroke="#B48EF0" stroke-width="4" /><path d="M624 436 q36 -40 72 0" fill="none" stroke="#B48EF0" stroke-width="4" />
+            <text x="590" y="490" font-size="28" fill="#B48EF0" text-anchor="middle">安全工程师 + SRE</text>
+          </g>
+          <g class="{P}m h">
+            <rect x="860" y="380" width="700" height="40" rx="20" fill="#1a1d24" />
+            <rect id="{P}bar" x="860" y="380" width="0" height="40" rx="20" fill="#58C4DD" />
+            <text x="1210" y="480" font-size="30" fill="#58C4DD" text-anchor="middle"><tspan id="{P}wk">0</tspan> 周</text>
+          </g>
+          <g font-size="32" text-anchor="middle">
+            <text class="{P}m h" x="960" y="620" fill="#e8e6df">签名和业务还在同一个账号 → <tspan fill="#F0B90B" font-weight="800">先拆开</tspan></text>
+            <text class="{P}m h" x="960" y="700" fill="#e8e6df">管理面有公网地址 → <tspan fill="#FC6255" font-weight="800">当天关掉</tspan></text>
+          </g>
+        </g>
+//--JS--
+      MAPFULL();
+      tl.set(S("@acct"), { opacity: 1 }, 0);
+      // L0 墙都在；一次手工改动，一面墙变薄变橙
+      Q("%w").forEach((w, i) => POP(w, at(0, 0.05 + i * 0.06), 0.35));
+      UP("@cfgl", at(0, 0.4), 0.4);
+      IN("@hand", at(0, 0.5), 0.3);
+      tl.to(S("@v1"), { opacity: 0, duration: 0.2 }, at(0, 0.6));
+      tl.to(S("@v2"), { opacity: 1, duration: 0.2 }, at(0, 0.6));
+      tl.set(S("@v1"), { display: "none" }, at(0, 0.6) + 0.2);
+      tl.to(S("@wd"), { attr: { height: 3, y: 609 }, fill: "#FF9F43", duration: 1.6, ease: "power1.in" }, at(0, 0.65));
+      IN("@dt", at(0, 0.7), 0.4);
+
+      // L1 变更流水线：手工改被禁；事前阻止 + 事后发现
+      OUT(["@dt", "@hand"], at(1, 0), 0.3);
+      tl.to(S("@map"), { opacity: 0.06, duration: 0.4 }, at(1, 0));
+      OUT(["@walls", "@cfgl"], at(1, 0), 0.4);
+      Q("%ps").forEach((p, i) => UP(p, at(1, 0.03 + i * 0.07), 0.4, 14));
+      Q("%pa").forEach((a, i) => DRAW(a, at(1, 0.08 + i * 0.07), 0.3));
+      DRAW("@man", at(1, 0.28), 0.6);
+      IN("@manx", at(1, 0.36), 0.3);
+      DIM(["@man", "@manx"], at(1, 0.45), 0.35);
+      UP("@gate", at(1, 0.55), 0.4);
+      IN("@radar", at(1, 0.72), 0.4);
+      tl.fromTo(S("@sweep"), { rotation: 0, svgOrigin: "1460 700" }, { rotation: 720, svgOrigin: "1460 700", duration: 4, ease: "none", immediateRender: false }, at(1, 0.72));
+      tl.fromTo(S("@blip"), { opacity: 0 }, { opacity: 1, duration: 0.2, yoyo: true, repeat: 3, immediateRender: false }, at(1, 0.8));
+      POP("@both", at(1, 0.9), 0.4);
+
+      // L2 三块仪表
+      OUT("@pl", at(2, 0), 0.4);
+      Q("%g").forEach((g, i) => UP(g, at(2, 0.05 + i * 0.1), 0.4, 14));
+      const nd = Q("%nd");
+      [[-90, 0.25], [-90, 0.45], [90, 0.68]].forEach(([deg, f], i) => tl.fromTo(nd[i], { rotation: 0, svgOrigin: "0 0" }, { rotation: deg, svgOrigin: "0 0", duration: 0.9, ease: "back.out(1.4)" }, at(2, f)));
+
+      // L3 最小可行档
+      OUT("@gs", at(3, 0), 0.4);
+      Q("%m").forEach((m, i) => UP(m, at(3, [0.03, 0.08, 0.2, 0.55, 0.78][i]), 0.45, 14));
+      tl.to(S("@bar"), { attr: { width: 700 }, duration: 1.2, ease: "power2.out" }, at(3, 0.22));
+      NUM("@wk", 6, at(3, 0.22), 1.2, (v) => (v < 4 ? Math.round(v) : "4–6"));
+      END();

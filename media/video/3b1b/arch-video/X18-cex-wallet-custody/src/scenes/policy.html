@@ -1,0 +1,198 @@
+        <!-- L0 误解 -->
+        <g id="{P}my" class="h">
+          <rect x="1060" y="180" width="790" height="130" rx="18" fill="#16131f" stroke="#B48EF0" stroke-width="3" />
+          <text x="1455" y="262" font-size="36" fill="#e8e6df" text-anchor="middle">用了 <tspan fill="#B48EF0" font-weight="800">MPC / 多签</tspan>，就安全了？</text>
+        </g>
+        <circle id="{P}ring" cx="1540" cy="860" r="40" fill="none" stroke="#FF9F43" stroke-width="5" opacity="0" />
+
+        <!-- L1 两件不同的事 -->
+        <g id="{P}two">
+          <g id="{P}tk" class="h">
+            <rect x="200" y="300" width="680" height="400" rx="20" fill="#16131f" stroke="#B48EF0" stroke-width="4" />
+            <circle cx="540" cy="430" r="40" fill="none" stroke="#B48EF0" stroke-width="6" /><path d="M540 470 V560 M540 520 H576 M540 545 H566" stroke="#B48EF0" stroke-width="6" fill="none" />
+            <text x="540" y="620" font-size="36" fill="#B48EF0" text-anchor="middle" font-weight="800">MPC / 多签</text>
+            <text x="540" y="672" font-size="30" fill="#e8e6df" text-anchor="middle">管：<tspan fill="#B48EF0">谁持有密钥</tspan></text>
+          </g>
+          <g id="{P}tp" class="h">
+            <rect x="1040" y="300" width="680" height="400" rx="20" fill="#111a11" stroke="#83C167" stroke-width="4" />
+            <g transform="translate(1380 460)"><circle r="56" fill="#0f1117" stroke="#83C167" stroke-width="6" /><path d="M-28 -26 L28 26 L28 -26 L-28 26 Z" fill="#83C167" /></g>
+            <text x="1380" y="620" font-size="36" fill="#83C167" text-anchor="middle" font-weight="800">签名前的策略引擎</text>
+            <text x="1380" y="672" font-size="30" fill="#e8e6df" text-anchor="middle">管：<tspan fill="#83C167">这笔该不该签</tspan></text>
+          </g>
+          <text id="{P}neq" class="h" x="960" y="520" font-size="60" fill="#FF9F43" text-anchor="middle" font-weight="800">≠</text>
+        </g>
+
+        <!-- L2 原始字节 vs 页面摘要 -->
+        <g id="{P}raw">
+          <g id="{P}sum" class="h">
+            <rect x="200" y="280" width="660" height="120" rx="16" fill="#111a22" stroke="#58C4DD" stroke-width="3" />
+            <text x="530" y="332" font-size="28" fill="#8a8f99" text-anchor="middle">页面摘要</text>
+            <text x="530" y="376" font-size="30" fill="#e8e6df" text-anchor="middle">“转给温钱包 · 普通转账”</text>
+          </g>
+          <line id="{P}sumx" x1="220" y1="366" x2="840" y2="366" stroke="#FC6255" stroke-width="5" opacity="0" />
+          <g id="{P}hex" class="h">
+            <rect x="200" y="460" width="1520" height="110" rx="16" fill="#14161c" stroke="#F0B90B" stroke-width="3" />
+            <text x="240" y="500" font-size="26" fill="#8a8f99">原始交易字节</text>
+            <text class="mono" x="240" y="546" font-size="30" fill="#F0B90B">02 f8 b1 01 82 0a 3c … <tspan id="{P}sel" fill="#F0B90B">a9 05 9c bb</tspan> 00 00 … 7e 4d</text>
+          </g>
+          <path id="{P}rd" class="dr" pathLength="1" d="M960 572 V660" stroke="#83C167" stroke-width="5" fill="none" />
+          <g id="{P}eng" class="h">
+            <rect x="700" y="660" width="520" height="90" rx="16" fill="#111a11" stroke="#83C167" stroke-width="3" />
+            <text x="960" y="716" font-size="32" fill="#83C167" text-anchor="middle" font-weight="800">策略引擎：逐字节解码</text>
+          </g>
+          <g id="{P}unk" class="h">
+            <rect x="1300" y="660" width="420" height="90" rx="16" fill="#1d1214" stroke="#FC6255" stroke-width="3" />
+            <text x="1510" y="716" font-size="30" fill="#FC6255" text-anchor="middle" font-weight="800">不认识的类型 → 拒绝</text>
+          </g>
+        </g>
+
+        <!-- L3 示例规则 -->
+        <g id="{P}rules">
+          <text id="{P}rt" class="h" x="200" y="260" font-size="34" fill="#83C167" font-weight="800">策略引擎 · 示例规则</text>
+          <g font-size="32">
+            <g class="{P}ru h"><rect x="200" y="300" width="1520" height="96" rx="16" fill="#14161c" stroke="#6b6f7a" stroke-width="2" /><text x="240" y="360" fill="#e8e6df">收款方是交易所自己的地址</text><text x="1680" y="360" fill="#FC6255" text-anchor="end" font-weight="800">拒绝 ✕</text></g>
+            <g class="{P}ru h"><rect x="200" y="416" width="1520" height="96" rx="16" fill="#14161c" stroke="#6b6f7a" stroke-width="2" /><text x="240" y="476" fill="#e8e6df">链 ID 不符（防跨链重放）</text><text x="1680" y="476" fill="#FC6255" text-anchor="end" font-weight="800">拒绝 ✕</text></g>
+            <g class="{P}ru h"><rect x="200" y="532" width="1520" height="96" rx="16" fill="#14161c" stroke="#6b6f7a" stroke-width="2" /><text x="240" y="592" fill="#e8e6df">delegatecall · 代币授权 · EIP-7702 授权 · 多签模块管理</text><text x="1680" y="592" fill="#FC6255" text-anchor="end" font-weight="800">拒绝 ✕</text></g>
+            <g class="{P}ru h"><rect x="200" y="648" width="1520" height="96" rx="16" fill="#111a11" stroke="#83C167" stroke-width="2" /><text x="240" y="708" fill="#e8e6df">每条签名日志写下当时生效的<tspan fill="#83C167">规则版本</tspan></text><text x="1680" y="708" fill="#83C167" text-anchor="end" font-weight="800">✓</text></g>
+          </g>
+        </g>
+
+        <!-- L4 先登记后签名 -->
+        <g id="{P}reg">
+          <g font-size="30" text-anchor="middle">
+            <g class="{P}rb h"><rect x="120" y="300" width="340" height="150" rx="16" fill="#111a22" stroke="#58C4DD" stroke-width="3" /><text x="290" y="366" fill="#58C4DD" font-weight="800">校验服务</text><text x="290" y="412" font-size="26" fill="#8a8f99">逐项比对批准单</text></g>
+            <g class="{P}rb h"><rect x="560" y="300" width="380" height="150" rx="16" fill="#1a1708" stroke="#F0B90B" stroke-width="3" /><text x="750" y="366" fill="#F0B90B" font-weight="800">付款登记</text><text x="750" y="412" font-size="26" fill="#8a8f99">单号 · 地址 · 摘要</text></g>
+            <g class="{P}rb h"><rect x="1040" y="300" width="340" height="150" rx="16" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="1210" y="366" fill="#83C167" font-weight="800">签名许可</text><text x="1210" y="412" font-size="26" fill="#8a8f99">5 分钟 · 只能用一次</text></g>
+            <g class="{P}rb h"><rect x="1480" y="300" width="320" height="150" rx="16" fill="#16131f" stroke="#B48EF0" stroke-width="3" /><text x="1640" y="366" fill="#B48EF0" font-weight="800">签名区</text><text x="1640" y="412" font-size="26" fill="#8a8f99">自己解码</text></g>
+          </g>
+          <g fill="none" stroke="#8a8f99" stroke-width="4">
+            <path class="{P}ra dr" pathLength="1" d="M464 375 H556" /><path class="{P}ra dr" pathLength="1" d="M944 375 H1036" /><path class="{P}ra dr" pathLength="1" d="M1384 375 H1476" />
+          </g>
+          <path id="{P}rbk" class="dr" pathLength="1" d="M1640 454 C 1640 560, 900 580, 750 456" stroke="#F0B90B" stroke-width="3" stroke-dasharray="0.03 0.02" fill="none" />
+          <text id="{P}rbt" class="h" x="1200" y="560" font-size="26" fill="#F0B90B" text-anchor="middle">直接读登记核验</text>
+          <text id="{P}heq" class="h" x="960" y="700" font-size="42" fill="#e8e6df" text-anchor="middle">摘要(原始交易) = 许可摘要 = 登记摘要 <tspan fill="#83C167" font-weight="800">→ 放行 ✓</tspan></text>
+        </g>
+
+        <!-- L5 响应丢失 -->
+        <g id="{P}lost">
+          <g id="{P}sgd" class="h"><rect x="200" y="320" width="420" height="140" rx="16" fill="#16131f" stroke="#B48EF0" stroke-width="3" /><text x="410" y="378" font-size="32" fill="#B48EF0" text-anchor="middle" font-weight="800">签名区</text><text x="410" y="426" font-size="28" fill="#83C167" text-anchor="middle">签名已生成 ✓</text></g>
+          <path id="{P}resp" class="dr" pathLength="1" d="M624 390 H1100" stroke="#8a8f99" stroke-width="5" fill="none" />
+          <text id="{P}rx" class="h" x="880" y="370" font-size="30" fill="#FC6255" text-anchor="middle" font-weight="800">响应丢失 ✕</text>
+          <g id="{P}maybe" class="h"><rect x="1120" y="320" width="560" height="140" rx="16" fill="#1a1610" stroke="#FF9F43" stroke-width="3" /><text x="1400" y="378" font-size="32" fill="#FF9F43" text-anchor="middle" font-weight="800">按“可能已签”处理</text><text x="1400" y="426" font-size="28" fill="#e8e6df" text-anchor="middle">查清之前：不许再批一笔重付</text></g>
+          <g id="{P}tmr" class="h">
+            <circle cx="420" cy="680" r="80" fill="none" stroke="#6b6f7a" stroke-width="6" />
+            <path id="{P}tma" d="M420 600 A80 80 0 1 1 419.9 600" pathLength="1" fill="none" stroke="#83C167" stroke-width="8" />
+            <text id="{P}tmt" x="420" y="694" font-size="34" fill="#e8e6df" text-anchor="middle" font-weight="800">5:00</text>
+            <text id="{P}tm0" x="420" y="694" font-size="34" fill="#FC6255" text-anchor="middle" font-weight="800" opacity="0">0:00</text>
+          </g>
+          <text id="{P}exp" class="h" x="580" y="672" font-size="34" fill="#e8e6df">许可过期 <tspan fill="#FF9F43" font-weight="800">≠</tspan> 已生成的签名失效</text>
+          <text id="{P}exp2" class="h" x="580" y="724" font-size="28" fill="#8a8f99">过期只挡住新的签名调用</text>
+        </g>
+
+        <!-- L6 温钱包 2-of-3 -->
+        <g id="{P}tt">
+          <text id="{P}ttt" class="h" x="960" y="250" font-size="36" fill="#e8e6df" text-anchor="middle">温钱包 · <tspan fill="#B48EF0" font-weight="800">2-of-3</tspan> 门限</text>
+          <g font-size="30" text-anchor="middle">
+            <g class="{P}nd h"><rect x="140" y="320" width="500" height="260" rx="18" fill="#111a22" stroke="#58C4DD" stroke-width="3" /><text x="390" y="380" fill="#58C4DD" font-weight="800">节点 A</text><text x="390" y="432" fill="#e8e6df">钱包团队</text><text x="390" y="480" font-size="26" fill="#8a8f99">生产签名网络</text><text x="390" y="526" font-size="26" fill="#8a8f99">单独成不了签名</text></g>
+            <g class="{P}nd h"><rect x="710" y="320" width="500" height="260" rx="18" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="960" y="380" fill="#83C167" font-weight="800">节点 B</text><text x="960" y="432" fill="#e8e6df">财资团队</text><text x="960" y="480" font-size="26" fill="#8a8f99">独立云账号 · 独立机房</text><text x="960" y="526" font-size="26" fill="#8a8f99">独立策略引擎与限额</text></g>
+            <g class="{P}nd h"><rect x="1280" y="320" width="500" height="260" rx="18" fill="#14161c" stroke="#8a8f99" stroke-width="3" /><text x="1530" y="380" fill="#e8e6df" font-weight="800">节点 C</text><text x="1530" y="432" fill="#e8e6df">离线灾备</text><text x="1530" y="480" font-size="26" fill="#8a8f99">只用于恢复仪式</text></g>
+          </g>
+          <path id="{P}ab" class="dr" pathLength="1" d="M520 584 C 560 700, 760 700, 820 590" stroke="#FC6255" stroke-width="4" fill="none" />
+          <text id="{P}abt" class="h" x="660" y="740" font-size="28" fill="#FC6255" text-anchor="middle">A 转述的摘要：不盲签 ✕</text>
+          <g id="{P}rep" class="h"><rect x="1000" y="780" width="520" height="90" rx="16" fill="#1a1708" stroke="#F0B90B" stroke-width="3" /><text x="1260" y="836" font-size="28" fill="#F0B90B" text-anchor="middle">付款登记只读副本 · 原始交易</text></g>
+          <path id="{P}rb2" class="dr" pathLength="1" d="M1100 776 C 1060 700, 1000 660, 980 590" stroke="#83C167" stroke-width="4" fill="none" />
+          <text id="{P}bx" class="h" x="960" y="960" font-size="30" fill="#83C167" text-anchor="middle">A 失陷时，B 当场拒签 ✓</text>
+        </g>
+
+        <!-- L7 规则也是资产 -->
+        <g id="{P}ra7">
+          <g id="{P}doc" class="h">
+            <rect x="760" y="250" width="400" height="300" rx="18" fill="#1a1708" stroke="#F0B90B" stroke-width="5" />
+            <text x="960" y="318" font-size="34" fill="#F0B90B" text-anchor="middle" font-weight="800">策略规则</text>
+            <text x="960" y="380" font-size="28" fill="#e8e6df" text-anchor="middle">限额</text>
+            <text x="960" y="430" font-size="28" fill="#e8e6df" text-anchor="middle">白名单</text>
+            <text x="960" y="480" font-size="28" fill="#e8e6df" text-anchor="middle">允许的交易类型</text>
+          </g>
+          <text id="{P}eq7" class="h" x="960" y="640" font-size="40" fill="#e8e6df" text-anchor="middle">能改规则 = <tspan fill="#F0B90B" font-weight="800">能动钱</tspan></text>
+          <g font-size="30" text-anchor="middle">
+            <g class="{P}gv h"><rect x="430" y="720" width="300" height="70" rx="35" fill="none" stroke="#83C167" stroke-width="3" /><text x="580" y="766" fill="#83C167">双人评审</text></g>
+            <g class="{P}gv h"><rect x="810" y="720" width="300" height="70" rx="35" fill="none" stroke="#83C167" stroke-width="3" /><text x="960" y="766" fill="#83C167">留痕</text></g>
+            <g class="{P}gv h"><rect x="1190" y="720" width="300" height="70" rx="35" fill="none" stroke="#83C167" stroke-width="3" /><text x="1340" y="766" fill="#83C167">可回滚</text></g>
+          </g>
+          <text id="{P}eq7b" class="h" x="960" y="870" font-size="30" fill="#8a8f99" text-anchor="middle">像发布代码一样改规则</text>
+        </g>
+//--JS--
+      PIN(); CHIPS0(0, 1);
+      // L0 镜头落到热钱包出口的阀门：误解
+      tl.to(S("@ring"), { opacity: 1, duration: 0.3 }, at(0, 0.05));
+      PULSE("@ring", at(0, 0.1), 1.2, 2);
+      PULSE("@v-hu", at(0, 0.1), 1.3, 2);
+      UP("@my", at(0, 0.45), 14, 0.45);
+      FLASH("@my rect", at(0, 0.8), "#FFD0FF", 1);
+
+      // L1 MPC / 多签 ≠ 策略引擎
+      OUT(["@my", "@ring"], at(1, 0), 0.3);
+      MAPDIM(at(1, 0));
+      UP("@tk", at(1, 0.05), 16, 0.45);
+      UP("@tp", at(1, 0.45), 16, 0.45);
+      POP("@neq", at(1, 0.6), 0.4);
+      PULSE("@tp", at(1, 0.8), 1.03, 1);
+
+      // L2 读原始字节，不读摘要；未知类型默认拒绝
+      OUT("@two", at(2, 0), 0.35);
+      UP("@sum", at(2, 0.05), 12, 0.4);
+      UP("@hex", at(2, 0.2), 12, 0.45);
+      tl.to(S("@sumx"), { opacity: 1, duration: 0.3 }, at(2, 0.35));
+      DRAW("@rd", at(2, 0.4), 0.4);
+      UP("@eng", at(2, 0.45), 12, 0.4);
+      tl.to(S("@sel"), { fill: "#83C167", duration: 0.3 }, at(2, 0.55));
+      UP("@unk", at(2, 0.75), 12, 0.4);
+      FLASH("@unk rect", at(2, 0.85), "#FFB3AA", 2);
+
+      // L3 示例规则
+      OUT("@raw", at(3, 0), 0.35);
+      IN("@rt", at(3, 0.02), 0.35);
+      Q("%ru").forEach((r, i) => UP(r, at(3, [0.06, 0.2, 0.36, 0.8][i]), 12, 0.4));
+
+      // L4 先登记后签名：登记 → 许可 → 签名区，三个摘要一致
+      OUT("@rules", at(4, 0), 0.35);
+      const rb = Q("%rb"), ra = Q("%ra");
+      UP(rb[0], at(4, 0.04), 12, 0.4);
+      DRAW(ra[0], at(4, 0.14), 0.3); UP(rb[1], at(4, 0.16), 12, 0.4);
+      DRAW(ra[1], at(4, 0.38), 0.3); UP(rb[2], at(4, 0.4), 12, 0.4);
+      DRAW(ra[2], at(4, 0.6), 0.3); UP(rb[3], at(4, 0.62), 12, 0.4);
+      DRAW("@rbk", at(4, 0.7), 0.6); IN("@rbt", at(4, 0.74), 0.3);
+      UP("@heq", at(4, 0.82), 12, 0.4);
+
+      // L5 响应丢失 → 可能已签；许可过期不撤销签名
+      OUT("@reg", at(5, 0), 0.35);
+      UP("@sgd", at(5, 0.03), 12, 0.4);
+      DRAW("@resp", at(5, 0.12), 0.5);
+      tl.to(S("@resp"), { stroke: "#FC6255", strokeDasharray: "0.04 0.03", duration: 0.2 }, at(5, 0.2));
+      POP("@rx", at(5, 0.22), 0.35);
+      UP("@maybe", at(5, 0.3), 12, 0.4);
+      IN("@tmr", at(5, 0.6), 0.35);
+      tl.fromTo(S("@tma"), { strokeDasharray: 1, strokeDashoffset: 0 }, { strokeDashoffset: 1, duration: 1.2, ease: "none", immediateRender: false }, at(5, 0.64));
+      tl.to(S("@tmt"), { opacity: 0, duration: 0.1 }, at(5, 0.64) + 1.2);
+      tl.to(S("@tm0"), { opacity: 1, duration: 0.1 }, at(5, 0.64) + 1.2);
+      UP("@exp", at(5, 0.75), 10, 0.4);
+      IN("@exp2", at(5, 0.85), 0.3);
+
+      // L6 温钱包 2-of-3：B 独立解析，不盲签 A 的摘要
+      OUT("@lost", at(6, 0), 0.35);
+      UP("@ttt", at(6, 0.02), 12, 0.4);
+      const nd = Q("%nd");
+      UP(nd[0], at(6, 0.1), 14, 0.4); UP(nd[1], at(6, 0.2), 14, 0.4);
+      UP("@rep", at(6, 0.42), 12, 0.4); DRAW("@rb2", at(6, 0.46), 0.5);
+      DRAW("@ab", at(6, 0.6), 0.5); IN("@abt", at(6, 0.64), 0.3);
+      UP(nd[2], at(6, 0.85), 14, 0.4);
+      IN("@bx", at(6, 0.9), 0.3);
+
+      // L7 规则也是资产
+      OUT("@tt", at(7, 0), 0.35);
+      POP("@doc", at(7, 0.04), 0.5);
+      UP("@eq7", at(7, 0.3), 12, 0.4);
+      PULSE("@doc", at(7, 0.4), 1.04, 1);
+      Q("%gv").forEach((g, i) => POP(g, at(7, 0.68 + i * 0.08), 0.35));
+      IN("@eq7b", at(7, 0.9), 0.3);
+      END();

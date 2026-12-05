@@ -1,0 +1,137 @@
+        <text id="{P}title" class="h" x="880" y="115" font-size="30" fill="#8a8f99" letter-spacing="2">交易所的地图</text>
+        <g id="{P}who">
+          <circle id="{P}flow" class="h" cx="367" cy="330" r="10" fill="#F0B90B" />
+          <g id="{P}last" class="h">
+            <path d="M795 448 V430 H1380 V448" fill="none" stroke="#F0B90B" stroke-width="3" />
+            <text x="1088" y="418" font-size="28" fill="#F0B90B" text-anchor="middle" font-weight="700">资产的最后两关</text>
+          </g>
+          <g id="{P}rd" class="h"><circle cx="690" cy="292" r="30" fill="#FC6255" fill-opacity=".22" /><circle cx="690" cy="292" r="12" fill="#FC6255" /></g>
+          <g id="{P}ring" class="h"><rect x="452" y="267" width="266" height="126" rx="20" fill="none" stroke="#83C167" stroke-width="5" /></g>
+        </g>
+        <g font-size="30" text-anchor="middle">
+          <text id="{P}c1" class="h" x="960" y="1020" fill="#e8e6df">实线：<tspan fill="#F0B90B">资金</tspan>与业务指令的主路径</text>
+          <text id="{P}c2" class="h" x="960" y="1020" fill="#e8e6df">虚线：控制 · 观测 · 依赖</text>
+          <text id="{P}c3" class="h" x="960" y="1020" fill="#e8e6df">前面的分区被攻破，这两区仍要<tspan fill="#F0B90B">独立判断</tspan></text>
+          <text id="{P}c6" class="h" x="960" y="1020" fill="#8a8f99">示意：门都开着，每个分区都相信上游</text>
+          <text id="{P}c7" class="h" x="960" y="1020" fill="#e8e6df">任何一个分区被攻破 → 损失<tspan fill="#83C167" font-weight="800">停在它自己的分区里</tspan></text>
+        </g>
+
+        <!-- 货轮比方 -->
+        <g id="{P}ship">
+          <path id="{P}sea" class="h" d="M260 600 q50 -16 100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0" stroke="#58C4DD" stroke-opacity=".5" stroke-width="3" fill="none" />
+          <g id="{P}hull" class="h">
+            <path d="M440 400 H1480 L1410 660 H510 Z" fill="#14161c" stroke="#58C4DD" stroke-width="5" />
+            <g stroke="#58C4DD" stroke-width="4"><path d="M650 400 V660 M860 400 V660 M1070 400 V660 M1280 400 V660" /></g>
+          </g>
+          <rect id="{P}water" class="h" x="863" y="500" width="204" height="157" fill="#58C4DD" fill-opacity=".4" />
+          <g id="{P}doors" fill="#83C167">
+            <rect class="{P}door h" x="645" y="560" width="10" height="80" rx="3" />
+            <rect class="{P}door h" x="855" y="560" width="10" height="80" rx="3" />
+            <rect id="{P}door3" class="{P}door h" x="1065" y="560" width="10" height="80" rx="3" />
+            <rect class="{P}door h" x="1275" y="560" width="10" height="80" rx="3" />
+          </g>
+          <text id="{P}s1" class="h" x="960" y="760" font-size="32" fill="#e8e6df" text-anchor="middle">一个舱进水 → <tspan fill="#83C167">水密门关上</tspan> → 船不会沉</text>
+          <g id="{P}formw"><g id="{P}form" class="h">
+            <rect x="1520" y="260" width="300" height="140" rx="14" fill="#1d1214" stroke="#FC6255" stroke-width="3" stroke-dasharray="10 7" />
+            <text x="1670" y="318" font-size="30" fill="#FC6255" text-anchor="middle" font-weight="800">进水单</text>
+            <text x="1670" y="364" font-size="26" fill="#e8e6df" text-anchor="middle">看起来合法 ✓</text>
+          </g></g>
+          <text id="{P}s2" class="h" x="960" y="840" font-size="32" fill="#e8e6df" text-anchor="middle">水不会伪造进水单，<tspan fill="#FC6255">攻击者会</tspan></text>
+          <g id="{P}s3" class="h" font-size="32" text-anchor="middle">
+            <text x="700" y="930" fill="#FC6255">✕ 只看请求从哪个舱来</text>
+            <text x="1240" y="930" fill="#83C167">✓ 每扇门自己检查请求</text>
+          </g>
+        </g>
+//--JS--
+      PIN();
+      const PARTS = ["user", "acc", "idn", "trd", "led", "wal", "cold", "chain", "rsk", "dat", "off", "tp"];
+      PARTS.forEach((p) => tl.set(S("@p-" + p), { opacity: 0 }, 0));
+      Q("%ld").forEach((l) => tl.set(l, { opacity: 0 }, 0));
+      Q("%lm").forEach((l) => tl.set(l, { opacity: 0 }, 0));
+      IN("@title", at(0, 0), 0.4);
+
+      // L0 用户 → 接入层 → 两路
+      UP("@p-user", at(0, 0.08), 14, 0.45);
+      DRAW("@l-ua", at(0, 0.25), 0.4);
+      UP("@p-acc", at(0, 0.32), 14, 0.45);
+      DRAW("@l-ai", at(0, 0.6), 0.35);
+      UP("@p-idn", at(0, 0.66), 14, 0.45);
+      DRAW("@l-at", at(0, 0.8), 0.35);
+      UP("@p-trd", at(0, 0.86), 14, 0.45);
+
+      // L1 汇进账务 → 钱包 → 区块链 / 银行；主路径上流过一颗金点
+      DRAW("@l-il", at(1, 0.02), 0.35); DRAW("@l-tl", at(1, 0.05), 0.35);
+      UP("@p-led", at(1, 0.12), 14, 0.45);
+      DRAW("@l-lw", at(1, 0.25), 0.35);
+      UP("@p-wal", at(1, 0.3), 14, 0.45);
+      DRAW("@l-wc", at(1, 0.38), 0.3); UP("@p-cold", at(1, 0.4), 14, 0.4);
+      DRAW("@l-wx", at(1, 0.48), 0.5);
+      UP("@p-chain", at(1, 0.56), 14, 0.45);
+      IN("@heads", at(1, 0.6), 0.4);
+      CAP("@c1", at(1, 0.66));
+      tl.set(S("@flow"), { opacity: 1 }, at(1, 0.68));
+      MOVE("@flow", "@l-ua", at(1, 0.68), 0.35);
+      MOVE("@flow", "@l-at", at(1, 0.68) + 0.4, 0.3);
+      MOVE("@flow", "@l-tl", at(1, 0.68) + 0.75, 0.3);
+      MOVE("@flow", "@l-lw", at(1, 0.68) + 1.1, 0.3);
+      MOVE("@flow", "@l-wx", at(1, 0.68) + 1.45, 0.6);
+      tl.to(S("@flow"), { opacity: 0, duration: 0.3 }, at(1, 0.68) + 2.1);
+
+      // L2 四个旁路分区 + 虚线
+      ["rsk", "dat", "off", "tp"].forEach((p, i) => UP("@p-" + p, at(2, 0.12 + i * 0.1), 14, 0.45));
+      Q("%ld").forEach((l, i) => IN(l, at(2, 0.55 + i * 0.04), 0.4));
+      CAP("@c2", at(2, 0.72));
+
+      // L3 金色两关
+      DIM(["@p-acc", "@p-idn", "@p-trd", "@p-rsk", "@p-dat", "@p-off", "@p-tp", "@p-user", "@p-chain"], at(3, 0.05), 0.35);
+      IN("@last", at(3, 0.15), 0.5);
+      PULSE(["@p-led", "@p-wal"], at(3, 0.25), 1.05, 1);
+      CAP("@c3", at(3, 0.55));
+
+      // L4 货轮比方：一个舱进水，水密门关上
+      CAPOFF(at(4, 0));
+      OUT("@last", at(4, 0), 0.3);
+      MAPDIM(at(4, 0.02));
+      IN("@sea", at(4, 0.05), 0.5);
+      UP("@hull", at(4, 0.1), 16, 0.6);
+      tl.fromTo(S("@water"), { opacity: 0, scaleY: 0, transformOrigin: "50% 100%" }, { opacity: 1, scaleY: 1, duration: 1.2, ease: "power1.in" }, at(4, 0.35));
+      Q("%door").forEach((d, i) => POP(d, at(4, 0.6 + i * 0.04), 0.3));
+      IN("@s1", at(4, 0.7), 0.4);
+      PULSE("@hull", at(4, 0.88), 1.02, 1);
+
+      // L5 不成立：伪造的进水单让门自己打开
+      POP("@form", at(5, 0.05), 0.4);
+      tl.to(S("@form"), { x: -540, y: 250, scale: 0.95, transformOrigin: "50% 50%", duration: 0.9, ease: "power2.inOut" }, at(5, 0.15));
+      IN("@s2", at(5, 0.2), 0.4);
+      tl.to(S("@door3"), { y: -60, opacity: 0.2, duration: 0.5, ease: "power2.out" }, at(5, 0.32));
+      tl.to(S("@water"), { scaleX: 1.9, transformOrigin: "0% 50%", duration: 0.8, ease: "power1.inOut" }, at(5, 0.38));
+      IN("@s3", at(5, 0.6), 0.5);
+      tl.to(S("@door3"), { y: 0, opacity: 1, duration: 0.4 }, at(5, 0.75));
+      tl.to(S("@water"), { scaleX: 1, duration: 0.5 }, at(5, 0.75));
+      OUT("@form", at(5, 0.75), 0.3);
+
+      // L6 门都开着：红点从接入层扩散，九个分区全部染红
+      OUT("@ship", at(6, 0), 0.4);
+      MAPON(at(6, 0.03));
+      tl.to(Q(["@p-acc", "@p-idn", "@p-trd", "@p-rsk", "@p-dat", "@p-off", "@p-tp", "@p-user", "@p-chain"]), { opacity: 1, duration: 0.4 }, at(6, 0.03));
+      CAP("@c6", at(6, 0.05));
+      tl.to(Q("%lm"), { stroke: "#FC6255", duration: 0.6 }, at(6, 0.45));
+      tl.to(Q("%ld"), { stroke: "#FC6255", duration: 0.6 }, at(6, 0.5));
+      IN("@cnt", at(6, 0.12), 0.4);
+      POP("@rd", at(6, 0.2), 0.4);
+      PULSE("@rd", at(6, 0.28), 1.3, 2);
+      const ORDER = ["acc", "idn", "trd", "led", "rsk", "dat", "wal", "off", "tp"];
+      ORDER.forEach((z, i) => { RED(z, at(6, 0.45 + i * 0.05)); CNT(i + 1, at(6, 0.45 + i * 0.05)); });
+      FLASH("@b-wal", at(6, 0.9), "#FC6255", 2);
+
+      // L7 复原；目标：损失停在它自己的分区里
+      tl.to(Q("%lm"), { stroke: "#e8e6df", duration: 0.5 }, at(7, 0.02));
+      tl.to(Q("%ld"), { stroke: "#8a8f99", duration: 0.5 }, at(7, 0.02));
+      ORDER.slice(1).forEach((z, i) => CLEAR(z, at(7, 0.04 + i * 0.02)));
+      CNT(1, at(7, 0.08));
+      CAP("@c7", at(7, 0.15));
+      POP("@ring", at(7, 0.35), 0.45);
+      PULSE("@ring", at(7, 0.5), 1.04, 2);
+      FLASH("@b-wal", at(7, 0.72), "#83C167", 2);
+      PULSE("@ring", at(7, 0.88), 1.04, 1);
+      END();

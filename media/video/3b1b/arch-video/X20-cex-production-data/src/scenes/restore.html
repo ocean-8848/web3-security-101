@@ -1,0 +1,160 @@
+        <!-- L0 GitLab：五种备份全部不可用 -->
+        <g id="{P}gl">
+          <text id="{P}gd" class="h" x="960" y="250" font-size="32" fill="#8a8f99" text-anchor="middle">2017 年 1 月 · GitLab.com（官方事后分析）</text>
+          <g id="{P}gdb" class="h"><rect x="760" y="290" width="400" height="110" rx="18" fill="#1d1214" stroke="#FC6255" stroke-width="4" /><text x="960" y="358" font-size="32" fill="#FC6255" text-anchor="middle" font-weight="800">误删 ≈ 300 GB 生产库</text></g>
+          <g id="{P}bks"></g>
+          <text id="{P}bkt" class="h" x="960" y="620" font-size="34" fill="#FC6255" text-anchor="middle" font-weight="800">五种备份，全部不可用</text>
+          <g id="{P}sv" class="h"><rect x="460" y="680" width="1000" height="110" rx="18" fill="#1a1610" stroke="#FF9F43" stroke-width="4" /><text x="960" y="748" font-size="32" fill="#e8e6df" text-anchor="middle">6 小时前的预发布快照 → 花了 <tspan id="{P}h18" fill="#FF9F43" font-weight="800">0</tspan> 小时恢复</text></g>
+          <text id="{P}gk" class="h" x="960" y="860" font-size="30" fill="#8a8f99" text-anchor="middle">“备份成功”的邮件不是证据：恢复过才知道</text>
+        </g>
+
+        <!-- L1 隔离沙箱 -->
+        <g id="{P}sb">
+          <g id="{P}stop" class="h" font-size="28" text-anchor="middle">
+            <rect x="160" y="250" width="440" height="70" rx="35" fill="#1a1610" stroke="#FF9F43" stroke-width="3" /><text x="380" y="296" fill="#FF9F43">提款签名 → 暂停</text>
+            <rect x="160" y="340" width="440" height="70" rx="35" fill="#1a1610" stroke="#FF9F43" stroke-width="3" /><text x="380" y="386" fill="#FF9F43">银行付款发送 → 暂停</text>
+          </g>
+          <g id="{P}box" class="h">
+            <rect x="720" y="240" width="1040" height="560" rx="26" fill="none" stroke="#58C4DD" stroke-width="4" stroke-dasharray="14 10" />
+            <text x="1240" y="300" font-size="34" fill="#58C4DD" text-anchor="middle" font-weight="800">隔离恢复沙箱</text>
+          </g>
+          <g font-size="30">
+            <text class="{P}no h" x="780" y="400" fill="#FC6255">✕ 外联</text>
+            <text class="{P}no h" x="780" y="470" fill="#FC6255">✕ 签名私钥</text>
+            <text class="{P}no h" x="780" y="540" fill="#FC6255">✕ 银行付款身份</text>
+            <text class="{P}ys h" x="1260" y="400" fill="#83C167">✓ 干净镜像</text>
+            <text class="{P}ys h" x="1260" y="470" fill="#83C167">✓ 轮换后的凭据</text>
+          </g>
+          <g id="{P}rdb" class="h"><rect x="1000" y="610" width="480" height="130" rx="16" fill="#1a1708" stroke="#F0B90B" stroke-width="4" /><text x="1240" y="688" font-size="32" fill="#F0B90B" text-anchor="middle" font-weight="800">恢复出来的账务库</text></g>
+        </g>
+
+        <!-- L2 选恢复点；批准人 ≠ 执行人 -->
+        <g id="{P}rp">
+          <text id="{P}rpt" class="h" x="960" y="250" font-size="30" fill="#8a8f99" text-anchor="middle">示例时间线 · 可选的恢复点</text>
+          <g id="{P}rax" class="h"><line x1="200" y1="420" x2="1720" y2="420" stroke="#6b6f7a" stroke-width="4" /></g>
+          <g class="{P}pt h"><circle cx="400" cy="420" r="16" fill="#14161c" stroke="#8a8f99" stroke-width="4" /><text x="400" y="480" font-size="28" fill="#8a8f99" text-anchor="middle">7:00</text></g>
+          <g class="{P}pt h"><circle cx="720" cy="420" r="16" fill="#14161c" stroke="#8a8f99" stroke-width="4" /><text x="720" y="480" font-size="28" fill="#8a8f99" text-anchor="middle">8:00</text></g>
+          <g class="{P}pt h"><circle id="{P}p9" cx="1040" cy="420" r="16" fill="#14161c" stroke="#8a8f99" stroke-width="4" /><text x="1040" y="480" font-size="28" fill="#8a8f99" text-anchor="middle">9:00</text></g>
+          <g class="{P}pt h"><circle id="{P}p95" cx="1520" cy="420" r="16" fill="#14161c" stroke="#8a8f99" stroke-width="4" /><text x="1520" y="480" font-size="28" fill="#8a8f99" text-anchor="middle">9:30</text></g>
+          <g id="{P}atk" class="h"><path d="M1200 340 V 500" stroke="#FC6255" stroke-width="5" /><text x="1200" y="325" font-size="28" fill="#FC6255" text-anchor="middle" font-weight="800">攻击者最早的恶意动作</text></g>
+          <rect id="{P}taint" x="1200" y="412" width="0" height="16" fill="#FC6255" fill-opacity=".5" />
+          <text id="{P}lat" class="h" x="1520" y="540" font-size="28" fill="#FC6255" text-anchor="middle">最近的点 ✕</text>
+          <text id="{P}cln" class="h" x="1040" y="540" font-size="28" fill="#83C167" text-anchor="middle" font-weight="800">最后一个验证过的干净点 ✓</text>
+          <g id="{P}sep" class="h" font-size="30" text-anchor="middle">
+            <circle cx="640" cy="680" r="26" fill="none" stroke="#B48EF0" stroke-width="5" /><path d="M594 758 q46 -54 92 0" fill="none" stroke="#B48EF0" stroke-width="5" /><text x="640" y="810" fill="#B48EF0">执行恢复的人</text>
+            <text x="960" y="730" font-size="64" fill="#FF9F43" font-weight="800">≠</text>
+            <circle cx="1280" cy="680" r="26" fill="none" stroke="#B48EF0" stroke-width="5" /><path d="M1234 758 q46 -54 92 0" fill="none" stroke="#B48EF0" stroke-width="5" /><text x="1280" y="810" fill="#B48EF0">批准放量的人</text>
+          </g>
+        </g>
+
+        <!-- L3–L5 四步校验 -->
+        <g id="{P}chk">
+          <g font-size="30">
+            <g class="{P}st h"><rect id="{P}s0" x="140" y="240" width="560" height="100" rx="16" fill="#14161c" stroke="#6b6f7a" stroke-width="3" /><text x="180" y="302" fill="#e8e6df">第一步 · 外部存证摘要一致</text></g>
+            <g class="{P}st h"><rect id="{P}s1" x="140" y="370" width="560" height="100" rx="16" fill="#14161c" stroke="#6b6f7a" stroke-width="3" /><text x="180" y="432" fill="#e8e6df">第二步 · 借贷平衡 · 序号连续</text></g>
+            <g class="{P}st h"><rect id="{P}s2" x="140" y="500" width="560" height="100" rx="16" fill="#14161c" stroke="#6b6f7a" stroke-width="3" /><text x="180" y="562" fill="#e8e6df">第三步 · 链上与银行对账</text></g>
+            <g class="{P}st h"><rect id="{P}s3" x="140" y="630" width="560" height="100" rx="16" fill="#14161c" stroke="#6b6f7a" stroke-width="3" /><text x="180" y="692" fill="#e8e6df">第四步 · 增量幂等回放</text></g>
+          </g>
+          <g font-size="36" fill="#83C167" font-weight="800">
+            <text class="{P}ok h" x="650" y="304" text-anchor="end">✓</text><text class="{P}ok h" x="650" y="434" text-anchor="end">✓</text><text class="{P}ok h" x="650" y="564" text-anchor="end">✓</text>
+          </g>
+          <!-- 第一步：摘要比对 -->
+          <g id="{P}v1" class="h">
+            <text x="800" y="300" font-size="30" fill="#e8e6df">恢复库日终余额摘要</text><text class="mono" x="1760" y="300" font-size="30" fill="#F0B90B" text-anchor="end">9c4e…a7</text>
+            <text x="800" y="350" font-size="30" fill="#e8e6df">当天的外部存证</text><text class="mono" x="1760" y="350" font-size="30" fill="#83C167" text-anchor="end">9c4e…a7</text>
+            <text x="1280" y="400" font-size="30" fill="#83C167" text-anchor="middle" font-weight="800">一致 ✓　（被污染就对不上）</text>
+          </g>
+          <!-- 第二步：借贷平衡 -->
+          <g id="{P}v2" class="h">
+            <text x="800" y="470" font-size="30" fill="#e8e6df">某资产的分录（示例）</text>
+            <text x="1280" y="530" font-size="40" fill="#e8e6df" text-anchor="middle"><tspan fill="#83C167">+500</tspan>　<tspan fill="#FC6255">−200</tspan>　<tspan fill="#FC6255">−300</tspan>　= <tspan fill="#83C167" font-weight="800">0 ✓</tspan></text>
+            <text x="1280" y="590" font-size="28" fill="#8a8f99" text-anchor="middle">序号 101 · 102 · 103 · 104 无断档</text>
+          </g>
+          <!-- 第三步：负债 vs 链上 + 银行 -->
+          <g id="{P}v3" class="h">
+            <text x="800" y="670" font-size="28" fill="#e8e6df">用户负债总额</text>
+            <text x="800" y="740" font-size="28" fill="#e8e6df">热 · 温 · 冷钱包 + 银行专户</text>
+          </g>
+          <rect id="{P}lb" x="1200" y="646" width="0" height="34" rx="6" fill="#F0B90B" fill-opacity=".8" />
+          <rect id="{P}ab1" x="1200" y="716" width="0" height="34" rx="6" fill="#58C4DD" fill-opacity=".8" />
+          <rect id="{P}ab2" x="1420" y="716" width="0" height="34" rx="6" fill="#58C4DD" fill-opacity=".55" />
+          <rect id="{P}ab3" x="1520" y="716" width="0" height="34" rx="6" fill="#83C167" fill-opacity=".7" />
+          <text id="{P}eqx" class="h" x="1480" y="800" font-size="30" fill="#83C167" text-anchor="middle" font-weight="800">恢复点那一刻对齐 ✓</text>
+          <text id="{P}outs" class="h" x="960" y="880" font-size="32" fill="#FF9F43" text-anchor="middle">依据都来自恢复库之外：不能用被恢复的数据校验自己</text>
+          <text id="{P}skip" class="h" x="960" y="820" font-size="36" fill="#FF9F43" text-anchor="middle" font-weight="800">最容易被跳过：把恢复点之后的事，按序号幂等回放</text>
+        </g>
+//--JS--
+      PIN(); HUD0(1); GW(0);
+      MAPDIM(at(0, 0), 0);
+      // 五个备份（确定性）
+      const NS = "http://www.w3.org/2000/svg", bg = document.querySelector(S("@bks")), bks = [];
+      for (let i = 0; i < 5; i++) {
+        const g = document.createElementNS(NS, "g"), x = 360 + i * 250;
+        g.setAttribute("opacity", "0");
+        g.innerHTML = `<rect x="${x}" y="450" width="200" height="100" rx="14" fill="#1a1708" stroke="#F0B90B" stroke-width="4" /><text class="ok0" x="${x + 100}" y="512" font-size="30" fill="#F0B90B" text-anchor="middle">备份</text><text class="x" x="${x + 100}" y="512" font-size="30" fill="#FC6255" text-anchor="middle" font-weight="800" opacity="0">不可用 ✕</text>`;
+        bg.appendChild(g); bks.push(g);
+      }
+      // L0 GitLab
+      IN("@gd", at(0, 0.02), 0.4);
+      POP("@gdb", at(0, 0.1), 0.45);
+      bks.forEach((b, i) => { tl.fromTo(b, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3 }, at(0, 0.25 + i * 0.04)); tl.to(b.querySelector(".ok0"), { opacity: 0, duration: 0.15 }, at(0, 0.42 + i * 0.05)); tl.to(b.querySelector(".x"), { opacity: 1, duration: 0.2 }, at(0, 0.44 + i * 0.05)); tl.to(b.querySelector("rect"), { stroke: "#FC6255", fill: "#1d1214", duration: 0.2 }, at(0, 0.42 + i * 0.05)); });
+      IN("@bkt", at(0, 0.58), 0.35);
+      UP("@sv", at(0, 0.68), 12, 0.4);
+      NUM("@h18", 18, at(0, 0.75), 1.0);
+      IN("@gk", at(0, 0.8), 0.35);
+
+      // L1 隔离沙箱
+      OUT("@gl", at(1, 0), 0.35);
+      UP("@stop", at(1, 0.03), 12, 0.4);
+      IN("@box", at(1, 0.25), 0.45);
+      Q("%no").forEach((n, i) => IN(n, at(1, 0.32 + i * 0.08), 0.3, { x: -10 }, { x: 0 }));
+      Q("%ys").forEach((y, i) => IN(y, at(1, 0.66 + i * 0.1), 0.3, { x: -10 }, { x: 0 }));
+      UP("@rdb", at(1, 0.88), 12, 0.4);
+
+      // L2 恢复点：最后一个验证过的干净点；批准人 ≠ 执行人
+      OUT("@sb", at(2, 0), 0.35);
+      IN("@rpt", at(2, 0.02), 0.3);
+      IN("@rax", at(2, 0.04), 0.35);
+      Q("%pt").forEach((p, i) => POP(p, at(2, 0.08 + i * 0.05), 0.3));
+      IN("@atk", at(2, 0.25), 0.35);
+      tl.to(S("@taint"), { attr: { width: 520 }, duration: 0.8 }, at(2, 0.28));
+      tl.to(S("@p95"), { stroke: "#FC6255", duration: 0.3 }, at(2, 0.32));
+      IN("@lat", at(2, 0.34), 0.3);
+      tl.to(S("@p9"), { stroke: "#83C167", fill: "#111a11", duration: 0.3 }, at(2, 0.42));
+      PULSE("@p9", at(2, 0.44), 1.4, 1);
+      IN("@cln", at(2, 0.46), 0.3);
+      UP("@sep", at(2, 0.68), 12, 0.45);
+
+      // L3 第一步、第二步
+      OUT("@rp", at(3, 0), 0.35);
+      Q("%st").forEach((s, i) => UP(s, at(3, 0.02 + i * 0.04), 10, 0.35));
+      const ok = Q("%ok");
+      STROKE("@s0", at(3, 0.2), "#83C167");
+      IN("@v1", at(3, 0.22), 0.4);
+      POP(ok[0], at(3, 0.45), 0.3);
+      STROKE("@s1", at(3, 0.55), "#83C167");
+      IN("@v2", at(3, 0.58), 0.4);
+      POP(ok[1], at(3, 0.85), 0.3);
+
+      // L4 第三步：负债 = 链上 + 银行；依据来自恢复库之外
+      STROKE("@s2", at(4, 0.02), "#83C167");
+      IN("@v3", at(4, 0.04), 0.35);
+      tl.to(S("@lb"), { attr: { width: 520 }, duration: 0.7, ease: "power2.out" }, at(4, 0.1));
+      tl.to(S("@ab1"), { attr: { width: 220 }, duration: 0.4 }, at(4, 0.22));
+      tl.to(S("@ab2"), { attr: { width: 100 }, duration: 0.3 }, at(4, 0.3));
+      tl.to(S("@ab3"), { attr: { width: 200 }, duration: 0.4 }, at(4, 0.36));
+      POP(ok[2], at(4, 0.46), 0.3);
+      IN("@eqx", at(4, 0.46), 0.3);
+      UP("@outs", at(4, 0.62), 10, 0.4);
+
+      // L5 第四步：最容易被跳过
+      OUT(["@v1", "@v2", "@outs", "@v3", "@lb", "@ab1", "@ab2", "@ab3", "@eqx"], at(5, 0), 0.3);
+      STROKE("@s3", at(5, 0.05), "#FF9F43");
+      PULSE(Q("%st")[3], at(5, 0.1), 1.04, 2);
+      UP("@skip", at(5, 0.25), 12, 0.4);
+      PULSE("@outs", at(4, 0.86), 1.03, 1);
+      PULSE("@skip", at(5, 0.62), 1.03, 1);
+      tl.to([Q("%st")[0], Q("%st")[1], Q("%st")[3]], { opacity: 0.4, duration: 0.4 }, at(4, 0.84));
+      tl.to(Q("%st")[3], { opacity: 1, duration: 0.3 }, at(5, 0));
+      tl.to(Q("%st")[2], { opacity: 0.4, duration: 0.3 }, at(5, 0));
+      END();

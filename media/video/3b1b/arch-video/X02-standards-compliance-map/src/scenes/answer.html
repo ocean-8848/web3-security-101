@@ -1,0 +1,90 @@
+        <!-- 范围沿资金路径 -->
+        <rect id="{P}scope" x="288" y="790" width="923" height="86" rx="12" fill="none" stroke="#FF9F43" stroke-width="4" stroke-dasharray="14 9" opacity="0" />
+        <text id="{P}sl" class="h" x="292" y="776" font-size="26" fill="#FF9F43" font-weight="700">审计范围：沿资金路径</text>
+        <!-- 证据到位 -->
+        <g font-size="30" fill="#83C167" font-weight="800" text-anchor="middle">
+          <text class="{P}ok h" x="440" y="700">✓</text><text class="{P}ok h" x="652" y="700">✓</text><text class="{P}ok h" x="864" y="700">✓</text><text class="{P}ok h" x="1076" y="700">✓</text><text class="{P}ok h" x="1288" y="700">✓</text>
+        </g>
+        <!-- 负责人逐项确认 -->
+        <g font-size="28" fill="#83C167" font-weight="800">
+          <text class="{P}oc h" x="420" y="548">✓</text><text class="{P}oc h" x="632" y="548">✓</text><text class="{P}oc h" x="844" y="548">✓</text><text class="{P}oc h" x="1056" y="548">✓</text><text class="{P}oc h" x="1268" y="548">✓</text>
+        </g>
+
+        <!-- 成立条件 -->
+        <g id="{P}cond">
+          <text class="{P}cd h" x="960" y="250" font-size="40" fill="#e8e6df" text-anchor="middle" font-weight="800">这条链要成立，还需要</text>
+          <g class="{P}cd h"><rect x="400" y="320" width="1120" height="100" rx="16" fill="#1a1610" stroke="#FF9F43" stroke-width="3" /><text x="460" y="383" font-size="36" fill="#FF9F43" font-weight="800">范围沿资金路径画</text><text x="1480" y="383" font-size="30" fill="#8a8f99" text-anchor="end">不按部门画</text></g>
+          <g class="{P}cd h"><rect x="400" y="450" width="1120" height="100" rx="16" fill="#111a22" stroke="#58C4DD" stroke-width="3" /><text x="460" y="513" font-size="36" fill="#58C4DD" font-weight="800">证据是日常运行的副产品</text><text x="1480" y="513" font-size="30" fill="#8a8f99" text-anchor="end">不是审计前的作品</text></g>
+          <g class="{P}cd h"><rect x="400" y="580" width="1120" height="100" rx="16" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="460" y="643" font-size="36" fill="#83C167" font-weight="800">例外都有到期日</text><text x="1480" y="643" font-size="30" fill="#8a8f99" text-anchor="end">到期：修复或重新批准</text></g>
+        </g>
+        <!-- 上限 -->
+        <g id="{P}lim">
+          <text id="{P}lm0" class="h" x="960" y="330" font-size="34" fill="#8a8f99" text-anchor="middle">证书覆盖的只是</text>
+          <text x="960" y="420" font-size="44" fill="#e8e6df" text-anchor="middle" font-weight="800"><tspan id="{P}f1" opacity="0" fill="#FF9F43">范围内</tspan><tspan id="{P}f2" opacity="0"> ∩ <tspan fill="#58C4DD">期间内</tspan></tspan><tspan id="{P}f3" opacity="0"> ∩ <tspan fill="#B48EF0">被抽样</tspan></tspan><tspan id="{P}f4" opacity="0"> 的控制</tspan></text>
+          <text id="{P}lm1" class="h" x="960" y="560" font-size="48" fill="#e8e6df" text-anchor="middle" font-weight="800">合规是<tspan fill="#83C167">底线</tspan></text>
+          <text id="{P}lm2" class="h" x="960" y="650" font-size="40" fill="#FC6255" text-anchor="middle" font-weight="800">攻击者不会按条款攻击</text>
+        </g>
+        <!-- 预告 -->
+        <g id="{P}next" class="h">
+          <text x="960" y="500" font-size="32" fill="#8a8f99" text-anchor="middle">下一集</text>
+          <text x="960" y="580" font-size="56" fill="#e8e6df" text-anchor="middle" font-weight="800">生产基础设施安全</text>
+          <text x="960" y="650" font-size="30" fill="#58C4DD" text-anchor="middle">这条链最底下的那一排：真实运行的系统</text>
+        </g>
+
+        <g font-size="32" text-anchor="middle">
+          <text id="{P}k1" class="h" x="960" y="1000" fill="#F0B90B">声明 → 控制 → 证据 → 范围之内、真实运行的系统</text>
+          <text id="{P}k2" class="h" x="960" y="1000" fill="#FC6255">Robinhood 的缺口：签字之前，没有人逐项确认</text>
+          <text id="{P}k3" class="h" x="960" y="1000" fill="#B48EF0">子认证：每个负责人先拿出证据，管理层再签字</text>
+        </g>
+//--JS--
+      tl.set(S("@map"), { opacity: 0.12 }, 0);
+      // L0 问题回到中央，再缩回左上
+      tl.fromTo(S("@pin"), { scale: 1.7, x: 510, y: 438, transformOrigin: "50% 50%" }, { scale: 1.7, x: 510, y: 438, transformOrigin: "50% 50%", duration: 0.01 }, 0);
+      PULSE("@pin", at(0, 0.2), 1.04, 1);
+      tl.to(S("@pin"), { scale: 1, x: 0, y: 0, duration: 0.9, ease: "power2.inOut" }, at(0, 0.7));
+      tl.to(S("@map"), { opacity: 1, duration: 0.6 }, at(0, 0.75));
+
+      // L1 这条链：五条声明一路追到证据
+      tl.set(S("@scope"), { opacity: 1 }, at(1, 0.02));
+      tl.fromTo(S("@scope"), { attr: { width: 0 } }, { attr: { width: 923 }, duration: 0.9, ease: "power2.out", immediateRender: false }, at(1, 0.02));
+      IN("@sl", at(1, 0.06), 0.4);
+      IN("@cnt", at(1, 0.08), 0.3);
+      CAP("@k1", at(1, 0.1));
+      [0, 1, 2, 3, 4].forEach((k) => {
+        const t = at(1, 0.18 + k * 0.14);
+        TRACE(k, t, 0.8);
+        FLASH("@d" + k, t + 0.7, "#83C167", 1);
+        POP(Q("%ok")[k], t + 0.7, 0.35);
+        CNT(k + 1, t + 0.75);
+      });
+      PULSE("@cnt", at(1, 0.95), 1.08, 1);
+
+      // L2 Robinhood 的缺口与子认证
+      CAP("@k2", at(2, 0.02));
+      FLASH("@dr", at(2, 0.08), "#FC6255", 2);
+      CAP("@k3", at(2, 0.42));
+      Q("%oc").forEach((o, i) => POP(o, at(2, 0.5 + i * 0.06), 0.35));
+      PULSE(Q("%ow"), at(2, 0.5), 1.3, 1);
+      DRAW("@sig", at(2, 0.84), 0.8);
+      FLASH("@dr", at(2, 0.9), "#83C167", 2);
+
+      // L3 成立条件
+      CAPOFF(at(3, 0));
+      DIM(["@map", "@scope", "@sl", "%ok", "%oc"], at(3, 0), 0.03, 0.4);
+      Q("%cd").forEach((c, i) => UP(c, at(3, [0.02, 0.1, 0.32, 0.6][i]), 0.45, 14));
+
+      // L4 上限：证书只覆盖范围内、期间内、被抽样的控制；合规是底线
+      OUT("@cond", at(4, 0), 0.35);
+      IN("@lm0", at(4, 0.02), 0.4);
+      IN("@f1", at(4, 0.14), 0.3);
+      IN("@f2", at(4, 0.22), 0.3);
+      IN("@f3", at(4, 0.32), 0.3);
+      IN("@f4", at(4, 0.4), 0.3);
+      BLUR("@lm1", at(4, 0.55), 0.5);
+      BLUR("@lm2", at(4, 0.76), 0.5);
+
+      // L5 预告
+      OUT(["@lim"], at(5, 0), 0.4);
+      OUT("@pin", at(5, 0), 0.4);
+      BLUR("@next", at(5, 0.08), 0.7);
+      END();

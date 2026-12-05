@@ -1,0 +1,144 @@
+        <!-- L0-L3 主金库与 Agent 钱包 -->
+        <g id="{P}a">
+          <g id="{P}vault" class="h">
+            <rect id="{P}vb" x="160" y="300" width="500" height="320" rx="22" fill="#1a1708" stroke="#F0B90B" stroke-width="4" />
+            <text x="410" y="370" font-size="38" fill="#F0B90B" text-anchor="middle" font-weight="800">主金库</text>
+            <g fill="#F0B90B" fill-opacity=".85"><circle cx="290" cy="450" r="22" /><circle cx="350" cy="450" r="22" /><circle cx="410" cy="450" r="22" /><circle cx="470" cy="450" r="22" /><circle cx="530" cy="450" r="22" /><circle cx="320" cy="500" r="22" /><circle cx="380" cy="500" r="22" /><circle cx="440" cy="500" r="22" /><circle cx="500" cy="500" r="22" /></g>
+          </g>
+          <g id="{P}ms" class="h">
+            <text x="410" y="615" font-size="30" fill="#B48EF0" text-anchor="middle">多签 / MPC</text>
+            <g fill="#B48EF0"><circle cx="250" cy="680" r="18" /><circle cx="330" cy="680" r="18" /><circle cx="410" cy="680" r="18" /><circle cx="490" cy="680" r="18" /><circle cx="570" cy="680" r="18" /></g>
+            <text x="410" y="740" font-size="28" fill="#e8e6df" text-anchor="middle">签名者里<tspan fill="#FC6255" font-weight="800">没有 Agent</tspan></text>
+          </g>
+          <g id="{P}ag" class="h">
+            <rect id="{P}agb" x="1260" y="300" width="460" height="320" rx="22" fill="#111a22" stroke="#58C4DD" stroke-width="4" />
+            <text x="1490" y="370" font-size="38" fill="#58C4DD" text-anchor="middle" font-weight="800">Agent</text>
+            <text id="{P}agt" x="1490" y="430" font-size="28" fill="#8a8f99" text-anchor="middle">直接用金库的钥匙</text>
+          </g>
+          <g id="{P}acct" class="h">
+            <rect x="1310" y="460" width="360" height="120" rx="16" fill="#1a1708" stroke="#F0B90B" stroke-width="3" />
+            <text x="1490" y="510" font-size="30" fill="#F0B90B" text-anchor="middle" font-weight="800">智能账户</text>
+            <circle cx="1450" cy="550" r="14" fill="#F0B90B" fill-opacity=".85" /><circle cx="1490" cy="550" r="14" fill="#F0B90B" fill-opacity=".85" />
+          </g>
+          <!-- 共用钥匙 -->
+          <g id="{P}key" class="h"><g id="{P}keyi">
+            <circle cx="900" cy="460" r="34" fill="none" stroke="#B48EF0" stroke-width="6" />
+            <path d="M934 460 H1040 M1010 460 V490 M985 460 V484" stroke="#B48EF0" stroke-width="6" fill="none" />
+          </g></g>
+          <path id="{P}kl" class="dr" pathLength="1" d="M665 460 H860" stroke="#B48EF0" stroke-width="4" fill="none" />
+          <path id="{P}kr" class="dr" pathLength="1" d="M1045 460 H1255" stroke="#B48EF0" stroke-width="4" fill="none" />
+          <text id="{P}shared" class="h" x="960" y="400" font-size="30" fill="#FC6255" text-anchor="middle" font-weight="800">同一把密钥</text>
+          <rect id="{P}blast" x="140" y="280" width="1600" height="360" rx="28" fill="none" stroke="#FC6255" stroke-width="5" stroke-dasharray="14 10" opacity="0" />
+          <text id="{P}worst" class="h" x="960" y="760" font-size="40" fill="#FC6255" text-anchor="middle" font-weight="800">模型被完全说服 → 损失整个金库</text>
+          <g id="{P}cut" class="h"><path d="M960 330 V600" stroke="#83C167" stroke-width="6" stroke-dasharray="16 10" /><text x="960" y="660" font-size="30" fill="#83C167" text-anchor="middle" font-weight="800">不共用 ✓</text></g>
+          <text id="{P}sep" class="h" x="960" y="790" font-size="32" fill="#e8e6df" text-anchor="middle">每个 Agent：<tspan fill="#83C167" font-weight="800">独立钱包</tspan>，或<tspan fill="#83C167" font-weight="800">独立 Session Key</tspan></text>
+          <path id="{P}top" class="dr" pathLength="1" d="M665 560 C 900 640, 1100 600, 1305 540" stroke="#F0B90B" stroke-width="4" fill="none" />
+          <text id="{P}topt" class="h" x="985" y="575" font-size="28" fill="#F0B90B" text-anchor="middle">按需充小额</text>
+          <rect id="{P}blast2" x="1300" y="450" width="380" height="140" rx="20" fill="none" stroke="#FF9F43" stroke-width="5" stroke-dasharray="14 10" opacity="0" />
+        </g>
+        <!-- L4 Session Key 的范围 -->
+        <g id="{P}b">
+          <g id="{P}skh" class="h"><text x="960" y="240" font-size="40" fill="#B48EF0" text-anchor="middle" font-weight="800">Session Key</text>
+            <text x="960" y="292" font-size="30" fill="#8a8f99" text-anchor="middle">主账户授权的临时密钥 · 只在限定范围内签名</text></g>
+          <g font-size="32" text-anchor="middle">
+            <g class="{P}sc h"><rect x="200" y="350" width="360" height="130" rx="18" fill="#111a22" stroke="#58C4DD" stroke-width="3" /><text x="380" y="428" fill="#e8e6df">指定合约</text></g>
+            <g class="{P}sc h"><rect x="590" y="350" width="360" height="130" rx="18" fill="#111a22" stroke="#58C4DD" stroke-width="3" /><text x="770" y="428" fill="#e8e6df">指定函数</text></g>
+            <g class="{P}sc h"><rect x="980" y="350" width="360" height="130" rx="18" fill="#1a1708" stroke="#F0B90B" stroke-width="4" /><text x="1160" y="428" fill="#F0B90B" font-weight="800">累计额度</text></g>
+            <g class="{P}sc h"><rect x="1370" y="350" width="360" height="130" rx="18" fill="#1a1610" stroke="#FF9F43" stroke-width="3" /><text x="1550" y="412" fill="#e8e6df">有效期</text><text x="1550" y="456" font-size="28" fill="#FF9F43">24 小时至 7 天</text></g>
+          </g>
+        </g>
+        <!-- L5 累计：先加再比 -->
+        <g id="{P}c">
+          <g id="{P}f0" class="h"><text x="960" y="600" font-size="44" fill="#e8e6df" text-anchor="middle" font-weight="800">已花 <tspan fill="#F0B90B">+ 这一笔</tspan> ≤ 累计上限 ？</text></g>
+          <g id="{P}f1" class="h"><text x="960" y="680" font-size="36" fill="#e8e6df" text-anchor="middle">800 + 300 = <tspan fill="#FC6255" font-weight="800">1100 &gt; 1000 ×</tspan></text>
+            <text x="960" y="726" font-size="24" fill="#8a8f99" text-anchor="middle">示例数值</text></g>
+          <g id="{P}code" class="h"><rect x="480" y="760" width="960" height="140" rx="14" fill="#14161c" stroke="#6b6f7a" stroke-width="2" />
+            <text x="520" y="816" font-size="28" fill="#e8e6df" class="mono">s.spent += value;   <tspan fill="#83C167">// 先累计</tspan></text>
+            <text x="520" y="866" font-size="28" fill="#e8e6df" class="mono">require(s.spent &lt;= s.totalLimit);</text></g>
+        </g>
+        <!-- L6 授权不在范围；撤销权 -->
+        <g id="{P}d">
+          <g font-size="30" text-anchor="middle">
+            <g class="{P}ap h"><rect x="200" y="600" width="300" height="76" rx="38" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="350" y="648" fill="#FC6255">approve ×</text></g>
+            <g class="{P}ap h"><rect x="530" y="600" width="340" height="76" rx="38" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="700" y="648" fill="#FC6255">离线许可签名 ×</text></g>
+          </g>
+          <text id="{P}apt" class="h" x="535" y="740" font-size="30" fill="#e8e6df" text-anchor="middle">授权类调用：<tspan fill="#FF9F43" font-weight="800">默认不在范围内</tspan></text>
+          <g id="{P}rv" class="h"><rect x="1040" y="590" width="680" height="200" rx="18" fill="#16131f" stroke="#B48EF0" stroke-width="3" />
+            <text x="1380" y="650" font-size="32" fill="#B48EF0" text-anchor="middle" font-weight="800">撤销权在谁手里</text>
+            <text x="1220" y="730" font-size="30" fill="#83C167" text-anchor="middle">安全团队 ✓</text>
+            <text x="1540" y="730" font-size="30" fill="#FC6255" text-anchor="middle">Agent ×</text></g>
+        </g>
+        <!-- L7 两道限额 -->
+        <g id="{P}e">
+          <g id="{P}e0" class="h"><rect x="360" y="300" width="1200" height="150" rx="22" fill="#111a11" stroke="#83C167" stroke-width="4" />
+            <text x="420" y="370" font-size="30" fill="#8a8f99">链下服务</text><text x="420" y="420" font-size="38" fill="#e8e6df" font-weight="800">策略引擎的限额</text></g>
+          <g id="{P}e0x" class="h"><text x="1500" y="365" font-size="32" fill="#FC6255" text-anchor="end" font-weight="800">可能被绕过</text><text x="1500" y="415" font-size="32" fill="#FC6255" text-anchor="end" font-weight="800">可能被配错</text></g>
+          <g id="{P}e1" class="h"><rect x="360" y="510" width="1200" height="150" rx="22" fill="#1a1708" stroke="#F0B90B" stroke-width="4" />
+            <text x="420" y="580" font-size="30" fill="#8a8f99">链上 · Session Key</text><text x="420" y="630" font-size="38" fill="#e8e6df" font-weight="800">钱包层的限额</text></g>
+          <text id="{P}e1v" class="h" x="1500" y="600" font-size="34" fill="#83C167" text-anchor="end" font-weight="800">仍然守住 ✓</text>
+          <path id="{P}ea" class="dr" pathLength="1" d="M960 200 V292" stroke="#FC6255" stroke-width="5" fill="none" />
+          <path id="{P}ea2" class="dr" pathLength="1" d="M960 450 V502" stroke="#FC6255" stroke-width="5" fill="none" />
+          <text id="{P}e2" class="h" x="960" y="770" font-size="34" fill="#e8e6df" text-anchor="middle">同一条上限，<tspan fill="#83C167" font-weight="800">写在两处</tspan></text>
+        </g>
+//--JS--
+      PIN(); MV0(0); MAP0(0);
+      // L0 共用一把密钥 → 整个金库
+      UP("@vault", at(0, 0.04), 12, 0.45);
+      UP("@ag", at(0, 0.14), 12, 0.45);
+      POP("@key", at(0, 0.26), 0.4);
+      DRAW("@kl", at(0, 0.32), 0.35); DRAW("@kr", at(0, 0.36), 0.35);
+      IN("@shared", at(0, 0.4), 0.3);
+      tl.to(S("@blast"), { opacity: 1, duration: 0.4 }, at(0, 0.6));
+      UP("@worst", at(0, 0.66), 10, 0.4);
+      MV(0, 1, at(0, 0.8));
+
+      // L1 独立钱包 / 独立 Session Key
+      OUT(["@worst", "@shared", "@blast"], at(1, 0), 0.3);
+      tl.to(S("@keyi"), { opacity: 0, duration: 0.3 }, at(1, 0.1));
+      OUT(["@kl", "@kr"], at(1, 0.1), 0.3);
+      POP("@cut", at(1, 0.2), 0.4);
+      UP("@sep", at(1, 0.4), 10, 0.4);
+      tl.to(S("@agt"), { opacity: 0, duration: 0.3 }, at(1, 0.55));
+
+      // L2 多签 / MPC；智能账户；小额充值
+      OUT(["@cut", "@sep"], at(2, 0), 0.3);
+      IN("@ms", at(2, 0.08), 0.45);
+      tl.to(S("@vault"), { y: -40, duration: 0.5 }, at(2, 0.05));
+      PULSE("@ms", at(2, 0.3), 1.04, 1);
+      UP("@acct", at(2, 0.45), 10, 0.4);
+      DRAW("@top", at(2, 0.66), 0.5); IN("@topt", at(2, 0.72), 0.3);
+
+      // L3 最坏损失缩到这个钱包
+      tl.to(S("@blast"), { opacity: 1, duration: 0.3 }, at(3, 0.02));
+      tl.to(S("@blast"), { attr: { x: 1300, y: 450, width: 380, height: 140 }, stroke: "#FF9F43", duration: 1.0, ease: "power2.inOut" }, at(3, 0.08));
+      MV(1, 2, at(3, 0.5));
+      PULSE("@acct", at(3, 0.65), 1.05, 1);
+
+      // L4 Session Key 的范围
+      SWAPOUT("@a", at(4, 0));
+      BLUR("@skh", at(4, 0.03), 0.45);
+      Q("%sc").forEach((c, i) => UP(c, at(4, 0.3 + i * 0.13), 12, 0.4));
+      PULSE(Q("%sc")[3], at(4, 0.9), 1.05, 1);
+
+      // L5 累计额度：先加再比
+      FLASH(Q("%sc rect")[2], at(5, 0.02), "#e8e6df", 2);
+      UP("@f0", at(5, 0.12), 10, 0.4);
+      UP("@f1", at(5, 0.42), 10, 0.4);
+      UP("@code", at(5, 0.68), 10, 0.4);
+
+      // L6 授权不在范围；撤销权
+      SWAPOUT("@c", at(6, 0));
+      Q("%ap").forEach((a, i) => POP(a, at(6, 0.06 + i * 0.12), 0.4));
+      IN("@apt", at(6, 0.3), 0.35);
+      UP("@rv", at(6, 0.6), 12, 0.4);
+
+      // L7 两道限额
+      SWAPOUT(["@b", "@d"], at(7, 0));
+      UP("@e0", at(7, 0.08), 12, 0.45);
+      DRAW("@ea", at(7, 0.25), 0.35);
+      IN("@e0x", at(7, 0.35), 0.3); FLASH("@e0 rect", at(7, 0.37), "#FC6255", 2);
+      UP("@e1", at(7, 0.5), 12, 0.45);
+      DRAW("@ea2", at(7, 0.65), 0.3);
+      IN("@e1v", at(7, 0.75), 0.3);
+      UP("@e2", at(7, 0.85), 10, 0.35);
+      END();

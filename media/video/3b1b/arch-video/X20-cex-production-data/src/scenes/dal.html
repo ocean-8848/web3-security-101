@@ -1,0 +1,149 @@
+        <text id="{P}rce" class="h" x="250" y="716" font-size="28" fill="#FC6255" text-anchor="middle" font-weight="800">远程代码执行</text>
+        <text id="{P}k0" class="h" x="960" y="1022" font-size="32" fill="#e8e6df" text-anchor="middle"><tspan fill="#58C4DD">只读角色</tspan>只防写入：一个漏洞，就能<tspan fill="#FC6255">分页导出整张表</tspan></text>
+
+        <!-- 方案一：共享角色 + 精简视图 -->
+        <g id="{P}m1">
+          <text id="{P}t1" class="h" x="500" y="250" font-size="32" fill="#58C4DD" text-anchor="middle" font-weight="800">方案一 · 共享角色 + 精简视图</text>
+          <g font-size="26" text-anchor="middle">
+            <g id="{P}colA" class="h"><rect x="120" y="290" width="330" height="54" rx="27" fill="#111a22" stroke="#58C4DD" stroke-width="2" /><text x="285" y="326" fill="#58C4DD">订单 · 价格 · 数量 · 状态</text></g>
+            <g id="{P}colB" class="h"><rect x="470" y="290" width="130" height="54" rx="27" fill="#1d1214" stroke="#FC6255" stroke-width="2" /><text x="535" y="326" fill="#FC6255">证件号</text></g>
+            <g id="{P}colC" class="h"><rect x="620" y="290" width="160" height="54" rx="27" fill="#1d1214" stroke="#FC6255" stroke-width="2" /><text x="700" y="326" fill="#FC6255">收款账户</text></g>
+          </g>
+          <text id="{P}vw" class="h" x="800" y="326" font-size="28" fill="#83C167" font-weight="800">精简视图 ✓</text>
+          <g id="{P}bars">
+            <text class="{P}bt h" x="120" y="400" font-size="26" fill="#8a8f99">读取行数 / 小时（示例）</text>
+            <g class="{P}bt h" fill="#58C4DD" fill-opacity=".7">
+              <rect x="140" y="530" width="40" height="30" /><rect x="200" y="526" width="40" height="34" /><rect x="260" y="532" width="40" height="28" /><rect x="320" y="528" width="40" height="32" /><rect x="380" y="530" width="40" height="30" />
+            </g>
+            <line class="{P}bt h" x1="130" y1="560" x2="510" y2="560" stroke="#6b6f7a" stroke-width="2" />
+            <line class="{P}bt h" x1="130" y1="410" x2="510" y2="410" stroke="#FF9F43" stroke-width="3" stroke-dasharray="8 6" />
+            <rect id="{P}spike" x="440" y="560" width="40" height="0" fill="#FC6255" />
+            <text id="{P}x5" class="h" x="540" y="420" font-size="28" fill="#FF9F43">均值 × 5</text>
+            <text id="{P}al" class="h" x="540" y="480" font-size="30" fill="#FC6255" font-weight="800">超过 → 告警</text>
+          </g>
+          <g id="{P}g1"></g>
+          <text id="{P}e1" class="h" x="460" y="860" font-size="30" fill="#FC6255" text-anchor="middle" font-weight="800">暴露：视图里的全体客户</text>
+          <text id="{P}e1b" class="h" x="460" y="905" font-size="26" fill="#8a8f99" text-anchor="middle">监控只能减损 · 适合订单这样的中敏数据</text>
+        </g>
+        <line id="{P}sep" class="h" x1="960" y1="230" x2="960" y2="920" stroke="#6b6f7a" stroke-width="2" stroke-dasharray="6 8" />
+
+        <!-- 方案二：独立数据访问层 -->
+        <g id="{P}m2">
+          <text id="{P}t2" class="h" x="1410" y="250" font-size="32" fill="#83C167" text-anchor="middle" font-weight="800">方案二 · 独立数据访问层</text>
+          <g id="{P}sv" class="h"><rect x="1000" y="290" width="210" height="110" rx="14" fill="#111a22" stroke="#58C4DD" stroke-width="4" /><text x="1105" y="355" font-size="30" fill="#58C4DD" text-anchor="middle" font-weight="700">业务服务</text></g>
+          <g id="{P}dl" class="h"><rect id="{P}dlr" x="1290" y="290" width="250" height="110" rx="14" fill="#111a11" stroke="#83C167" stroke-width="4" /><text x="1415" y="340" font-size="30" fill="#83C167" text-anchor="middle" font-weight="700">数据访问层</text><text x="1415" y="380" font-size="26" fill="#8a8f99" text-anchor="middle">另一团队维护</text></g>
+          <g id="{P}hd" class="h"><rect x="1620" y="290" width="200" height="110" rx="14" fill="#111a22" stroke="#58C4DD" stroke-width="4" /><text x="1720" y="340" font-size="30" fill="#58C4DD" text-anchor="middle" font-weight="700">高敏表</text><text x="1720" y="380" font-size="26" fill="#8a8f99" text-anchor="middle">证件 · 收款</text></g>
+          <path id="{P}s2d" class="dr" pathLength="1" d="M1212 330 H1286" stroke="#83C167" stroke-width="4" fill="none" />
+          <path id="{P}d2h" class="dr" pathLength="1" d="M1542 330 H1616" stroke="#83C167" stroke-width="4" fill="none" />
+          <path id="{P}s2h" class="dr" pathLength="1" d="M1105 400 C 1105 450, 1720 450, 1720 404" stroke="#FC6255" stroke-width="4" fill="none" />
+          <text id="{P}s2hx" class="h" x="1580" y="470" font-size="28" fill="#FC6255" font-weight="800">直连 ✕</text>
+          <text id="{P}nodir" class="h" x="1410" y="505" font-size="28" fill="#FC6255" text-anchor="middle">业务服务不能直连数据库</text>
+          <g id="{P}au" class="h"><rect x="1000" y="520" width="210" height="100" rx="14" fill="#111a22" stroke="#58C4DD" stroke-width="4" /><text x="1105" y="580" font-size="30" fill="#58C4DD" text-anchor="middle" font-weight="700">认证服务</text></g>
+          <path id="{P}tkp" d="M1210 570 C 1260 570, 1250 360, 1290 360" fill="none" stroke="none" />
+          <g id="{P}tok" opacity="0"><rect id="{P}tokr" x="-70" y="-22" width="140" height="44" rx="22" fill="#16131f" stroke="#B48EF0" stroke-width="3" /><text x="0" y="9" font-size="26" fill="#B48EF0" text-anchor="middle">令牌 5 分钟</text></g>
+          <g font-size="28" fill="#e8e6df">
+            <text class="{P}ckl h" x="1300" y="520">签名 <tspan fill="#83C167">✓</tspan></text>
+            <text class="{P}ckl h" x="1300" y="566">有效期 <tspan fill="#83C167">✓</tspan></text>
+            <text class="{P}ckl h" x="1560" y="520">客户号 <tspan fill="#83C167">✓</tspan></text>
+            <text class="{P}ckl h" x="1560" y="566">允许的操作 <tspan fill="#83C167">✓</tspan></text>
+          </g>
+          <g id="{P}g2"></g>
+          <text id="{P}e2" class="h" x="1410" y="860" font-size="30" fill="#83C167" text-anchor="middle" font-weight="800">暴露：当前会话的 1 个客户</text>
+          <text id="{P}e2b" class="h" x="1410" y="905" font-size="26" fill="#8a8f99" text-anchor="middle">代价：多一跳 · 多一个依赖 · 签发密钥要保护</text>
+        </g>
+
+        <!-- L6 反模式 -->
+        <g id="{P}anti">
+          <text id="{P}at" class="h" x="960" y="260" font-size="36" fill="#FC6255" text-anchor="middle" font-weight="800">最危险的反模式</text>
+          <g id="{P}ap1" class="h"><rect x="200" y="320" width="700" height="150" rx="18" fill="#1d1214" stroke="#FC6255" stroke-width="4" /><text x="550" y="385" font-size="30" fill="#e8e6df" text-anchor="middle">业务服务把客户号当参数</text><text class="mono" x="550" y="435" font-size="28" fill="#FC6255" text-anchor="middle">customer_id = B</text></g>
+          <g id="{P}ap2" class="h"><rect x="1020" y="320" width="700" height="150" rx="18" fill="#1d1214" stroke="#FC6255" stroke-width="4" /><text x="1370" y="385" font-size="30" fill="#e8e6df" text-anchor="middle">业务服务自己设会话变量</text><text x="1370" y="435" font-size="28" fill="#FC6255" text-anchor="middle">驱动行级安全</text></g>
+          <text id="{P}apx" class="h" x="960" y="560" font-size="34" fill="#FC6255" text-anchor="middle">进程被攻破 → 参数和变量都能<tspan font-weight="800">随意改写</tspan></text>
+          <g id="{P}ok" class="h"><rect x="360" y="650" width="1200" height="120" rx="18" fill="#111a11" stroke="#83C167" stroke-width="4" /><text x="960" y="724" font-size="34" fill="#83C167" text-anchor="middle">客户号 ← 只从<tspan font-weight="800">不可伪造的令牌</tspan>里解析 ✓</text></g>
+        </g>
+//--JS--
+      PIN(); HUD0(4); GW(0);
+      // 两组客户点（确定性）
+      const NS = "http://www.w3.org/2000/svg";
+      const dots = (g, x0) => { const el = document.querySelector(S(g)), out = []; for (let i = 0; i < 20; i++) { const c = document.createElementNS(NS, "circle"); c.setAttribute("cx", x0 + (i % 10) * 70); c.setAttribute("cy", 700 + Math.floor(i / 10) * 64); c.setAttribute("r", "17"); c.setAttribute("fill", "#14161c"); c.setAttribute("stroke", "#8a8f99"); c.setAttribute("stroke-width", "3"); c.setAttribute("opacity", "0"); el.appendChild(c); out.push(c); } return out; };
+      const d1 = dots("@g1", 145), d2 = dots("@g2", 1095);
+
+      // L0 订单查询服务：只读角色 → 远程代码执行 → 分页导出整张表
+      PULSE("@p-svc", at(0, 0.08), 1.05, 1);
+      FLOW("@l-svc", at(0, 0.12), "#58C4DD", 2.0, 4);
+      FLASH("@b-dw", at(0, 0.2), "#9fe3f2", 1);
+      RED("svc", at(0, 0.55));
+      IN("@rce", at(0, 0.56), 0.35);
+      FLOW("@l-svc", at(0, 0.65), "#FC6255", 2.4, 6);
+      RED("dw", at(0, 0.72));
+      CAP("@k0", at(0, 0.6));
+
+      // L1 方案一：精简视图 + 行数基线告警（底图让位到 0）
+      CAPOFF(at(1, 0));
+      OUT("@rce", at(1, 0), 0.3);
+      MAPDIM(at(1, 0));
+      UP("@t1", at(1, 0.03), 12, 0.4);
+      ["@colA", "@colB", "@colC"].forEach((c, i) => UP(c, at(1, 0.08 + i * 0.05), 10, 0.35));
+      tl.to(S(["@colB", "@colC"]), { opacity: 0, y: -30, duration: 0.45, ease: "power2.in" }, at(1, 0.3));
+      IN("@vw", at(1, 0.36), 0.35);
+      Q("%bt").forEach((b, i) => IN(b, at(1, 0.5 + i * 0.04), 0.35));
+      tl.to(S("@spike"), { attr: { y: 390, height: 170 }, duration: 0.7, ease: "power2.out" }, at(1, 0.72));
+      IN("@x5", at(1, 0.66), 0.3);
+      POP("@al", at(1, 0.86), 0.35);
+
+      // L2 不是逐客户隔离：视图里全体客户都可被分页导出
+      d1.forEach((c, i) => tl.to(c, { opacity: 1, duration: 0.2 }, at(2, 0.03) + i * 0.03));
+      d1.forEach((c, i) => tl.to(c, { stroke: "#FC6255", fill: "#2a1416", duration: 0.2 }, at(2, 0.3) + i * 0.035));
+      IN("@e1", at(2, 0.4), 0.4);
+      IN("@e1b", at(2, 0.7), 0.4);
+
+      // L3 方案二：独立数据访问层；业务服务不能直连
+      tl.to(S("@m1"), { opacity: 0.3, duration: 0.4 }, at(3, 0));
+      IN("@sep", at(3, 0.02), 0.4);
+      UP("@t2", at(3, 0.04), 12, 0.4);
+      UP("@hd", at(3, 0.12), 12, 0.4);
+      UP("@dl", at(3, 0.3), 12, 0.4);
+      UP("@sv", at(3, 0.45), 12, 0.4);
+      DRAW("@s2d", at(3, 0.55), 0.35); DRAW("@d2h", at(3, 0.6), 0.35);
+      DRAW("@s2h", at(3, 0.78), 0.45);
+      POP("@s2hx", at(3, 0.88), 0.35);
+      tl.to(S("@s2h"), { opacity: 0.3, duration: 0.3 }, at(3, 0.95));
+
+      // L4 认证服务签发 5 分钟令牌 → 业务服务转发 → 数据访问层逐项校验
+      UP("@au", at(4, 0.03), 12, 0.4);
+      tl.set(S("@tok"), { opacity: 1 }, at(4, 0.15));
+      const tkp = document.querySelector(S("@tkp")), tkl = tkp.getTotalLength(), tko = { p: 0 }, tok = document.querySelector(S("@tok"));
+      const putTok = () => { const pt = tkp.getPointAtLength(tkl * tko.p); tok.setAttribute("transform", `translate(${pt.x},${pt.y})`); };
+      tl.fromTo(tko, { p: 0 }, { p: 1, duration: 1.4, ease: "power1.inOut", onUpdate: putTok }, at(4, 0.15));
+      FLASH("@dlr", at(4, 0.42), "#c8f0b0", 1);
+      tl.to(S("@tok"), { opacity: 0, duration: 0.3 }, at(4, 0.48));
+      Q("%ckl").forEach((c, i) => IN(c, at(4, 0.5 + i * 0.1), 0.3, { x: -12 }, { x: 0 }));
+      PULSE("@dl", at(4, 0.92), 1.04, 1);
+
+      // L5 被攻破也只暴露 1 个客户；代价
+      d2.forEach((c, i) => tl.to(c, { opacity: 1, duration: 0.2 }, at(5, 0.03) + i * 0.025));
+      tl.to(d2[0], { stroke: "#FC6255", fill: "#2a1416", duration: 0.3 }, at(5, 0.25));
+      PULSE(d2[0], at(5, 0.3), 1.4, 1);
+      IN("@e2", at(5, 0.32), 0.4);
+      tl.to(S("@m1"), { opacity: 1, duration: 0.4 }, at(5, 0.45));
+      PULSE("@e1", at(5, 0.5), 1.05, 1);
+      IN("@e2b", at(5, 0.7), 0.4);
+
+      // L6 反模式：客户号当参数、业务服务设会话变量
+      tl.to([S("@m1"), S("@m2"), S("@sep")], { opacity: 0, duration: 0.4 }, at(6, 0));
+      UP("@at", at(6, 0.03), 12, 0.4);
+      UP("@ap1", at(6, 0.08), 14, 0.45);
+      UP("@ap2", at(6, 0.3), 14, 0.45);
+      IN("@apx", at(6, 0.5), 0.4);
+      FLASH(["@ap1 rect", "@ap2 rect"], at(6, 0.55), "#ffb3ab", 2);
+      UP("@ok", at(6, 0.76), 14, 0.45);
+      FLASH("@b-svc", at(0, 0.3), "#9fe3f2", 2);
+      PULSE("@p-dw", at(0, 0.42), 1.04, 1);
+      PULSE("@dl", at(3, 0.66), 1.04, 1);
+      PULSE("@apx", at(6, 0.64), 1.04, 1);
+      PULSE("@ok", at(6, 0.93), 1.03, 1);
+      IN("@nodir", at(3, 0.64), 0.35);
+      OUT("@nodir", at(4, 0.4), 0.3);
+      tl.to(S("@apx"), { fill: "#FC6255", duration: 0.4 }, at(6, 0.62));
+      tl.to(S(["@ap1", "@ap2", "@apx"]), { opacity: 0.4, duration: 0.4 }, at(6, 0.9));
+      tl.to(S(["@ap1", "@ap2"]), { y: -16, duration: 0.5, ease: "power2.inOut" }, at(6, 0.58));
+      END();

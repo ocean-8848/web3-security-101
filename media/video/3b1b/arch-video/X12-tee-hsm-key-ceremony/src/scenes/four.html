@@ -1,0 +1,137 @@
+        <g id="{P}pin">
+          <rect x="70" y="60" width="760" height="84" rx="14" fill="#0f1117" stroke="#FF9F43" stroke-width="3" stroke-dasharray="10 8" />
+          <text x="450" y="114" font-size="32" fill="#e8e6df" text-anchor="middle">怎样证明一把密钥<tspan fill="#FF9F43">从未离开</tspan>保险箱、也没被做坏？</text>
+        </g>
+        <g id="{P}cards" font-size="28" text-anchor="middle">
+          <!-- HSM -->
+          <g id="{P}k1" class="h">
+            <rect class="{P}cr" x="100" y="200" width="300" height="560" rx="20" fill="#0f1117" stroke="#58C4DD" stroke-width="3" />
+            <text x="250" y="252" font-size="34" fill="#58C4DD" font-weight="800">HSM</text>
+            <rect x="190" y="292" width="120" height="110" rx="12" fill="#1a1708" stroke="#F0B90B" stroke-width="4" />
+            <circle cx="232" cy="347" r="13" fill="none" stroke="#F0B90B" stroke-width="5" /><path d="M245 347 h38 M274 347 v12" stroke="#F0B90B" stroke-width="5" />
+            <text x="250" y="464" fill="#e8e6df">防篡改硬件</text>
+            <text x="250" y="500" fill="#e8e6df">私钥在模块里</text>
+            <text x="250" y="536" fill="#8a8f99" font-size="26">只给签名 · 解密接口</text>
+          </g>
+          <!-- 云 KMS -->
+          <g id="{P}k2" class="h">
+            <rect class="{P}cr" x="420" y="200" width="300" height="560" rx="20" fill="#0f1117" stroke="#58C4DD" stroke-width="3" />
+            <text x="570" y="252" font-size="34" fill="#58C4DD" font-weight="800">云 KMS</text>
+            <path d="M500 400 h140 a36 36 0 0 0 -8 -70 a46 46 0 0 0 -86 -16 a34 34 0 0 0 -46 86 z" fill="#111a22" stroke="#58C4DD" stroke-width="4" />
+            <rect x="548" y="350" width="44" height="34" rx="5" fill="#1a1708" stroke="#F0B90B" stroke-width="3" />
+            <text x="570" y="464" fill="#e8e6df">云厂商的 HSM</text>
+            <text x="570" y="500" fill="#e8e6df">+ 策略服务</text>
+          </g>
+          <g id="{P}faq" class="h">
+            <text x="570" y="566" font-size="26" fill="#83C167">FIPS 140-3 三级</text>
+            <text x="570" y="602" font-size="26" fill="#83C167">明文谁也取不出</text>
+            <text x="570" y="638" font-size="24" fill="#8a8f99">AWS 官方 FAQ</text>
+          </g>
+          <!-- TEE -->
+          <g id="{P}k3" class="h">
+            <rect class="{P}cr" x="740" y="200" width="300" height="560" rx="20" fill="#0f1117" stroke="#58C4DD" stroke-width="3" />
+            <text x="890" y="252" font-size="34" fill="#58C4DD" font-weight="800">TEE</text>
+            <rect x="820" y="292" width="140" height="110" rx="10" fill="#111a22" stroke="#58C4DD" stroke-width="4" />
+            <rect id="{P}encl" x="846" y="314" width="88" height="66" rx="6" fill="#58C4DD" fill-opacity=".12" stroke="#83C167" stroke-width="3" stroke-dasharray="7 5" />
+            <text x="890" y="464" fill="#e8e6df">隔离的内存</text>
+            <text x="890" y="500" fill="#e8e6df">+ 远程证明</text>
+            <text x="890" y="536" fill="#8a8f99" font-size="26">哪段代码 · 哪种硬件</text>
+          </g>
+          <!-- MPC -->
+          <g id="{P}k4" class="h">
+            <rect class="{P}cr" x="1060" y="200" width="300" height="560" rx="20" fill="#0f1117" stroke="#58C4DD" stroke-width="3" />
+            <text x="1210" y="252" font-size="34" fill="#58C4DD" font-weight="800">MPC</text>
+            <g id="{P}parts" stroke="#B48EF0" stroke-width="4" fill="#16131f">
+              <circle cx="1160" cy="370" r="30" /><circle cx="1210" cy="316" r="30" /><circle cx="1260" cy="370" r="30" />
+            </g>
+            <g fill="#F0B90B"><rect x="1150" y="362" width="20" height="16" rx="3" /><rect x="1200" y="308" width="20" height="16" rx="3" /><rect x="1250" y="362" width="20" height="16" rx="3" /></g>
+            <text x="1210" y="464" fill="#e8e6df">私钥从不完整</text>
+            <text x="1210" y="500" fill="#e8e6df">各方只持分片</text>
+            <text x="1210" y="536" fill="#8a8f99" font-size="26">按协议一起签名</text>
+          </g>
+          <!-- 信任根 -->
+          <g id="{P}tr" fill="#FF9F43" font-weight="700">
+            <g class="{P}trr h"><text x="250" y="690" font-size="26" fill="#8a8f99" font-weight="400">信任根</text><text x="250" y="730">设备厂商</text></g>
+            <g class="{P}trr h"><text x="570" y="690" font-size="26" fill="#8a8f99" font-weight="400">信任根</text><text x="570" y="730">云厂商</text></g>
+            <g class="{P}trr h"><text x="890" y="690" font-size="26" fill="#8a8f99" font-weight="400">信任根</text><text x="890" y="730">芯片厂商</text></g>
+            <g class="{P}trr h"><text x="1210" y="690" font-size="26" fill="#8a8f99" font-weight="400">信任根</text><text x="1210" y="730" font-size="26">协议 + 持有人独立</text></g>
+          </g>
+          <!-- 常见组合 -->
+          <g id="{P}combo" font-size="28" font-weight="700">
+            <g class="{P}cb h"><rect x="110" y="790" width="280" height="64" rx="32" fill="#1a1708" stroke="#F0B90B" stroke-width="3" /><text x="250" y="832" fill="#F0B90B">根密钥 · 仪式生成</text></g>
+            <g class="{P}cb h"><rect x="430" y="790" width="280" height="64" rx="32" fill="#111a22" stroke="#58C4DD" stroke-width="3" /><text x="570" y="832" fill="#58C4DD">热路径</text></g>
+            <g class="{P}cb h"><rect x="750" y="790" width="280" height="64" rx="32" fill="#111a22" stroke="#58C4DD" stroke-width="3" /><text x="890" y="832" fill="#58C4DD">策略引擎</text></g>
+            <g class="{P}cb h"><rect x="1070" y="790" width="280" height="64" rx="32" fill="#111a22" stroke="#58C4DD" stroke-width="3" /><text x="1210" y="832" fill="#58C4DD">热路径</text></g>
+          </g>
+          <g id="{P}noex" class="h">
+            <rect x="330" y="890" width="800" height="76" rx="16" fill="#111a11" stroke="#83C167" stroke-width="4" />
+            <text x="730" y="940" font-size="34" fill="#83C167" font-weight="800">不管哪一种：禁止导出</text>
+          </g>
+        </g>
+
+        <!-- FIPS 140-2 → 历史列表 -->
+        <g id="{P}cmvp">
+          <text id="{P}cmt" class="h" x="730" y="270" font-size="34" fill="#e8e6df" text-anchor="middle" font-weight="800">认证要核对到版本</text>
+          <g id="{P}arch" class="h">
+            <rect x="860" y="320" width="420" height="200" rx="18" fill="#15161a" stroke="#8a8f99" stroke-width="3" stroke-dasharray="10 8" />
+            <text x="1070" y="364" font-size="28" fill="#8a8f99" text-anchor="middle">历史列表</text>
+          </g>
+          <g id="{P}c140w"><g id="{P}c140" class="h">
+            <rect x="200" y="380" width="320" height="100" rx="14" fill="#111a22" stroke="#58C4DD" stroke-width="3" />
+            <text x="360" y="442" font-size="32" fill="#58C4DD" text-anchor="middle" font-weight="700">FIPS 140-2 证书</text>
+          </g></g>
+          <text id="{P}cdate" class="h" x="690" y="560" font-size="30" fill="#FF9F43" text-anchor="middle" font-weight="700">2026 年 9 月 22 日起：全部移入</text>
+          <g id="{P}chk" font-size="30" fill="#e8e6df">
+            <text class="{P}ck h" x="260" y="650"><tspan fill="#83C167">✓</tspan>  查 FIPS 140-3 证书号</text>
+            <text class="{P}ck h" x="260" y="710"><tspan fill="#83C167">✓</tspan>  部署的固件版本与证书一致</text>
+            <text class="{P}ck h" x="260" y="770"><tspan fill="#83C167">✓</tspan>  secp256k1 曲线在批准模式内</text>
+          </g>
+        </g>
+//--JS--
+      STATE([]);
+      // L0 底图退到背景；HSM 卡
+      DIM(["@root", "@bound", "@vault", "@biz", "@use", "@take", "@ppl"], at(0, 0), 0, 0.5);
+      UP("@k1", at(0, 0.05), 18, 0.55);
+      Q("@k1 text").slice(1).forEach((t, j) => IN(t, at(0, 0.28 + j * 0.2), 0.4));
+      PULSE("@k1 circle", at(0, 0.5), 1.2, 1);
+      // L1 云 KMS + 官方 FAQ
+      UP("@k2", at(1, 0.02), 18, 0.55);
+      Q("@k2 text").slice(1).forEach((t, j) => IN(t, at(1, 0.14 + j * 0.16), 0.4));
+      IN("@faq", at(1, 0.48), 0.3);
+      Q("@faq text").forEach((t, j) => IN(t, at(1, 0.5 + j * 0.14), 0.4, { y: 10 }, { y: 0 }));
+      FFLASH("@faq text", at(1, 0.9), "#e8e6df", 1);
+      // L2 TEE
+      UP("@k3", at(2, 0.02), 18, 0.55);
+      Q("@k3 text").slice(1).forEach((t, j) => IN(t, at(2, 0.22 + j * 0.2), 0.4));
+      FLASH("@encl", at(2, 0.5), "#e8e6df", 2);
+      DRIFT("@encl", at(2, 0.6), at(3, 0.1), 1.15);
+      // L3 MPC
+      UP("@k4", at(3, 0.02), 18, 0.55);
+      Q("@k4 text").slice(1).forEach((t, j) => IN(t, at(3, 0.25 + j * 0.2), 0.4));
+      Q("@parts circle").forEach((c, i) => PULSE(c, at(3, 0.5 + i * 0.08), 1.15, 1));
+      DRIFT("@parts", at(3, 0.6), at(4, 0.1), 1.08);
+      // L4 信任根各不相同
+      Q("%trr").forEach((g, i) => UP(g, at(4, 0.08 + i * 0.2), 12, 0.4));
+      FLASH("%cr", at(4, 0.85), "#FF9F43", 1);
+      // L5 认证要核对到版本
+      DIM("@cards", at(5, 0), 0, 0.4);
+      IN("@cmt", at(5, 0.02), 0.4);
+      UP("@c140", at(5, 0.06), 12, 0.4);
+      IN("@arch", at(5, 0.12), 0.4);
+      tl.to(S("@c140w"), { x: 710, y: -10, scale: 0.85, transformOrigin: "50% 50%", duration: 0.8, ease: "power2.inOut" }, at(5, 0.18));
+      tl.to(S("@c140 rect"), { stroke: "#8a8f99", duration: 0.5 }, at(5, 0.25));
+      tl.to(S("@c140 text"), { fill: "#8a8f99", duration: 0.5 }, at(5, 0.25));
+      IN("@cdate", at(5, 0.2), 0.4);
+      Q("%ck").forEach((c, i) => UP(c, at(5, 0.38 + i * 0.18), 12, 0.4));
+      FFLASH("@chk tspan", at(5, 0.9), "#e8e6df", 1);
+      DRIFT("@chk", at(5, 0.75), at(6, 0.02), 1.03);
+      // L6 常见组合；禁止导出 → 不可导出 ✓
+      OUT("@cmvp", at(6, 0), 0.35);
+      tl.to(S("@cards"), { opacity: 1, duration: 0.4 }, at(6, 0.02));
+      Q("%cb").forEach((c, i) => POP(c, at(6, [0.08, 0.22, 0.34, 0.22][i] + (i === 3 ? 0.04 : 0)), 0.4));
+      POP("@noex", at(6, 0.62), 0.5);
+      GOAL(1, at(6, 0.8));
+      CNT(1, at(6, 0.82));
+      PULSE("@g1", at(6, 0.86), 1.04, 1);
+      DRIFT("@noex", at(6, 0.7), C.d - 0.45, 1.04);
+      END();

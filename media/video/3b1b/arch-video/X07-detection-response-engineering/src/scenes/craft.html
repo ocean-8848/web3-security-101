@@ -1,0 +1,150 @@
+        <!-- 流水线 -->
+        <g id="{P}pipe">
+          <g font-size="28" font-weight="700" text-anchor="middle">
+            <g class="{P}st h"><rect x="110" y="200" width="200" height="80" rx="40" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="210" y="250" fill="#FC6255">威胁</text></g>
+            <g class="{P}st h"><rect x="350" y="200" width="200" height="80" rx="40" fill="#1a1610" stroke="#FF9F43" stroke-width="3" /><text x="450" y="250" fill="#FF9F43">检测假设</text></g>
+            <g class="{P}st h"><rect x="590" y="200" width="200" height="80" rx="40" fill="#111a22" stroke="#58C4DD" stroke-width="3" /><text x="690" y="250" fill="#58C4DD">写规则</text></g>
+            <g class="{P}st h"><rect id="{P}s-rp" x="830" y="200" width="200" height="80" rx="40" fill="#111a22" stroke="#58C4DD" stroke-width="3" /><text x="930" y="250" fill="#58C4DD">回放测试</text></g>
+            <g class="{P}st h"><rect id="{P}s-ob" x="1070" y="200" width="200" height="80" rx="40" fill="#111a22" stroke="#58C4DD" stroke-width="3" /><text x="1170" y="250" fill="#58C4DD">上线观察</text></g>
+            <g class="{P}st h"><rect x="1310" y="200" width="200" height="80" rx="40" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="1410" y="250" fill="#83C167">调优</text></g>
+            <g class="{P}st h"><rect x="1550" y="200" width="240" height="80" rx="40" fill="#14161c" stroke="#8a8f99" stroke-width="3" /><text x="1670" y="250" fill="#8a8f99">度量 / 下线</text></g>
+          </g>
+          <path id="{P}loop" class="dr" pathLength="1" d="M1670 285 C 1670 380, 210 380, 210 290" stroke="#8a8f99" stroke-width="3" fill="none" />
+          <text id="{P}loopt" class="h" x="940" y="395" font-size="26" fill="#8a8f99" text-anchor="middle">新情报</text>
+        </g>
+        <!-- 假设模板 -->
+        <g id="{P}hyp">
+          <g id="{P}hcard" class="h">
+            <rect x="260" y="430" width="1400" height="120" rx="20" fill="#1a1610" stroke="#FF9F43" stroke-width="4" />
+            <text x="960" y="505" font-size="38" fill="#e8e6df" text-anchor="middle">如果攻击者做了 <tspan fill="#FC6255" font-weight="800">X</tspan>，我们在日志 <tspan fill="#58C4DD" font-weight="800">Y</tspan> 里会看到 <tspan fill="#FF9F43" font-weight="800">Z</tspan></text>
+          </g>
+          <g font-size="30" text-anchor="middle">
+            <text class="{P}hx h" x="480" y="640" fill="#FC6255">X：用 root 账号登录控制台</text>
+            <text class="{P}hx h" x="960" y="700" fill="#58C4DD">Y：云审计日志</text>
+            <text class="{P}hx h" x="1440" y="640" fill="#FF9F43">Z：ConsoleLogin · Root</text>
+          </g>
+        </g>
+        <!-- 回放数据流 -->
+        <g id="{P}rep">
+          <g id="{P}dots"></g>
+          <g id="{P}rbox" class="h"><rect x="1180" y="440" width="360" height="200" rx="20" fill="#111a22" stroke="#58C4DD" stroke-width="4" /><text x="1360" y="550" font-size="34" fill="#58C4DD" text-anchor="middle" font-weight="700">规则</text></g>
+          <g id="{P}rlab" class="h" font-size="28">
+            <circle cx="220" cy="720" r="10" fill="#8a8f99" /><text x="244" y="730" fill="#8a8f99">一周正常数据</text>
+            <circle cx="520" cy="720" r="10" fill="#FC6255" /><text x="544" y="730" fill="#FC6255">构造的攻击样本</text>
+            <text x="860" y="730" fill="#e8e6df">每条带标签</text>
+          </g>
+        </g>
+        <!-- 混淆矩阵 -->
+        <g id="{P}cm">
+          <g id="{P}grid" class="h" font-size="28" fill="#8a8f99" text-anchor="middle">
+            <text x="470" y="420">真是攻击</text><text x="730" y="420">其实正常</text>
+            <text x="250" y="500">命中</text><text x="250" y="640">没命中</text>
+          </g>
+          <g font-size="30" text-anchor="middle" font-weight="800">
+            <g class="{P}cell h"><rect x="350" y="440" width="240" height="110" rx="12" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="470" y="490" fill="#83C167">命中</text><text x="470" y="532" fill="#e8e6df" font-size="34">9</text></g>
+            <g class="{P}cell h"><rect x="610" y="440" width="240" height="110" rx="12" fill="#1a1610" stroke="#FF9F43" stroke-width="3" /><text x="730" y="490" fill="#FF9F43">误报</text><text x="730" y="532" fill="#e8e6df" font-size="34">3</text></g>
+            <g class="{P}cell h"><rect x="350" y="580" width="240" height="110" rx="12" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="470" y="630" fill="#FC6255">漏报</text><text x="470" y="672" fill="#e8e6df" font-size="34">1</text></g>
+            <g class="{P}cell h"><rect x="610" y="580" width="240" height="110" rx="12" fill="#14161c" stroke="#8a8f99" stroke-width="3" /><text x="730" y="630" fill="#8a8f99">正确放过</text><text x="730" y="672" fill="#8a8f99" font-size="30">其余</text></g>
+          </g>
+          <text id="{P}ex" class="h" x="600" y="760" font-size="26" fill="#8a8f99" text-anchor="middle">示例数字</text>
+          <g font-size="36" fill="#e8e6df">
+            <text class="{P}eq h" x="980" y="490">精确率 = 9 ÷ (9 + 3)</text>
+            <text class="{P}eq h" x="1500" y="490" fill="#83C167" font-weight="800">= 0.75</text>
+            <text class="{P}eq h" x="980" y="630">召回率 = 9 ÷ (9 + 1)</text>
+            <text class="{P}eq h" x="1500" y="630" fill="#83C167" font-weight="800">= 0.9</text>
+          </g>
+        </g>
+        <!-- 调节 -->
+        <g id="{P}knob">
+          <g class="{P}kn h"><rect x="200" y="440" width="700" height="120" rx="18" fill="#1a1610" stroke="#FF9F43" stroke-width="3" /><text x="240" y="512" font-size="32" fill="#FF9F43">精确率低 → <tspan fill="#e8e6df">加过滤条件</tspan></text></g>
+          <g class="{P}kn h"><rect x="200" y="600" width="700" height="120" rx="18" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="240" y="672" font-size="32" fill="#FC6255">召回率低 → <tspan fill="#e8e6df">规则太窄</tspan></text></g>
+          <g id="{P}repo" class="h">
+            <rect x="1100" y="430" width="580" height="300" rx="20" fill="#12151c" stroke="#83C167" stroke-width="4" />
+            <text x="1390" y="490" font-size="32" fill="#83C167" text-anchor="middle" font-weight="700">版本库</text>
+            <g font-size="28" fill="#e8e6df"><text x="1150" y="560">规则</text><text x="1150" y="620">测试数据</text><text x="1150" y="680">回放结果</text></g>
+            <g font-size="28" fill="#83C167"><text x="1640" y="560" text-anchor="end">✓</text><text x="1640" y="620" text-anchor="end">✓</text><text x="1640" y="680" text-anchor="end">✓</text></g>
+          </g>
+        </g>
+        <!-- 观察模式 -->
+        <g id="{P}obs">
+          <g id="{P}obc" class="h">
+            <rect x="260" y="440" width="620" height="240" rx="20" fill="#111a22" stroke="#58C4DD" stroke-width="4" />
+            <text x="570" y="520" font-size="36" fill="#58C4DD" text-anchor="middle" font-weight="800">观察模式</text>
+            <text x="570" y="590" font-size="30" fill="#e8e6df" text-anchor="middle">只记录 · <tspan fill="#8a8f99">不叫醒人</tspan></text>
+          </g>
+          <g id="{P}wk" class="h">
+            <rect x="1000" y="520" width="640" height="40" rx="10" fill="#14161c" stroke="#6b6f7a" stroke-width="2" />
+            <text x="1320" y="490" font-size="28" fill="#8a8f99" text-anchor="middle">观察 1–2 周</text>
+          </g>
+          <rect id="{P}wkf" x="1000" y="520" width="0" height="40" rx="10" fill="#58C4DD" fill-opacity=".6" />
+          <text id="{P}lv" class="h" x="1320" y="640" font-size="34" fill="#83C167" text-anchor="middle" font-weight="800">再决定分级 → P1 / P2 / P3</text>
+        </g>
+        <!-- 局限 -->
+        <g id="{P}lim">
+          <g id="{P}sim" class="h"><rect x="260" y="440" width="600" height="160" rx="20" fill="#1a1610" stroke="#FF9F43" stroke-width="3" stroke-dasharray="12 8" /><text x="560" y="510" font-size="34" fill="#FF9F43" text-anchor="middle" font-weight="700">自己构造的模拟事件</text><text x="560" y="560" font-size="28" fill="#8a8f99" text-anchor="middle">没有真实攻击样本时</text></g>
+          <g id="{P}cmp" class="h" font-size="28">
+            <text x="1000" y="470" fill="#8a8f99">回放里的成绩</text>
+            <text x="1000" y="610" fill="#8a8f99">真实情况</text>
+          </g>
+          <rect id="{P}bs" x="1000" y="490" width="0" height="44" rx="8" fill="#83C167" fill-opacity=".7" />
+          <rect id="{P}br" x="1000" y="630" width="0" height="44" rx="8" fill="#FF9F43" fill-opacity=".7" />
+          <text id="{P}better" class="h" x="960" y="790" font-size="32" fill="#e8e6df" text-anchor="middle">模拟事件会让规则<tspan fill="#FF9F43" font-weight="800">看上去更好</tspan></text>
+        </g>
+//--JS--
+      BASE(true);
+      TL({ atk: 300, det: 900, con: 1300 }, 0);
+      const NS = "http://www.w3.org/2000/svg", dg = document.querySelector(S("@dots")), dots = [];
+      for (let i = 0; i < 24; i++) {
+        const c = document.createElementNS(NS, "circle"), bad = i % 6 === 3;
+        c.setAttribute("cx", 180 + (i % 8) * 34); c.setAttribute("cy", 470 + Math.floor(i / 8) * 60 + (i % 2) * 14); c.setAttribute("r", bad ? 13 : 10);
+        c.setAttribute("fill", bad ? "#FC6255" : "#8a8f99"); c.setAttribute("opacity", 0); dg.appendChild(c); dots.push(c);
+      }
+      // L0 七步流水线 + 回环
+      Q("%st").forEach((s, i) => POP(s, at(0, 0.04 + i * 0.09), 0.35));
+      DRAW("@loop", at(0, 0.72), 0.7);
+      IN("@loopt", at(0, 0.8), 0.3);
+
+      // L1 假设模板 + 示例
+      PULSE(Q("%st")[1], at(1, 0), 1.08, 1);
+      UP("@hcard", at(1, 0.05), 16, 0.5);
+      Q("%hx").forEach((h, i) => UP(h, at(1, 0.4 + i * 0.15), 12, 0.4));
+
+      // L2 回放：数据流进规则
+      OUT("@hyp", at(2, 0), 0.3);
+      FLASH("@s-rp", at(2, 0.02), "#e8e6df", 1);
+      dots.forEach((d, i) => tl.to(d, { opacity: 1, duration: 0.2 }, at(2, 0.05 + i * 0.012)));
+      POP("@rbox", at(2, 0.2), 0.4);
+      IN("@rlab", at(2, 0.3), 0.4);
+      dots.forEach((d, i) => tl.to(d, { attr: { cx: 1360, cy: 540 }, opacity: 0, duration: 0.7, ease: "power2.in" }, at(2, 0.5 + i * 0.015)));
+
+      // L3 四个格子 → 精确率、召回率
+      OUT("@rep", at(3, 0), 0.3);
+      IN("@grid", at(3, 0.02), 0.4);
+      Q("%cell").forEach((c, i) => POP(c, at(3, [0.1, 0.25, 0.32, 0.18][i]), 0.35));
+      IN("@ex", at(3, 0.35), 0.3);
+      const eq = Q("%eq");
+      IN(eq[0], at(3, 0.45), 0.4); PULSE(Q("%cell").slice(0, 2), at(3, 0.47), 1.05, 1); POP(eq[1], at(3, 0.62), 0.4);
+      IN(eq[2], at(3, 0.72), 0.4); PULSE([Q("%cell")[0], Q("%cell")[2]], at(3, 0.74), 1.05, 1); POP(eq[3], at(3, 0.88), 0.4);
+
+      // L4 调节 + 版本库
+      OUT("@cm", at(4, 0), 0.35);
+      UP(Q("%kn")[0], at(4, 0.04), 14, 0.4);
+      UP(Q("%kn")[1], at(4, 0.3), 14, 0.4);
+      UP("@repo", at(4, 0.6), 16, 0.5);
+
+      // L5 观察模式 1–2 周
+      OUT("@knob", at(5, 0), 0.35);
+      FLASH("@s-ob", at(5, 0.02), "#e8e6df", 1);
+      UP("@obc", at(5, 0.05), 16, 0.5);
+      IN("@wk", at(5, 0.25), 0.4);
+      tl.to(S("@wkf"), { attr: { width: 640 }, duration: 2.2, ease: "none" }, at(5, 0.3));
+      BLUR("@lv", at(5, 0.75), 0.5);
+
+      // L6 局限：模拟事件让规则看上去更好
+      OUT("@obs", at(6, 0), 0.35); OUT("@wkf", at(6, 0), 0.35);
+      UP("@sim", at(6, 0.05), 16, 0.5);
+      IN("@cmp", at(6, 0.25), 0.4);
+      tl.to(S("@bs"), { attr: { width: 600 }, duration: 0.8, ease: "power2.out" }, at(6, 0.3));
+      tl.to(S("@br"), { attr: { width: 330 }, duration: 0.8, ease: "power2.out" }, at(6, 0.5));
+      BLUR("@better", at(6, 0.72), 0.5);
+      END();

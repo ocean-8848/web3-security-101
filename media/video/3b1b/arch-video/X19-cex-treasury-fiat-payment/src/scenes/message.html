@@ -1,0 +1,180 @@
+        <!-- L0–L1 一笔跨行付款的四个阶段 -->
+        <g id="{P}st">
+          <g font-size="30" text-anchor="middle">
+            <g class="{P}sb h"><rect id="{P}sr0" x="140" y="360" width="350" height="130" rx="16" fill="#111a22" stroke="#58C4DD" stroke-width="4" /><text x="315" y="416" fill="#58C4DD" font-weight="700">已发出</text><text x="315" y="458" font-size="26" fill="#8a8f99">到达银行网关</text></g>
+            <g class="{P}sb h"><rect id="{P}sr1" x="560" y="360" width="350" height="130" rx="16" fill="#1a1610" stroke="#FF9F43" stroke-width="4" /><text x="735" y="416" fill="#FF9F43" font-weight="700">银行受理</text><text x="735" y="458" font-size="26" fill="#8a8f99">排队 · 风控</text></g>
+            <g class="{P}sb h"><rect id="{P}sr2" x="980" y="360" width="350" height="130" rx="16" fill="#1a1708" stroke="#F0B90B" stroke-width="4" /><text x="1155" y="416" fill="#F0B90B" font-weight="700">扣款与行间结算</text><text x="1155" y="458" font-size="26" fill="#8a8f99">钱离开专户</text></g>
+            <g class="{P}sb h"><rect id="{P}sr3" x="1400" y="360" width="350" height="130" rx="16" fill="#14161c" stroke="#8a8f99" stroke-width="4" /><text x="1575" y="416" fill="#e8e6df" font-weight="700">收款行入账</text><text x="1575" y="458" font-size="26" fill="#8a8f99">记入收款人账户</text></g>
+          </g>
+          <g fill="none" stroke="#e8e6df" stroke-opacity=".7" stroke-width="4">
+            <path class="{P}sa dr" pathLength="1" d="M494 425 H554" /><path class="{P}sa dr" pathLength="1" d="M914 425 H974" /><path class="{P}sa dr" pathLength="1" d="M1334 425 H1394" />
+          </g>
+          <circle id="{P}sd" cx="315" cy="300" r="14" fill="#F0B90B" opacity="0" />
+          <g font-size="28" fill="#8a8f99" text-anchor="middle">
+            <text class="{P}who h" x="315" y="550">网关确认</text><text class="{P}who h" x="735" y="550">开户行确认</text><text class="{P}who h" x="1155" y="550">清算系统确认</text><text class="{P}who h" x="1575" y="550">收款行确认</text>
+          </g>
+          <g id="{P}ne1" class="h"><rect x="300" y="640" width="1320" height="80" rx="14" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="960" y="692" font-size="32" fill="#e8e6df" text-anchor="middle">发送成功 <tspan fill="#FC6255" font-weight="800">≠</tspan> 已入账：只说明报文到了网关</text></g>
+          <g id="{P}ne2" class="h"><rect x="300" y="750" width="1320" height="80" rx="14" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="960" y="802" font-size="32" fill="#e8e6df" text-anchor="middle">已扣账 <tspan fill="#FC6255" font-weight="800">≠</tspan> 收款行已入账</text></g>
+        </g>
+
+        <!-- L2 银行核对的是什么 -->
+        <g id="{P}bk">
+          <g id="{P}bkb" class="h">
+            <rect x="560" y="230" width="800" height="120" rx="18" fill="#1a1610" stroke="#FF9F43" stroke-width="4" stroke-dasharray="12 8" />
+            <text x="960" y="304" font-size="38" fill="#FF9F43" text-anchor="middle" font-weight="800">银行的安全程序</text>
+          </g>
+          <g font-size="34" text-anchor="middle">
+            <g class="{P}bv h"><rect x="360" y="420" width="1200" height="100" rx="16" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="960" y="482" fill="#83C167">验证：报文是不是<tspan font-weight="800">你发的</tspan> ✓</text></g>
+            <g class="{P}bv h"><rect x="360" y="560" width="1200" height="100" rx="16" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="960" y="622" fill="#FC6255">不检测：报文<tspan font-weight="800">内容</tspan>的错误 ✕</text></g>
+            <g class="{P}bv h"><rect x="360" y="700" width="1200" height="100" rx="16" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="960" y="762" fill="#FC6255">不判断：收款人<tspan font-weight="800">该不该收</tspan>这笔钱 ✕</text></g>
+          </g>
+          <text id="{P}src" class="h" x="960" y="870" font-size="26" fill="#8a8f99" text-anchor="middle">美联储 Fedwire 运营规则（公开）</text>
+        </g>
+
+        <!-- L3 批量文件：总数总额不变，换一行账号 -->
+        <g id="{P}bat">
+          <g id="{P}bh" class="h">
+            <text x="200" y="250" font-size="32" fill="#e8e6df" font-weight="700">批量付款文件（示例）</text>
+            <g font-size="26" fill="#8a8f99"><text x="200" y="306">收款人</text><text x="480" y="306">账号</text><text x="960" y="306" text-anchor="end">金额</text></g>
+            <line x1="200" y1="322" x2="980" y2="322" stroke="#6b6f7a" stroke-width="2" />
+          </g>
+          <g font-size="30" fill="#e8e6df">
+            <g class="{P}br h"><text x="200" y="376">供应商 A</text><text x="480" y="376">…1024</text><text x="960" y="376" text-anchor="end">12,000</text></g>
+            <g class="{P}br h"><text x="200" y="436">供应商 B</text><text x="480" y="436">…5531</text><text x="960" y="436" text-anchor="end">8,000</text></g>
+            <g class="{P}br h"><rect id="{P}rowr" x="186" y="452" width="800" height="56" rx="8" fill="none" stroke="#FC6255" stroke-width="3" opacity="0" /><text x="200" y="496">供应商 C</text><text id="{P}acc0" x="480" y="496">…7781</text><text id="{P}acc1" x="480" y="496" fill="#FC6255" font-weight="800" opacity="0">…9034</text><text x="960" y="496" text-anchor="end">20,000</text></g>
+            <g class="{P}br h"><text x="200" y="556">供应商 D</text><text x="480" y="556">…3307</text><text x="960" y="556" text-anchor="end">15,000</text></g>
+            <g class="{P}br h"><text x="200" y="616">供应商 E</text><text x="480" y="616">…6612</text><text x="960" y="616" text-anchor="end">5,000</text></g>
+          </g>
+          <g id="{P}tot" class="h">
+            <line x1="200" y1="644" x2="980" y2="644" stroke="#6b6f7a" stroke-width="2" />
+            <text x="200" y="700" font-size="30" fill="#83C167">5 笔</text><text x="960" y="700" font-size="30" fill="#83C167" text-anchor="end">合计 60,000</text>
+          </g>
+          <text id="{P}same" class="h" x="590" y="790" font-size="32" fill="#FF9F43" text-anchor="middle">总笔数、总金额都对得上：<tspan font-weight="800">查不出</tspan></text>
+          <!-- L4 重复字段 -->
+          <g id="{P}dup" class="h">
+            <rect x="1140" y="260" width="680" height="300" rx="16" fill="#111a22" stroke="#58C4DD" stroke-width="3" />
+            <text x="1480" y="316" font-size="30" fill="#58C4DD" text-anchor="middle" font-weight="700">一份付款报文（示例）</text>
+            <text x="1180" y="390" font-size="30" fill="#e8e6df">收款人 = 供应商 C</text>
+            <text x="1180" y="450" font-size="30" fill="#83C167">金额 = 1,000</text>
+            <text x="1180" y="510" font-size="30" fill="#FC6255">金额 = 90,000</text>
+          </g>
+          <g id="{P}rd1" class="h"><path d="M1490 440 H1560" stroke="#83C167" stroke-width="4" /><text x="1574" y="450" font-size="28" fill="#83C167">审批端读这个</text></g>
+          <g id="{P}rd2" class="h"><path d="M1530 500 H1600" stroke="#FC6255" stroke-width="4" /><text x="1614" y="510" font-size="28" fill="#FC6255">银行读这个</text></g>
+          <text id="{P}amb" class="h" x="1480" y="640" font-size="32" fill="#FC6255" text-anchor="middle" font-weight="700">同一份字节，两种读法</text>
+        </g>
+
+        <!-- L5 制单与发送分离 + 严格解码 + 七个规范字段 -->
+        <g id="{P}dec">
+          <g id="{P}mk" class="h"><rect x="140" y="250" width="560" height="110" rx="16" fill="#111a22" stroke="#58C4DD" stroke-width="4" /><text x="420" y="300" font-size="32" fill="#58C4DD" text-anchor="middle" font-weight="700">制单</text><text x="420" y="340" font-size="26" fill="#8a8f99" text-anchor="middle">只生成候选报文</text></g>
+          <g id="{P}wall" class="h"><rect x="140" y="384" width="560" height="12" rx="6" fill="#FF9F43" /><text x="720" y="398" font-size="28" fill="#FF9F43">分离</text></g>
+          <g id="{P}sv" class="h"><rect x="140" y="420" width="560" height="110" rx="16" fill="#111a22" stroke="#58C4DD" stroke-width="4" /><text x="420" y="470" font-size="32" fill="#58C4DD" text-anchor="middle" font-weight="700">发送服务</text><text x="420" y="510" font-size="26" fill="#8a8f99" text-anchor="middle">对要发出的字节严格解码</text></g>
+          <g font-size="30" text-anchor="middle">
+            <g class="{P}rj h"><rect x="140" y="580" width="560" height="70" rx="35" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="420" y="626" fill="#FC6255">重复字段 → 报错</text></g>
+            <g class="{P}rj h"><rect x="140" y="670" width="560" height="70" rx="35" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="420" y="716" fill="#FC6255">未知字段 → 报错</text></g>
+            <g class="{P}rj h"><rect x="140" y="760" width="560" height="70" rx="35" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="420" y="806" fill="#FC6255">附言里的付款指令 → 报错</text></g>
+          </g>
+          <g id="{P}fh" class="h">
+            <text x="1300" y="280" font-size="32" fill="#e8e6df" text-anchor="middle" font-weight="700">七个规范字段 · 逐项比对批准记录</text>
+            <line x1="880" y1="302" x2="1720" y2="302" stroke="#6b6f7a" stroke-width="2" />
+          </g>
+          <g font-size="30" fill="#e8e6df">
+            <g class="{P}cf h"><text x="900" y="356">付款专户</text><text x="1700" y="356" fill="#83C167" text-anchor="end">= 批准 ✓</text></g>
+            <g class="{P}cf h"><text x="900" y="420">收款人户名</text><text x="1700" y="420" fill="#83C167" text-anchor="end">= 批准 ✓</text></g>
+            <g class="{P}cf h"><text x="900" y="484">收款人账号</text><text x="1700" y="484" fill="#83C167" text-anchor="end">= 批准 ✓</text></g>
+            <g class="{P}cf h"><text x="900" y="548">收款行</text><text x="1700" y="548" fill="#83C167" text-anchor="end">= 批准 ✓</text></g>
+            <g class="{P}cf h"><text x="900" y="612">币种</text><text x="1700" y="612" fill="#83C167" text-anchor="end">= 批准 ✓</text></g>
+            <g class="{P}cf h"><text x="900" y="676">金额（最小货币单位）</text><text x="1700" y="676" fill="#83C167" text-anchor="end">= 批准 ✓</text></g>
+            <g class="{P}cf h"><text x="900" y="740">费用承担方</text><text x="1700" y="740" fill="#83C167" text-anchor="end">= 批准 ✓</text></g>
+          </g>
+        </g>
+
+        <!-- L6 摘要 + 只追加存储 -->
+        <g id="{P}hs">
+          <g id="{P}file" class="h"><rect id="{P}filer" x="160" y="360" width="300" height="200" rx="16" fill="#111a22" stroke="#58C4DD" stroke-width="4" /><text x="310" y="450" font-size="32" fill="#58C4DD" text-anchor="middle" font-weight="700">已核文件</text><text x="310" y="500" font-size="26" fill="#8a8f99" text-anchor="middle">逐行通过</text></g>
+          <path id="{P}ha1" class="dr" pathLength="1" d="M466 460 H580" stroke="#e8e6df" stroke-width="4" fill="none" />
+          <g id="{P}hash" class="h"><rect id="{P}hashr" x="590" y="390" width="420" height="140" rx="16" fill="#1a1708" stroke="#F0B90B" stroke-width="4" /><text x="800" y="450" font-size="30" fill="#F0B90B" text-anchor="middle" font-weight="700">SHA-256 摘要</text><text id="{P}h0" x="800" y="498" font-size="28" fill="#e8e6df" text-anchor="middle">3f9a…c21（示例）</text><text id="{P}h1" x="800" y="498" font-size="28" fill="#FC6255" text-anchor="middle" font-weight="800" opacity="0">b07e…4d8 ≠</text></g>
+          <path id="{P}ha2" class="dr" pathLength="1" d="M1016 460 H1130" stroke="#e8e6df" stroke-width="4" fill="none" />
+          <g id="{P}log" class="h">
+            <rect x="1140" y="330" width="340" height="60" rx="8" fill="#14161c" stroke="#6b6f7a" stroke-width="2" />
+            <rect x="1140" y="400" width="340" height="60" rx="8" fill="#14161c" stroke="#6b6f7a" stroke-width="2" />
+            <rect x="1140" y="470" width="340" height="60" rx="8" fill="#1a1708" stroke="#F0B90B" stroke-width="3" />
+            <text x="1310" y="590" font-size="28" fill="#e8e6df" text-anchor="middle">只追加的存储</text>
+          </g>
+          <path id="{P}ha3" class="dr" pathLength="1" d="M1486 500 H1600" stroke="#e8e6df" stroke-width="4" fill="none" />
+          <g id="{P}snd" class="h"><rect x="1610" y="420" width="200" height="160" rx="16" fill="#111a22" stroke="#58C4DD" stroke-width="4" /><text x="1710" y="490" font-size="30" fill="#58C4DD" text-anchor="middle" font-weight="700">发送</text><text x="1710" y="532" font-size="26" fill="#8a8f99" text-anchor="middle">按摘要取</text></g>
+          <text id="{P}flip" class="h" x="310" y="630" font-size="28" fill="#FC6255" text-anchor="middle">改了 1 个字节</text>
+          <text id="{P}mis" class="h" x="960" y="760" font-size="36" fill="#FC6255" text-anchor="middle" font-weight="800">摘要对不上 → 不发送</text>
+        </g>
+//--JS--
+      PIN(); GATES0(2);
+      MAPDIM(at(0, 0));
+      // L0 四个阶段
+      const sb = Q("%sb"), sa = Q("%sa");
+      sb.forEach((b, i) => { UP(b, at(0, 0.18 + i * 0.16), 14, 0.4); if (i) DRAW(sa[i - 1], at(0, 0.14 + i * 0.16), 0.3); });
+      tl.set(S("@sd"), { opacity: 1 }, at(0, 0.2));
+      tl.fromTo(S("@sd"), { attr: { cx: 315 } }, { attr: { cx: 1575 }, duration: 3.6, ease: "power1.inOut", immediateRender: false }, at(0, 0.22));
+      FLASH("@sr3", at(0, 0.82), "#FFFFFF", 2);
+
+      // L1 每一步不同机构确认；两个 ≠
+      Q("%who").forEach((w, i) => IN(w, at(1, 0.03 + i * 0.07), 0.3));
+      FLASH("@sr0", at(1, 0.3), "#FFFFFF", 1);
+      UP("@ne1", at(1, 0.32), 12, 0.4);
+      FLASH("@sr2", at(1, 0.65), "#FFFFFF", 1);
+      UP("@ne2", at(1, 0.67), 12, 0.4);
+
+      // L2 银行验证的是“谁发的”，不是“该不该收”
+      OUT(["@st", "@sd"], at(2, 0), 0.35);
+      UP("@bkb", at(2, 0.04), 14, 0.45);
+      const bv = Q("%bv");
+      UP(bv[0], at(2, 0.25), 14, 0.4);
+      UP(bv[1], at(2, 0.45), 14, 0.4);
+      IN("@src", at(2, 0.5), 0.4);
+      UP(bv[2], at(2, 0.72), 14, 0.4);
+      PULSE(bv[2], at(2, 0.9), 1.03, 1);
+
+      // L3 批量文件：替换一行账号，总数总额不变
+      OUT("@bk", at(3, 0), 0.35);
+      IN("@bh", at(3, 0.03), 0.4);
+      Q("%br").forEach((r, i) => IN(r, at(3, 0.1 + i * 0.05), 0.3, { x: -12 }, { x: 0 }));
+      IN("@tot", at(3, 0.38), 0.35);
+      tl.to(S("@rowr"), { opacity: 1, duration: 0.3 }, at(3, 0.55));
+      tl.to(S("@acc0"), { opacity: 0, duration: 0.2 }, at(3, 0.6));
+      tl.to(S("@acc1"), { opacity: 1, duration: 0.3 }, at(3, 0.62));
+      PULSE("@tot", at(3, 0.75), 1.04, 1);
+      UP("@same", at(3, 0.8), 12, 0.4);
+
+      // L4 重复字段：审批读第一个，银行读最后一个
+      UP("@dup", at(4, 0.03), 14, 0.45);
+      IN("@rd1", at(4, 0.35), 0.35, { x: -12 }, { x: 0 });
+      IN("@rd2", at(4, 0.6), 0.35, { x: -12 }, { x: 0 });
+      UP("@amb", at(4, 0.8), 12, 0.35);
+
+      // L5 第三道闸门的内容：分离 + 严格解码 + 七字段
+      OUT("@bat", at(5, 0), 0.35);
+      UP("@mk", at(5, 0.03), 14, 0.4);
+      IN("@wall", at(5, 0.1), 0.3, { scaleX: 0, svgOrigin: "420 390" }, { scaleX: 1 });
+      UP("@sv", at(5, 0.15), 14, 0.4);
+      Q("%rj").forEach((r, i) => POP(r, at(5, 0.25 + i * 0.07), 0.35));
+      IN("@fh", at(5, 0.5), 0.35);
+      Q("%cf").forEach((c, i) => IN(c, at(5, 0.54 + i * 0.055), 0.3, { x: -12 }, { x: 0 }));
+
+      // L6 SHA-256 摘要写进只追加存储；发送端按摘要取；改一字节就对不上
+      OUT("@dec", at(6, 0), 0.35);
+      UP("@file", at(6, 0.03), 14, 0.4);
+      DRAW("@ha1", at(6, 0.1), 0.3);
+      UP("@hash", at(6, 0.13), 14, 0.4);
+      DRAW("@ha2", at(6, 0.22), 0.3);
+      UP("@log", at(6, 0.25), 14, 0.4);
+      DRAW("@ha3", at(6, 0.33), 0.3);
+      UP("@snd", at(6, 0.36), 14, 0.4);
+      IN("@flip", at(6, 0.5), 0.3);
+      tl.to(S("@filer"), { stroke: "#FC6255", duration: 0.3 }, at(6, 0.5));
+      tl.to(S("@h0"), { opacity: 0, duration: 0.2 }, at(6, 0.55));
+      tl.to(S("@h1"), { opacity: 1, duration: 0.3 }, at(6, 0.57));
+      FLASH("@hashr", at(6, 0.58), "#FC6255", 2);
+      UP("@mis", at(6, 0.62), 12, 0.4);
+      // 回到底图：第三道闸门
+      OUT("@hs", at(6, 0.8), 0.3);
+      MAPON(at(6, 0.82));
+      GATE(3, at(6, 0.86));
+      END();

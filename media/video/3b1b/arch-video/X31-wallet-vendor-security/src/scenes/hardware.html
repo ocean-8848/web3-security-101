@@ -1,0 +1,149 @@
+        <!-- L0–L1 芯片、固件与固件签名 -->
+        <g id="{P}h0">
+          <g id="{P}dev" class="h"><rect x="120" y="280" width="560" height="460" rx="36" fill="#111a22" stroke="#58C4DD" stroke-width="4" /><text x="400" y="345" font-size="32" fill="#58C4DD" text-anchor="middle" font-weight="700">硬件钱包</text></g>
+          <g id="{P}fw" class="h"><rect x="180" y="390" width="440" height="110" rx="16" fill="#1a1610" stroke="#FF9F43" stroke-width="3" /><text x="400" y="456" font-size="30" fill="#FF9F43" text-anchor="middle">固件：厂商写的</text></g>
+          <g id="{P}chip" class="h"><rect x="180" y="540" width="440" height="140" rx="16" fill="#1a1708" stroke="#F0B90B" stroke-width="4" /><text x="400" y="602" font-size="30" fill="#F0B90B" text-anchor="middle" font-weight="700">安全芯片</text><text x="400" y="650" font-size="28" fill="#e8e6df" text-anchor="middle">密钥在这里</text></g>
+          <g id="{P}sk" class="h"><rect x="1000" y="280" width="800" height="130" rx="20" fill="#17121f" stroke="#B48EF0" stroke-width="4" /><text x="1400" y="335" font-size="32" fill="#B48EF0" text-anchor="middle" font-weight="700">固件签名密钥</text><text x="1400" y="385" font-size="28" fill="#e8e6df" text-anchor="middle">离线保管 · 双人控制</text></g>
+          <path id="{P}ska" class="dr" pathLength="1" d="M1000 345 C 820 345, 820 445, 624 445" stroke="#B48EF0" stroke-width="4" fill="none" />
+          <g id="{P}boot" class="h"><rect x="1000" y="470" width="800" height="100" rx="20" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="1400" y="532" font-size="30" fill="#83C167" text-anchor="middle">每次启动：校验固件签名 ✓</text></g>
+          <g id="{P}flip" class="h"><rect x="1000" y="630" width="800" height="110" rx="20" fill="#0f1117" stroke="#FF9F43" stroke-width="3" /><text x="1400" y="697" font-size="30" fill="#e8e6df" text-anchor="middle">测试：固件改一个字节 → <tspan fill="#FC6255" font-weight="700">设备拒绝 ✕</tspan></text></g>
+          <text id="{P}byte" class="h mono" x="1400" y="800" font-size="30" fill="#8a8f99" text-anchor="middle">… 3f a2 <tspan fill="#FC6255">7c→7d</tspan> 19 …</text>
+        </g>
+
+        <!-- L2 供应链 -->
+        <g id="{P}h2">
+          <g font-size="30" text-anchor="middle">
+            <g class="{P}sc h"><rect x="120" y="360" width="320" height="110" rx="16" fill="#111a22" stroke="#58C4DD" stroke-width="3" /><text x="280" y="427" fill="#58C4DD">制造</text></g>
+            <g class="{P}sc h"><rect x="560" y="360" width="320" height="110" rx="16" fill="#111a22" stroke="#58C4DD" stroke-width="3" /><text x="720" y="427" fill="#58C4DD">物流</text></g>
+            <g class="{P}sc h"><rect x="1000" y="360" width="320" height="110" rx="16" fill="#111a22" stroke="#58C4DD" stroke-width="3" /><text x="1160" y="427" fill="#58C4DD">零售</text></g>
+            <g class="{P}sc h"><rect x="1440" y="360" width="360" height="110" rx="16" fill="#17121f" stroke="#B48EF0" stroke-width="3" /><text x="1620" y="427" fill="#B48EF0">用户手里</text></g>
+          </g>
+          <path id="{P}sca" class="dr" pathLength="1" d="M444 415 H556 M884 415 H996 M1324 415 H1436" stroke="#8a8f99" stroke-width="4" fill="none" />
+          <g font-size="30" text-anchor="middle">
+            <g class="{P}sg h"><rect x="380" y="560" width="520" height="90" rx="45" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="640" y="617" fill="#83C167">防拆封包装</text></g>
+            <g class="{P}sg h"><rect x="1020" y="560" width="620" height="90" rx="45" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="1330" y="617" fill="#83C167">首次使用时的真伪校验</text></g>
+          </g>
+          <text id="{P}man" class="h" x="960" y="730" font-size="30" fill="#e8e6df" text-anchor="middle">写进说明书</text>
+        </g>
+
+        <!-- L3–L4 物理攻击与分级 -->
+        <g id="{P}h3">
+          <g font-size="30" text-anchor="middle">
+            <g class="{P}pa h"><rect x="120" y="290" width="360" height="80" rx="40" fill="none" stroke="#FC6255" stroke-width="3" /><text x="300" y="342" fill="#FC6255">故障注入</text></g>
+            <g class="{P}pa h"><rect x="520" y="290" width="360" height="80" rx="40" fill="none" stroke="#FC6255" stroke-width="3" /><text x="700" y="342" fill="#FC6255">侧信道</text></g>
+          </g>
+          <text id="{P}pr" class="h" x="940" y="342" font-size="30" fill="#8a8f99">公开研究的范围</text>
+          <g id="{P}tz" class="h"><rect x="120" y="420" width="1680" height="120" rx="18" fill="#14161c" stroke="#8a8f99" stroke-width="3" /><text x="160" y="474" font-size="30" fill="#e8e6df">Ledger Donjon 评估 Trezor Safe 3：部分防供应链篡改的防护可被已知手法绕过</text><text x="160" y="520" font-size="28" fill="#8a8f99">Trezor 称：Safe 5 用了更新的微控制器</text></g>
+          <g id="{P}g1" class="h"><rect x="120" y="610" width="800" height="160" rx="20" fill="#1a1610" stroke="#FF9F43" stroke-width="3" /><text x="520" y="675" font-size="32" fill="#FF9F43" text-anchor="middle" font-weight="700">需要物理接触</text><text x="520" y="730" font-size="28" fill="#e8e6df" text-anchor="middle">单独定级</text></g>
+          <g id="{P}g2" class="h"><rect x="1000" y="610" width="800" height="160" rx="20" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="1400" y="675" font-size="32" fill="#FC6255" text-anchor="middle" font-weight="700">远程可利用</text><text x="1400" y="730" font-size="28" fill="#e8e6df" text-anchor="middle">单独定级</text></g>
+          <text id="{P}disc" class="h" x="960" y="840" font-size="30" fill="#83C167" text-anchor="middle">给研究者披露渠道 ✓</text>
+          <text id="{P}tsrc" class="h" x="110" y="960" font-size="24" fill="#8a8f99">来源：Trezor 安全门户</text>
+        </g>
+
+        <!-- L5–L7 假冒的配套软件 -->
+        <g id="{P}h5">
+          <text id="{P}fdt" class="h" x="110" y="250" font-size="34" fill="#8a8f99" letter-spacing="2">2026 年 4 月 7 日 – 13 日 · 苹果应用商店</text>
+          <g id="{P}fake" class="h"><rect x="120" y="300" width="640" height="300" rx="24" fill="#111a22" stroke="#58C4DD" stroke-width="4" /><rect x="170" y="350" width="120" height="120" rx="26" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="320" y="400" font-size="32" fill="#e8e6df">Ledger Live</text><text x="320" y="450" font-size="28" fill="#FC6255" font-weight="700">假冒</text><text x="440" y="550" font-size="28" fill="#8a8f99" text-anchor="middle">通过了商店审核</text></g>
+          <g id="{P}vic" class="h"><rect x="860" y="300" width="440" height="140" rx="18" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="1080" y="370" font-size="34" fill="#FC6255" text-anchor="middle" font-weight="800">超过 50 名</text><text x="1080" y="418" font-size="28" fill="#e8e6df" text-anchor="middle">疑似受害者</text></g>
+          <g id="{P}amt" class="h"><rect x="1360" y="300" width="440" height="140" rx="18" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="1580" y="370" font-size="34" fill="#FC6255" text-anchor="middle" font-weight="800">≈ <tspan id="{P}av">0</tspan> 万美元</text><text x="1580" y="418" font-size="28" fill="#e8e6df" text-anchor="middle">损失</text></g>
+          <g id="{P}down" class="h"><rect x="860" y="470" width="940" height="70" rx="35" fill="none" stroke="#83C167" stroke-width="2" /><text x="1330" y="515" font-size="28" fill="#83C167" text-anchor="middle">4 月 13 日下架</text></g>
+          <text id="{P}zx" class="h" x="1330" y="590" font-size="26" fill="#8a8f99" text-anchor="middle">数字来自 ZachXBT 的调查，未经第三方确认</text>
+          <!-- L7 24 个词 -->
+          <g id="{P}mus" class="h"><rect x="120" y="660" width="1000" height="230" rx="20" fill="#0f1117" stroke="#F0B90B" stroke-width="3" /><text x="160" y="715" font-size="30" fill="#e8e6df">报道：一名音乐人输入了 <tspan fill="#F0B90B" font-weight="700">24 个助记词</tspan></text></g>
+          <g id="{P}cells" fill="#1a1708" stroke="#F0B90B" stroke-width="2"></g>
+          <text id="{P}ml" class="h" x="160" y="870" font-size="30" fill="#FC6255" font-weight="700">损失 ≈ 42 万美元的比特币</text>
+          <g id="{P}cto" class="h"><rect x="1180" y="660" width="620" height="230" rx="20" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="1490" y="730" font-size="28" fill="#e8e6df" text-anchor="middle">Ledger 的技术负责人：</text><text x="1490" y="790" font-size="30" fill="#83C167" text-anchor="middle" font-weight="700">从不要求用户输入</text><text x="1490" y="840" font-size="30" fill="#83C167" text-anchor="middle" font-weight="700">这 24 个词</text></g>
+        </g>
+
+        <!-- L8–L9 来源提示与品牌监测 -->
+        <g id="{P}h8">
+          <g id="{P}ne" class="h"><rect x="460" y="270" width="1000" height="90" rx="18" fill="#0f1117" stroke="#FF9F43" stroke-width="3" /><text x="960" y="328" font-size="34" fill="#e8e6df" text-anchor="middle">商店审核 <tspan fill="#FC6255">≠</tspan> 官方渠道</text></g>
+          <g id="{P}fu" class="h"><rect x="120" y="410" width="820" height="250" rx="20" fill="#111a22" stroke="#58C4DD" stroke-width="4" /><text x="530" y="470" font-size="32" fill="#58C4DD" text-anchor="middle" font-weight="700">设备的首次使用流程</text><text x="170" y="540" font-size="30" fill="#e8e6df">· 官方下载入口和校验方法</text><text x="170" y="610" font-size="30" fill="#83C167">· 官方永远不会要求输入助记词</text></g>
+          <g id="{P}bm" class="h"><rect x="1000" y="410" width="800" height="250" rx="20" fill="#17121f" stroke="#B48EF0" stroke-width="4" /><text x="1400" y="470" font-size="32" fill="#B48EF0" text-anchor="middle" font-weight="700">品牌监测 · 每周</text><text x="1040" y="540" font-size="28" fill="#e8e6df">商店 · 搜索广告 · 社交平台</text><text x="1040" y="610" font-size="28" fill="#e8e6df">产品名 + 常见错拼</text></g>
+          <g font-size="28" text-anchor="middle">
+            <g class="{P}cp h"><rect x="1000" y="720" width="220" height="70" rx="35" fill="none" stroke="#FC6255" stroke-width="2" /><text x="1110" y="765" fill="#FC6255">发现</text></g>
+            <g class="{P}cp h"><rect x="1290" y="720" width="220" height="70" rx="35" fill="none" stroke="#FF9F43" stroke-width="2" /><text x="1400" y="765" fill="#FF9F43">投诉</text></g>
+            <g class="{P}cp h"><rect x="1580" y="720" width="220" height="70" rx="35" fill="none" stroke="#83C167" stroke-width="2" /><text x="1690" y="765" fill="#83C167">下架</text></g>
+          </g>
+          <path id="{P}cpa" class="dr" pathLength="1" d="M1224 755 H1286 M1514 755 H1576" stroke="#8a8f99" stroke-width="3" fill="none" />
+          <path id="{P}tmr" class="dr" pathLength="1" d="M1400 810 V830 H1690 V810" stroke="#B48EF0" stroke-width="3" fill="none" />
+          <text id="{P}tmt" class="h" x="1545" y="870" font-size="28" fill="#B48EF0" text-anchor="middle">耗时记成指标</text>
+        </g>
+//--JS--
+      // 24 个词格（两行 × 12）
+      (function () {
+        const g = document.querySelector(S("@cells")), NS = "http://www.w3.org/2000/svg";
+        for (let i = 0; i < 24; i++) {
+          const r = document.createElementNS(NS, "rect");
+          r.setAttribute("x", 160 + (i % 12) * 78); r.setAttribute("y", 745 + Math.floor(i / 12) * 44);
+          r.setAttribute("width", 66); r.setAttribute("height", 32); r.setAttribute("rx", 6);
+          r.setAttribute("class", P + "wc"); r.setAttribute("opacity", "0"); g.appendChild(r);
+        }
+      })();
+      PIN(); STATE(6, 6, true);
+      // L0
+      LANE(7, at(0, 0.15));
+      PULSE("@lb-7", at(0, 0.2), 1.08, 1);
+      MAPDIM(at(0, 0.25));
+      UP("@dev", at(0, 0.3), 10, 0.4);
+      UP("@chip", at(0, 0.42), 10, 0.35);
+      UP("@fw", at(0, 0.7), 10, 0.35);
+      FLASH("@fw rect", at(0, 0.85), "#ffffff", 1);
+      // L1 固件签名
+      UP("@sk", at(1, 0.03), 10, 0.4);
+      DRAW("@ska", at(1, 0.2), 0.5);
+      UP("@boot", at(1, 0.35), 10, 0.4);
+      UP("@flip", at(1, 0.62), 10, 0.4);
+      IN("@byte", at(1, 0.7), 0.3);
+      FLASH("@flip rect", at(1, 0.85), "#FC6255", 2);
+      // L2 供应链
+      tl.to(S("@h0"), { opacity: 0, duration: 0.4 }, at(2, 0));
+      Q("%sc").forEach((e, i) => UP(e, at(2, 0.04 + i * 0.08), 10, 0.35));
+      DRAW("@sca", at(2, 0.1), 0.8);
+      Q("%sg").forEach((e, i) => POP(e, at(2, 0.5 + i * 0.12), 0.4));
+      IN("@man", at(2, 0.85), 0.3);
+      // L3 物理攻击
+      tl.to(S("@h2"), { opacity: 0, duration: 0.4 }, at(3, 0));
+      Q("%pa").forEach((e, i) => POP(e, at(3, 0.04 + i * 0.08), 0.35));
+      IN("@pr", at(3, 0.2), 0.3);
+      UP("@tz", at(3, 0.35), 10, 0.4);
+      IN("@tsrc", at(3, 0.4), 0.3);
+      KEEP("@tz", 3, 0.5, 4, 1);
+      // L4 分级
+      UP("@g1", at(4, 0.15), 10, 0.4);
+      UP("@g2", at(4, 0.45), 10, 0.4);
+      IN("@disc", at(4, 0.05), 0.35);
+      // L5 假冒应用
+      tl.to(S("@h3"), { opacity: 0, duration: 0.4 }, at(5, 0));
+      IN("@fdt", at(5, 0.03), 0.4);
+      KEEP("@fdt", 5, 0.1, 7, 1, 1.03);
+      UP("@fake", at(5, 0.15), 12, 0.45);
+      FLASH("@fake rect", at(5, 0.5), "#FC6255", 1);
+      // L6 数字
+      UP("@vic", at(6, 0.04), 10, 0.4);
+      UP("@amt", at(6, 0.2), 10, 0.4);
+      NUM("@av", 950, at(6, 0.22), 1.1);
+      UP("@down", at(6, 0.5), 8, 0.35);
+      IN("@zx", at(6, 0.7), 0.35);
+      // L7 24 个词
+      UP("@mus", at(7, 0.03), 10, 0.4);
+      Q("%wc").forEach((e, i) => tl.to(e, { opacity: 1, duration: 0.12 }, at(7, 0.1 + i * 0.012)));
+      IN("@ml", at(7, 0.42), 0.35);
+      UP("@cto", at(7, 0.6), 10, 0.4);
+      KEEP("@cto", 7, 0.68, 7, 1, 1.05);
+      // L8 来源提示
+      tl.to(S("@h5"), { opacity: 0, duration: 0.4 }, at(8, 0));
+      UP("@ne", at(8, 0.04), 10, 0.4);
+      UP("@fu", at(8, 0.3), 10, 0.4);
+      KEEP("@ne", 8, 0.2, 9, 0.8, 1.04);
+      // L9 品牌监测；装门
+      UP("@bm", at(9, 0.03), 10, 0.4);
+      Q("%cp").forEach((e, i) => POP(e, at(9, 0.4 + i * 0.07), 0.3));
+      DRAW("@cpa", at(9, 0.45), 0.4);
+      DRAW("@tmr", at(9, 0.62), 0.3); IN("@tmt", at(9, 0.64), 0.3);
+      tl.to(S("@h8"), { opacity: 0, duration: 0.4 }, at(9, 0.82));
+      MAPON(at(9, 0.84));
+      POP("@g-7", at(9, 0.9), 0.45);
+      CNT(7, at(9, 0.92));
+      PULSE("@cnt", at(9, 0.95), 1.08, 1);
+      END();

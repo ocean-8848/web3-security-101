@@ -1,0 +1,195 @@
+        <text id="{P}title" class="h" x="110" y="160" font-size="34" fill="#8a8f99" letter-spacing="2">第一个入口 · CI 里的第三方步骤</text>
+        <g id="{P}quiz" class="h">
+          <text x="960" y="300" font-size="50" fill="#e8e6df" text-anchor="middle" font-weight="800">标签 <tspan fill="#FF9F43" class="mono">v45</tspan>，能保证每次拿到同一份代码吗？</text>
+        </g>
+        <text id="{P}guess" class="h" x="960" y="380" font-size="30" fill="#8a8f99" text-anchor="middle">先猜一下</text>
+        <text id="{P}no" class="h" x="960" y="380" font-size="44" fill="#FC6255" text-anchor="middle" font-weight="800">不能 ✕ 　标签 = 可以移动的指针</text>
+
+        <!-- 提交链 + 标签 -->
+        <g id="{P}chain">
+          <g id="{P}cm" class="h">
+            <path d="M594 600 H726 M794 600 H926" stroke="#58C4DD" stroke-width="4" />
+            <circle cx="560" cy="600" r="34" fill="#111a22" stroke="#58C4DD" stroke-width="4" />
+            <circle cx="760" cy="600" r="34" fill="#111a22" stroke="#58C4DD" stroke-width="4" />
+            <circle cx="960" cy="600" r="34" fill="#111a22" stroke="#58C4DD" stroke-width="4" />
+            <g class="mono" font-size="26" fill="#8a8f99" text-anchor="middle"><text x="560" y="676">a1f3c9</text><text x="760" y="676">7be204</text><text x="960" y="676">c40d8e</text></g>
+          </g>
+          <g id="{P}bad" class="h">
+            <path d="M994 600 C 1080 600, 1160 600, 1266 600" stroke="#FC6255" stroke-width="4" stroke-dasharray="10 8" fill="none" />
+            <circle cx="1300" cy="600" r="34" fill="#1d1214" stroke="#FC6255" stroke-width="4" />
+            <text class="mono" x="1300" y="676" font-size="26" fill="#FC6255" text-anchor="middle">恶意提交</text>
+          </g>
+          <g id="{P}tagw"><g id="{P}tag" class="h">
+            <rect x="905" y="450" width="110" height="56" rx="12" fill="#1a1610" stroke="#FF9F43" stroke-width="3" />
+            <text class="mono" x="960" y="489" font-size="30" fill="#FF9F43" text-anchor="middle" font-weight="700">v45</text>
+            <path d="M960 508 V560" stroke="#FF9F43" stroke-width="4" />
+            <path d="M950 552 l10 14 l10 -14 z" fill="#FF9F43" />
+          </g></g>
+          <g id="{P}who" class="h">
+            <circle cx="1560" cy="440" r="18" fill="none" stroke="#B48EF0" stroke-width="4" /><path d="M1532 494 q28 -34 56 0" fill="none" stroke="#B48EF0" stroke-width="4" />
+            <circle cx="1612" cy="470" r="10" fill="none" stroke="#F0B90B" stroke-width="3" /><path d="M1622 470 h20 m-7 0 v8" stroke="#F0B90B" stroke-width="3" fill="none" />
+            <text x="1560" y="540" font-size="28" fill="#B48EF0" text-anchor="middle">有写权限的人</text>
+            <text x="1560" y="580" font-size="28" fill="#FC6255" text-anchor="middle">或偷到他令牌的人</text>
+          </g>
+          <g id="{P}line" class="h">
+            <rect x="420" y="200" width="800" height="70" rx="12" fill="#111a22" stroke="#58C4DD" stroke-width="3" />
+            <text class="mono" x="820" y="246" font-size="28" fill="#F0B90B" text-anchor="middle">uses: tj-actions/changed-files@v45</text>
+            <text x="1250" y="246" font-size="30" fill="#83C167">✓ 一行没改</text>
+          </g>
+          <text id="{P}an1" class="h" x="1300" y="760" font-size="30" fill="#FC6255" text-anchor="middle">已有的版本标签 → 恶意提交</text>
+          <text id="{P}an2" class="h" x="1300" y="810" font-size="26" fill="#8a8f99" text-anchor="middle">来源：公开分析</text>
+          <path id="{P}ptr" class="dr" pathLength="1" d="M820 272 C 820 380, 1300 360, 1300 444" stroke="#FC6255" stroke-width="4" fill="none" />
+        </g>
+
+        <!-- 受影响窗口 -->
+        <g id="{P}win">
+          <g id="{P}axis" class="h">
+            <path d="M260 600 H1660" stroke="#8a8f99" stroke-width="3" />
+            <g font-size="28" fill="#8a8f99" text-anchor="middle"><text x="400" y="650">3 月 10 日</text><text x="1520" y="650">3 月 17 日</text></g>
+          </g>
+          <rect id="{P}band" class="h" x="720" y="560" width="480" height="80" rx="8" fill="#FC6255" fill-opacity=".22" stroke="#FC6255" stroke-width="3" />
+          <g id="{P}bandt" class="h" font-size="28" text-anchor="middle">
+            <text x="720" y="690" fill="#FC6255">3 月 12 日</text><text x="1200" y="690" fill="#FC6255">3 月 15 日</text>
+            <text x="960" y="530" fill="#FC6255" font-weight="700">受影响窗口（CISA · UTC）</text>
+          </g>
+          <g id="{P}repos"></g>
+          <text id="{P}leak" class="h" x="960" y="820" font-size="32" fill="#e8e6df" text-anchor="middle">窗口里跑过 → 机密<tspan fill="#FC6255">当作已泄露</tspan> → <tspan fill="#83C167">全部轮换</tspan></text>
+        </g>
+
+        <!-- 40 位哈希 + 门禁 -->
+        <g id="{P}sha" class="h">
+          <rect x="420" y="190" width="1080" height="70" rx="12" fill="#111a11" stroke="#83C167" stroke-width="3" />
+          <text class="mono" x="960" y="236" font-size="28" fill="#83C167" text-anchor="middle">@3f9a1c07e2b4d85f6a0c19e7b2d4f8a6c1e03b57</text>
+        </g>
+        <text id="{P}shat" class="h" x="960" y="160" font-size="28" fill="#8a8f99" text-anchor="middle">完整 40 位提交哈希（示例）：指向一份固定的内容</text>
+        <rect id="{P}rp" class="h" x="778" y="270" width="24" height="24" rx="4" fill="#FC6255" />
+        <text id="{P}rpx" class="h" x="850" y="420" font-size="36" fill="#FC6255" font-weight="800">✕</text>
+        <g id="{P}bp" class="h"><rect x="772" y="612" width="36" height="36" rx="5" fill="#58C4DD" /><circle cx="800" cy="640" r="6" fill="#F0B90B" /></g>
+        <text id="{P}k1" class="h" x="960" y="1022" font-size="32" fill="#83C167" text-anchor="middle">每个第三方步骤固定到完整哈希 · 组织策略强制</text>
+
+        <!-- 更新流程 -->
+        <g id="{P}upd">
+          <g id="{P}bot" class="h">
+            <rect x="250" y="440" width="120" height="110" rx="18" fill="#111a22" stroke="#58C4DD" stroke-width="4" />
+            <circle cx="285" cy="485" r="9" fill="#58C4DD" /><circle cx="335" cy="485" r="9" fill="#58C4DD" /><path d="M285 520 h50" stroke="#58C4DD" stroke-width="4" />
+            <text x="310" y="600" font-size="28" fill="#58C4DD" text-anchor="middle">更新机器人</text>
+          </g>
+          <path id="{P}u1" class="dr" pathLength="1" d="M376 495 L560 495" stroke="#58C4DD" stroke-width="4" fill="none" />
+          <g id="{P}pr" class="h">
+            <rect x="570" y="390" width="640" height="220" rx="18" fill="#14161c" stroke="#58C4DD" stroke-width="3" />
+            <text x="600" y="440" font-size="30" fill="#e8e6df" font-weight="700">更新请求</text>
+            <text class="mono" x="600" y="510" font-size="28" fill="#FC6255">- @3f9a1c07…</text>
+            <text class="mono" x="600" y="565" font-size="28" fill="#83C167">+ @b71e2d49…</text>
+          </g>
+          <path id="{P}u2" class="dr" pathLength="1" d="M1216 495 L1400 495" stroke="#B48EF0" stroke-width="4" fill="none" />
+          <g id="{P}rev" class="h">
+            <circle cx="1470" cy="470" r="20" fill="none" stroke="#B48EF0" stroke-width="4" /><path d="M1440 528 q30 -36 60 0" fill="none" stroke="#B48EF0" stroke-width="4" />
+            <text x="1470" y="590" font-size="28" fill="#B48EF0" text-anchor="middle">人看过差异</text>
+          </g>
+          <text id="{P}ok" class="h" x="1560" y="490" font-size="44" fill="#83C167" font-weight="800">✓</text>
+          <text id="{P}merge" class="h" x="1470" y="640" font-size="28" fill="#83C167" text-anchor="middle">再合并</text>
+          <text id="{P}warn" class="h" x="960" y="780" font-size="34" fill="#FF9F43" text-anchor="middle">从不更新 → 错过安全修复</text>
+        </g>
+
+        <!-- Actions 锁文件 -->
+        <g id="{P}lockf">
+          <g id="{P}lk" class="h">
+            <rect x="560" y="300" width="800" height="200" rx="22" fill="#111a22" stroke="#58C4DD" stroke-width="4" />
+            <text class="mono" x="960" y="380" font-size="36" fill="#58C4DD" text-anchor="middle" font-weight="700">actions.lock</text>
+            <text x="960" y="450" font-size="28" fill="#8a8f99" text-anchor="middle">2026 年 10 月 · GitHub 正式可用</text>
+          </g>
+          <text id="{P}l1" class="h" x="960" y="600" font-size="34" fill="#8a8f99" text-anchor="middle">判断依赖安不安全？ <tspan fill="#FC6255">✕</tspan></text>
+          <text id="{P}l2" class="h" x="960" y="680" font-size="36" fill="#83C167" text-anchor="middle" font-weight="800">保证它不会悄悄变 ✓</text>
+        </g>
+//--JS--
+      CNT0(7);
+      tl.set(S("@cnt"), { opacity: 1 }, 0);
+      const NS = "http://www.w3.org/2000/svg";
+
+      // L0 第一个入口：第三方步骤；先猜
+      IN("@title", at(0, 0.0), 0.5);
+      STROKE("@r-act", at(0, 0.08), "#FC6255", 0.3);
+      PULSE("@s-act", at(0, 0.1), 1.08, 2);
+      STROKE("@r-act", at(0, 0.4), "#FF9F43", 0.3);
+      MAPDIM(at(0, 0.45), 0.05);
+      BLUR("@quiz", at(0, 0.55), 0.6);
+      IN("@guess", at(0, 0.8), 0.4);
+
+      // L1 不能：标签是可以移动的指针
+      tl.to(S("@quiz"), { opacity: 0.35, duration: 0.3 }, at(1, 0));
+      OUT("@guess", at(1, 0), 0.2);
+      IN("@no", at(1, 0.02), 0.4);
+      UP("@cm", at(1, 0.12), 14, 0.5);
+      POP("@tag", at(1, 0.25), 0.4);
+      UP("@who", at(1, 0.45), 14, 0.5);
+      IN("@bad", at(1, 0.62), 0.4);
+      tl.to(S("@tag"), { x: 340, duration: 0.9, ease: "power2.inOut" }, at(1, 0.72));
+      STROKE("@tag rect", at(1, 0.72) + 0.9, "#FC6255", 0.3);
+
+      // L2 tj-actions：工作流一行没改，标签已指向恶意提交
+      OUT(["@quiz", "@no", "@who"], at(2, 0), 0.3);
+      UP("@line", at(2, 0.05), 14, 0.5);
+      DRAW("@ptr", at(2, 0.3), 0.7);
+      FLASH("@tag rect", at(2, 0.55), "#FC6255", 2);
+      IN("@an1", at(2, 0.55), 0.4);
+      IN("@an2", at(2, 0.8), 0.4);
+
+      // L3 CISA 的受影响窗口；跑过的仓库全部轮换
+      OUT("@chain", at(3, 0), 0.35);
+      IN("@axis", at(3, 0.04), 0.4);
+      tl.fromTo(S("@band"), { opacity: 0, scaleX: 0, svgOrigin: "720 600" }, { opacity: 1, scaleX: 1, duration: 0.7, ease: "power2.out" }, at(3, 0.1));
+      IN("@bandt", at(3, 0.15), 0.4);
+      const rg = document.querySelector(S("@repos"));
+      [460, 800, 960, 1120, 1440].forEach((x, i) => {
+        const inw = x > 720 && x < 1200;
+        const g = document.createElementNS(NS, "g"); g.setAttribute("opacity", "0");
+        g.innerHTML = `<rect class="rb" x="${x - 26}" y="${410}" width="52" height="64" rx="6" fill="#111a22" stroke="#58C4DD" stroke-width="3"/>` +
+          `<circle class="ky" cx="${x}" cy="${740}" r="13" fill="none" stroke="#FC6255" stroke-width="3" opacity="0"/>`;
+        rg.appendChild(g);
+        UP(g, at(3, 0.3 + i * 0.06), 10, 0.35);
+        if (inw) {
+          tl.to(g.querySelector(".rb"), { stroke: "#FC6255", duration: 0.3 }, at(3, 0.55 + i * 0.04));
+          tl.to(g.querySelector(".ky"), { opacity: 1, duration: 0.3 }, at(3, 0.6 + i * 0.04));
+          tl.to(g.querySelector(".ky"), { stroke: "#83C167", rotation: 360, svgOrigin: x + " 740", duration: 0.6 }, at(3, 0.85));
+        }
+      });
+      IN("@leak", at(3, 0.62), 0.4);
+
+      // L4 固定到 40 位哈希：装上门禁，毒包停在门外；计数 7 → 6
+      OUT(["@win", "@title"], at(4, 0), 0.35);
+      MAPON(at(4, 0.05));
+      IN("@shat", at(4, 0.08), 0.4);
+      UP("@sha", at(4, 0.1), 14, 0.5);
+      IN("@rp", at(4, 0.35), 0.3);
+      GATE("act", at(4, 0.45));
+      tl.to(S("@rp"), { y: 102, duration: 0.6, ease: "power2.in" }, at(4, 0.42));
+      PULSE("@g-act", at(4, 0.55), 1.3, 1);
+      POP("@rpx", at(4, 0.56), 0.3);
+      CNT(6, at(4, 0.6));
+      CAP("@k1", at(4, 0.62));
+      IN("@bp", at(4, 0.7), 0.3);
+      BELT(at(4, 0.7), 2.2);
+      tl.to(S("@bp"), { x: 950, duration: 2.2, ease: "power1.inOut" }, at(4, 0.72));
+
+      // L5 固定以后也要更新：机器人提请求，人看过差异再合并
+      OUT(["@sha", "@shat", "@rp", "@rpx", "@bp"], at(5, 0), 0.3);
+      CAPOFF(at(5, 0));
+      MAPDIM(at(5, 0.02), 0.05);
+      UP("@bot", at(5, 0.05), 14, 0.45);
+      DRAW("@u1", at(5, 0.15), 0.4);
+      UP("@pr", at(5, 0.2), 14, 0.5);
+      DRAW("@u2", at(5, 0.4), 0.4);
+      UP("@rev", at(5, 0.45), 14, 0.45);
+      POP("@ok", at(5, 0.55), 0.35);
+      IN("@merge", at(5, 0.58), 0.3);
+      BLUR("@warn", at(5, 0.72), 0.5);
+
+      // L6 Actions 锁文件：不判断安不安全，只保证不悄悄变
+      OUT("@upd", at(6, 0), 0.35);
+      UP("@lk", at(6, 0.05), 14, 0.5);
+      IN("@l1", at(6, 0.4), 0.4);
+      BLUR("@l2", at(6, 0.6), 0.5);
+      PULSE("@l2", at(6, 0.8), 1.05, 1);
+      MAPON(at(6, 1) + 0.2);
+      OUT("@lockf", at(6, 1) + 0.1, 0.35);
+      END();

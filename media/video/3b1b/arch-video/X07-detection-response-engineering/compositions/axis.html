@@ -1,0 +1,261 @@
+<template>
+  <style>
+    @font-face { font-family: "NotoSC"; src: url("assets/fonts/noto-sc.woff2") format("woff2"); font-weight: 100 900; }
+    #root { position: absolute; inset: 0; background: #0f1117; overflow: hidden; }
+    #root svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #root text { font-family: "NotoSC", sans-serif; }
+    #root .mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+    #root .h { opacity: 0; }
+    #root .dr { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  </style>
+  <div id="root" data-composition-id="axis" data-duration="63.61" data-width="1920" data-height="1080">
+    <svg viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+      <g id="axis-all">
+
+<g id="axis-map">
+  <g id="axis-pin" class="h">
+    <rect x="70" y="60" width="700" height="84" rx="14" fill="#0f1117" stroke="#FF9F43" stroke-width="3" stroke-dasharray="10 8" />
+    <text x="420" y="115" font-size="34" fill="#e8e6df" text-anchor="middle">出事后：多久<tspan fill="#FF9F43" font-weight="800">发现</tspan>？多久<tspan fill="#83C167" font-weight="800">止住</tspan>？</text>
+  </g>
+  <g id="axis-tline">
+    <line id="axis-axis" pathLength="1" x1="150" y1="950" x2="1780" y2="950" stroke="#8a8f99" stroke-width="3" />
+    <path id="axis-axh" d="M1796 950 l-20 -10 v20 z" fill="#8a8f99" />
+    <text id="axis-axt" x="1800" y="996" font-size="26" fill="#8a8f99" text-anchor="end">时间</text>
+    <rect id="axis-b-det" class="h" x="300" y="942" width="0" height="16" rx="4" fill="#FC6255" fill-opacity=".55" />
+    <rect id="axis-b-con" class="h" x="300" y="942" width="0" height="16" rx="4" fill="#FF9F43" fill-opacity=".55" />
+    <text id="axis-t-det" class="h" x="0" y="996" font-size="26" fill="#FC6255" text-anchor="middle">发现时间</text>
+    <text id="axis-t-con" class="h" x="0" y="996" font-size="26" fill="#FF9F43" text-anchor="middle">响应时间</text>
+    <g id="axis-m-atk" class="h">
+      <line x1="0" y1="950" x2="0" y2="878" stroke="#FC6255" stroke-width="4" />
+      <path d="M0 878 h44 l-11 13 l11 13 h-44 z" fill="#FC6255" />
+      <circle cx="0" cy="950" r="7" fill="#FC6255" />
+      <text x="0" y="862" font-size="26" fill="#FC6255" text-anchor="middle">攻击开始</text>
+    </g>
+    <g id="axis-m-det" class="h">
+      <line x1="0" y1="950" x2="0" y2="878" stroke="#FF9F43" stroke-width="4" />
+      <path d="M0 878 h44 l-11 13 l11 13 h-44 z" fill="#FF9F43" />
+      <circle cx="0" cy="950" r="7" fill="#FF9F43" />
+      <text x="0" y="862" font-size="26" fill="#FF9F43" text-anchor="middle">发现</text>
+    </g>
+    <g id="axis-m-con" class="h">
+      <line x1="0" y1="950" x2="0" y2="878" stroke="#83C167" stroke-width="4" />
+      <path d="M0 878 h44 l-11 13 l11 13 h-44 z" fill="#83C167" />
+      <circle cx="0" cy="950" r="7" fill="#83C167" />
+      <text x="0" y="862" font-size="26" fill="#83C167" text-anchor="middle">止血</text>
+    </g>
+  </g>
+</g>
+        <!-- 定义：两段时间 -->
+        <g id="axis-def">
+          <g id="axis-d1" class="h">
+            <rect x="260" y="300" width="620" height="230" rx="22" fill="#1d1214" stroke="#FC6255" stroke-width="4" />
+            <text x="570" y="380" font-size="40" fill="#FC6255" text-anchor="middle" font-weight="800">发现时间</text>
+            <text x="570" y="450" font-size="34" fill="#e8e6df" text-anchor="middle">平均值：MTTD</text>
+            <text x="570" y="500" font-size="26" fill="#8a8f99" text-anchor="middle">攻击开始 → 被确认</text>
+          </g>
+          <g id="axis-d2" class="h">
+            <rect x="1040" y="300" width="620" height="230" rx="22" fill="#1a1610" stroke="#FF9F43" stroke-width="4" />
+            <text x="1350" y="380" font-size="40" fill="#FF9F43" text-anchor="middle" font-weight="800">响应时间</text>
+            <text x="1350" y="450" font-size="34" fill="#e8e6df" text-anchor="middle">平均值：MTTR</text>
+            <text x="1350" y="500" font-size="26" fill="#8a8f99" text-anchor="middle">确认 → 遏制</text>
+          </g>
+          <path id="axis-k1" class="dr" pathLength="1" d="M570 540 L600 900" stroke="#FC6255" stroke-width="3" fill="none" stroke-dasharray="1" />
+          <path id="axis-k2" class="dr" pathLength="1" d="M1350 540 L1100 900" stroke="#FF9F43" stroke-width="3" fill="none" />
+        </g>
+        <text id="axis-goal" class="h" x="960" y="560" font-size="40" fill="#e8e6df" text-anchor="middle" font-weight="800">这一集：把<tspan fill="#FC6255">两段</tspan>都缩短</text>
+        <!-- Ronin / Balancer 读数 -->
+        <g id="axis-ron" class="h">
+          <text x="960" y="330" font-size="44" fill="#e8e6df" text-anchor="middle" font-weight="800">Ronin</text>
+          <text x="960" y="410" font-size="36" fill="#8a8f99" text-anchor="middle">发现：<tspan fill="#FC6255" font-weight="800">6 天之后</tspan></text>
+        </g>
+        <g id="axis-ghost">
+          <circle class="axis-gh h" cx="560" cy="800" r="12" fill="#FC6255" /><circle class="axis-gh h" cx="800" cy="770" r="12" fill="#FC6255" />
+          <circle class="axis-gh h" cx="1040" cy="805" r="12" fill="#FC6255" /><circle class="axis-gh h" cx="1280" cy="775" r="12" fill="#FC6255" /><circle class="axis-gh h" cx="1480" cy="800" r="12" fill="#FC6255" />
+          <text id="axis-ghost-t" class="h" x="1020" y="720" font-size="32" fill="#FC6255" text-anchor="middle">攻击者做什么，都没人看见</text>
+        </g>
+        <g id="axis-bal" class="h">
+          <text x="960" y="330" font-size="44" fill="#e8e6df" text-anchor="middle" font-weight="800">Balancer</text>
+          <text x="960" y="410" font-size="36" fill="#8a8f99" text-anchor="middle">发现：<tspan fill="#83C167" font-weight="800">几分钟</tspan>　·　止血：<tspan fill="#FC6255" font-weight="800">没有开关</tspan></text>
+        </g>
+        <g id="axis-nocon" class="h">
+          <text x="1500" y="760" font-size="80" fill="#FC6255" text-anchor="middle" font-weight="800">✕</text>
+          <text x="1500" y="820" font-size="30" fill="#FC6255" text-anchor="middle">止血旗插不下去</text>
+        </g>
+        <!-- 急诊比方 -->
+        <g id="axis-er">
+          <g class="axis-eg h">
+            <rect x="200" y="250" width="380" height="240" rx="20" fill="#111a22" stroke="#58C4DD" stroke-width="4" />
+            <path d="M230 380 h80 l20 -50 l30 100 l25 -70 l20 20 h135" fill="none" stroke="#83C167" stroke-width="5" />
+            <text x="390" y="540" font-size="32" fill="#58C4DD" text-anchor="middle" font-weight="700">监护仪</text>
+            <text x="390" y="590" font-size="28" fill="#8a8f99" text-anchor="middle">= 检测规则</text>
+          </g>
+          <g class="axis-eg h">
+            <rect x="770" y="250" width="380" height="240" rx="20" fill="#1a1610" stroke="#FF9F43" stroke-width="4" />
+            <g font-size="30" font-weight="800"><text x="830" y="320" fill="#FC6255">P1</text><text x="830" y="370" fill="#FF9F43">P2</text><text x="830" y="420" fill="#F0B90B">P3</text><text x="830" y="470" fill="#8a8f99">P4</text></g>
+            <rect x="900" y="300" width="200" height="22" rx="6" fill="#FC6255" /><rect x="900" y="350" width="150" height="22" rx="6" fill="#FF9F43" /><rect x="900" y="400" width="100" height="22" rx="6" fill="#F0B90B" /><rect x="900" y="450" width="60" height="22" rx="6" fill="#8a8f99" />
+            <text x="960" y="540" font-size="32" fill="#FF9F43" text-anchor="middle" font-weight="700">分诊台</text>
+            <text x="960" y="590" font-size="28" fill="#8a8f99" text-anchor="middle">= 告警分级</text>
+          </g>
+          <g class="axis-eg h">
+            <rect x="1340" y="250" width="380" height="240" rx="20" fill="#16131f" stroke="#B48EF0" stroke-width="4" />
+            <g fill="none" stroke="#B48EF0" stroke-width="4">
+              <circle cx="1450" cy="340" r="22" /><path d="M1414 400 q36 -40 72 0" />
+              <circle cx="1530" cy="340" r="22" /><path d="M1494 400 q36 -40 72 0" />
+              <circle cx="1610" cy="340" r="22" /><path d="M1574 400 q36 -40 72 0" />
+            </g>
+            <text x="1530" y="540" font-size="32" fill="#B48EF0" text-anchor="middle" font-weight="700">抢救团队</text>
+            <text x="1530" y="590" font-size="28" fill="#8a8f99" text-anchor="middle">= 值班与响应</text>
+          </g>
+          <path class="axis-ea dr" pathLength="1" d="M590 370 L760 370" stroke="#8a8f99" stroke-width="4" fill="none" />
+          <path class="axis-ea dr" pathLength="1" d="M1160 370 L1330 370" stroke="#8a8f99" stroke-width="4" fill="none" />
+        </g>
+        <!-- 比方的局限 -->
+        <g id="axis-lim">
+          <g id="axis-mask" class="h">
+            <circle cx="360" cy="330" r="60" fill="none" stroke="#FC6255" stroke-width="5" />
+            <path d="M270 470 q90 -100 180 0" fill="none" stroke="#FC6255" stroke-width="5" />
+            <rect id="axis-mk" x="290" y="300" width="140" height="50" rx="20" fill="#83C167" fill-opacity=".85" />
+            <text x="360" y="540" font-size="30" fill="#FC6255" text-anchor="middle">伪装成“健康”</text>
+          </g>
+          <g font-size="32">
+            <text class="axis-lg h" x="560" y="300" fill="#e8e6df">合法签名 <tspan fill="#83C167">✓</tspan></text>
+            <text class="axis-lg h" x="560" y="370" fill="#e8e6df">合法 API Key <tspan fill="#83C167">✓</tspan></text>
+            <text class="axis-lg h" x="560" y="440" fill="#e8e6df">合法客服账号 <tspan fill="#83C167">✓</tspan></text>
+          </g>
+          <g id="axis-ask1" class="h"><text x="1300" y="300" font-size="36" fill="#8a8f99" text-anchor="middle">合不合法？</text><line id="axis-ax" x1="1190" y1="288" x2="1410" y2="288" stroke="#FC6255" stroke-width="4" opacity="0" /></g>
+          <text id="axis-ask2" class="h" x="1300" y="380" font-size="36" fill="#83C167" text-anchor="middle" font-weight="800">像不像它平时的样子？</text>
+          <!-- 基线带 -->
+          <g id="axis-base" class="h">
+            <rect x="560" y="560" width="1100" height="100" rx="10" fill="#58C4DD" fill-opacity=".12" stroke="#58C4DD" stroke-width="2" stroke-dasharray="8 6" />
+            <text x="560" y="700" font-size="26" fill="#58C4DD">这个主体的基线</text>
+          </g>
+          <path id="axis-spark" class="dr" pathLength="1" d="M560 620 L640 600 L720 625 L800 595 L880 615 L960 600 L1040 620 L1120 605 L1200 618 L1280 600 L1360 612 L1440 598 L1500 610 L1560 470 L1620 610" stroke="#e8e6df" stroke-width="4" fill="none" />
+          <circle id="axis-spk" class="h" cx="1560" cy="470" r="16" fill="#FC6255" />
+          <text id="axis-spkt" class="h" x="1560" y="440" font-size="28" fill="#FC6255" text-anchor="middle" font-weight="800">偏离</text>
+        </g>
+
+      </g>
+    </svg>
+  </div>
+  <script>
+    (function () {
+      // ---- 共享工具（build.py 注入；axis- = 场景前缀） ----
+      const P = "axis-";
+      const C = /*CUES*/{"d": 63.61, "L": [[0.6, 6.02], [6.47, 14.3], [14.75, 22.57], [23.02, 30.2], [30.65, 37.8], [38.25, 45.86], [46.31, 62.51]]}/*END*/;
+      const L = C.L, at = (i, f = 0) => L[i][0] + f * (L[i][1] - L[i][0]);
+      const tl = gsap.timeline({ paused: true });
+      // "@web" → "#axis-web"，"%pod" → ".axis-pod"
+      const S = (s) => (Array.isArray(s) ? s.map(S) : typeof s === "string" ? s.replace(/@([\w-]+)/g, "#" + P + "$1").replace(/%([\w-]+)/g, "." + P + "$1") : s);
+      const Q = (s) => gsap.utils.toArray(S(s));
+      const IN = (s, t, d = 0.6, from = {}, to = {}) => tl.fromTo(S(s), { opacity: 0, ...from }, { opacity: 1, duration: d, ease: "power3.out", ...to }, t);
+      const OUT = (s, t, d = 0.35) => tl.to(S(s), { opacity: 0, duration: d, ease: "power2.in" }, t);
+      const DIM = (s, t, o = 0.25, d = 0.4) => tl.to(S(s), { opacity: o, duration: d, ease: "power2.out" }, t);
+      // UP(s, t, y, d): y = rise in px, d = seconds. Calls written as (…, 0.4, 14) swap them back.
+      const UP = (s, t, y = 18, d = 0.6) => { if (d > 2 && y <= 2) [y, d] = [d, y]; return IN(s, t, d, { y }, { y: 0 }); };
+      const BLUR = (s, t, d = 0.6) => IN(s, t, d, { filter: "blur(8px)" }, { filter: "blur(0px)" });
+      const POP = (s, t, d = 0.45) => tl.fromTo(S(s), { opacity: 0, scale: 0.5, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: d, ease: "back.out(2)" }, t);
+      const DRAW = (s, t, d = 0.7) => tl.fromTo(S(s), { strokeDasharray: 1, strokeDashoffset: 1, opacity: 1 }, { strokeDashoffset: 0, duration: d, ease: "power2.inOut" }, t);
+      const SHOW = (...ss) => ss.forEach((s) => tl.set(S(s), { opacity: 1 }, 0));
+      // 时间轴：三面旗的横坐标。TL({atk, det, con}, t, d)：t = 0 时直接摆好，否则平移过去
+      const TLX = { atk: 300, det: 300, con: 300 };
+      const TL = (st, t = 0, d = 0.9) => {
+        const o = Object.assign({}, TLX, st), mv = (s, v) => (t === 0 ? tl.set(S(s), v, 0) : tl.to(S(s), { ...v, duration: d, ease: "power2.inOut" }, t));
+        mv("@m-atk", { x: o.atk }); mv("@m-det", { x: o.det }); mv("@m-con", { x: o.con });
+        mv("@b-det", { attr: { x: o.atk, width: Math.max(0, o.det - o.atk) } });
+        mv("@b-con", { attr: { x: o.det, width: Math.max(0, o.con - o.det) } });
+        mv("@t-det", { x: (o.atk + o.det) / 2 }); mv("@t-con", { x: (o.det + o.con) / 2 });
+        Object.assign(TLX, o);
+      };
+      // 基础：钉住的问题 + 时间轴；all = 三面旗和两段都显示
+      const BASE = (all = false) => { SHOW("@pin"); if (all) SHOW("@m-atk", "@m-det", "@m-con", "@b-det", "@b-con", "@t-det", "@t-con"); };
+      const PULSE = (s, t, k = 1.15, n = 2) => tl.fromTo(S(s), { scale: 1, transformOrigin: "50% 50%" }, { scale: k, duration: 0.22, yoyo: true, repeat: n * 2 - 1, ease: "sine.inOut" }, t);
+      const STROKE = (s, t, c, d = 0.4) => tl.to(S(s), { stroke: c, duration: d }, t);
+      const FLASH = (s, t, c, n = 2) => tl.to(S(s), { stroke: c, duration: 0.18, yoyo: true, repeat: n * 2 - 1 }, t);
+      const NUM = (s, to, t, d = 1.4, fmt = (v) => Math.round(v).toLocaleString("en-US"), from = 0) => {
+        const o = { v: from }, el = document.querySelector(S(s));
+        tl.fromTo(o, { v: from }, { v: to, duration: d, ease: "power2.out", onUpdate: () => { el.textContent = fmt(o.v); } }, t);
+      };
+      // 红点沿一条 path 移动（path 需有 id），从 a 到 b（0–1）
+      const MOVE = (dot, path, t, d = 1.0, a = 0, b = 1) => {
+        const el = document.querySelector(S(path)), len = el.getTotalLength(), o = { p: a }, D = document.querySelector(S(dot));
+        const put = () => { const pt = el.getPointAtLength(len * o.p); D.setAttribute("cx", pt.x); D.setAttribute("cy", pt.y); };
+        tl.fromTo(o, { p: a }, { p: b, duration: d, ease: "power1.inOut", onUpdate: put }, t);
+      };
+      const FFLASH = (s, t, c, n = 2) => tl.to(S(s), { fill: c, duration: 0.18, yoyo: true, repeat: n * 2 - 1 }, t);
+      const DRIFT = (s, t0, t1, k = 1.04) => tl.fromTo(S(s), { scale: 1, transformOrigin: "50% 50%" }, { scale: k, duration: t1 - t0, ease: "none", immediateRender: false }, t0);
+      // 底部提示条（每场景用 %cap 文字，cap(新, t, 旧)）
+      const cap = (k, t, prev) => { if (prev) OUT(prev, t, 0.25); IN(k, t + 0.1, 0.4); };
+      // 场景首尾：整体淡入 / 淡出
+      tl.fromTo(S("@all"), { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0);
+      const END = (blur = false) => tl.to(S("@all"), { opacity: 0, ...(blur ? { filter: "blur(6px)" } : {}), duration: 0.4, ease: "power2.in" }, C.d - 0.45);
+      // ---- 场景代码 ----
+
+
+      SHOW("@pin");
+      // L0 时间轴 + 攻击旗
+      DRAW("@axis", at(0, 0.05), 0.9);
+      IN(["@axh", "@axt"], at(0, 0.4), 0.3);
+      TL({ atk: 300, det: 300, con: 300 }, 0);
+      POP("@m-atk", at(0, 0.6), 0.45);
+
+      // L1 发现旗、止血旗，两段
+      TL({ det: 900 }, at(1, 0.05), 0.8);
+      IN(["@m-det", "@b-det"], at(1, 0.05), 0.4);
+      TL({ con: 1300 }, at(1, 0.35), 0.8);
+      IN(["@m-con", "@b-con"], at(1, 0.35), 0.4);
+      PULSE(["@b-det", "@b-con"], at(1, 0.55), 1.06, 1);
+      BLUR("@goal", at(1, 0.65), 0.5);
+      OUT("@goal", at(2, 0), 0.3);
+
+      // L2 两个名字：MTTD / MTTR
+      UP("@d1", at(2, 0.02), 18, 0.5);
+      IN("@t-det", at(2, 0.1), 0.4);
+      DRAW("@k1", at(2, 0.15), 0.5);
+      UP("@d2", at(2, 0.48), 18, 0.5);
+      IN("@t-con", at(2, 0.55), 0.4);
+      DRAW("@k2", at(2, 0.6), 0.5);
+
+      // L3 Ronin：发现旗插在 6 天之后
+      OUT("@def", at(3, 0), 0.3);
+      IN("@ron", at(3, 0.02), 0.4);
+      OUT(["@m-con", "@b-con", "@t-con"], at(3, 0.02), 0.3);
+      TL({ det: 1640, con: 1640 }, at(3, 0.12), 1.4);
+      Q("%gh").forEach((g, i) => POP(g, at(3, 0.45 + i * 0.06), 0.3));
+      IN("@ghost-t", at(3, 0.75), 0.4);
+
+      // L4 Balancer：几分钟发现，止血旗插不下去
+      OUT(["@ron", "@ghost"], at(4, 0), 0.3);
+      IN("@bal", at(4, 0.04), 0.4);
+      TL({ det: 390, con: 390 }, at(4, 0.08), 1.0);
+      FLASH("@b-det", at(4, 0.3), "#83C167", 1);
+      TL({ con: 1500 }, at(4, 0.5), 0.9);
+      IN("@b-con", at(4, 0.5), 0.3);
+      IN("@m-con", at(4, 0.55), 0.3);
+      tl.to(S("@m-con"), { opacity: 0.2, duration: 0.3 }, at(4, 0.85));
+      POP("@nocon", at(4, 0.85), 0.4);
+
+      // L5 急诊分诊
+      OUT(["@bal", "@nocon"], at(5, 0), 0.3);
+      TL({ det: 900, con: 1300 }, at(5, 0.02), 0.8);
+      IN(["@m-con", "@t-det", "@t-con"], at(5, 0.05), 0.4);
+      Q("%eg").forEach((g, i) => UP(g, at(5, 0.1 + i * 0.22), 18, 0.5));
+      Q("%ea").forEach((a, i) => DRAW(a, at(5, 0.28 + i * 0.22), 0.4));
+
+      // L6 局限：攻击者会伪装；规则要看基线
+      OUT("@er", at(6, 0), 0.35);
+      UP("@mask", at(6, 0.04), 18, 0.5);
+      Q("%lg").forEach((g, i) => UP(g, at(6, 0.1 + i * 0.05), 10, 0.4));
+      IN("@ask1", at(6, 0.32), 0.4);
+      tl.to(S("@ax"), { opacity: 1, duration: 0.3 }, at(6, 0.45));
+      BLUR("@ask2", at(6, 0.5), 0.5);
+      IN("@base", at(6, 0.58), 0.4);
+      DRAW("@spark", at(6, 0.62), 1.6);
+      POP("@spk", at(6, 0.82), 0.4);
+      IN("@spkt", at(6, 0.84), 0.3);
+      FFLASH("@mk", at(6, 0.88), "#FC6255", 2);
+      END();
+
+      window.__timelines["axis"] = tl;
+    })();
+  </script>
+</template>

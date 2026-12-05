@@ -1,0 +1,163 @@
+        <!-- L0 时间轴 -->
+        <g id="{P}tm">
+          <line id="{P}tml" class="h" x1="200" y1="215" x2="1720" y2="215" stroke="#6b6f7a" stroke-width="4" />
+          <g id="{P}t0" class="h"><circle cx="360" cy="215" r="12" fill="#58C4DD" /><text x="360" y="180" font-size="30" fill="#58C4DD" text-anchor="middle" font-weight="800">T 日 · 日切快照</text></g>
+          <g id="{P}t1" class="h"><circle cx="1460" cy="215" r="12" fill="#83C167" /><text x="1460" y="180" font-size="30" fill="#83C167" text-anchor="middle" font-weight="800">T+1 · 对账 · 分级 · 补足复核</text></g>
+          <rect id="{P}tmb" x="360" y="209" width="0" height="12" rx="6" fill="#83C167" />
+        </g>
+
+        <!-- L1–L4 流水线 -->
+        <g id="{P}pipe">
+          <g font-size="30" text-anchor="middle" font-weight="700">
+            <g class="{P}src h"><rect x="120" y="300" width="400" height="100" rx="16" fill="#111a22" stroke="#58C4DD" stroke-width="4" /><text x="320" y="362" fill="#58C4DD">账务快照</text></g>
+            <g class="{P}src h"><rect id="{P}chb" x="120" y="430" width="400" height="100" rx="16" fill="#1a1708" stroke="#F0B90B" stroke-width="4" /><text x="320" y="492" fill="#F0B90B">链上余额</text></g>
+            <g class="{P}src h"><rect x="120" y="560" width="400" height="100" rx="16" fill="#14161c" stroke="#8a8f99" stroke-width="4" /><text x="320" y="622" fill="#e8e6df">银行 · 托管对账单</text></g>
+          </g>
+          <text id="{P}clk" class="h" x="320" y="710" font-size="28" fill="#8a8f99" text-anchor="middle">UTC 00:00 · 记下取数时间和区块高度</text>
+          <g fill="none" stroke="#8a8f99" stroke-width="4">
+            <path class="{P}ar dr" pathLength="1" d="M524 350 C 580 350, 590 470, 636 480" />
+            <path class="{P}ar dr" pathLength="1" d="M524 480 H636" />
+            <path class="{P}ar dr" pathLength="1" d="M524 610 C 580 610, 590 490, 636 480" />
+          </g>
+          <g id="{P}nrm" class="h"><rect x="640" y="410" width="360" height="140" rx="16" fill="#111a22" stroke="#58C4DD" stroke-width="4" /><text x="820" y="470" font-size="32" fill="#58C4DD" text-anchor="middle" font-weight="800">规范化</text><text x="820" y="516" font-size="26" fill="#e8e6df" text-anchor="middle">币种 · 精度 · 口径</text></g>
+          <path id="{P}a2" class="dr" pathLength="1" d="M1004 480 H1116" stroke="#8a8f99" stroke-width="4" fill="none" />
+          <g id="{P}cmp" class="h"><rect x="1120" y="410" width="360" height="140" rx="16" fill="#111a22" stroke="#58C4DD" stroke-width="4" /><text x="1300" y="470" font-size="32" fill="#58C4DD" text-anchor="middle" font-weight="800">逐币种比较</text><text x="1300" y="516" font-size="26" fill="#e8e6df" text-anchor="middle">储备 vs 负债</text></g>
+          <path id="{P}a3" class="dr" pathLength="1" d="M1484 480 H1596" stroke="#8a8f99" stroke-width="4" fill="none" />
+          <g id="{P}grd" class="h"><rect x="1600" y="410" width="220" height="140" rx="16" fill="#14161c" stroke="#8a8f99" stroke-width="4" /><circle cx="1650" cy="480" r="18" fill="#83C167" /><circle cx="1710" cy="480" r="18" fill="#FF9F43" /><circle cx="1770" cy="480" r="18" fill="#FC6255" /></g>
+
+          <g id="{P}dA" class="h">
+            <rect x="120" y="770" width="1700" height="120" rx="16" fill="#14161c" stroke="#F0B90B" stroke-width="3" />
+            <text x="160" y="845" font-size="30" fill="#e8e6df">链上余额：<tspan fill="#F0B90B" font-weight="800">来源 A</tspan> ≟ <tspan fill="#F0B90B" font-weight="800">来源 B</tspan>（至少两个独立来源）</text>
+            <text id="{P}alm" x="1780" y="845" font-size="30" fill="#FC6255" text-anchor="end" font-weight="800">冲突 → 告警</text>
+          </g>
+          <g id="{P}dB" class="h">
+            <rect x="120" y="770" width="1700" height="120" rx="16" fill="#14161c" stroke="#58C4DD" stroke-width="3" />
+            <text x="160" y="845" font-size="30" fill="#e8e6df">浮点：<tspan class="mono" fill="#FC6255">0.1 + 0.2 = 0.30000000000000004 ✕</tspan></text>
+            <text x="1780" y="845" font-size="30" fill="#83C167" text-anchor="end">整数最小单位：satoshi · wei · 分 ✓</text>
+          </g>
+          <g id="{P}dC" class="h">
+            <rect x="120" y="770" width="1700" height="120" rx="16" fill="#14161c" stroke="#58C4DD" stroke-width="3" />
+            <text x="160" y="845" font-size="30" fill="#e8e6df"><tspan fill="#58C4DD" font-weight="800">负债</tspan> = 只汇总 amount &gt; 0 的行 · 负余额另列 · <tspan fill="#F0B90B" font-weight="800">储备</tspan> = class IN (A, B)</text>
+          </g>
+        </g>
+
+        <!-- L5 分级示例 -->
+        <g id="{P}tbl">
+          <text id="{P}rule" class="h" x="960" y="300" font-size="32" fill="#e8e6df" text-anchor="middle">储备 ≥ 负债 → <tspan fill="#83C167" font-weight="800">绿</tspan>　≥ 95% → <tspan fill="#FF9F43" font-weight="800">黄</tspan>　更低 → <tspan fill="#FC6255" font-weight="800">红</tspan></text>
+          <text id="{P}exn" class="h" x="1720" y="360" font-size="26" fill="#8a8f99" text-anchor="end">示例</text>
+          <g font-size="32">
+            <g class="{P}tr h"><rect x="200" y="380" width="1520" height="100" rx="14" fill="#14161c" stroke="#6b6f7a" stroke-width="2" /><text x="250" y="442" fill="#e8e6df" font-weight="800">BTC</text><text x="520" y="442" fill="#F0B90B">储备 1003</text><text x="840" y="442" fill="#58C4DD">负债 1000</text><text x="1180" y="442" fill="#e8e6df">100.3%</text><circle class="{P}lt" cx="1600" cy="430" r="24" fill="#83C167" /></g>
+            <g class="{P}tr h"><rect x="200" y="500" width="1520" height="100" rx="14" fill="#14161c" stroke="#6b6f7a" stroke-width="2" /><text x="250" y="562" fill="#e8e6df" font-weight="800">ETH</text><text x="520" y="562" fill="#F0B90B">储备 980</text><text x="840" y="562" fill="#58C4DD">负债 1000</text><text x="1180" y="562" fill="#e8e6df">98.0%</text><circle class="{P}lt" cx="1600" cy="550" r="24" fill="#FF9F43" /></g>
+            <g class="{P}tr h"><rect x="200" y="620" width="1520" height="100" rx="14" fill="#14161c" stroke="#6b6f7a" stroke-width="2" /><text x="250" y="682" fill="#e8e6df" font-weight="800">USDT</text><text x="520" y="682" fill="#F0B90B">储备 930</text><text x="840" y="682" fill="#58C4DD">负债 1000</text><text x="1180" y="682" fill="#e8e6df">93.0%</text><circle class="{P}lt" cx="1600" cy="670" r="24" fill="#FC6255" /></g>
+          </g>
+        </g>
+
+        <!-- L6 时点错位 -->
+        <g id="{P}tz">
+          <text id="{P}z0" class="h" x="960" y="260" font-size="36" fill="#FF9F43" text-anchor="middle" font-weight="800">两个常见的时点错误</text>
+          <g id="{P}z1" class="h">
+            <rect x="160" y="320" width="760" height="300" rx="18" fill="#14161c" stroke="#F0B90B" stroke-width="3" />
+            <text x="540" y="380" font-size="30" fill="#F0B90B" text-anchor="middle" font-weight="800">链上余额</text>
+            <text x="200" y="460" font-size="30" fill="#FC6255">✕ 取“最新”</text>
+            <text x="200" y="530" font-size="30" fill="#83C167">✓ 取固定区块高度 H</text>
+          </g>
+          <g id="{P}z2" class="h">
+            <rect x="1000" y="320" width="760" height="300" rx="18" fill="#14161c" stroke="#FF9F43" stroke-width="3" />
+            <text x="1380" y="380" font-size="30" fill="#FF9F43" text-anchor="middle" font-weight="800">两侧时点不一</text>
+            <text x="1040" y="460" font-size="30" fill="#F0B90B">储备：最新余额</text>
+            <text x="1040" y="530" font-size="30" fill="#58C4DD">负债：昨天 00:00</text>
+          </g>
+          <g id="{P}z3" class="h">
+            <rect x="460" y="680" width="1000" height="110" rx="55" fill="#1d1214" stroke="#FC6255" stroke-width="3" />
+            <text x="960" y="748" font-size="32" fill="#e8e6df" text-anchor="middle">差几个小时 → 同一笔钱<tspan fill="#FC6255" font-weight="800">两边各算一次</tspan></text>
+          </g>
+        </g>
+
+        <!-- L7 计算服务防篡改 -->
+        <g id="{P}svc">
+          <g id="{P}ins" class="h" font-size="28" text-anchor="middle">
+            <rect x="160" y="330" width="360" height="100" rx="14" fill="#111a22" stroke="#58C4DD" stroke-width="3" /><text x="340" y="390" fill="#58C4DD">账务快照</text>
+            <rect id="{P}in2" x="160" y="470" width="360" height="100" rx="14" fill="#1a1708" stroke="#F0B90B" stroke-width="3" /><text x="340" y="530" fill="#F0B90B">储备快照</text>
+          </g>
+          <path id="{P}ra" class="dr" pathLength="1" d="M524 450 H676" stroke="#83C167" stroke-width="4" fill="none" />
+          <text id="{P}ro" class="h" x="600" y="430" font-size="26" fill="#83C167" text-anchor="middle">只读</text>
+          <g id="{P}box" class="h">
+            <rect x="680" y="330" width="560" height="240" rx="18" fill="#111a22" stroke="#58C4DD" stroke-width="4" />
+            <text x="960" y="400" font-size="34" fill="#58C4DD" text-anchor="middle" font-weight="800">偿付计算服务</text>
+            <text x="960" y="460" font-size="28" fill="#e8e6df" text-anchor="middle">服务账号：无写权限</text>
+            <text x="960" y="520" font-size="28" fill="#FC6255" text-anchor="middle">写回任何一侧 ✕</text>
+          </g>
+          <path id="{P}oa" class="dr" pathLength="1" d="M1244 450 H1396" stroke="#8a8f99" stroke-width="4" fill="none" />
+          <g id="{P}out" class="h">
+            <rect id="{P}outb" x="1400" y="360" width="400" height="180" rx="16" fill="#14161c" stroke="#83C167" stroke-width="3" />
+            <text x="1600" y="420" font-size="28" fill="#e8e6df" text-anchor="middle">输出 + 哈希</text>
+            <text id="{P}h1" class="mono" x="1600" y="490" font-size="32" fill="#83C167" text-anchor="middle">9f3a…c21e</text>
+            <text id="{P}h2" class="mono" x="1600" y="490" font-size="32" fill="#FC6255" text-anchor="middle" opacity="0">47be…08d5</text>
+          </g>
+          <text id="{P}chg" class="h" x="340" y="620" font-size="28" fill="#FC6255" text-anchor="middle">改一条输入</text>
+          <text id="{P}hv" class="h" x="1600" y="600" font-size="30" fill="#FF9F43" text-anchor="middle" font-weight="800">哈希就变 → 可追踪</text>
+        </g>
+//--JS--
+      PIN(); CHIPS0(0, 1);
+      tl.set(S("@map"), { opacity: 0 }, 0);
+      // L0 T → T+1
+      IN("@tml", at(0, 0.05), 0.4);
+      POP("@t0", at(0, 0.3), 0.4);
+      POP("@t1", at(0, 0.55), 0.4);
+      tl.to(S("@tmb"), { attr: { width: 1100 }, duration: 1.4, ease: "power2.inOut" }, at(0, 0.6));
+
+      // L1 三份快照对齐到同一时点
+      Q("%src").forEach((s, i) => UP(s, at(1, 0.05 + i * 0.12), 14, 0.4));
+      IN("@clk", at(1, 0.6), 0.4);
+      PULSE("@clk", at(1, 0.8), 1.05, 1);
+
+      // L2 链上多源
+      UP("@dA", at(2, 0.05), 12, 0.4);
+      FLASH("@chb", at(2, 0.3), "#FC6255", 2);
+      PULSE("@alm", at(2, 0.4), 1.1, 2);
+
+      // L3 规范化与精度
+      Q("%ar").forEach((a, i) => DRAW(a, at(3, 0.02 + i * 0.05), 0.5));
+      UP("@nrm", at(3, 0.15), 12, 0.4);
+      OUT("@dA", at(3, 0.3), 0.3);
+      UP("@dB", at(3, 0.38), 12, 0.4);
+
+      // L4 比较规则
+      DRAW("@a2", at(4, 0.02), 0.4);
+      UP("@cmp", at(4, 0.1), 12, 0.4);
+      OUT("@dB", at(4, 0.2), 0.3);
+      UP("@dC", at(4, 0.28), 12, 0.4);
+      DRAW("@a3", at(4, 0.8), 0.4);
+      POP("@grd", at(4, 0.88), 0.4);
+
+      // L5 分级示例
+      OUT(["@pipe", "@tm"], at(5, 0), 0.35);
+      IN("@rule", at(5, 0.05), 0.4);
+      IN("@exn", at(5, 0.1), 0.3);
+      Q("%tr").forEach((r, i) => UP(r, at(5, [0.2, 0.42, 0.66][i]), 12, 0.4));
+      Q("%lt").forEach((l, i) => POP(l, at(5, [0.3, 0.52, 0.76][i]), 0.35));
+
+      // L6 时点错位
+      OUT("@tbl", at(6, 0), 0.35);
+      IN("@z0", at(6, 0.05), 0.4);
+      UP("@z1", at(6, 0.12), 12, 0.45);
+      UP("@z2", at(6, 0.4), 12, 0.45);
+      UP("@z3", at(6, 0.72), 12, 0.45);
+      PULSE("@z3", at(6, 0.86), 1.04, 1);
+
+      // L7 计算服务：只读、带哈希
+      OUT("@tz", at(7, 0), 0.35);
+      UP("@ins", at(7, 0.05), 12, 0.4);
+      DRAW("@ra", at(7, 0.15), 0.4);
+      IN("@ro", at(7, 0.2), 0.3);
+      UP("@box", at(7, 0.25), 12, 0.45);
+      DRAW("@oa", at(7, 0.45), 0.4);
+      UP("@out", at(7, 0.5), 12, 0.4);
+      IN("@chg", at(7, 0.72), 0.3);
+      FLASH("@in2", at(7, 0.72), "#FC6255", 2);
+      tl.to(S("@h1"), { opacity: 0, duration: 0.2 }, at(7, 0.8));
+      tl.to(S("@h2"), { opacity: 1, duration: 0.2 }, at(7, 0.82));
+      FLASH("@outb", at(7, 0.82), "#FF9F43", 2);
+      IN("@hv", at(7, 0.86), 0.35);
+      PULSE("@dB", at(3, 0.7), 1.02, 1); FLASH("@nrm rect", at(3, 0.9), "#83C167", 2);
+      END();

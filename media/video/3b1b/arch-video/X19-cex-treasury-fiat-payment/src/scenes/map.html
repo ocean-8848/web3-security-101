@@ -1,0 +1,166 @@
+        <!-- L3 支票比方（底图降到 0） -->
+        <g id="{P}chq">
+          <g id="{P}shop" class="h">
+            <rect x="200" y="330" width="300" height="200" rx="18" fill="#14161c" stroke="#8a8f99" stroke-width="3" />
+            <text x="350" y="420" font-size="34" fill="#e8e6df" text-anchor="middle" font-weight="700">你的店</text>
+            <text x="350" y="470" font-size="28" fill="#8a8f99" text-anchor="middle">先交货</text>
+          </g>
+          <g id="{P}goods" class="h"><rect x="560" y="390" width="120" height="80" rx="10" fill="#1a1708" stroke="#F0B90B" stroke-width="3" /><text x="620" y="440" font-size="28" fill="#F0B90B" text-anchor="middle">货</text></g>
+          <g id="{P}cust" class="h">
+            <circle cx="900" cy="390" r="30" fill="none" stroke="#B48EF0" stroke-width="5" />
+            <path d="M846 476 q54 -62 108 0" fill="none" stroke="#B48EF0" stroke-width="5" />
+            <text x="900" y="530" font-size="28" fill="#B48EF0" text-anchor="middle">顾客</text>
+          </g>
+          <g id="{P}check" class="h">
+            <rect id="{P}checkr" x="1100" y="350" width="360" height="160" rx="14" fill="#1a1610" stroke="#FF9F43" stroke-width="4" />
+            <text x="1280" y="420" font-size="34" fill="#FF9F43" text-anchor="middle" font-weight="700">支票</text>
+            <text x="1280" y="468" font-size="28" fill="#e8e6df" text-anchor="middle">看起来有效</text>
+          </g>
+          <g id="{P}days" class="h">
+            <line x1="1100" y1="620" x2="1700" y2="620" stroke="#6b6f7a" stroke-width="4" />
+            <circle cx="1100" cy="620" r="9" fill="#8a8f99" /><circle cx="1700" cy="620" r="9" fill="#FF9F43" />
+            <text x="1100" y="672" font-size="28" fill="#8a8f99" text-anchor="middle">收下</text>
+            <text x="1700" y="672" font-size="28" fill="#FF9F43" text-anchor="middle">几天后：兑现吗？</text>
+          </g>
+          <circle id="{P}cdot" cx="1100" cy="620" r="12" fill="#FF9F43" opacity="0" />
+          <text id="{P}risk" class="h" x="960" y="790" font-size="36" fill="#FC6255" text-anchor="middle" font-weight="700">先交货，风险在你</text>
+          <text id="{P}lim" class="h" x="960" y="880" font-size="32" fill="#e8e6df" text-anchor="middle">比方的局限：<tspan fill="#FF9F43">每条通道的撤回规则都不一样</tspan></text>
+        </g>
+
+        <!-- L4 四条通道的撤回窗口（示意） -->
+        <g id="{P}tab">
+          <text id="{P}tabt" class="h" x="960" y="250" font-size="34" fill="#e8e6df" text-anchor="middle">钱<tspan fill="#FF9F43">可被撤回</tspan>的时间窗 · 示意（以合同与渠道规则为准）</text>
+          <g font-size="32" fill="#e8e6df" font-weight="700">
+            <text class="{P}tl h" x="200" y="372">银行转账</text>
+            <text class="{P}tl h" x="200" y="502">卡支付</text>
+            <text class="{P}tl h" x="200" y="632">第三方支付</text>
+            <text class="{P}tl h" x="200" y="762">稳定币</text>
+          </g>
+          <rect id="{P}w0" x="440" y="340" width="0" height="44" rx="8" fill="#FF9F43" fill-opacity=".7" />
+          <rect id="{P}w1" x="440" y="470" width="0" height="44" rx="8" fill="#FC6255" fill-opacity=".75" />
+          <rect id="{P}w2" x="440" y="600" width="0" height="44" rx="8" fill="#8a8f99" fill-opacity=".6" />
+          <rect id="{P}w3" x="440" y="730" width="0" height="44" rx="8" fill="#83C167" fill-opacity=".8" />
+          <g font-size="28">
+            <text class="{P}tn h" x="900" y="372" fill="#e8e6df">错付可申请召回，但不保证成功</text>
+            <text class="{P}tn h" x="1300" y="502" fill="#e8e6df">争议期很长 · 可拒付</text>
+            <text class="{P}tn h" x="800" y="632" fill="#e8e6df">取决于产品与合同</text>
+            <text class="{P}tn h" x="520" y="762" fill="#e8e6df">确认后几乎不可撤回 · <tspan fill="#FF9F43">发行方可冻结地址</tspan></text>
+          </g>
+        </g>
+
+        <!-- L5 最危险的组合 -->
+        <g id="{P}combo">
+          <g id="{P}cf" class="h">
+            <rect x="200" y="380" width="560" height="200" rx="20" fill="#1a1610" stroke="#FF9F43" stroke-width="4" />
+            <text x="480" y="460" font-size="40" fill="#FF9F43" text-anchor="middle" font-weight="800">法币：可撤回</text>
+            <path d="M400 520 H560" stroke="#FF9F43" stroke-width="5" /><path d="M400 506 L376 520 L400 534 z" fill="#FF9F43" />
+          </g>
+          <text id="{P}plus" class="h" x="960" y="500" font-size="60" fill="#e8e6df" text-anchor="middle">+</text>
+          <g id="{P}cc" class="h">
+            <rect x="1160" y="380" width="560" height="200" rx="20" fill="#1a1708" stroke="#F0B90B" stroke-width="4" />
+            <text x="1440" y="460" font-size="40" fill="#F0B90B" text-anchor="middle" font-weight="800">链上：不可撤回</text>
+            <path d="M1360 520 H1520" stroke="#F0B90B" stroke-width="5" /><path d="M1520 506 L1544 520 L1520 534 z" fill="#F0B90B" />
+          </g>
+          <g id="{P}cr" class="h">
+            <rect x="460" y="690" width="1000" height="110" rx="20" fill="#1d1214" stroke="#FC6255" stroke-width="4" />
+            <text x="960" y="760" font-size="38" fill="#FC6255" text-anchor="middle" font-weight="800">币一放出去，撤回风险全留给自己</text>
+          </g>
+        </g>
+
+        <!-- L6 不可信的输入（回到底图，放在两条线之间） -->
+        <g id="{P}bad" font-size="28">
+          <g class="{P}bd h"><rect x="120" y="500" width="230" height="56" rx="28" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="235" y="538" fill="#FC6255" text-anchor="middle">截图 · 回单 ✕</text></g>
+          <g class="{P}bd h"><rect x="380" y="500" width="270" height="56" rx="28" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="515" y="538" fill="#FC6255" text-anchor="middle">邮件里的新账户 ✕</text></g>
+          <g class="{P}bd h"><rect x="680" y="500" width="290" height="56" rx="28" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="825" y="538" fill="#FC6255" text-anchor="middle">单独一条回调 ✕</text></g>
+          <g class="{P}bd h"><rect x="1000" y="500" width="330" height="56" rx="28" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="1165" y="538" fill="#FC6255" text-anchor="middle">群里“财务已确认” ✕</text></g>
+        </g>
+        <g id="{P}badl" fill="none" stroke="#FC6255" stroke-width="3" stroke-dasharray="8 7">
+          <path class="{P}bl h" d="M210 556 V686" />
+          <path class="{P}bl h" d="M480 500 V404" />
+          <path class="{P}bl h" d="M760 556 L720 686" />
+          <path class="{P}bl h" d="M1080 556 L990 686" />
+        </g>
+        <text id="{P}k1" class="h" x="960" y="1022" font-size="32" fill="#e8e6df" text-anchor="middle">它们不能直接改收款方，也不能直接触发放币</text>
+//--JS--
+      PIN();
+      // 底图逐步出现：先藏起两条线
+      const top = ["pay", "md", "apv", "msg", "snd", "bka", "rcv"], bot = ["cp", "bki", "stm", "led", "rel", "wal", "chn"];
+      tl.set(S(["@lanes", "@links", "@heads", "@p-tre", "@l-tre"]), { opacity: 0 }, 0);
+      top.concat(bot).forEach((b) => tl.set(S("@p-" + b), { opacity: 0 }, 0));
+
+      // L0 上面：钱出去
+      IN("@lt-t", at(0, 0.02), 0.4); tl.set(S("@lanes"), { opacity: 1 }, at(0, 0.02)); tl.set(S("@lb-t"), { opacity: 0 }, at(0, 0.02));
+      tl.set(S(["@links", "@heads"]), { opacity: 1 }, at(0, 0.05));
+      for (let i = 0; i < 6; i++) { tl.set(S(["@lt-" + i, "@lb-" + i]), { opacity: 0 }, 0); }
+      tl.set(S(["@heads-t", "@heads-b"]), { opacity: 0 }, 0);
+      top.forEach((b, i) => { UP("@p-" + b, at(0, 0.12 + i * 0.1), 14, 0.4); if (i) IN("@lt-" + (i - 1), at(0, 0.1 + i * 0.1), 0.3); });
+      IN("@heads-t", at(0, 0.75), 0.4);
+      IN("@heads-b", at(1, 0.6), 0.4);
+      tl.set(S("@dot-t"), { opacity: 1 }, at(0, 0.8));
+      MOVE("@dot-t", "@path-t", at(0, 0.8), 1.6, 0, 0.93);
+      tl.to(S("@dot-t"), { opacity: 0, duration: 0.3 }, at(0, 0.8) + 1.6);
+
+      // L1 下面：钱进来
+      IN("@lb-t", at(1, 0.02), 0.4);
+      bot.forEach((b, i) => { UP("@p-" + b, at(1, 0.06 + i * 0.09), 14, 0.4); if (i) IN("@lb-" + (i - 1), at(1, 0.04 + i * 0.09), 0.3); });
+      tl.set(S("@dot-b"), { opacity: 1 }, at(1, 0.72));
+      MOVE("@dot-b", "@path-b", at(1, 0.72), 1.8, 0, 0.93);
+      tl.to(S("@dot-b"), { opacity: 0, duration: 0.3 }, at(1, 0.72) + 1.8);
+      IN(["@p-tre", "@l-tre"], at(1, 0.9), 0.4);
+
+      // L2 两个错配
+      tl.to(S(["@dot-t", "@dot-b"]), { opacity: 0, duration: 0.3 }, at(2, 0));
+      POP("@mm1", at(2, 0.1), 0.45);
+      RED("rcv", at(2, 0.15));
+      FLASH("@b-rcv", at(2, 0.2), "#FC6255", 2);
+      POP("@mm2", at(2, 0.55), 0.45);
+      RED("bki", at(2, 0.6));
+      FLASH("@b-bki", at(2, 0.65), "#FC6255", 2);
+      PULSE("@mm2", at(2, 0.84), 1.05, 1);
+
+      // L3 支票比方（底图降到 0）
+      MAPDIM(at(3, 0));
+      CLEAR("rcv", at(3, 0)); CLEAR("bki", at(3, 0));
+      UP("@shop", at(3, 0.05), 14, 0.45);
+      UP("@cust", at(3, 0.12), 14, 0.45);
+      IN("@goods", at(3, 0.15), 0.3);
+      tl.to(S("@goods"), { x: 140, duration: 0.8, ease: "power2.inOut" }, at(3, 0.2));
+      UP("@check", at(3, 0.3), 14, 0.45);
+      IN("@days", at(3, 0.42), 0.4);
+      tl.set(S("@cdot"), { opacity: 1 }, at(3, 0.45));
+      tl.fromTo(S("@cdot"), { attr: { cx: 1100 } }, { attr: { cx: 1700 }, duration: 1.6, ease: "power1.inOut", immediateRender: false }, at(3, 0.45));
+      FLASH("@checkr", at(3, 0.6), "#FC6255", 2);
+      UP("@risk", at(3, 0.62), 12, 0.4);
+      UP("@lim", at(3, 0.8), 12, 0.45);
+
+      // L4 四条通道的撤回窗口
+      tl.to(S("@chq"), { opacity: 0, duration: 0.4 }, at(4, 0));
+      IN("@tabt", at(4, 0.02), 0.4);
+      const tlab = Q("%tl"), tn = Q("%tn");
+      const wins = [[0.04, 420], [0.3, 820], [0.55, 320], [0.75, 40]];
+      wins.forEach(([f, w], i) => {
+        IN(tlab[i], at(4, f), 0.3, { x: -12 }, { x: 0 });
+        tl.to(S("@w" + i), { attr: { width: w }, duration: 0.7, ease: "power2.out" }, at(4, f + 0.02));
+        IN(tn[i], at(4, f + 0.08), 0.35);
+      });
+      FLASH("@w1", at(4, 0.4), "#FFB0A8", 1);
+
+      // L5 最危险的组合
+      tl.to(S("@tab"), { opacity: 0, duration: 0.35 }, at(5, 0));
+      UP("@cf", at(5, 0.04), 14, 0.45);
+      IN("@plus", at(5, 0.2), 0.3);
+      UP("@cc", at(5, 0.28), 14, 0.45);
+      UP("@cr", at(5, 0.6), 14, 0.45);
+      PULSE("@cr", at(5, 0.85), 1.04, 1);
+
+      // L6 回到底图：不可信的输入；闸门计数器
+      tl.to(S("@combo"), { opacity: 0, duration: 0.35 }, at(6, 0));
+      MAPON(at(6, 0.02));
+      tl.set(S(["@mm1", "@mm2"]), { opacity: 0 }, at(6, 0));
+      const bd = Q("%bd"), bl = Q("%bl");
+      bd.forEach((b, i) => { POP(b, at(6, 0.06 + i * 0.1), 0.4); IN(bl[i], at(6, 0.1 + i * 0.1), 0.3); });
+      CAP("@k1", at(6, 0.5));
+      tl.set(S("@cnt"), { opacity: 0 }, 0);
+      IN("@cnt", at(6, 0.78), 0.4);
+      PULSE("@cnt", at(6, 0.85), 1.08, 1);
+      END();

@@ -1,0 +1,115 @@
+        <g id="{P}btn" class="h">
+          <circle cx="480" cy="281" r="44" fill="#FC6255" fill-opacity=".85" stroke="#e8e6df" stroke-width="4" />
+          <text x="480" y="291" font-size="28" fill="#0f1117" text-anchor="middle" font-weight="800">停</text>
+        </g>
+        <g id="{P}c0" class="h"><text x="960" y="1036" font-size="32" fill="#e8e6df" text-anchor="middle">熔断：一键<tspan fill="#83C167" font-weight="800">撤掉全部挂单</tspan>，<tspan fill="#83C167" font-weight="800">停掉策略</tspan></text></g>
+        <g id="{P}c1" class="h"><text x="960" y="1036" font-size="32" fill="#e8e6df" text-anchor="middle">熔断指令来自<tspan fill="#83C167" font-weight="800">监控与值班</tspan>，不经过策略进程</text></g>
+        <g id="{P}bad" class="h">
+          <text x="740" y="600" font-size="26" fill="#FC6255" text-anchor="middle" font-weight="700">熔断写在策略进程里？失陷就关不掉</text>
+        </g>
+        <g id="{P}c2" class="h"><text x="960" y="1036" font-size="34" fill="#e8e6df" text-anchor="middle">告警 → <tspan fill="#FF9F43" font-weight="800">通知人</tspan>　　熔断 → <tspan fill="#83C167" font-weight="800">停止损失</tspan></text></g>
+        <!-- L3–L4 净值对账 -->
+        <g id="{P}eq">
+          <g id="{P}ch" class="h">
+            <rect x="160" y="200" width="1600" height="560" rx="18" fill="#14161c" stroke="#6b6f7a" stroke-width="3" />
+            <text x="210" y="260" font-size="32" fill="#e8e6df" font-weight="800">净值对账 · 每分钟一次（示意）</text>
+            <line x1="220" y1="700" x2="1700" y2="700" stroke="#3a3e48" stroke-width="3" />
+            <text x="1700" y="740" font-size="26" fill="#8a8f99" text-anchor="end">时间</text>
+          </g>
+          <path id="{P}lin" class="dr" pathLength="1" d="M220 420 L500 410 L780 425 L1060 415 L1340 420 L1660 412" stroke="#58C4DD" stroke-width="5" fill="none" />
+          <path id="{P}lex" class="dr" pathLength="1" d="M220 428 L500 418 L780 433 L1060 423 L1120 600 L1340 610 L1660 604" stroke="#F0B90B" stroke-width="5" fill="none" />
+          <g id="{P}lg" class="h" font-size="28">
+            <rect x="1000" y="280" width="28" height="8" fill="#58C4DD" /><text x="1040" y="292" fill="#58C4DD">策略自己账本里的权益</text>
+            <rect x="1000" y="330" width="28" height="8" fill="#F0B90B" /><text x="1040" y="342" fill="#F0B90B">交易所报告的权益</text>
+          </g>
+          <g id="{P}gap" class="h">
+            <path d="M1400 424 V600" stroke="#FC6255" stroke-width="4" />
+            <path d="M1388 424 H1412 M1388 600 H1412" stroke="#FC6255" stroke-width="4" />
+            <text x="1430" y="520" font-size="30" fill="#FC6255" font-weight="800">差距 → 告警</text>
+          </g>
+          <text id="{P}why" class="h" x="1110" y="660" font-size="26" fill="#F0B90B" text-anchor="middle">提币 / 私下划转</text>
+          <g id="{P}thr" class="h">
+            <rect x="160" y="800" width="1600" height="90" rx="16" fill="#1a1610" stroke="#FF9F43" stroke-width="3" />
+            <text x="960" y="857" font-size="30" fill="#e8e6df" text-anchor="middle">差距 &gt; max( <tspan fill="#FF9F43">1 万美元</tspan> , <tspan fill="#FF9F43">0.2% × 权益</tspan> )<tspan fill="#8a8f99" font-size="26">  示例阈值</tspan></text>
+          </g>
+          <g id="{P}exc" class="h">
+            <rect x="160" y="910" width="1600" height="80" rx="40" fill="#111a11" stroke="#83C167" stroke-width="3" />
+            <text x="960" y="962" font-size="30" fill="#e8e6df" text-anchor="middle">已批准的划转 → <tspan fill="#83C167" font-weight="800">从对比里排除</tspan></text>
+          </g>
+        </g>
+        <!-- L5 演练 -->
+        <g id="{P}dr">
+          <g id="{P}sw" class="h">
+            <rect x="160" y="230" width="700" height="300" rx="20" fill="#14161c" stroke="#83C167" stroke-width="4" />
+            <text x="510" y="300" font-size="32" fill="#83C167" text-anchor="middle" font-weight="800">熔断演练</text>
+            <text x="510" y="360" font-size="28" fill="#e8e6df" text-anchor="middle">从监控侧按下 → 全部撤完</text>
+            <text x="510" y="470" font-size="72" fill="#e8e6df" text-anchor="middle" font-weight="800"><tspan id="{P}sec">0</tspan> 秒</text>
+          </g>
+          <g id="{P}bars" class="h">
+            <line x1="1000" y1="530" x2="1720" y2="530" stroke="#6b6f7a" stroke-width="3" />
+            <text x="1360" y="580" font-size="26" fill="#8a8f99" text-anchor="middle">逐季演练（示意）：先建基线，再持续下降</text>
+          </g>
+          <g fill="#83C167" fill-opacity=".7">
+            <rect class="{P}br" x="1040" y="290" width="110" height="240" /><rect class="{P}br" x="1210" y="350" width="110" height="180" />
+            <rect class="{P}br" x="1380" y="400" width="110" height="130" /><rect class="{P}br" x="1550" y="440" width="110" height="90" />
+          </g>
+          <text id="{P}nb" class="h" x="510" y="600" font-size="28" fill="#8a8f99" text-anchor="middle">没有标准答案（数字为示意）</text>
+        </g>
+        <!-- L6 自动化边界 -->
+        <g id="{P}au">
+          <g id="{P}a1" class="h"><rect x="160" y="660" width="780" height="300" rx="20" fill="#111a11" stroke="#83C167" stroke-width="4" />
+            <text x="550" y="730" font-size="34" fill="#83C167" text-anchor="middle" font-weight="800">可以自动执行</text>
+            <text x="550" y="800" font-size="30" fill="#e8e6df" text-anchor="middle">熔断 · 撤单</text><text x="550" y="860" font-size="30" fill="#e8e6df" text-anchor="middle">暂停策略</text></g>
+          <g id="{P}a2" class="h"><rect x="980" y="660" width="780" height="300" rx="20" fill="#17121f" stroke="#B48EF0" stroke-width="4" />
+            <text x="1370" y="730" font-size="34" fill="#B48EF0" text-anchor="middle" font-weight="800">要人来确认</text>
+            <text x="1370" y="800" font-size="30" fill="#e8e6df" text-anchor="middle">撤销全部 Key · 批量划转</text><text x="1370" y="860" font-size="30" fill="#e8e6df" text-anchor="middle">对外通知</text></g>
+        </g>
+//--JS--
+      PIN(); GAUGE0(2); DESK("planes", "keys", "subs", "ven", "gw");
+      // L0 熔断按钮
+      PULSE("@mon", at(0, 0.05), 1.06, 1);
+      POP("@btn", at(0, 0.2), 0.45);
+      CAP("@c0", at(0, 0.3));
+      PULSE("@btn", at(0, 0.7), 1.15, 2);
+      // L1 走监控通道；反例
+      CAP("@c1", at(1, 0.02));
+      IN("@lk", at(1, 0.1), 0.5);
+      FLASH("@lk", at(1, 0.2), "#e8e6df", 2);
+      FLASH("@gwb", at(1, 0.3), "#e8e6df", 2);
+      UP("@bad", at(1, 0.55), 8, 0.4);
+      STROKE("@botb", at(1, 0.6), "#FC6255", 0.3);
+      // L2 告警 vs 熔断
+      OUT("@bad", at(2, 0), 0.3);
+      STROKE("@botb", at(2, 0), "#58C4DD", 0.3);
+      CAP("@c2", at(2, 0.05));
+      PULSE("@btn", at(2, 0.55), 1.2, 2);
+      FLASH("@lk", at(2, 0.25), "#e8e6df", 2);
+      PULSE("@c2", at(2, 0.85), 1.04, 1);
+      // L3 净值对账
+      CAPOFF(at(3, 0));
+      OUT("@btn", at(3, 0), 0.3);
+      MAPDIM(at(3, 0));
+      IN("@ch", at(3, 0.05), 0.4);
+      DRAW("@lin", at(3, 0.25), 1.2);
+      DRAW("@lex", at(3, 0.3), 1.2);
+      UP("@lg", at(3, 0.5), 8, 0.35);
+      // L4 下降 → 差距 → 阈值 → 排除
+      IN("@why", at(4, 0.08), 0.4);
+      UP("@gap", at(4, 0.28), 8, 0.4);
+      FLASH("@gap path", at(4, 0.38), "#FF9F43", 2);
+      UP("@thr", at(4, 0.48), 10, 0.4);
+      UP("@exc", at(4, 0.75), 10, 0.4);
+      // L5 演练
+      OUT(["@eq", "@lin", "@lex"], at(5, 0), 0.35);
+      UP("@sw", at(5, 0.04), 12, 0.45);
+      NUM("@sec", 42, at(5, 0.15), 1.6);
+      IN("@bars", at(5, 0.4), 0.4);
+      Q("%br").forEach((b, i) => tl.fromTo(b, { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.4, ease: "power2.out" }, at(5, 0.45 + i * 0.08)));
+      UP("@nb", at(5, 0.6), 8, 0.35);
+      // L6 自动化边界
+      DIM("@dr", at(6, 0), 0.3);
+      UP("@a1", at(6, 0.06), 12, 0.45);
+      UP("@a2", at(6, 0.5), 12, 0.45);
+      PULSE("@a2", at(6, 0.85), 1.03, 1);
+      PULSE("@a1", at(6, 0.32), 1.03, 1);
+      END();

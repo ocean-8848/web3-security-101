@@ -1,0 +1,262 @@
+<template>
+  <style>
+    @font-face { font-family: "NotoSC"; src: url("assets/fonts/noto-sc.woff2") format("woff2"); font-weight: 100 900; }
+    #root { position: absolute; inset: 0; background: #0f1117; overflow: hidden; }
+    #root svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #root text { font-family: "NotoSC", sans-serif; }
+    #root .mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+    #root .h { opacity: 0; }
+    #root .dr { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  </style>
+  <div id="root" data-composition-id="noise" data-duration="66.81" data-width="1920" data-height="1080">
+    <svg viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+      <g id="noise-all">
+
+<g id="noise-map">
+  <g id="noise-pin" class="h">
+    <rect x="70" y="60" width="700" height="84" rx="14" fill="#0f1117" stroke="#FF9F43" stroke-width="3" stroke-dasharray="10 8" />
+    <text x="420" y="115" font-size="34" fill="#e8e6df" text-anchor="middle">出事后：多久<tspan fill="#FF9F43" font-weight="800">发现</tspan>？多久<tspan fill="#83C167" font-weight="800">止住</tspan>？</text>
+  </g>
+  <g id="noise-tline">
+    <line id="noise-axis" pathLength="1" x1="150" y1="950" x2="1780" y2="950" stroke="#8a8f99" stroke-width="3" />
+    <path id="noise-axh" d="M1796 950 l-20 -10 v20 z" fill="#8a8f99" />
+    <text id="noise-axt" x="1800" y="996" font-size="26" fill="#8a8f99" text-anchor="end">时间</text>
+    <rect id="noise-b-det" class="h" x="300" y="942" width="0" height="16" rx="4" fill="#FC6255" fill-opacity=".55" />
+    <rect id="noise-b-con" class="h" x="300" y="942" width="0" height="16" rx="4" fill="#FF9F43" fill-opacity=".55" />
+    <text id="noise-t-det" class="h" x="0" y="996" font-size="26" fill="#FC6255" text-anchor="middle">发现时间</text>
+    <text id="noise-t-con" class="h" x="0" y="996" font-size="26" fill="#FF9F43" text-anchor="middle">响应时间</text>
+    <g id="noise-m-atk" class="h">
+      <line x1="0" y1="950" x2="0" y2="878" stroke="#FC6255" stroke-width="4" />
+      <path d="M0 878 h44 l-11 13 l11 13 h-44 z" fill="#FC6255" />
+      <circle cx="0" cy="950" r="7" fill="#FC6255" />
+      <text x="0" y="862" font-size="26" fill="#FC6255" text-anchor="middle">攻击开始</text>
+    </g>
+    <g id="noise-m-det" class="h">
+      <line x1="0" y1="950" x2="0" y2="878" stroke="#FF9F43" stroke-width="4" />
+      <path d="M0 878 h44 l-11 13 l11 13 h-44 z" fill="#FF9F43" />
+      <circle cx="0" cy="950" r="7" fill="#FF9F43" />
+      <text x="0" y="862" font-size="26" fill="#FF9F43" text-anchor="middle">发现</text>
+    </g>
+    <g id="noise-m-con" class="h">
+      <line x1="0" y1="950" x2="0" y2="878" stroke="#83C167" stroke-width="4" />
+      <path d="M0 878 h44 l-11 13 l11 13 h-44 z" fill="#83C167" />
+      <circle cx="0" cy="950" r="7" fill="#83C167" />
+      <text x="0" y="862" font-size="26" fill="#83C167" text-anchor="middle">止血</text>
+    </g>
+  </g>
+</g>
+        <g id="noise-more" class="h"><text x="960" y="420" font-size="40" fill="#8a8f99" text-anchor="middle">规则越多越好？</text><line id="noise-mx" x1="800" y1="406" x2="1120" y2="406" stroke="#FC6255" stroke-width="5" opacity="0" /></g>
+        <!-- 公式 -->
+        <g id="noise-fm" class="h">
+          <text x="960" y="250" font-size="44" fill="#e8e6df" text-anchor="middle" font-weight="800">假阳性率 = <tspan fill="#FF9F43">误报数</tspan> ÷ 告警总数</text>
+        </g>
+        <!-- 400 格 -->
+        <g id="noise-sq"></g>
+        <g id="noise-sqk" class="h" font-size="28">
+          <rect x="1080" y="360" width="26" height="26" fill="#FF9F43" /><text x="1120" y="383" fill="#FF9F43">误报 360</text>
+          <rect x="1080" y="420" width="26" height="26" fill="#FC6255" /><text x="1120" y="443" fill="#FC6255">真的 40</text>
+          <text x="1080" y="510" fill="#8a8f99">一天 400 条告警（示例）</text>
+        </g>
+        <text id="noise-rate" class="h" x="1080" y="620" font-size="64" fill="#FF9F43" font-weight="800"><tspan id="noise-rv">0</tspan>%</text>
+        <g id="noise-mute" class="h">
+          <path d="M1440 640 q0 -70 50 -80 q50 10 50 80 l14 20 h-128 z" fill="none" stroke="#8a8f99" stroke-width="5" />
+          <line x1="1420" y1="680" x2="1580" y2="560" stroke="#FC6255" stroke-width="6" />
+          <text x="1490" y="730" font-size="28" fill="#8a8f99" text-anchor="middle">通知已关闭</text>
+        </g>
+        <!-- 阈值写死 -->
+        <g id="noise-fix">
+          <g id="noise-fax" class="h"><line x1="200" y1="760" x2="1300" y2="760" stroke="#8a8f99" stroke-width="3" /><text x="750" y="805" font-size="26" fill="#8a8f99" text-anchor="middle">提币量（示意）</text></g>
+          <g id="noise-fline" class="h"><line x1="200" y1="560" x2="1300" y2="560" stroke="#FF9F43" stroke-width="4" /><text x="1310" y="568" font-size="28" fill="#FF9F43">写死的阈值</text></g>
+          <path id="noise-curve" class="dr" pathLength="1" d="M200 680 L280 660 L360 690 L440 650 L520 670 L600 600 L640 470 L680 520 L720 430 L760 500 L800 410 L840 480 L880 440 L920 520 L960 450 L1000 500 L1040 420 L1080 490 L1120 460 L1160 520 L1200 480 L1300 500" stroke="#58C4DD" stroke-width="4" fill="none" />
+          <g id="noise-storm"></g>
+          <circle id="noise-real" class="h" cx="960" cy="450" r="16" fill="#FC6255" stroke="#e8e6df" stroke-width="3" />
+          <text id="noise-realt" class="h" x="960" y="330" font-size="28" fill="#FC6255" text-anchor="middle" font-weight="800">真正的那一条</text>
+          <text id="noise-stormt" class="h" x="1500" y="470" font-size="34" fill="#FF9F43" text-anchor="middle" font-weight="800">告警风暴</text>
+        </g>
+        <!-- 调优 -->
+        <g id="noise-tune">
+          <path id="noise-band" class="h" d="M200 650 L280 640 L360 660 L440 630 L520 640 L600 560 L640 420 L680 470 L720 390 L760 450 L800 370 L840 430 L880 400 L920 470 L960 400 L1000 450 L1040 380 L1080 440 L1120 420 L1160 470 L1200 440 L1300 460" stroke="#83C167" stroke-width="4" fill="none" stroke-dasharray="12 8" />
+          <text id="noise-bandt" class="h" x="1310" y="440" font-size="28" fill="#83C167">动态预算</text>
+          <text id="noise-bandt2" class="h" x="1310" y="480" font-size="26" fill="#8a8f99">近 30 天同时段分位数</text>
+          <g id="noise-split" class="h" font-size="28">
+            <rect x="1460" y="560" width="300" height="70" rx="12" fill="#1a1708" stroke="#F0B90B" stroke-width="3" /><text x="1610" y="605" fill="#F0B90B" text-anchor="middle">用户提币</text>
+            <rect x="1460" y="650" width="300" height="70" rx="12" fill="#111a22" stroke="#58C4DD" stroke-width="3" /><text x="1610" y="695" fill="#58C4DD" text-anchor="middle">内部调拨</text>
+          </g>
+          <g id="noise-rev" class="h">
+            <text x="1610" y="250" font-size="28" fill="#8a8f99" text-anchor="middle">每天人工复核</text>
+            <text x="1610" y="330" font-size="60" fill="#83C167" text-anchor="middle" font-weight="800"><tspan id="noise-rn">400</tspan> 条</text>
+            <text x="1610" y="380" font-size="26" fill="#8a8f99" text-anchor="middle">目标 ≤ 30（示例）</text>
+          </g>
+        </g>
+        <!-- 规则卡 -->
+        <g id="noise-card">
+          <g id="noise-rc" class="h">
+            <rect x="260" y="200" width="760" height="560" rx="22" fill="#12151c" stroke="#58C4DD" stroke-width="4" />
+            <text x="300" y="265" font-size="34" fill="#58C4DD" font-weight="800">规则：热钱包无审批流出</text>
+          </g>
+          <g font-size="30">
+            <g class="noise-cf h"><text x="300" y="340" fill="#8a8f99">版本</text><text x="980" y="340" fill="#e8e6df" text-anchor="end">v3</text></g>
+            <g class="noise-cf h"><text x="300" y="410" fill="#8a8f99">负责人</text><text x="980" y="410" fill="#B48EF0" text-anchor="end">钱包安全</text></g>
+            <g class="noise-cf h"><text x="300" y="480" fill="#8a8f99">最近调优</text><text x="980" y="480" fill="#e8e6df" text-anchor="end">上个月</text></g>
+            <g class="noise-cf h"><text x="300" y="550" fill="#8a8f99">假阳性率</text></g>
+          </g>
+          <text id="noise-cex" class="h" x="640" y="730" font-size="26" fill="#8a8f99" text-anchor="middle">示例</text>
+          <rect id="noise-fpbg" class="h" x="300" y="580" width="680" height="44" rx="8" fill="#14161c" stroke="#6b6f7a" stroke-width="2" />
+          <rect id="noise-fp" x="300" y="580" width="0" height="44" rx="8" fill="#FF9F43" fill-opacity=".75" />
+          <g id="noise-lim50" class="h"><line x1="640" y1="568" x2="640" y2="636" stroke="#83C167" stroke-width="4" /><text x="640" y="670" font-size="26" fill="#83C167" text-anchor="middle">50%</text></g>
+          <g class="noise-act h"><rect x="1140" y="330" width="560" height="110" rx="18" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="1420" y="398" font-size="34" fill="#83C167" text-anchor="middle" font-weight="800">超了 → 调优</text></g>
+          <g class="noise-act h"><rect x="1140" y="480" width="560" height="110" rx="18" fill="#14161c" stroke="#8a8f99" stroke-width="3" /><text x="1420" y="548" font-size="34" fill="#8a8f99" text-anchor="middle" font-weight="800">或者下线</text></g>
+          <text id="noise-p1low" class="h" x="1420" y="650" font-size="28" fill="#e8e6df" text-anchor="middle">P1 规则：门槛更低</text>
+        </g>
+        <!-- 阈值别公开 -->
+        <g id="noise-pub">
+          <g id="noise-repo" class="h">
+            <rect x="300" y="260" width="600" height="360" rx="20" fill="#12151c" stroke="#8a8f99" stroke-width="3" />
+            <text x="600" y="320" font-size="30" fill="#8a8f99" text-anchor="middle">公开仓库</text>
+            <text x="600" y="460" font-size="40" fill="#e8e6df" text-anchor="middle" class="mono">threshold: 5000</text>
+            <line id="noise-x1" x1="380" y1="448" x2="820" y2="448" stroke="#FC6255" stroke-width="6" opacity="0" />
+          </g>
+          <g id="noise-eye" class="h">
+            <ellipse cx="1400" cy="440" rx="150" ry="80" fill="none" stroke="#FC6255" stroke-width="5" />
+            <circle cx="1400" cy="440" r="36" fill="#FC6255" />
+            <text x="1400" y="590" font-size="30" fill="#FC6255" text-anchor="middle">攻击者也看得见链上数据</text>
+          </g>
+          <path id="noise-look" class="dr" pathLength="1" d="M1240 440 L920 440" stroke="#FC6255" stroke-width="4" fill="none" />
+          <text id="noise-pubt" class="h" x="960" y="740" font-size="34" fill="#e8e6df" text-anchor="middle">阈值<tspan fill="#FF9F43" font-weight="800">不写进公开仓库</tspan></text>
+        </g>
+
+      </g>
+    </svg>
+  </div>
+  <script>
+    (function () {
+      // ---- 共享工具（build.py 注入；noise- = 场景前缀） ----
+      const P = "noise-";
+      const C = /*CUES*/{"d": 66.81, "L": [[0.6, 9.43], [9.88, 20.01], [20.46, 29.63], [30.08, 44.12], [44.57, 57.17], [57.62, 65.71]]}/*END*/;
+      const L = C.L, at = (i, f = 0) => L[i][0] + f * (L[i][1] - L[i][0]);
+      const tl = gsap.timeline({ paused: true });
+      // "@web" → "#noise-web"，"%pod" → ".noise-pod"
+      const S = (s) => (Array.isArray(s) ? s.map(S) : typeof s === "string" ? s.replace(/@([\w-]+)/g, "#" + P + "$1").replace(/%([\w-]+)/g, "." + P + "$1") : s);
+      const Q = (s) => gsap.utils.toArray(S(s));
+      const IN = (s, t, d = 0.6, from = {}, to = {}) => tl.fromTo(S(s), { opacity: 0, ...from }, { opacity: 1, duration: d, ease: "power3.out", ...to }, t);
+      const OUT = (s, t, d = 0.35) => tl.to(S(s), { opacity: 0, duration: d, ease: "power2.in" }, t);
+      const DIM = (s, t, o = 0.25, d = 0.4) => tl.to(S(s), { opacity: o, duration: d, ease: "power2.out" }, t);
+      // UP(s, t, y, d): y = rise in px, d = seconds. Calls written as (…, 0.4, 14) swap them back.
+      const UP = (s, t, y = 18, d = 0.6) => { if (d > 2 && y <= 2) [y, d] = [d, y]; return IN(s, t, d, { y }, { y: 0 }); };
+      const BLUR = (s, t, d = 0.6) => IN(s, t, d, { filter: "blur(8px)" }, { filter: "blur(0px)" });
+      const POP = (s, t, d = 0.45) => tl.fromTo(S(s), { opacity: 0, scale: 0.5, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: d, ease: "back.out(2)" }, t);
+      const DRAW = (s, t, d = 0.7) => tl.fromTo(S(s), { strokeDasharray: 1, strokeDashoffset: 1, opacity: 1 }, { strokeDashoffset: 0, duration: d, ease: "power2.inOut" }, t);
+      const SHOW = (...ss) => ss.forEach((s) => tl.set(S(s), { opacity: 1 }, 0));
+      // 时间轴：三面旗的横坐标。TL({atk, det, con}, t, d)：t = 0 时直接摆好，否则平移过去
+      const TLX = { atk: 300, det: 300, con: 300 };
+      const TL = (st, t = 0, d = 0.9) => {
+        const o = Object.assign({}, TLX, st), mv = (s, v) => (t === 0 ? tl.set(S(s), v, 0) : tl.to(S(s), { ...v, duration: d, ease: "power2.inOut" }, t));
+        mv("@m-atk", { x: o.atk }); mv("@m-det", { x: o.det }); mv("@m-con", { x: o.con });
+        mv("@b-det", { attr: { x: o.atk, width: Math.max(0, o.det - o.atk) } });
+        mv("@b-con", { attr: { x: o.det, width: Math.max(0, o.con - o.det) } });
+        mv("@t-det", { x: (o.atk + o.det) / 2 }); mv("@t-con", { x: (o.det + o.con) / 2 });
+        Object.assign(TLX, o);
+      };
+      // 基础：钉住的问题 + 时间轴；all = 三面旗和两段都显示
+      const BASE = (all = false) => { SHOW("@pin"); if (all) SHOW("@m-atk", "@m-det", "@m-con", "@b-det", "@b-con", "@t-det", "@t-con"); };
+      const PULSE = (s, t, k = 1.15, n = 2) => tl.fromTo(S(s), { scale: 1, transformOrigin: "50% 50%" }, { scale: k, duration: 0.22, yoyo: true, repeat: n * 2 - 1, ease: "sine.inOut" }, t);
+      const STROKE = (s, t, c, d = 0.4) => tl.to(S(s), { stroke: c, duration: d }, t);
+      const FLASH = (s, t, c, n = 2) => tl.to(S(s), { stroke: c, duration: 0.18, yoyo: true, repeat: n * 2 - 1 }, t);
+      const NUM = (s, to, t, d = 1.4, fmt = (v) => Math.round(v).toLocaleString("en-US"), from = 0) => {
+        const o = { v: from }, el = document.querySelector(S(s));
+        tl.fromTo(o, { v: from }, { v: to, duration: d, ease: "power2.out", onUpdate: () => { el.textContent = fmt(o.v); } }, t);
+      };
+      // 红点沿一条 path 移动（path 需有 id），从 a 到 b（0–1）
+      const MOVE = (dot, path, t, d = 1.0, a = 0, b = 1) => {
+        const el = document.querySelector(S(path)), len = el.getTotalLength(), o = { p: a }, D = document.querySelector(S(dot));
+        const put = () => { const pt = el.getPointAtLength(len * o.p); D.setAttribute("cx", pt.x); D.setAttribute("cy", pt.y); };
+        tl.fromTo(o, { p: a }, { p: b, duration: d, ease: "power1.inOut", onUpdate: put }, t);
+      };
+      const FFLASH = (s, t, c, n = 2) => tl.to(S(s), { fill: c, duration: 0.18, yoyo: true, repeat: n * 2 - 1 }, t);
+      const DRIFT = (s, t0, t1, k = 1.04) => tl.fromTo(S(s), { scale: 1, transformOrigin: "50% 50%" }, { scale: k, duration: t1 - t0, ease: "none", immediateRender: false }, t0);
+      // 底部提示条（每场景用 %cap 文字，cap(新, t, 旧)）
+      const cap = (k, t, prev) => { if (prev) OUT(prev, t, 0.25); IN(k, t + 0.1, 0.4); };
+      // 场景首尾：整体淡入 / 淡出
+      tl.fromTo(S("@all"), { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0);
+      const END = (blur = false) => tl.to(S("@all"), { opacity: 0, ...(blur ? { filter: "blur(6px)" } : {}), duration: 0.4, ease: "power2.in" }, C.d - 0.45);
+      // ---- 场景代码 ----
+
+
+      BASE(true);
+      TL({ atk: 300, det: 900, con: 1300 }, 0);
+      const NS = "http://www.w3.org/2000/svg";
+      // 400 格：20 × 20；每 10 格里 1 格是真的
+      const sg = document.querySelector(S("@sq")), sq = [];
+      for (let i = 0; i < 400; i++) {
+        const r = document.createElementNS(NS, "rect"), real = i % 10 === 7;
+        r.setAttribute("x", 260 + (i % 20) * 34); r.setAttribute("y", 340 + Math.floor(i / 20) * 22); r.setAttribute("width", 28); r.setAttribute("height", 16); r.setAttribute("rx", 3);
+        r.setAttribute("fill", real ? "#FC6255" : "#FF9F43"); r.setAttribute("opacity", 0); sg.appendChild(r); sq.push(r);
+      }
+      // 告警风暴的点
+      const stg = document.querySelector(S("@storm")), st = [[640, 470], [720, 430], [800, 410], [880, 440], [1040, 420], [1120, 460], [1200, 480], [760, 500], [1000, 500]];
+      const sts = st.map(([x, y]) => { const c = document.createElementNS(NS, "circle"); c.setAttribute("cx", x); c.setAttribute("cy", y); c.setAttribute("r", 12); c.setAttribute("fill", "#FF9F43"); c.setAttribute("opacity", 0); stg.appendChild(c); return c; });
+
+      // L0 公式
+      IN("@more", at(0, 0.02), 0.4);
+      tl.to(S("@mx"), { opacity: 1, duration: 0.3 }, at(0, 0.22));
+      BLUR("@fm", at(0, 0.45), 0.6);
+      PULSE("@fm", at(0, 0.85), 1.04, 1);
+
+      // L1 400 格 → 90% → 通知被关，发现旗往后滑
+      sq.forEach((r, i) => tl.to(r, { opacity: 1, duration: 0.15 }, at(1, 0.03) + (i % 20) * 0.02 + Math.floor(i / 20) * 0.03));
+      IN("@sqk", at(1, 0.2), 0.4);
+      IN("@rate", at(1, 0.35), 0.3);
+      NUM("@rv", 90, at(1, 0.35), 1.0);
+      POP("@mute", at(1, 0.72), 0.45);
+      TL({ det: 1500, con: 1700 }, at(1, 0.75), 1.0);
+      tl.to(S("@m-det"), { opacity: 0.4, duration: 0.4 }, at(1, 0.8));
+
+      // L2 阈值写死：行情波动 → 告警风暴，真的那一条被淹没
+      OUT("@more", at(1, 0), 0.3);
+      OUT(["@fm", "@sq", "@sqk", "@rate", "@mute"], at(2, 0), 0.35);
+      IN("@fax", at(2, 0.03), 0.3);
+      IN("@fline", at(2, 0.08), 0.3);
+      DRAW("@curve", at(2, 0.12), 1.4);
+      sts.forEach((c, i) => POP(c, at(2, 0.4 + i * 0.03), 0.3));
+      IN("@stormt", at(2, 0.5), 0.4);
+      POP("@real", at(2, 0.62), 0.35);
+      IN("@realt", at(2, 0.66), 0.3);
+      sts.forEach((c, i) => PULSE(c, at(2, 0.8), 1.4, 1));
+      tl.to(S(["@real", "@realt"]), { opacity: 0.25, duration: 0.4 }, at(2, 0.88));
+
+      // L3 调优：动态预算、分开统计、复核量降到 30
+      OUT(["@stormt", "@fline"], at(3, 0), 0.3);
+      tl.to(S(["@real", "@realt"]), { opacity: 1, duration: 0.3 }, at(3, 0.25));
+      IN("@band", at(3, 0.04), 0.5);
+      IN(["@bandt", "@bandt2"], at(3, 0.1), 0.4);
+      sts.forEach((c, i) => tl.to(c, { opacity: 0, duration: 0.3 }, at(3, 0.18 + i * 0.02)));
+      UP("@split", at(3, 0.4), 14, 0.45);
+      IN("@rev", at(3, 0.6), 0.4);
+      NUM("@rn", 30, at(3, 0.62), 1.4, (v) => Math.round(v), 400);
+      TL({ det: 760, con: 1160 }, at(3, 0.75), 1.0);
+      tl.to(S("@m-det"), { opacity: 1, duration: 0.4 }, at(3, 0.75));
+
+      // L4 规则卡：版本、负责人、调优日期、假阳性率
+      OUT(["@fix", "@tune"], at(4, 0), 0.35);
+      UP("@rc", at(4, 0.03), 16, 0.45);
+      Q("%cf").forEach((c, i) => UP(c, at(4, 0.1 + i * 0.07), 10, 0.35));
+      IN(["@fpbg", "@cex"], at(4, 0.36), 0.3);
+      IN("@lim50", at(4, 0.42), 0.3);
+      tl.to(S("@fp"), { attr: { width: 470 }, duration: 0.8, ease: "power2.out" }, at(4, 0.45));
+      FFLASH("@fp", at(4, 0.6), "#FC6255", 2);
+      Q("%act").forEach((a, i) => UP(a, at(4, 0.65 + i * 0.1), 14, 0.4));
+      IN("@p1low", at(4, 0.85), 0.3);
+
+      // L5 阈值不写进公开仓库
+      OUT(["@card", "@fp"], at(5, 0), 0.35);
+      UP("@repo", at(5, 0.04), 16, 0.45);
+      UP("@eye", at(5, 0.3), 16, 0.45);
+      DRAW("@look", at(5, 0.45), 0.4);
+      tl.to(S("@x1"), { opacity: 1, duration: 0.3 }, at(5, 0.6));
+      BLUR("@pubt", at(5, 0.7), 0.5);
+      END();
+
+      window.__timelines["noise"] = tl;
+    })();
+  </script>
+</template>

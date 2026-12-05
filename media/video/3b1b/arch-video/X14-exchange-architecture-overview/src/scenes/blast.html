@@ -1,0 +1,135 @@
+        <text id="{P}title" class="h" x="880" y="115" font-size="30" fill="#8a8f99" letter-spacing="2">红点一个一个放回 · 推演（示例）</text>
+        <text id="{P}safe0" class="h" x="1850" y="160" font-size="30" fill="#83C167" text-anchor="end" font-weight="800">到达钱包：0</text>
+        <text id="{P}safe1" class="h" x="1850" y="160" font-size="30" fill="#FF9F43" text-anchor="end" font-weight="800">钱包：受约束</text>
+        <g id="{P}who">
+          <g id="{P}goal" class="h">
+            <rect x="1110" y="445" width="280" height="150" rx="22" fill="none" stroke="#83C167" stroke-width="5" stroke-dasharray="14 9" />
+            <text x="1262" y="424" font-size="28" fill="#83C167" font-weight="800">到不了这里</text>
+          </g>
+          <g id="{P}dots"></g>
+          <g id="{P}rings"></g>
+          <!-- 热钱包限额条 -->
+          <g id="{P}hot" class="h">
+            <text x="1345" y="682" font-size="26" fill="#8a8f99" text-anchor="middle">热钱包</text>
+            <rect x="1275" y="697" width="140" height="30" rx="8" fill="#1a1708" stroke="#F0B90B" stroke-width="3" />
+            <rect id="{P}hotr" x="1277" y="699" width="136" height="26" rx="6" fill="#FC6255" />
+            <path d="M1325 690 V734" stroke="#83C167" stroke-width="5" />
+            <text x="1325" y="768" font-size="26" fill="#83C167" text-anchor="middle">限额</text>
+          </g>
+        </g>
+        <!-- 右下角：这一行的卡片（JS 生成） -->
+        <g id="{P}cards"></g>
+
+        <!-- L7 整张推演表 -->
+        <g id="{P}tab">
+          <g id="{P}tb" class="h">
+            <rect x="200" y="200" width="1520" height="760" rx="22" fill="#14161c" stroke="#8a8f99" stroke-width="3" />
+            <g font-size="28" font-weight="800">
+              <text x="250" y="262" fill="#FC6255">失陷的分区</text>
+              <text x="560" y="262" fill="#e8e6df">设计目标：最坏结果</text>
+              <text x="1160" y="262" fill="#83C167">挡住它的控制</text>
+            </g>
+            <path d="M240 284 H1680" stroke="#3a3f4a" stroke-width="2" />
+          </g>
+          <g id="{P}rows" font-size="28"></g>
+          <g id="{P}weak" class="h">
+            <rect x="230" y="852" width="1460" height="62" rx="10" fill="#1d1214" stroke="#FC6255" stroke-width="3" />
+            <text x="250" y="894" font-size="28" fill="#FC6255" font-weight="800">你的某个分区</text>
+            <text x="560" y="894" font-size="28" fill="#8a8f99">？</text>
+            <text x="1160" y="894" font-size="28" fill="#FC6255" font-weight="800">写不出 → 这就是短板</text>
+          </g>
+          <text id="{P}tn" class="h" x="960" y="1010" font-size="30" fill="#e8e6df" text-anchor="middle">不说“不会发生”，说“<tspan fill="#83C167">发生时，下一层还有什么</tspan>”</text>
+        </g>
+//--JS--
+      PIN(); HEADS(); ZONES(); ALLGATES(); CNT0(0);
+      IN("@title", at(0, 0), 0.4);
+      const NS = "http://www.w3.org/2000/svg";
+      const mk = (tag, a, parent, txt) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (txt) e.textContent = txt; parent.appendChild(e); return e; };
+      // 每一行：分区、最坏结果、挡住它的控制
+      const ROWS = [
+        ["acc", "接入层", "会话被劫持，提币仍要二次验证", "设备绑定 · 提币二次认证"],
+        ["idn", "账户与身份", "单个用户被盗，损失在限额内", "提币白名单 · 延迟生效"],
+        ["trd", "撮合与交易", "价格异常，被拦下", "价格带 · 熔断"],
+        ["rsk", "风控与反欺诈", "放行结果被绕过，限额仍在", "单笔与单日限额"],
+        ["led", "账务与清结算", "账实差异被对账发现", "三方对账 · 签名回查"],
+        ["off", "办公与研发", "到不了签名服务和钱包后台", "无直达路径 · 短期令牌"],
+        ["tp", "第三方与渠道", "只读到脱敏数据", "最小数据 · 签名前回查"],
+        ["wal", "签名服务", "受策略、限额、熔断约束", "策略 · 限额 · 撤销手册"],
+      ];
+      const dots = document.querySelector(S("@dots")), rings = document.querySelector(S("@rings")), cards = document.querySelector(S("@cards")), rows = document.querySelector(S("@rows"));
+      const BOX = { acc: [460, 275, 250, 110], idn: [460, 465, 250, 110], trd: [795, 275, 250, 110], rsk: [795, 655, 250, 110], led: [795, 465, 250, 110], off: [460, 655, 250, 110], tp: [137, 655, 240, 110], wal: [1120, 455, 260, 130] };
+      ROWS.forEach(([z, name, worst, ctl], i) => {
+        const [x, y, w, h] = BOX[z];
+        const d = mk("g", { id: P + "dot" + i, opacity: 0 }, dots);
+        mk("circle", { cx: x + w - 14, cy: y + 14, r: 26, fill: "#FC6255", "fill-opacity": 0.22 }, d);
+        mk("circle", { cx: x + w - 14, cy: y + 14, r: 11, fill: "#FC6255" }, d);
+        mk("rect", { id: P + "ring" + i, x: x - 8, y: y - 8, width: w + 16, height: h + 16, rx: 22, fill: "none", stroke: "#83C167", "stroke-width": 5, opacity: 0 }, rings);
+        const c = mk("g", { id: P + "card" + i, opacity: 0 }, cards);
+        mk("rect", { x: 1440, y: 760, width: 410, height: 200, rx: 18, fill: "#14161c", stroke: "#8a8f99", "stroke-width": 3 }, c);
+        mk("text", { x: 1465, y: 808, "font-size": 30, fill: "#FC6255", "font-weight": 800 }, c, "红点：" + name);
+        mk("text", { x: 1465, y: 860, "font-size": 26, fill: "#e8e6df" }, c, worst);
+        mk("text", { x: 1465, y: 920, "font-size": 28, fill: "#83C167", "font-weight": 700 }, c, ctl);
+        const r = mk("g", { class: P + "row", opacity: 0 }, rows);
+        const yy = 336 + i * 62;
+        mk("text", { x: 250, y: yy, fill: "#FC6255" }, r, name);
+        mk("text", { x: 560, y: yy, fill: "#e8e6df" }, r, worst);
+        mk("text", { x: 1160, y: yy, fill: "#83C167" }, r, ctl);
+      });
+      let cardPrev = -1;
+      // 一行：红点落下 → 分区变红 → 计数 1 → 卡片 → 绿圈停住；结束时复原
+      const ROW = (i, t0, t1) => {
+        const z = ROWS[i][0];
+        if (cardPrev >= 0) OUT("@card" + cardPrev, t0, 0.25);
+        POP("@dot" + i, t0 + 0.05, 0.4);
+        RED(z, t0 + 0.3); CNT(1, t0 + 0.35);
+        IN("@card" + i, t0 + 0.4, 0.4, { x: 20 }, { x: 0 });
+        POP("@ring" + i, t0 + 0.9, 0.4);
+        FLASH("@goal rect", t0 + 1.0, "#83C167", 1);
+        const m = (t0 + t1) / 2;
+        PULSE("@dot" + i, m - 1.2, 1.3, 1);
+        PULSE("@ring" + i, m, 1.04, 1);
+        FLASH("@goal rect", m + 1.2, "#83C167", 1);
+        BREATHE("@card" + i, t0 + 1.0, t1 - 0.1, 1.04);
+        OUT(["@dot" + i, "@ring" + i], t1, 0.3); CLEAR(z, t1); CNT(0, t1);
+        cardPrev = i;
+      };
+
+      // L0 目标：任何一行的最坏结果，都到不了钱包
+      DIM(["@p-acc", "@p-idn", "@p-trd", "@p-rsk", "@p-dat", "@p-off", "@p-tp", "@p-led", "@p-user", "@p-chain"], at(0, 0.15), 0.4);
+      POP("@goal", at(0, 0.45), 0.5);
+      PULSE("@goal", at(0, 0.6), 1.03, 2);
+      IN("@safe0", at(0, 0.75), 0.4);
+      tl.to(Q(["@p-acc", "@p-idn", "@p-trd", "@p-rsk", "@p-dat", "@p-off", "@p-tp", "@p-led", "@p-user", "@p-chain"]), { opacity: 1, duration: 0.4 }, at(0, 0.9));
+
+      // L1–L5 七行
+      ROW(0, at(1, 0.02), at(2, 0));
+      ROW(1, at(2, 0.02), at(3, 0));
+      ROW(2, at(3, 0.02), at(3, 0.47));
+      ROW(3, at(3, 0.5), at(4, 0));
+      ROW(4, at(4, 0.02), at(5, 0));
+      ROW(5, at(5, 0.02), at(5, 0.47));
+      STROKE("@d-off", at(5, 0.15), "#FC6255", 0.3); FLASH("@d-off", at(5, 0.2), "#83C167", 2);
+      ROW(6, at(5, 0.5), at(6, 0));
+      FLASH("@d-tp", at(5, 0.65), "#83C167", 2);
+
+      // L6 最难的一行：签名服务本身失陷 → 只剩策略、限额、熔断、撤销手册
+      OUT("@card6", at(6, 0), 0.25);
+      OUT("@goal", at(6, 0), 0.3);
+      POP("@dot7", at(6, 0.05), 0.4);
+      RED("wal", at(6, 0.12), 0.5, 0.22); CNT(1, at(6, 0.15));
+      OUT("@safe0", at(6, 0.15), 0.2); IN("@safe1", at(6, 0.18), 0.3);
+      IN("@card7", at(6, 0.3), 0.4, { x: 20 }, { x: 0 });
+      IN("@hot", at(6, 0.4), 0.4);
+      tl.fromTo(S("@hotr"), { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 0.35, duration: 1.4, ease: "power2.out" }, at(6, 0.5));
+      FLASH("@hot rect", at(6, 0.75), "#83C167", 1);
+      cardPrev = 7;
+
+      // L7 整张表：右边写不出内容的那一行 = 短板
+      OUT("@card7", at(7, 0), 0.25);
+      MAPDIM(at(7, 0.01));
+      UP("@tb", at(7, 0.03), 12, 0.4);
+      Q("%row").forEach((r, i) => IN(r, at(7, 0.1 + i * 0.04), 0.3));
+      IN("@tn", at(7, 0.45), 0.4);
+      UP("@weak", at(7, 0.62), 10, 0.4);
+      tl.to(S("@weak rect"), { fill: "#3a1518", duration: 0.25, yoyo: true, repeat: 3, immediateRender: false }, at(7, 0.72));
+      END();

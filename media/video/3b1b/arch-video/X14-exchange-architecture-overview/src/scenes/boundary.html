@@ -1,0 +1,105 @@
+        <text id="{P}title" class="h" x="880" y="115" font-size="30" fill="#8a8f99" letter-spacing="2">第一件事 · 信任等级与边界</text>
+        <g id="{P}who">
+          <g id="{P}pkt" class="h"><rect x="-34" y="-20" width="68" height="40" rx="8" fill="#14161c" stroke="#e8e6df" stroke-width="3" /><text x="0" y="9" font-size="26" fill="#e8e6df" text-anchor="middle">数据</text></g>
+          <g id="{P}chk" class="h"><circle cx="752" cy="330" r="46" fill="none" stroke="#83C167" stroke-width="5" /><text x="752" y="250" font-size="28" fill="#83C167" text-anchor="middle" font-weight="700">重新检查</text></g>
+          <text id="{P}ok" class="h" x="752" y="341" font-size="34" fill="#83C167" text-anchor="middle" font-weight="800">✓</text>
+          <!-- 检查强度阶梯 -->
+          <g id="{P}stair">
+            <text id="{P}st" class="h" x="1620" y="712" font-size="28" fill="#83C167" text-anchor="middle" font-weight="700">检查越来越严</text>
+            <g fill="#83C167" fill-opacity=".75">
+              <rect class="{P}sb h" x="1470" y="900" width="62" height="40" rx="6" />
+              <rect class="{P}sb h" x="1552" y="860" width="62" height="80" rx="6" />
+              <rect class="{P}sb h" x="1634" y="820" width="62" height="120" rx="6" />
+              <rect class="{P}sb h" x="1716" y="760" width="62" height="180" rx="6" />
+            </g>
+            <g font-size="26" fill="#8a8f99" text-anchor="middle">
+              <text class="{P}sl h" x="1501" y="975">认证</text>
+              <text class="{P}sl h" x="1583" y="975">会话</text>
+              <text class="{P}sl h" x="1665" y="975">账本</text>
+              <text class="{P}sl h" x="1747" y="975">人工</text>
+            </g>
+          </g>
+          <g id="{P}dmm" class="h">
+            <circle cx="362" cy="664" r="26" fill="#FC6255" fill-opacity=".22" /><circle cx="362" cy="664" r="11" fill="#FC6255" />
+            <text x="257" y="812" font-size="28" fill="#FC6255" text-anchor="middle" font-weight="700">DMM 的红点</text>
+          </g>
+        </g>
+        <g font-size="30" text-anchor="middle">
+          <text id="{P}c1" class="h" x="960" y="1020" fill="#e8e6df">两侧等级不同 → 数据跨过边界，<tspan fill="#83C167">接收方重新检查</tspan></text>
+          <text id="{P}c3" class="h" x="960" y="1020" fill="#e8e6df">风控放行 ≠ 可伪造的布尔值　·　办公网 → 签名服务：<tspan fill="#FC6255">无直达</tspan></text>
+          <text id="{P}c4" class="h" x="960" y="1020" fill="#e8e6df">第三方：默认不可信，<tspan fill="#FF9F43">只给最少的数据</tspan></text>
+        </g>
+
+        <!-- 五样不能被信任的东西 -->
+        <g id="{P}five">
+          <g id="{P}fb" class="h"><rect x="360" y="210" width="1200" height="730" rx="24" fill="#14161c" stroke="#FF9F43" stroke-width="4" /><text x="960" y="280" font-size="36" fill="#FF9F43" text-anchor="middle" font-weight="800">不能被信任的五样东西</text></g>
+          <g font-size="32" fill="#e8e6df">
+            <text class="{P}fi h" x="440" y="380"><tspan fill="#FC6255" font-weight="800">✕ </tspan>可被改写的上游参数：金额、地址、风控参数</text>
+            <text class="{P}fi h" x="440" y="460"><tspan fill="#FC6255" font-weight="800">✕ </tspan>屏幕上的显示：看到的 ≠ 签下的</text>
+            <text class="{P}fi h" x="440" y="540"><tspan fill="#FC6255" font-weight="800">✕ </tspan>供应商员工的电脑和会话</text>
+            <text class="{P}fi h" x="440" y="620"><tspan fill="#FC6255" font-weight="800">✕ </tspan>单一数据源：一组 RPC、一个价格源</text>
+            <text class="{P}fi h" x="440" y="700"><tspan fill="#FC6255" font-weight="800">✕ </tspan>“我已经关了服务”：链上权限还在</text>
+          </g>
+          <g id="{P}io" class="h" font-size="34" font-weight="800" text-anchor="middle">
+            <text x="760" y="850" fill="#83C167">可以作为输入 ✓</text>
+            <text x="1160" y="850" fill="#FC6255">不能作为结论 ✕</text>
+          </g>
+        </g>
+//--JS--
+      PIN(); HEADS();
+      IN("@title", at(0, 0), 0.4);
+
+      // L0 五档信任等级，从左到右依次出现
+      tl.set(S("@zones"), { opacity: 1 }, 0);
+      ["z0", "z1", "z2", "z3", "z4"].forEach((z, i) => IN("@" + z, at(0, 0.3 + i * 0.12), 0.45, { y: 10 }, { y: 0 }));
+      tl.set(Q(["@z0", "@z1", "@z2", "@z3", "@z4"]), { opacity: 0 }, 0);
+
+      // L1 数据跨过边界：停下，重新检查，再放行
+      CAP("@c1", at(1, 0.05));
+      tl.set(S("@pkt"), { x: 650, y: 330 }, 0);
+      IN("@pkt", at(1, 0.15), 0.3);
+      tl.to(S("@pkt"), { x: 712, duration: 0.6, ease: "power2.out" }, at(1, 0.2));
+      POP("@chk", at(1, 0.35), 0.4);
+      PULSE("@chk", at(1, 0.45), 1.08, 2);
+      POP("@ok", at(1, 0.62), 0.3);
+      tl.to(S("@pkt"), { x: 860, duration: 0.6, ease: "power2.inOut" }, at(1, 0.7));
+      OUT(["@pkt", "@chk", "@ok"], at(1, 0.92), 0.3);
+
+      // L2 主路径的四道门：越往右越严
+      CAPOFF(at(2, 0));
+      IN("@st", at(2, 0.05), 0.4);
+      [["auth", 0.12], ["sess", 0.3], ["bind", 0.52], ["cold", 0.74]].forEach(([g, f], i) => {
+        GATE(g, at(2, f));
+        tl.fromTo(Q("%sb")[i], { opacity: 0, scaleY: 0, transformOrigin: "50% 100%" }, { opacity: 1, scaleY: 1, duration: 0.45, ease: "power2.out" }, at(2, f) + 0.1);
+        IN(Q("%sl")[i], at(2, f) + 0.15, 0.3);
+      });
+      PULSE("@g-bind", at(2, 0.9), 1.15, 1);
+
+      // L3 两道虚线边界：风控放行要独立验证；办公网禁止直达签名服务
+      DIM("@stair", at(3, 0), 0.25);
+      GATE("rsk", at(3, 0.08));
+      STROKE("@d-rsk", at(3, 0.08), "#83C167", 0.4);
+      PULSE("@p-rsk", at(3, 0.18), 1.04, 1);
+      GATE("off", at(3, 0.5));
+      STROKE("@d-off", at(3, 0.5), "#FC6255", 0.4);
+      PULSE("@p-off", at(3, 0.6), 1.04, 1);
+      FLASH("@d-off", at(3, 0.75), "#e8e6df", 2);
+      PULSE("@g-off", at(3, 0.85), 1.3, 1);
+      PULSE("@g-rsk", at(3, 0.95), 1.4, 1);
+      CAP("@c3", at(3, 0.3));
+
+      // L4 第三方：不可信区，只给最少的数据；DMM 的红点落在这里
+      GATE("tp", at(4, 0.05));
+      STROKE("@d-tp", at(4, 0.05), "#FF9F43", 0.4);
+      CAP("@c4", at(4, 0.1));
+      POP("@dmm", at(4, 0.5), 0.45);
+      PULSE("@dmm", at(4, 0.65), 1.15, 2);
+      FLASH("@b-tp", at(4, 0.6), "#FC6255", 2);
+
+      // L5 不能被信任的五样东西
+      CAPOFF(at(5, 0));
+      MAPDIM(at(5, 0.01));
+      UP("@fb", at(5, 0.03), 14, 0.45);
+      [0.1, 0.2, 0.32, 0.46, 0.58].forEach((f, i) => UP(Q("%fi")[i], at(5, f), 12, 0.4));
+      POP("@io", at(5, 0.8), 0.45);
+      END();

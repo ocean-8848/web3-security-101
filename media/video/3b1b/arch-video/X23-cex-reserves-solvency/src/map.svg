@@ -1,0 +1,57 @@
+<!-- 常驻底图：一架天平。左盘负债（蓝，账务系统），右盘储备（金，隔离钱包与托管）。{P} 由 build.py 替换为场景前缀。
+     cam：镜头组（attr transform 平移缩放）；beam：横梁与指针（attr transform 旋转，支点 960 740）；
+     pLy / pRy：左右托盘的升降层（sL0–4 / sR0–4：可选的分段，场景里设置）；stL / stR：两侧堆叠（attr y / height，底边 662）；
+     chips：右上三个胶囊（欠多少 / 真有多少 / 凭什么信）。方框与字号沿用交易所全景图。 -->
+<g id="{P}map">
+  <g id="{P}cam" transform="translate(0 0) scale(1)">
+    <g id="{P}dial" fill="none" stroke="#6b6f7a" stroke-width="3">
+      <path d="M884 640 A 110 110 0 0 1 1036 640" />
+      <path d="M960 524 V540" stroke="#e8e6df" />
+      <path d="M906 552 L914 562 M1014 552 L1006 562" />
+    </g>
+    <g id="{P}stand">
+      <path d="M860 900 L1060 900 L1036 868 L884 868 Z" fill="#1a1c22" stroke="#8a8f99" stroke-width="3" />
+      <rect x="949" y="748" width="22" height="122" fill="#2a2d35" stroke="#8a8f99" stroke-width="3" />
+    </g>
+    <g id="{P}beam" transform="rotate(0 960 740)">
+      <path id="{P}needle" pathLength="1" d="M960 740 L960 560" stroke="#e8e6df" stroke-width="5" stroke-linecap="round" />
+      <path d="M952 572 L960 552 L968 572 Z" fill="#e8e6df" />
+      <rect x="540" y="732" width="840" height="16" rx="8" fill="#8a8f99" />
+      <circle cx="560" cy="740" r="9" fill="#e8e6df" />
+      <circle cx="1360" cy="740" r="9" fill="#e8e6df" />
+      <circle cx="960" cy="740" r="14" fill="#0f1117" stroke="#e8e6df" stroke-width="4" />
+    </g>
+    <g id="{P}pL">
+      <g id="{P}pLy" transform="translate(0 0)">
+        <path d="M560 731 V680" stroke="#8a8f99" stroke-width="6" />
+        <path id="{P}trL" d="M420 662 H700 L680 682 H440 Z" fill="#111a22" stroke="#58C4DD" stroke-width="4" stroke-linejoin="round" />
+        <rect id="{P}stL" x="450" y="402" width="220" height="260" rx="6" fill="#58C4DD" fill-opacity=".32" stroke="#58C4DD" stroke-width="3" />
+        <g id="{P}sgL"><rect id="{P}sL0" x="450" y="662" width="220" height="0" rx="4" fill="#58C4DD" fill-opacity=".4" stroke="#58C4DD" stroke-width="3" opacity="0" /><rect id="{P}sL1" x="450" y="662" width="220" height="0" rx="4" fill="#58C4DD" fill-opacity=".4" stroke="#58C4DD" stroke-width="3" opacity="0" /><rect id="{P}sL2" x="450" y="662" width="220" height="0" rx="4" fill="#58C4DD" fill-opacity=".4" stroke="#58C4DD" stroke-width="3" opacity="0" /><rect id="{P}sL3" x="450" y="662" width="220" height="0" rx="4" fill="#58C4DD" fill-opacity=".4" stroke="#58C4DD" stroke-width="3" opacity="0" /><rect id="{P}sL4" x="450" y="662" width="220" height="0" rx="4" fill="#58C4DD" fill-opacity=".4" stroke="#58C4DD" stroke-width="3" opacity="0" /></g>
+      </g>
+    </g>
+    <g id="{P}pR">
+      <g id="{P}pRy" transform="translate(0 0)">
+        <path d="M1360 731 V680" stroke="#8a8f99" stroke-width="6" />
+        <path id="{P}trR" d="M1220 662 H1500 L1480 682 H1240 Z" fill="#1a1708" stroke="#F0B90B" stroke-width="4" stroke-linejoin="round" />
+        <rect id="{P}stR" x="1250" y="402" width="220" height="260" rx="6" fill="#F0B90B" fill-opacity=".36" stroke="#F0B90B" stroke-width="3" />
+        <g id="{P}sgR"><rect id="{P}sR0" x="1250" y="662" width="220" height="0" rx="4" fill="#F0B90B" fill-opacity=".5" stroke="#F0B90B" stroke-width="3" opacity="0" /><rect id="{P}sR1" x="1250" y="662" width="220" height="0" rx="4" fill="#F0B90B" fill-opacity=".5" stroke="#F0B90B" stroke-width="3" opacity="0" /><rect id="{P}sR2" x="1250" y="662" width="220" height="0" rx="4" fill="#F0B90B" fill-opacity=".5" stroke="#F0B90B" stroke-width="3" opacity="0" /><rect id="{P}sR3" x="1250" y="662" width="220" height="0" rx="4" fill="#F0B90B" fill-opacity=".5" stroke="#F0B90B" stroke-width="3" opacity="0" /><rect id="{P}sR4" x="1250" y="662" width="220" height="0" rx="4" fill="#F0B90B" fill-opacity=".5" stroke="#F0B90B" stroke-width="3" opacity="0" /></g>
+      </g>
+    </g>
+    <g id="{P}lbls" text-anchor="middle">
+      <text x="560" y="830" font-size="36" fill="#58C4DD" font-weight="800">负债</text>
+      <text x="1360" y="830" font-size="36" fill="#F0B90B" font-weight="800">储备</text>
+      <g id="{P}lbl2"><text x="560" y="868" font-size="26" fill="#8a8f99">欠用户的 · 账务系统</text>
+      <text x="1360" y="868" font-size="26" fill="#8a8f99">真有、隔离开的</text></g>
+    </g>
+  </g>
+
+  <g id="{P}chips" opacity="0" font-size="28" text-anchor="middle" font-weight="700">
+    <g id="{P}ch-0"><rect id="{P}chb-0" x="1290" y="74" width="160" height="56" rx="28" fill="#14161c" stroke="#6b6f7a" stroke-width="3" /><text id="{P}cht-0" x="1370" y="112" fill="#8a8f99">欠多少</text></g>
+    <g id="{P}ch-1"><rect id="{P}chb-1" x="1466" y="74" width="180" height="56" rx="28" fill="#14161c" stroke="#6b6f7a" stroke-width="3" /><text id="{P}cht-1" x="1556" y="112" fill="#8a8f99">真有多少</text></g>
+    <g id="{P}ch-2"><rect id="{P}chb-2" x="1662" y="74" width="180" height="56" rx="28" fill="#14161c" stroke="#6b6f7a" stroke-width="3" /><text id="{P}cht-2" x="1752" y="112" fill="#8a8f99">凭什么信</text></g>
+  </g>
+</g>
+<g id="{P}pin" opacity="0">
+  <rect x="70" y="60" width="700" height="84" rx="14" fill="#0f1117" stroke="#FF9F43" stroke-width="3" stroke-dasharray="10 8" />
+  <text x="420" y="114" font-size="32" fill="#e8e6df" text-anchor="middle">欠用户<tspan fill="#FF9F43" font-weight="800">多少</tspan>、手里<tspan fill="#FF9F43" font-weight="800">真有多少</tspan>、外人<tspan fill="#FF9F43" font-weight="800">凭什么信</tspan>？</text>
+</g>

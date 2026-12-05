@@ -1,0 +1,143 @@
+        <!-- L0 一张单，几次尝试，几个哈希 -->
+        <g id="{P}l0">
+          <g id="{P}wd" class="h"><rect x="760" y="230" width="400" height="100" rx="14" fill="#1a1708" stroke="#F0B90B" stroke-width="4" /><text x="960" y="292" font-size="34" fill="#F0B90B" text-anchor="middle" font-weight="700">一笔提币</text></g>
+          <g fill="none" stroke="#8a8f99" stroke-width="3"><path class="{P}br dr" pathLength="1" d="M860 334 L520 420" /><path class="{P}br dr" pathLength="1" d="M960 334 V420" /><path class="{P}br dr" pathLength="1" d="M1060 334 L1400 420" /></g>
+          <g font-size="30" text-anchor="middle">
+            <g class="{P}at h"><rect x="370" y="424" width="300" height="110" rx="12" fill="#14161c" stroke="#58C4DD" stroke-width="3" /><text x="520" y="468" fill="#58C4DD">尝试 1</text><text class="mono" x="520" y="512" font-size="28" fill="#e8e6df">哈希 0x9f…</text></g>
+            <g class="{P}at h"><rect x="810" y="424" width="300" height="110" rx="12" fill="#14161c" stroke="#58C4DD" stroke-width="3" /><text x="960" y="468" fill="#58C4DD">尝试 2</text><text class="mono" x="960" y="512" font-size="28" fill="#e8e6df">哈希 0x3c…</text></g>
+            <g class="{P}at h"><rect x="1250" y="424" width="300" height="110" rx="12" fill="#14161c" stroke="#58C4DD" stroke-width="3" /><text x="1400" y="468" fill="#58C4DD">尝试 3</text><text class="mono" x="1400" y="512" font-size="28" fill="#e8e6df">哈希 0x7a…</text></g>
+          </g>
+          <text id="{P}q0" class="h" x="960" y="660" font-size="40" fill="#e8e6df" text-anchor="middle">用什么认出“<tspan fill="#FF9F43">这是同一笔提币</tspan>”？</text>
+        </g>
+        <!-- L1 尝试表 -->
+        <g id="{P}l1">
+          <g id="{P}tbl" class="h" font-size="30">
+            <rect x="260" y="250" width="1400" height="300" rx="14" fill="#14161c" stroke="#3a3f4a" stroke-width="2" />
+            <rect id="{P}hk1" x="270" y="260" width="250" height="280" rx="10" fill="#F0B90B" fill-opacity="0" />
+            <rect id="{P}hk2" x="530" y="260" width="250" height="280" rx="10" fill="#83C167" fill-opacity="0" />
+            <rect id="{P}hk3" x="790" y="260" width="520" height="280" rx="10" fill="#58C4DD" fill-opacity="0" />
+            <g fill="#8a8f99"><text x="300" y="320">提币单号</text><text x="560" y="320">尝试序号</text><text x="820" y="320">发送地址 + nonce</text><text x="1340" y="320">交易哈希</text></g>
+            <path d="M280 345 H1640" stroke="#3a3f4a" stroke-width="2" />
+            <g fill="#e8e6df"><text x="300" y="410">0123</text><text x="560" y="410">1</text><text x="820" y="410">热钱包 · 812</text><text class="mono" x="1340" y="410" font-size="28">0x9f…</text></g>
+            <g fill="#e8e6df"><text x="300" y="490">0123</text><text x="560" y="490">2</text><text x="820" y="490">热钱包 · 812</text><text class="mono" x="1340" y="490" font-size="28">0x3c…</text></g>
+          </g>
+          <text id="{P}k1" class="h" x="300" y="630" font-size="30" fill="#F0B90B">· 单号贯穿所有系统</text>
+          <text id="{P}k2" class="h" x="300" y="690" font-size="30" fill="#83C167">· 单号 + 尝试序号：唯一</text>
+          <text id="{P}k4" class="h" x="960" y="840" font-size="30" fill="#FF9F43" text-anchor="middle">两次尝试，同一个 nonce：最多一笔上链</text>
+          <text id="{P}k3" class="h" x="300" y="750" font-size="30" fill="#58C4DD">· 链 + 发送地址 + nonce：唯一，一个 nonce 只能被一笔交易占用</text>
+        </g>
+        <!-- L2 交易延展性 -->
+        <g id="{P}l2">
+          <g id="{P}pay" class="h"><rect x="200" y="330" width="560" height="150" rx="16" fill="#1a1708" stroke="#F0B90B" stroke-width="4" /><text x="480" y="395" font-size="32" fill="#F0B90B" text-anchor="middle" font-weight="700">同一笔支付</text><text x="480" y="445" font-size="28" fill="#e8e6df" text-anchor="middle">付款人 · 收款人 · 金额不变</text></g>
+          <path id="{P}m1" class="dr" pathLength="1" d="M764 380 H1000" stroke="#e8e6df" stroke-width="4" fill="none" />
+          <path id="{P}m2" class="dr" pathLength="1" d="M764 430 C 880 430, 900 540, 1000 540" stroke="#FC6255" stroke-width="4" fill="none" />
+          <g id="{P}h1" class="h"><rect x="1010" y="340" width="420" height="80" rx="12" fill="#14161c" stroke="#e8e6df" stroke-width="3" /><text class="mono" x="1220" y="392" font-size="30" fill="#e8e6df" text-anchor="middle">哈希 0x9f…</text></g>
+          <g id="{P}h2" class="h"><rect x="1010" y="500" width="420" height="80" rx="12" fill="#14161c" stroke="#FC6255" stroke-width="3" /><text class="mono" x="1220" y="552" font-size="30" fill="#FC6255" text-anchor="middle">哈希 0xd2…</text></g>
+          <text id="{P}mal" class="h" x="960" y="680" font-size="32" fill="#e8e6df" text-anchor="middle">交易延展性（早期比特币）：<tspan fill="#FC6255">不改内容，也能换哈希</tspan></text>
+          <text id="{P}nk" class="h" x="960" y="760" font-size="36" fill="#FC6255" text-anchor="middle" font-weight="700">交易哈希 ≠ 提币的唯一键</text>
+        </g>
+        <!-- L3 Mt. Gox -->
+        <g id="{P}l3">
+          <text id="{P}gd" class="h" x="960" y="250" font-size="34" fill="#8a8f99" text-anchor="middle">2014 年 2 月 · Mt. Gox 停业并申请破产</text>
+          <g id="{P}g1" class="h"><rect x="160" y="320" width="760" height="200" rx="16" fill="#14161c" stroke="#8a8f99" stroke-width="3" /><text x="540" y="390" font-size="30" fill="#8a8f99" text-anchor="middle">公开声明</text><text x="540" y="450" font-size="30" fill="#e8e6df" text-anchor="middle">攻击者利用了交易延展性</text></g>
+          <g id="{P}g2" class="h"><rect x="1000" y="320" width="760" height="200" rx="16" fill="#14161c" stroke="#8a8f99" stroke-width="3" /><text x="1380" y="390" font-size="30" fill="#8a8f99" text-anchor="middle">苏黎世联邦理工学院的研究</text><text x="1380" y="450" font-size="30" fill="#e8e6df" text-anchor="middle">一年多的数据：未发现大规模利用</text></g>
+          <text id="{P}vs" class="h" x="960" y="432" font-size="34" fill="#FF9F43" text-anchor="middle" font-weight="700">≠</text>
+          <text id="{P}gn" class="h" x="960" y="620" font-size="32" fill="#FF9F43" text-anchor="middle">我们不判断它倒闭的原因</text>
+          <text id="{P}gs" class="h" x="1760" y="1000" font-size="24" fill="#8a8f99" text-anchor="end">来源：学术论文 arXiv 1403.6676</text>
+        </g>
+        <!-- L4 用哈希判断“付了没有” -->
+        <g id="{P}l4">
+          <text id="{P}lt" class="h" x="960" y="250" font-size="34" fill="#e8e6df" text-anchor="middle">一个设计教训</text>
+          <g id="{P}lk" class="h"><rect x="160" y="320" width="700" height="110" rx="14" fill="#14161c" stroke="#FC6255" stroke-width="3" /><text x="510" y="388" font-size="30" fill="#e8e6df" text-anchor="middle">按哈希 <tspan class="mono">0x9f…</tspan> 查：付了没有？</text></g>
+          <g id="{P}lc" class="h"><rect x="1060" y="320" width="700" height="110" rx="14" fill="#14161c" stroke="#e8e6df" stroke-width="3" /><text x="1410" y="388" font-size="30" fill="#e8e6df" text-anchor="middle">链上实际：<tspan class="mono" fill="#FC6255">0xd2…</tspan> 已确认</text></g>
+          <text id="{P}lr" class="h" x="510" y="510" font-size="32" fill="#FC6255" text-anchor="middle">查不到 → 当成没付 → 再付</text>
+          <g id="{P}lg" class="h"><rect x="160" y="600" width="700" height="110" rx="14" fill="#14161c" stroke="#83C167" stroke-width="3" /><text x="510" y="668" font-size="30" fill="#e8e6df" text-anchor="middle">按单号 0123 查所有尝试</text></g>
+          <text id="{P}lgr" class="h" x="1410" y="668" font-size="32" fill="#83C167" text-anchor="middle">✓ 已付，不再付</text>
+        </g>
+        <!-- L5 消息幂等与事务发件箱 -->
+        <g id="{P}l5">
+          <g id="{P}qq" class="h"><rect x="160" y="300" width="560" height="260" rx="16" fill="none" stroke="#8a8f99" stroke-width="3" stroke-dasharray="12 8" /><text x="200" y="350" font-size="30" fill="#8a8f99">消息队列 · 至少一次</text></g>
+          <g class="{P}msg h"><rect x="210" y="380" width="460" height="64" rx="10" fill="#14161c" stroke="#58C4DD" stroke-width="3" /><text x="440" y="422" font-size="28" fill="#58C4DD" text-anchor="middle">实付回执 · 单号 0123</text></g>
+          <g class="{P}msg h"><rect x="210" y="464" width="460" height="64" rx="10" fill="#14161c" stroke="#58C4DD" stroke-width="3" /><text x="440" y="506" font-size="28" fill="#58C4DD" text-anchor="middle">实付回执 · 单号 0123</text></g>
+          <path id="{P}qa" class="dr" pathLength="1" d="M724 430 H900" stroke="#58C4DD" stroke-width="4" fill="none" />
+          <g id="{P}cons" class="h"><rect x="910" y="330" width="420" height="200" rx="16" fill="#1a1708" stroke="#F0B90B" stroke-width="4" /><text x="1120" y="400" font-size="32" fill="#F0B90B" text-anchor="middle" font-weight="700">账务</text><text x="1120" y="455" font-size="28" fill="#e8e6df" text-anchor="middle">按单号幂等</text><text x="1120" y="500" font-size="30" fill="#83C167" text-anchor="middle">核销 1 次</text></g>
+          <text id="{P}dup" class="h" x="1420" y="508" font-size="30" fill="#8a8f99">第二条：忽略</text>
+          <text id="{P}obk" class="h" x="1720" y="720" font-size="30" fill="#83C167" text-anchor="end">不丢消息，也不多发</text>
+          <g id="{P}ob" class="h"><rect x="160" y="660" width="1600" height="140" rx="16" fill="#14161c" stroke="#83C167" stroke-width="3" /><text x="200" y="720" font-size="30" fill="#83C167" font-weight="700">事务发件箱</text><text x="200" y="770" font-size="30" fill="#e8e6df">要发的消息和业务数据，写在同一个事务里，再异步投递</text></g>
+        </g>
+        <!-- L6 充值的唯一键 -->
+        <g id="{P}l6">
+          <text id="{P}dt" class="h" x="960" y="250" font-size="34" fill="#e8e6df" text-anchor="middle">充值：每条资产路径有自己的唯一键</text>
+          <g font-size="30">
+            <g class="{P}dk h"><rect x="200" y="300" width="1520" height="90" rx="12" fill="#14161c" stroke="#3a3f4a" stroke-width="2" /><text x="240" y="357" fill="#F0B90B">代币转账</text><text x="760" y="357" fill="#e8e6df">链 + 交易哈希 + 日志位置</text></g>
+            <g class="{P}dk h"><rect x="200" y="410" width="1520" height="90" rx="12" fill="#14161c" stroke="#3a3f4a" stroke-width="2" /><text x="240" y="467" fill="#F0B90B">合约内部 ETH 转账</text><text x="760" y="467" fill="#e8e6df">链 + 交易哈希 + 调用路径</text></g>
+            <g class="{P}dk h"><rect x="200" y="520" width="1520" height="90" rx="12" fill="#14161c" stroke="#3a3f4a" stroke-width="2" /><text x="240" y="577" fill="#F0B90B">信标链提款</text><text x="760" y="577" fill="#e8e6df">链 + 提款序号</text></g>
+          </g>
+          <g id="{P}ro" class="h"><rect x="300" y="720" width="260" height="110" rx="12" fill="#111a22" stroke="#58C4DD" stroke-width="3" /><text x="430" y="787" font-size="30" fill="#58C4DD" text-anchor="middle">区块 N</text></g>
+          <g id="{P}rn" class="h"><rect x="820" y="720" width="260" height="110" rx="12" fill="#111a22" stroke="#58C4DD" stroke-width="3" /><text x="950" y="787" font-size="30" fill="#58C4DD" text-anchor="middle">区块 N′</text></g>
+          <path id="{P}rg" class="dr" pathLength="1" d="M564 775 H816" stroke="#FF9F43" stroke-width="4" fill="none" />
+          <text id="{P}rgt" class="h" x="690" y="700" font-size="28" fill="#FF9F43" text-anchor="middle">重组后重新进块</text>
+          <text id="{P}rgk" class="h" x="1160" y="790" font-size="32" fill="#83C167">键不变 → 不重复入账</text>
+        </g>
+//--JS--
+      PIN(); CNT0(1, 1, "eq");
+      tl.set(S("@map"), { opacity: 0 }, 0);
+      // L0
+      UP("@wd", at(0, 0.03), 12, 0.4);
+      const BR = Q("%br"), AT = Q("%at");
+      AT.forEach((e, i) => { DRAW(BR[i], at(0, 0.2 + i * 0.12), 0.3); UP(e, at(0, 0.24 + i * 0.12), 10, 0.35); });
+      PULSE(Q("%at text.mono"), at(0, 0.62), 1.06, 1);
+      BLUR("@q0", at(0, 0.72), 0.5);
+      // L1 尝试表与唯一键
+      tl.to(S("@l0"), { opacity: 0, duration: 0.4 }, at(1, 0));
+      UP("@tbl", at(1, 0.03), 12, 0.45);
+      tl.to(S("@hk1"), { fillOpacity: 0.16, duration: 0.4 }, at(1, 0.1)); IN("@k1", at(1, 0.1), 0.35);
+      tl.to(S("@hk2"), { fillOpacity: 0.16, duration: 0.4 }, at(1, 0.3)); IN("@k2", at(1, 0.3), 0.35);
+      tl.to(S("@hk3"), { fillOpacity: 0.14, duration: 0.4 }, at(1, 0.6)); IN("@k3", at(1, 0.6), 0.35);
+      IN("@k4", at(1, 0.8), 0.4);
+      // L2 延展性
+      tl.to(S("@l1"), { opacity: 0, duration: 0.4 }, at(2, 0));
+      UP("@pay", at(2, 0.04), 12, 0.4);
+      DRAW("@m1", at(2, 0.2), 0.35); UP("@h1", at(2, 0.24), 10, 0.35);
+      UP("@mal", at(2, 0.4), 10, 0.4);
+      DRAW("@m2", at(2, 0.55), 0.4); UP("@h2", at(2, 0.6), 10, 0.35);
+      FLASH("@h2 rect", at(2, 0.66), "#ffffff", 1);
+      POP("@nk", at(2, 0.84), 0.4);
+      // L3 Mt. Gox
+      tl.to(S("@l2"), { opacity: 0, duration: 0.4 }, at(3, 0));
+      IN("@gd", at(3, 0.03), 0.4);
+      UP("@g1", at(3, 0.15), 12, 0.4);
+      UP("@g2", at(3, 0.4), 12, 0.4);
+      IN("@gs", at(3, 0.45), 0.4);
+      POP("@vs", at(3, 0.6), 0.4);
+      UP("@gn", at(3, 0.8), 10, 0.4);
+      // L4 按哈希查 → 再付一次；按单号 → 不再付
+      tl.to(S("@l3"), { opacity: 0, duration: 0.4 }, at(4, 0));
+      IN("@lt", at(4, 0.02), 0.3);
+      UP("@lk", at(4, 0.06), 12, 0.4);
+      UP("@lc", at(4, 0.16), 12, 0.4);
+      IN("@lr", at(4, 0.3), 0.4);
+      PAY(2, at(4, 0.36)); EQ("ne", at(4, 0.36));
+      UP("@lg", at(4, 0.6), 12, 0.4);
+      IN("@lgr", at(4, 0.7), 0.4);
+      PAY(1, at(4, 0.74)); EQ("eq", at(4, 0.74));
+      DIM(["@lk", "@lr"], at(4, 0.7), 0.35);
+      // L5 消息
+      tl.to(S("@l4"), { opacity: 0, duration: 0.4 }, at(5, 0));
+      IN("@qq", at(5, 0.04), 0.4);
+      Q("%msg").forEach((e, i) => UP(e, at(5, 0.1 + i * 0.12), 10, 0.35));
+      DRAW("@qa", at(5, 0.3), 0.3);
+      UP("@cons", at(5, 0.34), 12, 0.4);
+      IN("@dup", at(5, 0.48), 0.35);
+      FLASH("@cons rect", at(5, 0.5), "#83C167", 1);
+      UP("@ob", at(5, 0.62), 12, 0.4);
+      IN("@obk", at(5, 0.82), 0.4);
+      // L6 充值唯一键 + 重组
+      tl.to(S("@l5"), { opacity: 0, duration: 0.4 }, at(6, 0));
+      IN("@dt", at(6, 0.03), 0.4);
+      Q("%dk").forEach((e, i) => UP(e, at(6, 0.1 + i * 0.14), 10, 0.35));
+      UP("@ro", at(6, 0.62), 10, 0.35);
+      DRAW("@rg", at(6, 0.7), 0.4); IN("@rgt", at(6, 0.7), 0.3);
+      UP("@rn", at(6, 0.76), 10, 0.35);
+      IN("@rgk", at(6, 0.84), 0.35);
+      END();

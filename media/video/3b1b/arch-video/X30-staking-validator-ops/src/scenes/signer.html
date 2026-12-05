@@ -1,0 +1,129 @@
+        <text class="{P}tt h" x="960" y="250" font-size="38" fill="#e8e6df" text-anchor="middle" font-weight="800">防罚没数据库：只许往前，不许回头</text>
+        <!-- L1 轴：已签位置与高水位线 -->
+        <g id="{P}axis">
+          <g id="{P}ax" class="h">
+            <path d="M200 520 H1720" stroke="#6b6f7a" stroke-width="4" />
+            <path d="M1708 510 L1726 520 L1708 530 z" fill="#6b6f7a" />
+            <text x="1720" y="570" font-size="26" fill="#8a8f99" text-anchor="end">目标 epoch →</text>
+          </g>
+          <g fill="#83C167">
+            <circle class="{P}sd h" cx="300" cy="520" r="14" /><circle class="{P}sd h" cx="420" cy="520" r="14" /><circle class="{P}sd h" cx="540" cy="520" r="14" /><circle class="{P}sd h" cx="660" cy="520" r="14" /><circle class="{P}sd h" cx="780" cy="520" r="14" /><circle class="{P}sd h" cx="900" cy="520" r="14" />
+          </g>
+          <g id="{P}hw" class="h"><path d="M900 400 V640" stroke="#e8e6df" stroke-width="4" stroke-dasharray="10 8" /><text x="900" y="385" font-size="28" fill="#e8e6df" text-anchor="middle" font-weight="800">高水位线 · 3007</text></g>
+          <text id="{P}signed" class="h" x="600" y="610" font-size="28" fill="#83C167" text-anchor="middle">已签过</text>
+          <path id="{P}fwd" class="dr" pathLength="1" d="M940 470 H1200" stroke="#83C167" stroke-width="5" fill="none" />
+          <text id="{P}fwdt" class="h" x="1220" y="480" font-size="28" fill="#83C167">往前：可以签 ✓</text>
+          <path id="{P}back" class="dr" pathLength="1" d="M880 470 H640" stroke="#FC6255" stroke-width="5" fill="none" />
+          <text id="{P}backt" class="h" x="620" y="460" font-size="28" fill="#FC6255" text-anchor="end">回头：拒绝 ✕</text>
+        </g>
+        <!-- L2 规则 -->
+        <g id="{P}rules">
+          <text class="{P}ru h" x="200" y="700" font-size="28" fill="#8a8f99">EIP-3076 的最低规则</text>
+          <g font-size="30">
+            <text class="{P}ru h" x="200" y="760" fill="#e8e6df">区块 slot ≤ 已签位置 <tspan fill="#FC6255" font-weight="800">→ 拒绝</tspan></text>
+            <text class="{P}ru h" x="200" y="820" fill="#e8e6df">投票源 epoch &lt; 已签最低 <tspan fill="#FC6255" font-weight="800">→ 拒绝</tspan></text>
+            <text class="{P}ru h" x="200" y="880" fill="#e8e6df">投票目标 epoch ≤ 已签 <tspan fill="#FC6255" font-weight="800">→ 拒绝</tspan></text>
+          </g>
+          <text class="{P}ru h" x="1000" y="880" font-size="26" fill="#8a8f99">导入导出：只在停止时做</text>
+        </g>
+        <!-- L3 示例日志 -->
+        <g id="{P}log">
+          <text class="{P}lg h" x="200" y="700" font-size="28" fill="#8a8f99">签名器日志（示例）</text>
+          <g font-size="28" class="mono">
+            <text class="{P}lg h" x="200" y="770" fill="#e8e6df">10:02:11  target=3007  from=vc-primary  <tspan fill="#83C167" font-weight="800">OK</tspan></text>
+            <text class="{P}lg h" x="200" y="840" fill="#e8e6df">10:02:12  target=3007  from=vc-standby  <tspan fill="#FC6255" font-weight="800">REJECTED</tspan></text>
+          </g>
+        </g>
+        <circle id="{P}rq" cx="1500" cy="300" r="18" fill="#FC6255" opacity="0" />
+
+        <!-- L4 共用一个数据库 -->
+        <g id="{P}pg">
+          <g class="{P}pi h"><rect x="300" y="330" width="360" height="110" rx="16" fill="#111a22" stroke="#58C4DD" stroke-width="4" /><text x="480" y="398" font-size="30" fill="#58C4DD" text-anchor="middle" font-weight="700">签名器实例</text></g>
+          <g class="{P}pi h"><rect x="300" y="520" width="360" height="110" rx="16" fill="#111a22" stroke="#58C4DD" stroke-width="4" /><text x="480" y="588" font-size="30" fill="#58C4DD" text-anchor="middle" font-weight="700">签名器实例</text></g>
+          <path class="{P}pl dr" pathLength="1" d="M664 385 C 760 385, 760 470, 860 470" stroke="#e8e6df" stroke-width="4" fill="none" />
+          <path class="{P}pl dr" pathLength="1" d="M664 575 C 760 575, 760 490, 860 490" stroke="#e8e6df" stroke-width="4" fill="none" />
+          <g id="{P}pgdb" class="h"><rect x="870" y="400" width="440" height="160" rx="18" fill="#111a11" stroke="#83C167" stroke-width="4" /><text x="1090" y="468" font-size="32" fill="#83C167" text-anchor="middle" font-weight="800">一个 PostgreSQL</text><text x="1090" y="516" font-size="26" fill="#8a8f99" text-anchor="middle">防罚没数据库</text></g>
+          <g id="{P}ser" class="h"><rect x="1400" y="420" width="300" height="120" rx="16" fill="#14161c" stroke="#6b6f7a" stroke-width="3" /><text x="1550" y="475" font-size="28" fill="#e8e6df" text-anchor="middle">冲突请求</text><text x="1550" y="515" font-size="28" fill="#83C167" text-anchor="middle" font-weight="700">串行化</text></g>
+          <text id="{P}w3s" class="h" x="960" y="720" font-size="30" fill="#8a8f99" text-anchor="middle">Web3Signer：多个实例共用一个数据库</text>
+        </g>
+
+        <!-- L5 三个坑 -->
+        <g id="{P}pit">
+          <text class="{P}pt h" x="960" y="320" font-size="34" fill="#FF9F43" text-anchor="middle" font-weight="800">常见的三个坑</text>
+          <g class="{P}pc h"><rect x="140" y="380" width="520" height="260" rx="18" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="400" y="450" font-size="30" fill="#FC6255" text-anchor="middle" font-weight="700">调试时关掉</text><text x="400" y="500" font-size="28" fill="#e8e6df" text-anchor="middle">忘了打开</text><text x="400" y="580" font-size="26" fill="#8a8f99" text-anchor="middle">开场的事故</text></g>
+          <g class="{P}pc h"><rect x="700" y="380" width="520" height="260" rx="18" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="960" y="450" font-size="30" fill="#FC6255" text-anchor="middle" font-weight="700">两个数据库</text><text x="960" y="500" font-size="28" fill="#e8e6df" text-anchor="middle">同一批密钥</text><text x="960" y="580" font-size="26" fill="#8a8f99" text-anchor="middle">冲突落在两处，谁也不拒</text></g>
+          <g class="{P}pc h"><rect x="1260" y="380" width="520" height="260" rx="18" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="1520" y="450" font-size="30" fill="#FC6255" text-anchor="middle" font-weight="700">备份比生产旧</text>
+            <rect x="1320" y="500" width="400" height="30" rx="8" fill="#0f1117" stroke="#6b6f7a" stroke-width="2" /><rect id="{P}bk" x="1322" y="502" width="300" height="26" rx="7" fill="#83C167" fill-opacity=".6" />
+            <text x="1520" y="590" font-size="26" fill="#8a8f99" text-anchor="middle">恢复后高水位线倒退</text></g>
+        </g>
+
+        <!-- L6 被拒签告警 -->
+        <g id="{P}al">
+          <g id="{P}alc" class="h"><rect x="460" y="330" width="1000" height="110" rx="18" fill="#1a1610" stroke="#FF9F43" stroke-width="4" /><text x="960" y="398" font-size="32" fill="#FF9F43" text-anchor="middle" font-weight="800">告警：防罚没拒绝了签名</text></g>
+          <text id="{P}a1" class="h" x="660" y="540" font-size="32" fill="#83C167" text-anchor="middle" font-weight="700">先查围栏 ✓</text>
+          <text id="{P}a2" class="h" x="1260" y="540" font-size="32" fill="#FC6255" text-anchor="middle" font-weight="700">关掉防罚没 ✕</text>
+        </g>
+//--JS--
+      PIN(); HUD0(1, 1);
+      // L0 签名器靠什么判断：防罚没数据库
+      FLASH("@b-sig", at(0, 0.05), "#ffffff", 1);
+      FLASH("@b-db", at(0, 0.55), "#d8ffc0", 2);
+      PULSE("@p-db", at(0, 0.6), 1.04, 1);
+      MAPDIM(at(0, 0.8));
+      IN("%tt", at(0, 0.86), 0.4);
+
+      // L1 已签位置 → 高水位线；只能往前
+      IN("@ax", at(1, 0.02), 0.4);
+      Q("%sd").forEach((d, i) => POP(d, at(1, 0.08 + i * 0.04), 0.3));
+      IN("@signed", at(1, 0.3), 0.3);
+      IN("@hw", at(1, 0.42), 0.4);
+      DRAW("@fwd", at(1, 0.6), 0.4);
+      IN("@fwdt", at(1, 0.64), 0.3);
+      DRAW("@back", at(1, 0.78), 0.4);
+      IN("@backt", at(1, 0.82), 0.3);
+
+      // L2 规范的最低规则
+      Q("%ru").forEach((r, i) => UP(r, at(2, [0.02, 0.12, 0.4, 0.65, 0.88][i]), 10, 0.35));
+
+      // L3 示例日志：同一目标 epoch 的第二个请求被拒
+      OUT("@rules", at(3, 0), 0.3);
+      OUT(["@fwd", "@fwdt", "@back", "@backt"], at(3, 0), 0.3);
+      const lg = Q("%lg");
+      IN(lg[0], at(3, 0.03), 0.3);
+      UP(lg[1], at(3, 0.12), 10, 0.35);
+      tl.set(S("@rq"), { attr: { cx: 900, cy: 300 }, opacity: 1 }, at(3, 0.55));
+      tl.to(S("@rq"), { attr: { cy: 505 }, duration: 0.5, ease: "power2.in" }, at(3, 0.55));
+      tl.to(S("@rq"), { attr: { cy: 340 }, duration: 0.45, ease: "power2.out" }, at(3, 0.55) + 0.5);
+      UP(lg[2], at(3, 0.6), 10, 0.35);
+      tl.to(S("@rq"), { opacity: 0, duration: 0.3 }, at(3, 0.9));
+
+      // L4 前提：同一个数据库；Web3Signer 共用 PostgreSQL 串行化
+      OUT(["@axis", "@log"], at(4, 0), 0.35);
+      Q("%pi").forEach((p, i) => UP(p, at(4, 0.05 + i * 0.06), 12, 0.4));
+      Q("%pl").forEach((p, i) => DRAW(p, at(4, 0.3 + i * 0.04), 0.4));
+      UP("@pgdb", at(4, 0.36), 12, 0.4);
+      IN("@w3s", at(4, 0.5), 0.35);
+      UP("@ser", at(4, 0.72), 12, 0.4);
+      PULSE("@ser", at(4, 0.86), 1.04, 1);
+
+      // L5 三个坑
+      OUT("@pg", at(5, 0), 0.35);
+      IN("%pt", at(5, 0.02), 0.35);
+      const pc = Q("%pc");
+      UP(pc[0], at(5, 0.05), 12, 0.4);
+      UP(pc[1], at(5, 0.36), 12, 0.4);
+      UP(pc[2], at(5, 0.66), 12, 0.4);
+      tl.to(S("@bk"), { attr: { width: 150 }, fill: "#FC6255", duration: 0.7, ease: "power2.inOut" }, at(5, 0.84));
+
+      // L6 被拒签告警：先查围栏；回到底图，装上“开启 ✓”
+      OUT(["@pit", "%tt"], at(6, 0), 0.35);
+      UP("@alc", at(6, 0.04), 12, 0.4);
+      IN("@a1", at(6, 0.3), 0.3);
+      IN("@a2", at(6, 0.42), 0.3);
+      OUT("@al", at(6, 0.62), 0.3);
+      MAPON(at(6, 0.66));
+      GATE("db", at(6, 0.74));
+      HOLD(1, at(6, 0.88));
+      BREATHE(Q("%lg")[1], at(3, 0.2), at(3, 0.55), 1.02);
+      FLASH("@hw path", at(3, 0.4), "#FF9F43", 1);
+      END();

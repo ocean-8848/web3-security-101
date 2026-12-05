@@ -1,0 +1,96 @@
+<!-- 常驻底图：一个看不见内部的隐私池，两岸各站一方。
+     中：隐私池（蓝，x 720–1200，y 420–700），池内金色粒子；池底的“总账”芯片（m-inv，silent 起）。
+     左：存入地址（紫）→ 池；右：池 → 提款地址（紫）→ 橙色虚线（接收方只看得见两端）→ 交易所 / 托管（蓝），内有四个等级（m-lanes，tiers 起）。
+     上：证明系统 · 治理与升级 · 名单提供方（m-nodes，boundary 起）；下：前端 · 中继（m-low，boundary 起）。
+     绿色 ✓ 徽标（m-ok-*）：每装上一道控制亮一个。 -->
+<g id="{P}map">
+  <g id="{P}m-base">
+    <!-- 资金流 -->
+    <g id="{P}m-flows" stroke="#F0B90B" stroke-width="3" fill="none" stroke-opacity=".75">
+      <path id="{P}m-di0" pathLength="1" d="M346 470 C 520 470, 560 560, 720 560" />
+      <path id="{P}m-di1" pathLength="1" d="M346 530 C 520 530, 580 560, 720 560" />
+      <path id="{P}m-di2" pathLength="1" d="M346 590 C 520 590, 580 560, 720 560" />
+      <path id="{P}m-di3" pathLength="1" d="M346 650 C 520 650, 560 560, 720 560" />
+      <path id="{P}m-do0" pathLength="1" d="M1200 560 C 1280 560, 1290 470, 1364 470" />
+      <path id="{P}m-do1" pathLength="1" d="M1200 560 C 1280 560, 1290 530, 1364 530" />
+      <path id="{P}m-do2" pathLength="1" d="M1200 560 C 1280 560, 1290 590, 1364 590" />
+      <path id="{P}m-do3" pathLength="1" d="M1200 560 C 1280 560, 1290 650, 1364 650" />
+      <path id="{P}m-rin" pathLength="1" d="M1396 530 C 1450 530, 1480 560, 1530 560" />
+    </g>
+    <!-- 地址 -->
+    <g id="{P}m-ads" stroke="#B48EF0" stroke-width="4" fill="#17121f">
+      <circle cx="330" cy="470" r="16" /><circle cx="330" cy="530" r="16" /><circle cx="330" cy="590" r="16" /><circle cx="330" cy="650" r="16" />
+    </g>
+    <text id="{P}m-adt" x="330" y="425" font-size="26" fill="#8a8f99" text-anchor="middle">存入地址</text>
+    <g id="{P}m-aws" stroke="#B48EF0" stroke-width="4" fill="#17121f">
+      <circle cx="1380" cy="470" r="16" /><circle cx="1380" cy="530" r="16" /><circle cx="1380" cy="590" r="16" /><circle cx="1380" cy="650" r="16" />
+    </g>
+    <text id="{P}m-awt" x="1380" y="425" font-size="26" fill="#8a8f99" text-anchor="middle">提款地址</text>
+    <!-- 池 -->
+    <g id="{P}m-pool">
+      <rect id="{P}m-poolb" x="720" y="420" width="480" height="280" rx="140" fill="#111a22" stroke="#58C4DD" stroke-width="4" />
+      <text x="960" y="490" font-size="36" fill="#58C4DD" text-anchor="middle" font-weight="800">隐私池</text>
+      <g id="{P}m-pts" fill="#F0B90B" fill-opacity=".6">
+        <circle cx="820" cy="560" r="9" /><circle cx="868" cy="535" r="9" /><circle cx="902" cy="590" r="9" /><circle cx="950" cy="548" r="9" />
+        <circle cx="990" cy="603" r="9" /><circle cx="1030" cy="538" r="9" /><circle cx="1072" cy="585" r="9" /><circle cx="1110" cy="552" r="9" />
+        <circle cx="850" cy="612" r="9" /><circle cx="1040" cy="618" r="9" /><circle cx="930" cy="625" r="9" /><circle cx="1098" cy="625" r="9" />
+      </g>
+      <text id="{P}m-blind" x="960" y="672" font-size="26" fill="#8a8f99" text-anchor="middle">里面看不见</text>
+      <g id="{P}m-inv" opacity="0">
+        <rect x="830" y="642" width="260" height="44" rx="22" fill="#111a11" stroke="#83C167" stroke-width="3" />
+        <text x="960" y="673" font-size="26" fill="#83C167" text-anchor="middle" font-weight="700">总账：存入 ≥ 提出</text>
+      </g>
+    </g>
+    <!-- 分界：接收方只看得见两端 -->
+    <path id="{P}m-div" d="M1470 190 V900" stroke="#FF9F43" stroke-width="3" stroke-dasharray="12 10" fill="none" />
+    <!-- 接收方 -->
+    <g id="{P}m-rcv">
+      <rect id="{P}m-rcvb" x="1530" y="410" width="320" height="310" rx="18" fill="#111a22" stroke="#58C4DD" stroke-width="4" />
+      <text x="1690" y="462" font-size="30" fill="#58C4DD" text-anchor="middle" font-weight="800">交易所 / 托管</text>
+      <text id="{P}m-rq" x="1690" y="590" font-size="30" fill="#FF9F43" text-anchor="middle" font-weight="700">拒收？放行？</text>
+      <g id="{P}m-lanes" opacity="0" font-size="28" text-anchor="middle" font-weight="700">
+        <rect id="{P}m-ln0" x="1560" y="490" width="260" height="44" rx="22" fill="#1d1214" stroke="#FC6255" stroke-width="3" /><text x="1690" y="522" fill="#FC6255">禁止</text>
+        <rect id="{P}m-ln1" x="1560" y="544" width="260" height="44" rx="22" fill="#1a1610" stroke="#FF9F43" stroke-width="3" /><text x="1690" y="576" fill="#FF9F43">受限</text>
+        <rect id="{P}m-ln2" x="1560" y="598" width="260" height="44" rx="22" fill="#1a1708" stroke="#F0B90B" stroke-width="3" /><text x="1690" y="630" fill="#F0B90B">观察</text>
+        <rect id="{P}m-ln3" x="1560" y="652" width="260" height="44" rx="22" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="1690" y="684" fill="#83C167">正常</text>
+      </g>
+    </g>
+    <!-- 两岸标签 -->
+    <g id="{P}m-banks" font-size="30" font-weight="800" text-anchor="middle">
+      <text x="760" y="965" fill="#e8e6df">左岸 · 协议运营方</text>
+      <rect x="640" y="982" width="240" height="5" rx="2.5" fill="#B48EF0" />
+      <text x="1690" y="965" fill="#e8e6df">右岸 · 接收方</text>
+      <rect x="1600" y="982" width="180" height="5" rx="2.5" fill="#58C4DD" />
+    </g>
+  </g>
+  <!-- 池子周围的部件（boundary 起） -->
+  <g id="{P}m-nodes" opacity="0">
+    <path d="M600 316 L790 452" stroke="#6b6f7a" stroke-width="3" fill="none" />
+    <path d="M960 316 V420" stroke="#6b6f7a" stroke-width="3" fill="none" />
+    <path d="M1300 316 L1130 452" stroke="#6b6f7a" stroke-width="3" stroke-dasharray="10 8" fill="none" />
+    <g id="{P}m-np"><rect x="430" y="220" width="260" height="96" rx="14" fill="#111a22" stroke="#58C4DD" stroke-width="4" />
+      <text x="560" y="263" font-size="30" fill="#58C4DD" text-anchor="middle" font-weight="800">证明系统</text><text x="560" y="299" font-size="26" fill="#8a8f99" text-anchor="middle">电路 · 生成</text></g>
+    <g id="{P}m-ng"><rect x="830" y="220" width="260" height="96" rx="14" fill="#17121f" stroke="#B48EF0" stroke-width="4" />
+      <text x="960" y="263" font-size="30" fill="#B48EF0" text-anchor="middle" font-weight="800">治理与升级</text><text x="960" y="299" font-size="26" fill="#8a8f99" text-anchor="middle">改合约 · 改参数</text></g>
+    <g id="{P}m-nl"><rect x="1190" y="220" width="250" height="96" rx="14" fill="#1a1610" stroke="#FF9F43" stroke-width="4" />
+      <text x="1315" y="263" font-size="30" fill="#FF9F43" text-anchor="middle" font-weight="800">名单提供方</text><text x="1315" y="299" font-size="26" fill="#8a8f99" text-anchor="middle">可选过滤</text></g>
+  </g>
+  <g id="{P}m-low" opacity="0">
+    <path d="M800 790 L880 700" stroke="#6b6f7a" stroke-width="3" fill="none" />
+    <path d="M1120 790 L1040 700" stroke="#6b6f7a" stroke-width="3" fill="none" />
+    <g id="{P}m-nf"><rect x="640" y="790" width="240" height="80" rx="14" fill="#111a22" stroke="#58C4DD" stroke-width="4" /><text x="760" y="841" font-size="30" fill="#58C4DD" text-anchor="middle" font-weight="800">前端</text></g>
+    <g id="{P}m-nr"><rect x="1040" y="790" width="240" height="80" rx="14" fill="#111a22" stroke="#58C4DD" stroke-width="4" /><text x="1160" y="841" font-size="30" fill="#58C4DD" text-anchor="middle" font-weight="800">中继</text></g>
+  </g>
+  <!-- 控制徽标 -->
+  <g font-size="26" text-anchor="middle" font-weight="800">
+    <g id="{P}m-ok-p" opacity="0"><circle cx="690" cy="222" r="20" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="690" y="231" fill="#83C167">✓</text></g>
+    <g id="{P}m-ok-g" opacity="0"><circle cx="1090" cy="222" r="20" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="1090" y="231" fill="#83C167">✓</text></g>
+    <g id="{P}m-ok-f" opacity="0"><circle cx="880" cy="792" r="20" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="880" y="801" fill="#83C167">✓</text></g>
+    <g id="{P}m-ok-r" opacity="0"><circle cx="1280" cy="792" r="20" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="1280" y="801" fill="#83C167">✓</text></g>
+    <g id="{P}m-ok-c" opacity="0"><circle cx="1850" cy="412" r="20" fill="#111a11" stroke="#83C167" stroke-width="3" /><text x="1850" y="421" fill="#83C167">✓</text></g>
+  </g>
+</g>
+<g id="{P}pin" opacity="0">
+  <rect x="70" y="60" width="700" height="84" rx="14" fill="#0f1117" stroke="#FF9F43" stroke-width="3" stroke-dasharray="10 8" />
+  <text x="420" y="114" font-size="30" fill="#e8e6df" text-anchor="middle">看不见池子里面，凭什么做出<tspan fill="#FF9F43" font-weight="800">能解释的决定</tspan>？</text>
+</g>

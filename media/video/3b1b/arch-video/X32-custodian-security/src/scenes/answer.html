@@ -1,0 +1,63 @@
+        <g id="{P}who">
+          <g id="{P}c1" class="h"><text x="960" y="1010" font-size="32" fill="#e8e6df" text-anchor="middle"><tspan fill="#F0B90B" font-weight="800">钱在这里：</tspan>法律隔离 + 按客户独立地址 · 每天逐客户对账，差异为 0</text></g>
+          <g id="{P}c2" class="h"><text x="960" y="1010" font-size="32" fill="#e8e6df" text-anchor="middle"><tspan fill="#83C167" font-weight="800">别人动不了：</tspan>签名路径无单点 · 恢复真的演练过 · 分片归属亲自核实</text></g>
+          <g id="{P}c3" class="h"><text x="960" y="1010" font-size="32" fill="#e8e6df" text-anchor="middle"><tspan fill="#B48EF0" font-weight="800">我也不能私自动：</tspan>策略签名前强制执行 · 放宽要等，冻结要快 · 角色分离</text></g>
+        </g>
+        <g id="{P}cond">
+          <text id="{P}ct" class="h" x="200" y="270" font-size="36" fill="#FF9F43" font-weight="700">成立条件</text>
+          <g font-size="34" fill="#e8e6df">
+            <text class="{P}cl h" x="200" y="370">· 证据由独立于运营的系统生成</text>
+            <text class="{P}cl h" x="200" y="460">· 审计范围覆盖签名系统</text>
+            <text class="{P}cl h" x="200" y="550">· 保险的限额和免责，写进你的风险评估</text>
+            <text class="{P}cl h" x="200" y="640">· 退出和返还，真的演练过</text>
+          </g>
+          <text id="{P}fn" class="h" x="200" y="780" font-size="30" fill="#8a8f99">片中的数值都是示例值</text>
+        </g>
+        <g id="{P}next" class="h">
+          <text x="960" y="500" font-size="34" fill="#8a8f99" text-anchor="middle">下一集</text>
+          <text x="960" y="590" font-size="60" fill="#e8e6df" text-anchor="middle" font-weight="800">做市与量化团队安全</text>
+        </g>
+//--JS--
+      PIN();
+      LIT(3);
+      tl.set(MW(), { opacity: 0 }, 0);
+      // L0 问题回到中央
+      tl.to(S("@pin"), { x: 540, y: 420, scale: 1.4, transformOrigin: "50% 50%", duration: 0.7, ease: "power2.inOut" }, at(0, 0.05));
+      BREATHE("@pin", at(0, 0.3), at(0, 0.8), 1.04);
+      tl.to(S("@pin"), { x: 0, y: 0, scale: 1, duration: 0.6, ease: "power2.inOut" }, at(0, 1) - 0.1);
+      // L1 钱在这里
+      MAPON(at(1, 0));
+      DIM(["@lr-2", "@lr-3"], at(1, 0.05), 0.3);
+      CAP("@c1", at(1, 0.1));
+      FLASH("@wall", at(1, 0.3), "#ffffff", 1);
+      ["@g-a", "@g-b", "@g-c"].forEach((g, i) => tl.to(S(g), { opacity: 0.22, duration: 0.35 }, at(1, 0.4 + i * 0.04)));
+      FLASH(["@l-a rect", "@l-b rect", "@l-c rect"], at(1, 0.6), "#ffffff", 1);
+      PULSE("@lr-1", at(1, 0.8), 1.06, 1);
+      // L2 别人动不了
+      ["@g-a", "@g-b", "@g-c"].forEach((g) => tl.to(S(g), { opacity: 0, duration: 0.3 }, at(2, 0)));
+      tl.to(S("@lr-2"), { opacity: 1, duration: 0.4 }, at(2, 0.02));
+      DIM("@lr-1", at(2, 0.02), 0.3);
+      CAP("@c2", at(2, 0.05));
+      PULSE("@lr-2", at(2, 0.4), 1.06, 1);
+      FLASH("@lc-2", at(2, 0.7), "#ffffff", 1);
+      BREATHE("@lr-2", at(2, 0.2), at(2, 0.95), 1.04);
+      // L3 我也不能私自动
+      tl.to(S("@lr-3"), { opacity: 1, duration: 0.4 }, at(3, 0.02));
+      DIM("@lr-2", at(3, 0.02), 0.3);
+      CAP("@c3", at(3, 0.05));
+      tl.to(S("@lr-2"), { scale: 1, duration: 0.3 }, at(3, 0));
+      BREATHE("@lr-3", at(3, 0.2), at(3, 0.7), 1.04);
+      tl.to(S("@lr-3"), { scale: 1, duration: 0.3 }, at(3, 0.72));
+      PULSE("@lr-3", at(3, 0.4), 1.06, 1);
+      tl.to(S(["@lr-1", "@lr-2"]), { opacity: 1, duration: 0.4 }, at(3, 0.75));
+      FLASH(["@lc-1", "@lc-2", "@lc-3"], at(3, 0.8), "#ffffff", 1);
+      // L4 成立条件
+      CAPOFF(at(4, 0));
+      MAPDIM(at(4, 0));
+      IN("@ct", at(4, 0.02), 0.3);
+      Q("%cl").forEach((c, i) => UP(c, at(4, [0.06, 0.22, 0.38, 0.58][i]), 10, 0.4));
+      IN("@fn", at(4, 0.8), 0.3);
+      // L5 预告
+      tl.to(S("@cond"), { opacity: 0, duration: 0.4 }, at(5, 0));
+      BLUR("@next", at(5, 0.05), 0.6);
+      END();

@@ -1,0 +1,22 @@
+        <!-- 封面：章名 + 核心问题 + 提案轨道缩影（底图缩小到右侧） -->
+        <g id="{P}tx">
+          <text class="{P}t h" x="120" y="330" font-size="30" fill="#8a8f99" letter-spacing="2">Web3 架构与运营安全 · 生态服务与垂直赛道</text>
+          <text class="{P}t h" x="120" y="450" font-size="76" fill="#e8e6df" font-weight="800">DAO 与治理运营</text>
+          <rect class="{P}t h" x="120" y="490" width="120" height="6" rx="3" fill="#B48EF0" />
+          <text class="{P}t h" x="120" y="590" font-size="40" fill="#e8e6df">一个<tspan fill="#FC6255" font-weight="800">恶意提案</tspan>上链，</text>
+          <text class="{P}t h" x="120" y="650" font-size="40" fill="#e8e6df">谁会<tspan fill="#FF9F43" font-weight="800">发现</tspan>？谁能<tspan fill="#83C167" font-weight="800">拦住</tspan>？</text>
+          <g class="{P}t h" font-size="28">
+            <rect x="120" y="730" width="170" height="52" rx="26" fill="none" stroke="#83C167" stroke-width="2" /><text x="205" y="766" fill="#83C167" text-anchor="middle">快照</text>
+            <rect x="310" y="730" width="200" height="52" rx="26" fill="none" stroke="#58C4DD" stroke-width="2" /><text x="410" y="766" fill="#58C4DD" text-anchor="middle">时间锁</text>
+            <rect x="530" y="730" width="220" height="52" rx="26" fill="none" stroke="#B48EF0" stroke-width="2" /><text x="640" y="766" fill="#B48EF0" text-anchor="middle">提案守护者</text>
+          </g>
+        </g>
+        <circle id="{P}pd" cx="1420" cy="590" r="13" fill="#FC6255" opacity="0" />
+//--JS--
+      RAIL("tok", "grd", "ops", "gRev", "gSnap", "gQuo", "gTl", "gMon", "gHash", "gTr");
+      tl.set(S("@map"), { attr: { transform: "translate(900 330) scale(0.52)" } }, 0);
+      tl.set(Q("@offt, @ont"), { opacity: 0 }, 0);
+      tl.fromTo(S("@map"), { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 0.05);
+      tl.set(S("@pd"), { opacity: 1 }, 0.3);
+      Q("%t").forEach((t, i) => UP(t, 0.05 + i * 0.06, 14, 0.45));
+      END();

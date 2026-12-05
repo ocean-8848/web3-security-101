@@ -1,0 +1,110 @@
+        <!-- 左侧：切换手册；右侧：缩放后的底图（冷区隐藏） -->
+        <g id="{P}book">
+          <text class="{P}bt h" x="70" y="250" font-size="34" fill="#e8e6df" font-weight="800">切换手册 · 顺序不能换</text>
+          <g font-size="28">
+            <g class="{P}st h"><circle cx="96" cy="320" r="22" fill="none" stroke="#FF9F43" stroke-width="3" /><text x="96" y="330" text-anchor="middle" fill="#FF9F43" font-weight="800">1</text><text x="134" y="330" fill="#e8e6df">围栏：签名器侧撤销旧通道</text></g>
+            <g class="{P}st h"><circle cx="96" cy="405" r="22" fill="none" stroke="#83C167" stroke-width="3" /><text x="96" y="415" text-anchor="middle" fill="#83C167" font-weight="800">2</text><text x="134" y="415" fill="#e8e6df">链上确认：旧实例无新签名</text></g>
+            <g class="{P}st h"><circle cx="96" cy="490" r="22" fill="none" stroke="#83C167" stroke-width="3" /><text x="96" y="500" text-anchor="middle" fill="#83C167" font-weight="800">3</text><text x="134" y="500" fill="#e8e6df">停写，导出防罚没数据</text></g>
+            <g class="{P}st h"><circle cx="96" cy="575" r="22" fill="none" stroke="#83C167" stroke-width="3" /><text x="96" y="585" text-anchor="middle" fill="#83C167" font-weight="800">4</text><text x="134" y="585" fill="#e8e6df">导入，高水位线 ≥ 旧值</text></g>
+            <g class="{P}st h"><circle cx="96" cy="660" r="22" fill="none" stroke="#83C167" stroke-width="3" /><text x="96" y="670" text-anchor="middle" fill="#83C167" font-weight="800">5</text><text x="134" y="670" fill="#e8e6df">等待至少 2 个 epoch</text></g>
+            <g class="{P}st h"><circle cx="96" cy="745" r="22" fill="none" stroke="#83C167" stroke-width="3" /><text x="96" y="755" text-anchor="middle" fill="#83C167" font-weight="800">6</text><text x="134" y="755" fill="#e8e6df">分批启动，开分身检测</text></g>
+          </g>
+          <rect id="{P}hl" x="60" y="282" width="600" height="76" rx="12" fill="none" stroke="#FF9F43" stroke-width="3" opacity="0" />
+        </g>
+        <!-- 右侧底图上的叠加物（坐标按缩放后计算：x' = 0.85x + 300，y' = 0.85y + 20） -->
+        <g id="{P}fA" opacity="0"><rect x="1222" y="270" width="12" height="78" rx="6" fill="#FF9F43" /><text x="1228" y="258" font-size="26" fill="#FF9F43" text-anchor="middle" font-weight="800">围栏</text></g>
+        <text id="{P}down" class="h" x="1430" y="203" font-size="28" fill="#FC6255" text-anchor="middle" font-weight="700">看起来宕机了？</text>
+        <!-- 下方说明条 -->
+        <g font-size="30" text-anchor="middle">
+          <text id="{P}c1" class="h" x="1280" y="860" fill="#e8e6df">不信“旧机器已经关了”：机房故障时<tspan fill="#FF9F43">常常连不上</tspan></text>
+          <text id="{P}c2" class="h" x="1280" y="860" fill="#e8e6df">最近 2 个 epoch：旧实例<tspan fill="#83C167" font-weight="800">无新签名 ✓</tspan> · 不信运行区自己的日志</text>
+          <text id="{P}c3" class="h" x="1280" y="860" fill="#e8e6df">EIP-3076 导出 → 导入：高水位线 <tspan fill="#83C167" font-weight="800">3007 ≥ 3007 ✓</tspan></text>
+          <text id="{P}c4" class="h" x="1280" y="860" fill="#e8e6df">等待 <tspan id="{P}ep" fill="#FF9F43" font-weight="800">0</tspan> / 2 个 epoch · 覆盖还在传播的旧签名</text>
+          <text id="{P}c5" class="h" x="1280" y="860" fill="#e8e6df">分身检测：先看约 2 个 epoch，别处在签 → <tspan fill="#83C167" font-weight="800">自己退出</tspan></text>
+          <text id="{P}c6a" class="h" x="1280" y="860" fill="#FC6255">中止：证明不了已围栏 · 发现旧实例还在签</text>
+          <text id="{P}c6b" class="h" x="1280" y="920" fill="#8a8f99">“监控显示离线” ≠ 旧实例已停</text>
+          <text id="{P}c7" class="h" x="1280" y="860" fill="#e8e6df">自动停签 <tspan fill="#83C167" font-weight="800">✓</tspan>　　自动启动 <tspan fill="#FC6255" font-weight="800">✕</tspan>　　宕机自动拉起同密钥实例的脚本：<tspan fill="#FF9F43">关掉</tspan></text>
+        </g>
+        <path id="{P}nb" class="dr" pathLength="1" d="M1286 500 C 1240 500, 1236 360, 1181 352" stroke="#83C167" stroke-width="4" fill="none" />
+        <g id="{P}ring" opacity="0"><rect id="{P}ringr" x="1268" y="448" width="324" height="104" rx="18" fill="none" stroke="#83C167" stroke-width="4" stroke-dasharray="14 10" /></g>
+//--JS--
+      PIN(); HUD0(1, 2);
+      ["@z-cold", "@zl-cold", "@p-wd", "@p-cer", "@l-cer", "@g-layer"].forEach((h) => tl.set(S(h), { opacity: 0 }, 0));
+      GATES("db");
+      // L0 主机房看起来宕机：底图缩到右侧，左侧手册
+      tl.to(S("@map"), { scale: 0.85, x: 300, y: 20, svgOrigin: "0 0", duration: 0.9, ease: "power2.inOut" }, at(0, 0.02));
+      IN("%bt", at(0, 0.3), 0.4);
+      RED("a", at(0, 0.4));
+      IN("@down", at(0, 0.45), 0.35);
+      tl.fromTo(S("@p-a"), { opacity: 1 }, { opacity: 0.4, duration: 0.25, yoyo: true, repeat: 3, ease: "none", immediateRender: false }, at(0, 0.5));
+
+      // L1 第一步：围栏，在签名器一侧
+      const st = Q("%st");
+      UP(st[0], at(1, 0.03), 10, 0.35);
+      IN("@hl", at(1, 0.06), 0.3);
+      POP("@fA", at(1, 0.2), 0.45);
+      tl.to(S("@l-req"), { strokeOpacity: 0.15, duration: 0.4 }, at(1, 0.26));
+      CNT(0, at(1, 0.3));
+      PULSE("@n0", at(1, 0.38), 1.3, 1);
+      OUT("@down", at(1, 0.4), 0.3);
+      IN("@c1", at(1, 0.55), 0.35);
+
+      // L2 第二步：链上观察者独立确认
+      OUT("@c1", at(2, 0), 0.25);
+      UP(st[1], at(2, 0.03), 10, 0.35);
+      tl.to(S("@hl"), { y: 85, duration: 0.4, ease: "power2.inOut" }, at(2, 0.03));
+      FLOW("@l-wat", at(2, 0.15), "#83C167", 1.8, 4);
+      FLASH("@b-wat", at(2, 0.25), "#d8ffc0", 2);
+      IN("@c2", at(2, 0.4), 0.35);
+      FLASH("@b-a", at(2, 0.75), "#8a8f99", 1);
+
+      // L3 第三、四步：导出、导入，高水位线不倒退
+      OUT("@c2", at(3, 0), 0.25);
+      UP(st[2], at(3, 0.03), 10, 0.35);
+      tl.to(S("@hl"), { y: 170, duration: 0.4, ease: "power2.inOut" }, at(3, 0.03));
+      FLASH("@b-db", at(3, 0.15), "#d8ffc0", 2);
+      UP(st[3], at(3, 0.5), 10, 0.35);
+      tl.to(S("@hl"), { y: 255, duration: 0.4, ease: "power2.inOut" }, at(3, 0.5));
+      IN("@c3", at(3, 0.55), 0.35);
+      PULSE("@hwml", at(3, 0.7), 1.3, 1);
+
+      // L4 第五、六步：等待 2 个 epoch；分批启动 B
+      OUT("@c3", at(4, 0), 0.25);
+      UP(st[4], at(4, 0.03), 10, 0.35);
+      tl.to(S("@hl"), { y: 340, duration: 0.4, ease: "power2.inOut" }, at(4, 0.03));
+      IN("@c4", at(4, 0.08), 0.3);
+      NUM("@ep", 2, at(4, 0.12), 1.6);
+      UP(st[5], at(4, 0.55), 10, 0.35);
+      tl.to(S("@hl"), { y: 425, duration: 0.4, ease: "power2.inOut" }, at(4, 0.55));
+      tl.to(S("@p-b"), { opacity: 1, duration: 0.3 }, at(4, 0.62));
+      tl.to(S("@b-b"), { stroke: "#58C4DD", strokeDasharray: "none", duration: 0.4 }, at(4, 0.64));
+      tl.to(S("@bt"), { fill: "#58C4DD", duration: 0.4 }, at(4, 0.64));
+      DRAW("@nb", at(4, 0.7), 0.5);
+      CNT(1, at(4, 0.8));
+
+      // L5 分身检测：最后的兜底
+      OUT("@c4", at(5, 0), 0.25);
+      IN("@c5", at(5, 0.05), 0.35);
+      tl.fromTo(S("@ring"), { opacity: 0, scale: 0.6, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.6, ease: "power2.out" }, at(5, 0.2));
+      tl.fromTo(S("@ringr"), { strokeDashoffset: 0 }, { strokeDashoffset: -120, duration: 3, ease: "none", immediateRender: false }, at(5, 0.3));
+      tl.to(S("@ring"), { opacity: 0, duration: 0.4 }, at(5, 0.88));
+
+      // L6 两条中止条件；离线 ≠ 已停
+      OUT("@c5", at(6, 0), 0.25);
+      IN("@c6a", at(6, 0.05), 0.35);
+      FLASH("@hl", at(6, 0.1), "#FC6255", 2);
+      IN("@c6b", at(6, 0.6), 0.35);
+      FLASH("@b-mon", at(6, 0.62), "#FC6255", 2);
+      FLOW("@l-mon", at(6, 0.62), "#FC6255", 1.6, 3);
+
+      // L7 允许自动停签，不允许自动启动；第三道防线
+      OUT(["@c6a", "@c6b"], at(7, 0), 0.25);
+      OUT("@hl", at(7, 0), 0.25);
+      IN("@c7", at(7, 0.05), 0.35);
+      Q("%st").forEach((s, i) => tl.to(s, { opacity: 0.5, duration: 0.2 }, at(7, 0.3)));
+      PULSE(st[0], at(7, 0.55), 1.06, 1);
+      tl.to(st[0], { opacity: 1, duration: 0.2 }, at(7, 0.55));
+      HOLD(2, at(7, 0.86));
+      BREATHE("@c2", at(2, 0.45), at(2, 0.74), 1.02);
+      PULSE("@p-wat", at(2, 0.55), 1.05, 1);
+      END();

@@ -1,0 +1,26 @@
+        <!-- 封面：系列名 + 章名 + 本集问题 + 传送带缩影（门禁全装好，一个毒包停在门前） -->
+        <g id="{P}tx">
+          <text class="{P}t h" x="140" y="330" font-size="30" fill="#8a8f99" letter-spacing="2">Web3 架构与运营安全 · 通用底座</text>
+          <text class="{P}t h" x="140" y="450" font-size="80" fill="#e8e6df" font-weight="800">软件交付与供应链安全</text>
+          <rect class="{P}t h" x="140" y="490" width="120" height="6" rx="3" fill="#F0B90B" />
+          <text class="{P}t h" x="140" y="590" font-size="40" fill="#e8e6df">用户拿到的，</text>
+          <text class="{P}t h" x="140" y="650" font-size="40" fill="#e8e6df">还是<tspan fill="#FF9F43" font-weight="800">评审过的</tspan>那一份吗？</text>
+          <g class="{P}t h" font-size="28">
+            <rect x="140" y="730" width="168" height="52" rx="26" fill="none" stroke="#58C4DD" stroke-width="2" /><text x="224" y="766" fill="#58C4DD" text-anchor="middle">固定哈希</text>
+            <rect x="328" y="730" width="252" height="52" rx="26" fill="none" stroke="#83C167" stroke-width="2" /><text x="454" y="766" fill="#83C167" text-anchor="middle">构建与发布分离</text>
+            <rect x="600" y="730" width="168" height="52" rx="26" fill="none" stroke="#F0B90B" stroke-width="2" /><text x="684" y="766" fill="#F0B90B" text-anchor="middle">来源证明</text>
+          </g>
+        </g>
+        <!-- 缩影上的包（屏幕坐标：地图缩放 0.45，平移 1000, 330） -->
+        <rect id="{P}ok" class="h" x="1760" y="606" width="18" height="18" rx="3" fill="#58C4DD" />
+        <rect id="{P}bad" class="h" x="1593" y="606" width="18" height="18" rx="3" fill="#FC6255" />
+        <circle id="{P}halo" class="h" cx="1602" cy="615" r="26" fill="#FC6255" fill-opacity=".16" stroke="#FC6255" stroke-width="2" />
+//--JS--
+      GATES("act", "dep", "ci", "key", "art", "live", "ctr");
+      tl.set(S("@map"), { scale: 0.45, x: 1000, y: 330, svgOrigin: "0 0" }, 0);
+      tl.fromTo(S("@map"), { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 0.05);
+      Q("%t").forEach((t, i) => UP(t, 0.05 + i * 0.06, 14, 0.45));
+      POP("@bad", 0.35, 0.3);
+      IN("@halo", 0.4, 0.3);
+      POP("@ok", 0.5, 0.3);
+      END();

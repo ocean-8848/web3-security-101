@@ -1,0 +1,156 @@
+        <g id="{P}reads"></g>
+        <text id="{P}k0" class="h" x="960" y="1022" font-size="32" fill="#e8e6df" text-anchor="middle">看的不是<tspan fill="#58C4DD">权限</tspan>，而是<tspan fill="#FF9F43">行为</tspan></text>
+
+        <!-- L1 规则一、规则二 -->
+        <g id="{P}rules">
+          <g id="{P}r1" class="h">
+            <rect id="{P}r1r" x="140" y="230" width="800" height="200" rx="18" fill="#1a1610" stroke="#FF9F43" stroke-width="4" />
+            <text x="180" y="290" font-size="32" fill="#FF9F43" font-weight="800">规则一 · 读取量突增</text>
+            <text class="{P}r1l h" x="180" y="345" font-size="28" fill="#e8e6df">一小时内读取的不同用户数 &gt; 40（示例）</text>
+            <text class="{P}r1l h" x="180" y="395" font-size="28" fill="#8a8f99">阈值 = 该岗位 30 天 P99 × 2</text>
+          </g>
+          <g id="{P}r2" class="h">
+            <rect id="{P}r2r" x="980" y="230" width="800" height="200" rx="18" fill="#1a1610" stroke="#FF9F43" stroke-width="4" />
+            <text x="1020" y="290" font-size="32" fill="#FF9F43" font-weight="800">规则二 · 与工单无关</text>
+            <text class="{P}r2l h" x="1020" y="345" font-size="28" fill="#e8e6df">被查用户不在他名下的开放工单里</text>
+            <text class="{P}r2l h" x="1020" y="395" font-size="28" fill="#8a8f99">一小时 ≥ 5 次（示例）</text>
+          </g>
+        </g>
+
+        <!-- L2–L3 示例审计表 -->
+        <g id="{P}tab">
+          <text id="{P}tt" class="h" x="160" y="500" font-size="28" fill="#8a8f99">示例审计 · 阈值调小：规则一 &gt; 4 个用户，规则二 ≥ 3 次</text>
+          <g class="mono" font-size="28">
+            <g class="{P}th h" fill="#8a8f99"><text x="200" y="560">客服</text><text x="380" y="560">时间</text><text x="560" y="560">被查用户</text><text x="800" y="560">工单</text></g>
+            <g class="{P}row h" fill="#e8e6df"><rect class="{P}hl" x="170" y="574" width="820" height="40" rx="6" fill="#FC6255" opacity="0" /><text x="200" y="604">a17</text><text x="380" y="604">10:02</text><text x="560" y="604">u101</text><text x="800" y="604" fill="#83C167">有</text></g>
+            <g class="{P}row h" fill="#e8e6df"><rect class="{P}hl" x="170" y="616" width="820" height="40" rx="6" fill="#FC6255" opacity="0" /><text x="200" y="646">a17</text><text x="380" y="646">10:05</text><text x="560" y="646">u102</text><text x="800" y="646" fill="#FC6255">—</text></g>
+            <g class="{P}row h" fill="#e8e6df"><rect class="{P}hl" x="170" y="658" width="820" height="40" rx="6" fill="#FC6255" opacity="0" /><text x="200" y="688">a17</text><text x="380" y="688">10:07</text><text x="560" y="688">u103</text><text x="800" y="688" fill="#FC6255">—</text></g>
+            <g class="{P}row h" fill="#e8e6df"><rect class="{P}hl" x="170" y="700" width="820" height="40" rx="6" fill="#FC6255" opacity="0" /><text x="200" y="730">a17</text><text x="380" y="730">10:08</text><text x="560" y="730">u104</text><text x="800" y="730" fill="#FC6255">—</text></g>
+            <g class="{P}row h" fill="#e8e6df"><rect class="{P}hl" x="170" y="742" width="820" height="40" rx="6" fill="#FC6255" opacity="0" /><text x="200" y="772">a17</text><text x="380" y="772">10:09</text><text x="560" y="772">u105</text><text x="800" y="772" fill="#FC6255">—</text></g>
+            <g class="{P}row h" fill="#e8e6df"><rect class="{P}gl" x="170" y="784" width="820" height="40" rx="6" fill="#83C167" opacity="0" /><text x="200" y="814">a21</text><text x="380" y="814">10:15</text><text x="560" y="814">u200</text><text x="800" y="814" fill="#83C167">有</text></g>
+            <g class="{P}row h" fill="#e8e6df"><rect class="{P}gl" x="170" y="826" width="820" height="40" rx="6" fill="#83C167" opacity="0" /><text x="200" y="856">a21</text><text x="380" y="856">10:40</text><text x="560" y="856">u200</text><text x="800" y="856" fill="#83C167">有</text></g>
+          </g>
+          <g id="{P}h1" class="h">
+            <text x="1100" y="620" font-size="30" fill="#e8e6df">a17 不同用户：<tspan id="{P}n17" fill="#FC6255" font-weight="800">0</tspan> &gt; 4</text>
+            <text x="1100" y="664" font-size="30" fill="#FC6255" font-weight="800">→ 规则一命中</text>
+          </g>
+          <g id="{P}h2" class="h">
+            <text x="1100" y="730" font-size="30" fill="#e8e6df">a17 无工单查询：<tspan fill="#FC6255" font-weight="800">4</tspan> ≥ 3</text>
+            <text x="1100" y="774" font-size="30" fill="#FC6255" font-weight="800">→ 规则二命中</text>
+          </g>
+          <text id="{P}h3" class="h" x="1100" y="850" font-size="30" fill="#83C167" font-weight="800">a21 同一用户，带自己的工单 → 不命中</text>
+        </g>
+        <g id="{P}r3" class="h">
+          <rect x="140" y="230" width="1640" height="200" rx="18" fill="#1a1610" stroke="#FF9F43" stroke-width="4" />
+          <text x="180" y="290" font-size="32" fill="#FF9F43" font-weight="800">规则三 · 数据仓库批量导出</text>
+          <text x="180" y="350" font-size="28" fill="#e8e6df">导出 D2、D3 级表，且没有已审批的工单 → 命中</text>
+          <text x="180" y="398" font-size="28" fill="#8a8f99">假阳性：计划内监管报送，也应绑定审批工单</text>
+        </g>
+
+        <!-- L4 命中后：自动降权 / 必须人工 -->
+        <g id="{P}resp">
+          <g id="{P}hit" class="h"><rect x="760" y="240" width="400" height="90" rx="45" fill="#1d1214" stroke="#FC6255" stroke-width="4" /><text x="960" y="298" font-size="34" fill="#FC6255" text-anchor="middle" font-weight="800">a17 规则命中</text></g>
+          <path id="{P}ra" class="dr" pathLength="1" d="M860 334 C 760 380, 560 380, 520 420" stroke="#83C167" stroke-width="4" fill="none" />
+          <path id="{P}rb" class="dr" pathLength="1" d="M1060 334 C 1160 380, 1360 380, 1400 420" stroke="#B48EF0" stroke-width="4" fill="none" />
+          <g id="{P}auto" class="h">
+            <rect x="160" y="430" width="720" height="360" rx="20" fill="#111a11" stroke="#83C167" stroke-width="4" />
+            <text x="520" y="495" font-size="34" fill="#83C167" text-anchor="middle" font-weight="800">可以自动</text>
+          </g>
+          <g font-size="30" fill="#e8e6df">
+            <text class="{P}ai h" x="220" y="580">· 降为只读脱敏视图</text>
+            <text class="{P}ai h" x="220" y="650">· 暂停导出</text>
+            <text class="{P}ai h" x="220" y="720">· 要求二次认证</text>
+          </g>
+          <g id="{P}man" class="h">
+            <rect x="1040" y="430" width="720" height="360" rx="20" fill="#16131f" stroke="#B48EF0" stroke-width="4" />
+            <text x="1400" y="495" font-size="34" fill="#B48EF0" text-anchor="middle" font-weight="800">必须人工</text>
+          </g>
+          <g font-size="30" fill="#e8e6df">
+            <text class="{P}mi h" x="1100" y="580">· 停用账号</text>
+            <text class="{P}mi h" x="1100" y="650">· 联系外包公司</text>
+            <text class="{P}mi h" x="1100" y="720">· 通知监管</text>
+          </g>
+        </g>
+
+        <!-- L5 告警 → 降权 ≤ 5 分钟；回放门禁 -->
+        <g id="{P}fin">
+          <g id="{P}clk" class="h">
+            <text x="960" y="300" font-size="34" fill="#e8e6df" text-anchor="middle">告警 → 降权生效（示例目标）</text>
+            <rect x="460" y="340" width="1000" height="44" rx="22" fill="#14161c" stroke="#6b6f7a" stroke-width="2" />
+            <text x="1500" y="374" font-size="30" fill="#83C167">≤ 5 分钟</text>
+          </g>
+          <rect id="{P}clkb" x="464" y="344" width="0" height="36" rx="18" fill="#83C167" />
+          <text id="{P}eq" class="h" x="960" y="530" font-size="64" fill="#e8e6df" text-anchor="middle" font-weight="800"><tspan fill="#58C4DD">看到</tspan> → <tspan fill="#83C167">拦住</tspan></text>
+          <g id="{P}gate" class="h">
+            <rect x="300" y="640" width="1320" height="170" rx="20" fill="#1a1610" stroke="#FF9F43" stroke-width="4" />
+            <text x="960" y="705" font-size="32" fill="#FF9F43" text-anchor="middle" font-weight="800">规则变更前回放：标注过的历史日志 + 合成异常</text>
+            <text id="{P}gl2" class="h" x="960" y="770" font-size="30" fill="#e8e6df" text-anchor="middle">无工单批量读取、未审批批量导出：召回率 &lt; 100% → <tspan fill="#FC6255" font-weight="800">阻断发布</tspan></text>
+          </g>
+        </g>
+//--JS--
+      PIN(); HUD0(4); GW(0);
+      // L0 合法账号一条一条地读：读取粒子沿客服连线流向 PII 库
+      const NS = "http://www.w3.org/2000/svg", rg = document.querySelector(S("@reads"));
+      PULSE("@p-sup", at(0, 0.05), 1.05, 1);
+      for (let i = 0; i < 8; i++) {
+        const c = document.createElementNS(NS, "circle");
+        c.setAttribute("cx", "390"); c.setAttribute("cy", "305"); c.setAttribute("r", "9"); c.setAttribute("fill", "#B48EF0"); c.setAttribute("opacity", "0");
+        rg.appendChild(c);
+        const t0 = at(0, 0.12 + i * 0.08);
+        tl.fromTo(c, { attr: { cx: 390 }, opacity: 1 }, { attr: { cx: 640 }, duration: 0.7, ease: "none", immediateRender: false }, t0);
+        tl.to(c, { opacity: 0, duration: 0.15 }, t0 + 0.7);
+      }
+      FLASH("@b-pii", at(0, 0.5), "#9fe3f2", 2);
+      CAP("@k0", at(0, 0.55));
+      PULSE("@gw-b", at(0, 0.8), 1.05, 1);
+
+      // L1 规则一、规则二（底图让位到 0）
+      CAPOFF(at(1, 0));
+      MAPDIM(at(1, 0));
+      UP("@r1", at(1, 0.03), 14, 0.45);
+      Q("%r1l").forEach((l, i) => IN(l, at(1, 0.14 + i * 0.16), 0.35, { x: -10 }, { x: 0 }));
+      UP("@r2", at(1, 0.55), 14, 0.45);
+      Q("%r2l").forEach((l, i) => IN(l, at(1, 0.68 + i * 0.14), 0.35, { x: -10 }, { x: 0 }));
+
+      // L2 示例审计：a17
+      IN("@tt", at(2, 0.02), 0.4);
+      IN(Q("%th"), at(2, 0.08), 0.3);
+      const rows = Q("%row"), hl = Q("%hl"), gl = Q("%gl");
+      rows.forEach((r, i) => IN(r, at(2, 0.12 + i * 0.03), 0.3, { x: -10 }, { x: 0 }));
+      IN("@h1", at(2, 0.45), 0.35);
+      NUM("@n17", 5, at(2, 0.45), 0.8);
+      hl.forEach((h, i) => tl.to(h, { opacity: 0.16, duration: 0.25 }, at(2, 0.45 + i * 0.05)));
+      FLASH("@r1r", at(2, 0.6), "#FC6255", 2);
+      IN("@h2", at(2, 0.74), 0.35);
+      FLASH("@r2r", at(2, 0.8), "#FC6255", 2);
+
+      // L3 a21 不命中；规则三
+      gl.forEach((g, i) => tl.to(g, { opacity: 0.16, duration: 0.25 }, at(3, 0.05 + i * 0.06)));
+      IN("@h3", at(3, 0.12), 0.35);
+      OUT("@rules", at(3, 0.5), 0.3);
+      UP("@r3", at(3, 0.55), 12, 0.4);
+
+      // L4 命中之后：自动降权 / 必须人工
+      OUT(["@tab", "@r3"], at(4, 0), 0.35);
+      POP("@hit", at(4, 0.04), 0.4);
+      DRAW("@ra", at(4, 0.15), 0.4);
+      UP("@auto", at(4, 0.2), 12, 0.4);
+      Q("%ai").forEach((a, i) => IN(a, at(4, 0.3 + i * 0.08), 0.3, { x: -12 }, { x: 0 }));
+      DRAW("@rb", at(4, 0.6), 0.4);
+      UP("@man", at(4, 0.62), 12, 0.4);
+      Q("%mi").forEach((m, i) => IN(m, at(4, 0.72 + i * 0.07), 0.3, { x: -12 }, { x: 0 }));
+
+      // L5 ≤ 5 分钟；看到 → 拦住；回放门禁；堵住第一件
+      OUT("@resp", at(5, 0), 0.35);
+      IN("@clk", at(5, 0.03), 0.35);
+      tl.to(S("@clkb"), { attr: { width: 992 }, duration: 1.2, ease: "power2.out" }, at(5, 0.06));
+      BLUR("@eq", at(5, 0.25), 0.5);
+      BLOCK(0, at(5, 0.32));
+      UP("@gate", at(5, 0.5), 14, 0.45);
+      IN("@gl2", at(5, 0.68), 0.4);
+      tl.to(S("@eq"), { opacity: 0.5, duration: 0.4 }, at(5, 0.86));
+      FLASH("@r1r", at(1, 0.2), "#FFD08A", 2);
+      PULSE("@r2", at(1, 0.86), 1.02, 1);
+      PULSE("@r3", at(3, 0.86), 1.02, 1);
+      FLASH("@gate rect", at(5, 0.8), "#FFD08A", 2);
+      END();

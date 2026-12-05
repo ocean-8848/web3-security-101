@@ -1,0 +1,156 @@
+        <!-- 放大后的集群（独立画面） -->
+        <g id="{P}cl" class="h">
+          <rect x="150" y="190" width="1620" height="730" rx="28" fill="#0f141b" stroke="#58C4DD" stroke-width="4" />
+          <text x="190" y="250" font-size="34" fill="#58C4DD" font-weight="700">容器集群</text>
+          <line id="{P}mid" x1="960" y1="270" x2="960" y2="890" stroke="#6b6f7a" stroke-width="3" stroke-dasharray="10 8" />
+          <text id="{P}ta" class="h" x="555" y="320" font-size="34" fill="#e8e6df" text-anchor="middle" font-weight="700">一个业务进程失陷</text>
+          <text id="{P}tb" class="h" x="1365" y="320" font-size="34" fill="#e8e6df" text-anchor="middle" font-weight="700">集群管理员失陷</text>
+        </g>
+        <!-- A：四层环 -->
+        <g id="{P}A">
+          <rect class="{P}ring" x="315" y="400" width="480" height="340" rx="40" fill="none" stroke="#83C167" stroke-width="4" opacity="0" />
+          <rect class="{P}ring" x="375" y="445" width="360" height="250" rx="34" fill="none" stroke="#83C167" stroke-width="4" opacity="0" />
+          <rect class="{P}ring" x="435" y="490" width="240" height="160" rx="28" fill="none" stroke="#83C167" stroke-width="4" opacity="0" />
+          <rect class="{P}ring" x="485" y="525" width="140" height="90" rx="20" fill="none" stroke="#83C167" stroke-width="4" opacity="0" />
+          <rect id="{P}pod" class="h" x="515" y="540" width="80" height="60" rx="10" fill="#1d1214" stroke="#FC6255" stroke-width="4" />
+          <circle id="{P}shock" class="h" cx="555" cy="570" r="30" fill="none" stroke="#FC6255" stroke-width="5" />
+          <g font-size="26" fill="#83C167">
+            <text class="{P}rl" x="200" y="790" opacity="0">① 受限模式 + 只读根文件系统</text>
+            <text class="{P}rl" x="200" y="830" opacity="0">② 网络默认拒绝</text>
+            <text class="{P}rl" x="640" y="790" opacity="0">③ 最小服务账号</text>
+            <text class="{P}rl" x="640" y="830" opacity="0">④ 短期凭证</text>
+          </g>
+          <text id="{P}lockA" class="h" x="555" y="880" font-size="32" fill="#83C167" text-anchor="middle" font-weight="800">→ 锁在这个 Pod 里</text>
+        </g>
+        <!-- B：集群管理员 -->
+        <g id="{P}B">
+          <g id="{P}adm" class="h">
+            <circle cx="1365" cy="384" r="22" fill="none" stroke="#FC6255" stroke-width="4" />
+            <path d="M1333 432 q32 -36 64 0" fill="none" stroke="#FC6255" stroke-width="4" />
+          </g>
+          <g id="{P}bpods"></g>
+          <g font-size="28" fill="#FC6255">
+            <text class="{P}ab" x="1040" y="770" opacity="0">✕ 改网络策略</text>
+            <text class="{P}ab" x="1390" y="770" opacity="0">✕ 替换镜像</text>
+            <text class="{P}ab" x="1040" y="820" opacity="0">✕ 读全部 Secret</text>
+            <text class="{P}ab" x="1390" y="820" opacity="0">✕ 冒充工作负载</text>
+          </g>
+          <rect id="{P}Bred" x="990" y="350" width="750" height="380" rx="24" fill="#FC6255" opacity="0" />
+          <text id="{P}allB" class="h" x="1365" y="880" font-size="32" fill="#FC6255" text-anchor="middle" font-weight="800">→ 集群内的控制全部失效</text>
+        </g>
+        <!-- Secret 卡片 -->
+        <g id="{P}sec" class="h">
+          <rect x="700" y="360" width="520" height="300" rx="22" fill="#111a22" stroke="#58C4DD" stroke-width="4" />
+          <g id="{P}secf"><text x="960" y="490" font-size="44" fill="#58C4DD" text-anchor="middle" font-weight="800">Secret</text><text x="960" y="560" font-size="30" fill="#8a8f99" text-anchor="middle">加密？</text></g>
+          <g id="{P}secb" opacity="0"><text x="960" y="490" font-size="36" fill="#e8e6df" text-anchor="middle" class="mono">cGFzc3dvcmQ=</text><text x="960" y="570" font-size="34" fill="#FF9F43" text-anchor="middle" font-weight="800">base64 ≠ 加密</text></g>
+        </g>
+        <!-- 集群外：独立账号 -->
+        <g id="{P}bk" class="h">
+          <rect x="96" y="560" width="160" height="110" rx="18" fill="#111a22" stroke="#58C4DD" stroke-width="4" />
+          <text x="176" y="626" font-size="30" fill="#58C4DD" text-anchor="middle">备份</text>
+        </g>
+        <rect class="{P}own h" x="1380" y="280" width="370" height="280" rx="30" fill="none" stroke="#FF9F43" stroke-width="4" stroke-dasharray="14 10" />
+        <rect class="{P}own h" x="1380" y="680" width="370" height="200" rx="30" fill="none" stroke="#FF9F43" stroke-width="4" stroke-dasharray="14 10" />
+        <rect class="{P}own h" x="78" y="542" width="196" height="146" rx="26" fill="none" stroke="#FF9F43" stroke-width="4" stroke-dasharray="14 10" />
+        <circle id="{P}wave" class="h" cx="870" cy="420" r="40" fill="none" stroke="#FC6255" stroke-width="6" />
+        <!-- Tesla -->
+        <g id="{P}con" class="h">
+          <rect x="96" y="210" width="160" height="96" rx="10" fill="#14161c" stroke="#FC6255" stroke-width="3" />
+          <text x="176" y="250" font-size="26" fill="#e8e6df" text-anchor="middle">控制台</text>
+          <text x="176" y="288" font-size="26" fill="#FC6255" text-anchor="middle">无密码</text>
+        </g>
+        <path id="{P}tp" class="dr" pathLength="1" d="M258 250 C 520 170, 780 190, 860 256" stroke="#FC6255" stroke-width="5" fill="none" />
+        <circle id="{P}tdot" class="h" cx="176" cy="150" r="14" fill="#FC6255" />
+        <text id="{P}tes" class="h" x="560" y="186" font-size="30" fill="#8a8f99" text-anchor="middle">2018 年 · Tesla</text>
+        <g id="{P}lk" class="h">
+          <rect x="520" y="706" width="30" height="26" rx="4" fill="#111a11" stroke="#83C167" stroke-width="3" />
+          <path d="M527 706 v-8 a8 8 0 0 1 16 0 v8" fill="none" stroke="#83C167" stroke-width="3" />
+        </g>
+
+        <g font-size="32" text-anchor="middle">
+          <text id="{P}k1" class="h" x="960" y="1022" fill="#83C167">集群内的控制，能兜住单个进程</text>
+          <text id="{P}k2" class="h" x="960" y="1022" fill="#FF9F43">集群内的控制有上限：最关键的边界放在集群之外</text>
+          <text id="{P}k3" class="h" x="960" y="1022" fill="#FC6255">管理面暴露公网 = 红点直接落在集群管理员的位置</text>
+        </g>
+//--JS--
+      MAPFULL();
+      const NS = "http://www.w3.org/2000/svg";
+      // L0 推进业务区 → 集群画面
+      ZOOM(870, 420, 2.6, at(0, 0.0), 1.2);
+      tl.to(S("@map"), { opacity: 0, duration: 0.4 }, at(0, 0.0) + 0.9);
+      IN("@cl", at(0, 0) + 1.0, 0.5, { scale: 0.96, transformOrigin: "50% 50%" }, { scale: 1 });
+      IN("@ta", at(0, 0.6), 0.4);
+      IN("@tb", at(0, 0.75), 0.4);
+
+      // L1 A：进程失陷，四层环收紧
+      POP("@pod", at(1, 0.03), 0.4);
+      Q("%ring").forEach((r, i) => {
+        tl.fromTo(r, { opacity: 0, scale: 1.25, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.6, ease: "power3.out" }, at(1, 0.12 + i * 0.13));
+        tl.to(Q("%rl")[i], { opacity: 1, duration: 0.3 }, at(1, 0.12 + i * 0.13));
+      });
+      [0.68, 0.78, 0.88].forEach((f) => tl.fromTo(S("@shock"), { opacity: 0.9, attr: { r: 30 } }, { opacity: 0, attr: { r: 75 }, duration: 0.5, ease: "power2.out", immediateRender: false }, at(1, f)));
+      FLASH(Q("%ring")[3], at(1, 0.7), "#e8e6df", 2);
+      IN("@lockA", at(1, 0.86), 0.4);
+      // B 的 Pod 网格，带小绿环
+      const bp = document.querySelector(S("@bpods")), rings = [], pods = [];
+      for (let r = 0; r < 2; r++) for (let c = 0; c < 4; c++) {
+        const x = 1080 + c * 160, y = 480 + r * 130;
+        const ring = document.createElementNS(NS, "rect");
+        Object.entries({ x: x - 14, y: y - 14, width: 108, height: 88, rx: 16, fill: "none", stroke: "#83C167", "stroke-width": 3, opacity: 0 }).forEach(([k, v]) => ring.setAttribute(k, v));
+        const pod = document.createElementNS(NS, "rect");
+        Object.entries({ x, y, width: 80, height: 60, rx: 10, fill: "#0f1117", stroke: "#58C4DD", "stroke-width": 3, opacity: 0 }).forEach(([k, v]) => pod.setAttribute(k, v));
+        bp.appendChild(ring); bp.appendChild(pod); rings.push(ring); pods.push(pod);
+      }
+      pods.forEach((p, i) => tl.to(p, { opacity: 1, duration: 0.3 }, at(1, 0.4 + i * 0.03)));
+      rings.forEach((r, i) => tl.to(r, { opacity: 1, duration: 0.3 }, at(1, 0.5 + i * 0.03)));
+      tl.to(S("@B"), { opacity: 0.45, duration: 0.3 }, at(1, 0.3));
+      IN("@k1", at(1, 0.9), 0.4);
+
+      // L2 B：集群管理员，四种能力逐条打碎绿环
+      OUT("@k1", at(2, 0), 0.3);
+      tl.to(S("@B"), { opacity: 1, duration: 0.3 }, at(2, 0));
+      DIM("@A", at(2, 0), 0.35, 0.4);
+      POP("@adm", at(2, 0.05), 0.4);
+      Q("%ab").forEach((a, i) => {
+        const t = at(2, 0.2 + i * 0.15);
+        tl.to(a, { opacity: 1, duration: 0.3 }, t);
+        rings.slice(i * 2, i * 2 + 2).forEach((r) => tl.to(r, { stroke: "#FC6255", opacity: 0, scale: 1.3, transformOrigin: "50% 50%", duration: 0.5 }, t + 0.1));
+      });
+      pods.forEach((p, i) => tl.to(p, { stroke: "#FC6255", fill: "#1d1214", duration: 0.3 }, at(2, 0.8) + i * 0.04));
+      tl.to(S("@Bred"), { opacity: 0.16, duration: 0.5 }, at(2, 0.82));
+      IN("@allB", at(2, 0.88), 0.4);
+
+      // L3 Secret 只是 base64
+      DIM(["@A", "@B", "@cl"], at(3, 0), 0.12, 0.4);
+      POP("@sec", at(3, 0.05), 0.45);
+      tl.to(S("@sec"), { scaleX: 0, transformOrigin: "50% 50%", duration: 0.25, ease: "power2.in" }, at(3, 0.4));
+      tl.set(S("@secf"), { opacity: 0 }, at(3, 0.4) + 0.25);
+      tl.set(S("@secb"), { opacity: 1 }, at(3, 0.4) + 0.25);
+      tl.to(S("@sec"), { scaleX: 1, duration: 0.25, ease: "power2.out" }, at(3, 0.4) + 0.25);
+
+      // L4 拉回地图：集群染红，停在集群外的独立账号边上
+      OUT(["@sec", "@cl", "@A", "@B"], at(4, 0), 0.35);
+      tl.set(S("@map"), { scale: 1, svgOrigin: "870 420" }, at(4, 0) + 0.35);
+      tl.to(S("@map"), { opacity: 1, duration: 0.5 }, at(4, 0) + 0.35);
+      IN("@bk", at(4, 0.15), 0.4);
+      IN("@cnt", at(4, 0.2), 0.3);
+      RED("app", at(4, 0.25), 0.5);
+      CNT(1, at(4, 0.25));
+      Q("%own").forEach((o, i) => IN(o, at(4, 0.35 + i * 0.08), 0.5, { scale: 1.15, transformOrigin: "50% 50%" }, { scale: 1 }));
+      tl.fromTo(S("@wave"), { opacity: 0.9, attr: { r: 40 } }, { opacity: 0, attr: { r: 700 }, duration: 1.6, ease: "power1.out", immediateRender: false }, at(4, 0.6));
+      Q("%own").forEach((o) => FLASH(o, at(4, 0.75), "#83C167", 2));
+      IN("@k2", at(4, 0.5), 0.4);
+
+      // L5 Tesla：控制台在公网，红点直接落到集群管理员的位置
+      OUT("@k2", at(5, 0), 0.3);
+      IN("@tes", at(5, 0.05), 0.4);
+      UP("@con", at(5, 0.12), 0.4);
+      IN("@tdot", at(5, 0.25), 0.2);
+      tl.to(S("@tdot"), { attr: { cy: 258 }, duration: 0.4, ease: "power2.in" }, at(5, 0.27));
+      DRAW("@tp", at(5, 0.4), 0.7);
+      FLASH("@r-app", at(5, 0.55), "#FC6255", 2);
+      IN("@k3", at(5, 0.5), 0.4);
+      OUT(["@tp", "@tdot", "@con"], at(5, 0.8), 0.4);
+      FLASH("@r-admin", at(5, 0.88), "#83C167", 2);
+      POP("@lk", at(5, 0.92), 0.35);
+      END();

@@ -1,0 +1,69 @@
+        <text id="{P}ex" class="h" x="660" y="160" font-size="28" fill="#8a8f99" text-anchor="middle">示例 · 用户准备备份助记词</text>
+        <circle id="{P}ring" class="h" cx="660" cy="424" r="20" fill="none" stroke="#FC6255" stroke-width="3" />
+        <circle id="{P}dot" class="h" cx="660" cy="424" r="14" fill="#FC6255" />
+        <rect id="{P}flash" x="498" y="260" width="324" height="360" rx="18" fill="#e8e6df" opacity="0" />
+        <g id="{P}parts"></g>
+        <path id="{P}acc" class="dr" pathLength="1" d="M498 867 C 440 820, 440 520, 498 470" stroke="#FC6255" stroke-width="4" fill="none" />
+        <g font-size="26" font-weight="700" fill="#FC6255">
+          <text id="{P}n1" class="h" x="926" y="338">截图进相册 · 缩略图</text>
+          <text id="{P}n2" class="h" x="926" y="453">木马读屏</text>
+          <text id="{P}n3" class="h" x="926" y="568">复制后一直留着</text>
+          <text id="{P}n4" class="h" x="926" y="683">来源不明的输入法</text>
+          <text id="{P}n5" class="h" x="926" y="798">明文 · 跟着云备份</text>
+          <text id="{P}n6" class="h" x="926" y="913">调试日志 · 崩溃上报</text>
+        </g>
+        <text id="{P}ins" class="h" x="960" y="1036" font-size="36" fill="#e8e6df" text-anchor="middle">手机不归你管；暴露<tspan fill="#FF9F43" font-weight="800">多久</tspan>、暴露<tspan fill="#FF9F43" font-weight="800">给谁</tspan>，是 App 决定的</text>
+//--JS--
+      const NS = "http://www.w3.org/2000/svg", pg = document.querySelector(S("@parts"));
+      const YC = [0, 305, 420, 535, 650, 765, 880];
+      // 一粒红点从助记词飞到第 i 个暴露点
+      const FLY = (i, t) => {
+        const c = document.createElementNS(NS, "circle");
+        c.setAttribute("cx", 822); c.setAttribute("cy", 440); c.setAttribute("r", 10); c.setAttribute("fill", "#FC6255"); c.setAttribute("opacity", 0);
+        pg.appendChild(c);
+        tl.fromTo(c, { opacity: 0 }, { opacity: 1, duration: 0.1, immediateRender: false }, t);
+        tl.to(c, { attr: { cx: 1075, cy: YC[i] }, duration: 0.55, ease: "power2.inOut" }, t);
+        tl.to(c, { opacity: 0, duration: 0.2 }, t + 0.55);
+        EXPOSE(i, t + 0.5);
+        FLASH("@s" + i + " .{P}slot", t + 0.5, "#FC6255", 1);
+        IN("@n" + i, t + 0.55, 0.35, { x: -12 }, { x: 0 });
+      };
+      // L0 红点：备份助记词
+      IN("@cnt", at(0, 0.05), 0.4);
+      IN("@ex", at(0, 0.1), 0.4);
+      POP("@dot", at(0, 0.3), 0.4);
+      tl.fromTo(S("@ring"), { opacity: 0.9, attr: { r: 16 } }, { opacity: 0, attr: { r: 60 }, duration: 1, repeat: 2, ease: "power1.out", immediateRender: false }, at(0, 0.35));
+      FLASH("@seed rect", at(0, 0.7), "#FC6255", 1);
+      DRIFT("@seed", at(0, 0.5), at(1, 0.1), 1.04);
+      // L1 截图 + 最近任务缩略图
+      tl.fromTo(S("@flash"), { opacity: 0 }, { opacity: 0.8, duration: 0.08, yoyo: true, repeat: 1, immediateRender: false }, at(1, 0.1));
+      FLY(1, at(1, 0.3));
+      CNT(1, at(1, 0.4));
+      PULSE("@s1", at(1, 0.68), 1.04, 1);
+      FLASH("@r-app", at(1, 0.85), "#FC6255", 1);
+      // L2 剪贴板 + 输入法
+      FLY(3, at(2, 0.12));
+      CNT(2, at(2, 0.22));
+      STROKE("@nbr2", at(2, 0.5), "#FC6255", 0.3);
+      FLY(4, at(2, 0.58));
+      CNT(3, at(2, 0.68));
+      // L3 明文存储 + 日志
+      FLY(5, at(3, 0.2));
+      CNT(4, at(3, 0.3));
+      FLY(6, at(3, 0.62));
+      CNT(5, at(3, 0.72));
+      // L4 无障碍木马读屏
+      STROKE("@nbr3", at(4, 0.1), "#FC6255", 0.3);
+      tl.to(S("@nbr3"), { fill: "#1d1214", duration: 0.3 }, at(4, 0.1));
+      PULSE("@nb3", at(4, 0.15), 1.05, 1);
+      DRAW("@acc", at(4, 0.3), 0.6);
+      FLASH("@r-app", at(4, 0.45), "#FC6255", 2);
+      FLY(2, at(4, 0.6));
+      CNT(6, at(4, 0.7));
+      PULSE("@cnt", at(4, 0.85), 1.1, 1);
+      // L5 六处全部暴露 → 关键洞见
+      ["@s1", "@s2", "@s3", "@s4", "@s5", "@s6"].forEach((s, i) => PULSE(s, at(5, 0.04 + i * 0.05), 1.03, 1));
+      OUT(["@dot", "@ex"], at(5, 0.3), 0.3);
+      BLUR("@ins", at(5, 0.35), 0.6);
+      FFLASH("@ins tspan", at(5, 0.8), "#FC6255", 1);
+      END();
